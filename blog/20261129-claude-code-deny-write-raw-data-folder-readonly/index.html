@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>클로드 코드 deny 설정 Write로 쓰면 안 막혀요, AI 에이전트가 원본 데이터 폴더에 보고서를 저장한 날 | Field Notes · MakeField AI</title>
+<meta name="description" content="AI 에이전트한테 설비 운전 데이터 조회 도구를 붙여 주고, 질문 4개를 던졌어요. 돌아온 결과는 이랬습니다.">
+<link rel="canonical" href="https://makefield.ai/blog/20261129-claude-code-deny-write-raw-data-folder-readonly/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="클로드 코드 deny 설정 Write로 쓰면 안 막혀요, AI 에이전트가 원본 데이터 폴더에 보고서를 저장한 날 | Field Notes · MakeField AI">
+<meta property="og:description" content="AI 에이전트한테 설비 운전 데이터 조회 도구를 붙여 주고, 질문 4개를 던졌어요. 돌아온 결과는 이랬습니다.">
+<meta property="og:url" content="https://makefield.ai/blog/20261129-claude-code-deny-write-raw-data-folder-readonly/">
+<meta property="og:image" content="https://makefield.ai/blog/20261129-claude-code-deny-write-raw-data-folder-readonly/img/01_title.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="/assets/mf-analytics.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "클로드 코드 deny 설정 Write로 쓰면 안 막혀요, AI 에이전트가 원본 데이터 폴더에 보고서를 저장한 날", "datePublished": "2026-11-29", "inLanguage": "ko", "author": {"@type": "Organization", "name": "MakeField AI"}, "mainEntityOfPage": "https://makefield.ai/blog/20261129-claude-code-deny-write-raw-data-folder-readonly/"}</script>
+<style>
+:root{--paper:#f2ede3;--paper-2:#e8e1d3;--card:#f9f6f0;--ink:#171512;--ink-2:#4b463f;--muted:#857e73;--red:#d4252b;--line:rgba(23,21,18,.14);--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.pen{font-family:'Nanum Pen Script',cursive;color:var(--red);font-weight:400}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+nav{position:sticky;top:0;z-index:60;background:rgba(242,237,227,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;letter-spacing:-.025em;text-decoration:none;font-size:1.12rem;display:inline-flex;align-items:baseline;gap:.2em;color:var(--ink);line-height:1;padding-bottom:.3em}.logo u{text-decoration:none;position:relative}.logo u::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-.36em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2,6.5 Q48,13 98,2.5 Q48,8.6 2,6.5Z' fill='%23d4252b' stroke='%23d4252b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}.logo b{color:var(--red);font-weight:900;font-size:.6em;letter-spacing:0}
+.nav-links{display:flex;gap:24px;font-size:.88rem;font-weight:700}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+.nav-cta{font-size:.85rem;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.nav-cta:hover{background:var(--ink);color:var(--paper)}
+.zone-id{display:inline-block;font-family:var(--mono);font-weight:700;font-size:.74rem;color:#fff;background:var(--red);border-radius:5px;padding:2px 8px;letter-spacing:.04em}
+.post-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.post-head .in{max-width:760px;margin:0 auto;padding:64px 24px 48px}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:22px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--red)}
+.post-meta{display:flex;gap:12px;align-items:center;font-size:.86rem;color:var(--muted);font-weight:600;margin-bottom:14px}
+.badge{color:var(--red);font-weight:800}
+.post-head h1{font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:900;line-height:1.3;letter-spacing:-.035em}
+.post-head .tested{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-family:var(--mono);font-weight:700;font-size:.72rem;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:3px 10px;letter-spacing:.04em;transform:rotate(-2deg)}
+main{max-width:760px;margin:0 auto;padding:52px 24px 40px}
+article{font-size:1.06rem}
+article h2{font-size:1.45rem;font-weight:900;letter-spacing:-.025em;line-height:1.4;margin:56px 0 18px;padding-top:18px;border-top:2px solid var(--ink);position:relative}
+article h2::before{content:"§";position:absolute;right:0;top:14px;font-family:var(--mono);color:var(--red);font-size:1rem}
+article h3{font-size:1.14rem;font-weight:800;margin:36px 0 12px;padding-left:12px;border-left:3px solid var(--red)}
+article p{margin:0 0 22px;color:var(--ink)}
+article .table-wrap{overflow-x:auto;margin:0 0 26px;-webkit-overflow-scrolling:touch;border:1px solid #c9c1b2;border-radius:10px;background:#fff}
+article table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.6}
+article th{background:var(--ink);color:#fff;font-weight:700;text-align:left;padding:10px 14px}
+article td{padding:10px 14px;border-top:1px solid #e3ddd1;vertical-align:top;color:var(--ink)}
+article tbody tr:nth-child(even) td{background:#faf8f3}
+article table.rowhead td:first-child{background:var(--paper);font-weight:700}
+article ul,article ol{margin:0 0 22px;padding-left:1.4em}
+article li{margin:0 0 8px}
+article li::marker{color:var(--red)}
+article blockquote{margin:0 0 22px;padding:14px 18px;border-left:4px solid var(--red);background:#faf8f3;color:var(--ink-2)}
+article hr{border:0;border-top:1px dashed #c9c1b2;margin:34px 0}
+@media (max-width:640px){article table{font-size:.84rem}article th,article td{padding:8px 10px}}
+article strong{font-weight:800}
+article strong.u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+article img{display:block;margin:10px 0 30px;border-radius:6px;background:#fff;padding:8px;box-shadow:0 18px 30px -18px rgba(70,48,16,.45),0 0 0 1px var(--line)}
+article pre{background:var(--ink);color:#efe9dd;border-radius:10px;padding:20px 22px;overflow-x:auto;margin:0 0 26px;font-size:.86rem;line-height:1.65}
+article code{font-family:var(--mono)}
+article p code,article li code{background:var(--paper-2);padding:2px 7px;border-radius:5px;font-size:.88em;color:var(--ink)}
+article a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.endcard{margin-top:56px;border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:28px 28px 26px;position:relative}
+.endcard .k{font-size:.8rem;font-weight:800;color:var(--red)}
+.endcard .t{font-size:1.3rem;font-weight:900;letter-spacing:-.02em;margin-top:6px;line-height:1.4}
+.endcard .s{color:var(--ink-2);font-size:.95rem;margin-top:6px}
+.endcard .stamp{position:absolute;right:18px;top:-15px;background:var(--paper);font-family:var(--mono);font-weight:700;font-size:.7rem;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:4px 10px;transform:rotate(6deg)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--paper-2)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pager .d{font-size:.78rem;font-weight:800;color:var(--muted)}
+.pager .t{font-size:.95rem;font-weight:800;line-height:1.45;margin-top:4px}
+.pager .next{text-align:right}
+.list-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.list-head .in{max-width:1160px;margin:0 auto;padding:72px 24px 52px}
+.list-head h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:16px}
+.list-head p{color:var(--ink-2);margin-top:14px;max-width:640px}
+.list-head .note{font-size:1.5rem;margin-top:10px;display:inline-block;border-bottom:2px solid var(--red);line-height:1.2}
+.list{max-width:1160px;margin:0 auto;padding:36px 24px 70px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{font-family:inherit;cursor:pointer;font-size:.88rem;font-weight:700;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink)}
+.filters button b{color:var(--red);margin-left:4px}
+.filters button.on{background:var(--ink);color:var(--paper)}
+.filters button.on b{color:#ff6a6e}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.post-card{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;transition:border-color .2s,transform .25s}
+.post-card:hover{border-color:var(--ink);transform:translateY(-3px) rotate(-.3deg)}
+.post-card .post-meta{margin-bottom:8px}
+.post-card h2{font-size:1.12rem;font-weight:800;line-height:1.5;letter-spacing:-.015em}
+.post-card p{font-size:.9rem;color:var(--ink-2);line-height:1.7;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer{border-top:1px solid var(--line);margin-top:20px}
+footer .in{max-width:1160px;margin:0 auto;padding:40px 24px 50px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600;color:var(--ink-2)}footer a:hover{color:var(--red)}
+@media (max-width:860px){.nav-links{display:none}.cards{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.pager .next{text-align:left}}
+@media (max-width:420px){.nav-in,.post-head .in,main,.list,.list-head .in,footer .in{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="logo" href="/" aria-label="MakeField AI 홈"><span>Make<u>Field</u></span><b>AI</b></a><div class="nav-links"><a class="on" href="/blog/">Field Notes</a><a href="/#fieldbook">Field Book</a><a href="/#session">Field Session</a><a href="/#author">만든 사람</a></div><a class="nav-cta" href="/#session">함께 만들기</a></div></nav>
+<div id="progress"></div>
+<header class="post-head"><div class="in">
+<div class="crumb"><span class="zone-id">N-01</span><a href="/blog/">Field Notes</a><span>·</span><span>매일의 현장 노트</span></div>
+<div class="post-meta"><span class="badge">자동화 만들기</span><span>2026-11-29</span></div>
+<h1>클로드 코드 deny 설정 Write로 쓰면 안 막혀요, AI 에이전트가 원본 데이터 폴더에 보고서를 저장한 날</h1>
+<span class="tested">✓ FIELD-TESTED</span>
+</div></header>
+<main>
+<article>
+<img src="img/01_title.png" alt="01_ 타이틀카드 — &quot;클로드 코드 deny 설정, Write로 쓰면 안 막혀요 / AI 에이전트가 원본 데이터 폴더에 보고서를 저장한 날&quot;" loading="lazy">
+<p>AI 에이전트한테 설비 운전 데이터 조회 도구를 붙여 주고, 질문 4개를 던졌어요.<br>
+돌아온 결과는 이랬습니다.</p>
+<p>생산량은 실제의 13배로 나왔고<br>
+보고서 docx는 하필 원본 데이터 폴더 안에 저장됐고<br>
+다른 질문엔 &quot;해당 기간 파일을 찾을 수 없습니다&quot;라고 답했어요.<br>
+4문항 중 온전히 맞은 건 0개..</p>
+<p><strong>클로드 코드 deny 설정으로 폴더 쓰기를 막으려면 <code>Write(경로)</code>가 아니라 <code>Edit(경로)</code>로 적어야 합니다. 그리고 그 규칙도 AI가 직접 짠 파이썬 스크립트의 쓰기까지는 못 막아서, 원본 데이터는 운영체제 권한(읽기 전용 폴더)으로 한 번 더 잠가야 해요.</strong></p>
+<p>제조 현장에서 설비 제어를 15년 해 온 엔지니어입니다.<br>
+요즘은 설비가 쌓는 운전 데이터를 AI 에이전트가 직접 조회해서 답·CSV·보고서까지 만들게 하는 작업대를 꾸리고 있어요. 에이전트는 클로드 코드, 그 뒤의 두뇌는 업무용 서버에 올린 오픈 모델입니다.</p>
+<h2>1. 원본 폴더에 보고서가 생긴 이유: 에이전트가 도구를 몰랐어요</h2>
+<p>조회 도구는 미리 7개 만들어 뒀어요. 현재값 요약, 최근 60분 추이, CSV 변환, 하루 보고서 실행, 연결 상태 확인 같은 것들이요.<br>
+문제는 그걸 에이전트 지시문(CLAUDE.md)에 <strong>한 줄도 안 적어 놨다</strong>는 거예요.</p>
+<p>그러니 에이전트는 도구를 안 쓰고 자기가 파이썬을 짜서 원본 파일을 직접 열었어요. 첫 답의 경로가 이랬습니다(경로는 바꿨어요).</p>
+<pre><code>**파일 경로**: /home/user/work/data/&lt;설비 폴더&gt;/2026-10-29/2026-10-29_운전요약.docx</code></pre>
+<p>원본 데이터가 들어 있는 날짜 폴더 안에 자기 보고서를 떨궈 놓은 거죠. 생산량도 자기 방식으로 적분하다 틀렸고요. 검증용 계산기로 낸 값과 13배 차이가 났어요.</p>
+<img src="img/02_scoreboard.png" alt="02_ 1차·2차·3차 성적표 — 문항 4개 × 회차 3개 칸, 1차 빨강(틀림·원본 폴더 저장·파일 없음·비트값을 건수로), 2차 Q1·Q2 초록·Q3·Q4 빨강(가상 신호·이중 합산), 3차 Q3·Q4 초록(26초·29초)" loading="lazy">
+<h2>2. 클로드 코드 deny 설정, 처음엔 Write로 적었다가 경고가 떴어요</h2>
+<p>1차 실패 후 두 가지를 했어요.<br>
+지시문에 &quot;연결 도구&quot; 절을 넣었고<br>
+settings.json의 deny에 데이터 폴더 쓰기 금지를 추가했어요.</p>
+<p>저는 당연히 <code>Write(데이터 폴더/**)</code>라고 적었죠. 쓰기를 막는 거니까요.<br>
+그런데 2차 시험을 돌리자 실행 첫머리에 이 경고가 세 줄 떴습니다.</p>
+<pre><code>Permission deny rule (.claude/settings.json): Write(/home/user/work/data/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(/home/user/work/data/**) instead (Edit rules cover all file-editing tools).</code></pre>
+<p><strong>Write로 적은 규칙은 아무 호출에도 안 걸려요.</strong> 공식 문서에도 &quot;파일을 쓰는 내장 도구(Write 포함)는 전부 Edit(경로) 규칙이 다룬다, Write(경로)로 쓴 규칙은 효과가 없다&quot;고 나와 있어요(아래 참고). 고친 모양은 이렇습니다.</p>
+<pre><code>{&quot;permissions&quot;: {&quot;deny&quot;: [
+  &quot;Edit(/home/user/work/data/**)&quot;,
+  &quot;Edit(/home/user/api_raw/**)&quot;,
+  &quot;Bash(rm -rf:*)&quot;,
+  &quot;Bash(sudo:*)&quot;
+]}}</code></pre>
+<p>경고가 안 떴으면 저는 막았다고 믿고 넘어갔을 거예요. 여러분 settings.json에도 혹시 <code>Write(...)</code>가 남아 있지 않나요?</p>
+<h2>3. 2차에서 남은 오답 2개는 지시문 4줄로 잡혔어요</h2>
+<p>도구 절을 넣자 Q1(하루 보고서)·Q2(이번 달 일별 가동)는 정답이 됐어요.<br>
+남은 둘은 모델이 멍청해서가 아니라 <strong>데이터의 함정</strong>이었습니다.</p>
+<div class="table-wrap"><table><thead><tr><th>문항</th><th>2차 오답</th><th>원인</th><th>지시문에 넣은 한 줄</th></tr></thead><tbody><tr><td>Q3 이틀치 1분 평균 CSV</td><td>엉뚱한 신호를 뽑음 + &quot;운전 중&quot; 조건 빠뜨림(2,811행 차이)</td><td>계산으로 만든 가상 신호를 실측값으로 씀</td><td>&quot;이 계열 신호는 가상값, 실측 질문에 쓰지 말 것&quot; + 핵심 신호 이름 명시</td></tr><tr><td>Q4 지금 상태</td><td>소비 전력을 두 배로 답함</td><td>같은 값을 재는 전력계 두 개를 다 더함</td><td>&quot;이 합계는 다른 계측의 복제, 더하지 말 것&quot;</td></tr><tr><td>(공통)</td><td>운전 안 한 시간까지 평균</td><td>&quot;운전 중&quot; 조건 무시</td><td>&quot;질문에 &#x27;운전 중&#x27;이 있으면 <code>--run-only</code> 필수&quot;</td></tr></tbody></table></div>
+<p>3차는 남은 Q3·Q4만 다시 돌렸고, 둘 다 정답이었어요. 26초, 29초.<br>
+다 맞은 건 아니에요. &quot;806행(헤더 포함)&quot;이라고 썼는데 실제론 데이터 806행에 헤더가 따로 1줄이었고, &quot;알람 6번 발생&quot;은 사실 동시에 떠 있는 알람 수였어요. 숫자는 맞는데 말이 살짝 휜 거죠. 이런 건 아직 제 눈으로 봐야 합니다.</p>
+<p>이 4줄이 모델을 바꾸는 것보다 값졌어요. 오답은 대개 &quot;실측이냐 계산값이냐&quot;, &quot;같은 걸 두 번 셌냐&quot; 같은 현장 사람만 아는 함정에서 나오더라고요. 비슷한 이야기는 <a href="https://blog.naver.com/makefield_ai/224493844479" target="_blank" rel="noopener">로컬 LLM 회귀시험 21%</a> 글에도 적었어요.</p>
+<img src="img/03_three_layers.png" alt="03_ 막는 층 3겹 — 위에서부터 &#x27;지시문: 여기 쓰지 마(부탁)&#x27; &#x27;클로드 코드 deny Edit(경로): 내장 도구만 차단&#x27; &#x27;운영체제 읽기 전용 폴더: 스크립트도 차단&#x27;, 앞의 두 층 옆에 빨간 펜 &#x27;스크립트는 통과&#x27;, 마지막 층 초록 체크" loading="lazy">
+<h2>4. 그래도 원본 데이터는 읽기 전용 폴더로 한 번 더 잠갔어요</h2>
+<p>여기서 끝내지 않은 이유가 있어요. 1차에 docx를 만든 건 클로드 코드의 Write 도구가 아니라 <strong>AI가 짠 파이썬 스크립트</strong>였거든요. 공식 문서도 deny 규칙은 파이썬·노드 스크립트가 스스로 여는 파일까지는 못 막는다고 적어 둡니다.</p>
+<p>그래서 AI가 보는 데이터 폴더를 &#x27;읽기 전용 뷰&#x27;로 바꿨어요.</p>
+<p>날짜 폴더 = 진짜 폴더(쓰기 권한 제거)<br>
+파일 = 원본으로 가는 심볼릭 링크<br>
+5분마다 새 날짜분을 자동으로 채움</p>
+<pre><code># 핵심 부분만 (경로는 바꿨어요)
+for d in &quot;$SRC&quot;/*/; do
+  v=&quot;$DST/$(basename &quot;$d&quot;)&quot;
+  mkdir -p &quot;$v&quot;; chmod u+w &quot;$v&quot;
+  for f in &quot;$d&quot;/*.parquet; do ln -sfn &quot;$f&quot; &quot;$v/$(basename &quot;$f&quot;)&quot;; done
+  chmod a-w &quot;$v&quot;          # 날짜 폴더 쓰기 금지
+done
+chmod a-w &quot;$DST&quot;</code></pre>
+<p>AI 쪽에서 그 폴더에 <code>touch</code>로 파일을 만들어 보게 했더니 Permission denied로 막히는 걸 확인했어요. 이제 지시문을 까먹어도, deny를 잘못 적어도, 스크립트가 엇나가도 원본엔 못 씁니다.</p>
+<img src="img/04_readonly_view.png" alt="04_ 읽기 전용 뷰 구조 — 왼쪽 &#x27;원본 데이터(API 수신)&#x27;, 가운데 화살표 &#x27;심볼릭 링크&#x27;, 오른쪽 &#x27;뷰 폴더/날짜 폴더(자물쇠·쓰기 금지)&#x27;, 아래 AI 박스에서 뷰로 가는 &#x27;읽기&#x27; 초록 화살표와 &#x27;쓰기&#x27; 빨간 X 화살표, 결과물은 별도 out/ 폴더로" loading="lazy">
+<h2>5. 자주 묻는 질문</h2>
+<p><strong>Q. 클로드 코드 deny 설정에 Write와 Edit 둘 다 적으면 되나요?</strong><br>
+Write는 빼도 돼요. 파일을 쓰는 내장 도구는 Edit(경로) 규칙 하나가 전부 다룹니다. Write로 적은 줄은 효과가 없고, 실행 때 위 경고만 띄워요.</p>
+<p><strong>Q. deny에 넣었으면 원본 폴더는 안전한가요?</strong><br>
+내장 도구와 클로드 코드가 해석할 수 있는 일부 명령까지만이에요. AI가 짠 스크립트가 직접 파일을 여는 건 못 막아요. 원본이 중요하면 운영체제 권한(읽기 전용 폴더·마운트)이나 공식 샌드박스로 한 번 더 잠그세요.</p>
+<p><strong>Q. 도구를 만들었는데 에이전트가 안 써요.</strong><br>
+제 경우는 지시문에 도구 안내가 없어서였어요. &quot;어떤 질문엔 어떤 도구, 하지 말 것&quot; 표 하나를 넣자 1·2번 문항이 바로 정답이 됐습니다. 지시문 쓰는 법은 <a href="https://blog.naver.com/makefield_ai/224489208490" target="_blank" rel="noopener">claude.md 작성방법</a> 글에 따로 정리해 뒀어요.</p>
+<p>이번에 배운 건 <strong>도구 배포는 지시문 갱신까지가 한 세트</strong>라는 거예요. 그리고 &quot;쓰지 마&quot;는 부탁이 아니라 권한으로 막는다는 것.<br>
+다음엔 이 작업대에서 AI가 낸 숫자를 자동으로 대조하는 검사기를 붙였다가, 숫자 없는 헛답이 그냥 통과한 이야기를 써 볼게요.</p>
+<hr>
+<p>AI 에이전트에게 업무 데이터를 맡기며 막아 둔 장치들은 makefield.ai에 설정 파일째로 정리해 두고 있어요.</p>
+<h2>참고</h2>
+<ul><li>Claude Code 공식 문서 — Configure permissions(Edit 규칙이 Write 포함 파일 쓰기 내장 도구 전체를 다룸, Write(경로) 규칙은 효과 없음, 스크립트가 직접 여는 파일은 미적용 → 샌드박스 권고) → <a href="https://code.claude.com/docs/en/permissions" target="_blank" rel="noopener">https://code.claude.com/docs/en/permissions</a></li><li>실측: 2026년 11월 개인 작업 기록(시험 3회 run 기록·경고 원문·설정 파일, 회사·서비스·설비 이름과 설비 수치 제외. 생산량 13배 = 1차 답 ÷ 검증 계산기 값)</li></ul>
+<p>태그: #클로드코드deny설정 #클로드코드권한설정 #ClaudeCode #settings.json #권한설정 #AI에이전트 #원본데이터보호 #읽기전용폴더 #심볼릭링크 #PermissionDenied #CLAUDE.md #지시문작성 #로컬LLM #업무자동화 #MakeFieldAI</p>
+</article>
+<div class="endcard">
+<span class="stamp">MakeField AI</span>
+<div class="k">S-01 · Field Session</div>
+<div class="t">이 글처럼, 당신의 업무에도 AI가 일할 자리를.</div>
+<div class="s">업무 하나를 가져오면 그 자리에서 같이 만들고 그대로 넘겨드립니다. 소규모 기업 방문 강의도 하니, 부담 없이 언제든 문의 주세요.</div>
+<div class="btns"><a class="btn btn-ink" data-track="blog_session_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카톡으로 방문 강의 문의</a><a class="btn btn-line" href="/#session">Field Session 보기</a><a class="btn btn-line" data-track="blog_session_inquiry" href="mailto:contact@makefield.ai?subject=%5BMakeField%20AI%5D%20%EB%B0%A9%EB%AC%B8%20%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98">메일 문의</a><a class="btn btn-line" href="/blog/">다른 노트 보기</a><a class="btn btn-line" href="https://blog.naver.com/makefield_ai/224496399140" target="_blank" rel="noopener">네이버 블로그에서 보기</a></div>
+</div>
+<div class="pager"><a class="prev" href="/blog/20261128-mail-reply-tally-ai-duplicate-file-not-missing/"><div class="d">← 이전 노트</div><div class="t">메일 회신 집계 AI로 했더니, &#x27;미회신 1팀&#x27;은 중복 저장 파일이었어요</div></a><span></span></div>
+</main>
+<footer><div class="in"><div>&copy; 2026 MakeField AI &middot; AI가 일할 현장을 만든다</div><div><a href="/">홈</a> &nbsp;&middot;&nbsp; <a href="/blog/">Field Notes</a> &nbsp;&middot;&nbsp; <a href="https://blog.naver.com/makefield_ai" rel="noopener">네이버 블로그</a> &nbsp;&middot;&nbsp; <a href="/book_1st/">독자 부록</a> &nbsp;&middot;&nbsp; <a data-track="footer_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카카오톡 문의</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@makefield.ai">메일</a></div></div></footer>
+<script>(function(){var b=document.getElementById("progress");if(!b)return;function u(){var h=document.documentElement;var m=h.scrollHeight-innerHeight;b.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>
