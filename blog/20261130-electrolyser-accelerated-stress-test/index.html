@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>수전해 가속열화시험이란? 수만 시간 수명을 짧게 재는 EU 절차 | Field Notes · MakeField AI</title>
+<meta name="description" content="수전해 스택은 수만 시간을 돌린다는 전제로 만들어집니다. 그런데 새 재료가 나올 때마다 수만 시간을 기다렸다가 &quot;좋다, 나쁘다&quot;를 판정할 수는 없죠. 그래서 나온 게 수전해 가속열화시험(AST, accelerated stress testing)이에요.">
+<link rel="canonical" href="https://makefield.ai/blog/20261130-electrolyser-accelerated-stress-test/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="수전해 가속열화시험이란? 수만 시간 수명을 짧게 재는 EU 절차 | Field Notes · MakeField AI">
+<meta property="og:description" content="수전해 스택은 수만 시간을 돌린다는 전제로 만들어집니다. 그런데 새 재료가 나올 때마다 수만 시간을 기다렸다가 &quot;좋다, 나쁘다&quot;를 판정할 수는 없죠. 그래서 나온 게 수전해 가속열화시험(AST, accelerated stress testing)이에요.">
+<meta property="og:url" content="https://makefield.ai/blog/20261130-electrolyser-accelerated-stress-test/">
+<meta property="og:image" content="https://makefield.ai/blog/20261130-electrolyser-accelerated-stress-test/img/00_title.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="/assets/mf-analytics.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "수전해 가속열화시험이란? 수만 시간 수명을 짧게 재는 EU 절차", "datePublished": "2026-11-30", "inLanguage": "ko", "author": {"@type": "Organization", "name": "MakeField AI"}, "mainEntityOfPage": "https://makefield.ai/blog/20261130-electrolyser-accelerated-stress-test/"}</script>
+<style>
+:root{--paper:#f2ede3;--paper-2:#e8e1d3;--card:#f9f6f0;--ink:#171512;--ink-2:#4b463f;--muted:#857e73;--red:#d4252b;--line:rgba(23,21,18,.14);--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.pen{font-family:'Nanum Pen Script',cursive;color:var(--red);font-weight:400}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+nav{position:sticky;top:0;z-index:60;background:rgba(242,237,227,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;letter-spacing:-.025em;text-decoration:none;font-size:1.12rem;display:inline-flex;align-items:baseline;gap:.2em;color:var(--ink);line-height:1;padding-bottom:.3em}.logo u{text-decoration:none;position:relative}.logo u::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-.36em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2,6.5 Q48,13 98,2.5 Q48,8.6 2,6.5Z' fill='%23d4252b' stroke='%23d4252b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}.logo b{color:var(--red);font-weight:900;font-size:.6em;letter-spacing:0}
+.nav-links{display:flex;gap:24px;font-size:.88rem;font-weight:700}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+.nav-cta{font-size:.85rem;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.nav-cta:hover{background:var(--ink);color:var(--paper)}
+.zone-id{display:inline-block;font-family:var(--mono);font-weight:700;font-size:.74rem;color:#fff;background:var(--red);border-radius:5px;padding:2px 8px;letter-spacing:.04em}
+.post-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.post-head .in{max-width:760px;margin:0 auto;padding:64px 24px 48px}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:22px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--red)}
+.post-meta{display:flex;gap:12px;align-items:center;font-size:.86rem;color:var(--muted);font-weight:600;margin-bottom:14px}
+.badge{color:var(--red);font-weight:800}
+.post-head h1{font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:900;line-height:1.3;letter-spacing:-.035em}
+.post-head .tested{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-family:var(--mono);font-weight:700;font-size:.72rem;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:3px 10px;letter-spacing:.04em;transform:rotate(-2deg)}
+main{max-width:760px;margin:0 auto;padding:52px 24px 40px}
+article{font-size:1.06rem}
+article h2{font-size:1.45rem;font-weight:900;letter-spacing:-.025em;line-height:1.4;margin:56px 0 18px;padding-top:18px;border-top:2px solid var(--ink);position:relative}
+article h2::before{content:"§";position:absolute;right:0;top:14px;font-family:var(--mono);color:var(--red);font-size:1rem}
+article h3{font-size:1.14rem;font-weight:800;margin:36px 0 12px;padding-left:12px;border-left:3px solid var(--red)}
+article p{margin:0 0 22px;color:var(--ink)}
+article .table-wrap{overflow-x:auto;margin:0 0 26px;-webkit-overflow-scrolling:touch;border:1px solid #c9c1b2;border-radius:10px;background:#fff}
+article table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.6}
+article th{background:var(--ink);color:#fff;font-weight:700;text-align:left;padding:10px 14px}
+article td{padding:10px 14px;border-top:1px solid #e3ddd1;vertical-align:top;color:var(--ink)}
+article tbody tr:nth-child(even) td{background:#faf8f3}
+article table.rowhead td:first-child{background:var(--paper);font-weight:700}
+article ul,article ol{margin:0 0 22px;padding-left:1.4em}
+article li{margin:0 0 8px}
+article li::marker{color:var(--red)}
+article blockquote{margin:0 0 22px;padding:14px 18px;border-left:4px solid var(--red);background:#faf8f3;color:var(--ink-2)}
+article hr{border:0;border-top:1px dashed #c9c1b2;margin:34px 0}
+@media (max-width:640px){article table{font-size:.84rem}article th,article td{padding:8px 10px}}
+article strong{font-weight:800}
+article strong.u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+article img{display:block;margin:10px 0 30px;border-radius:6px;background:#fff;padding:8px;box-shadow:0 18px 30px -18px rgba(70,48,16,.45),0 0 0 1px var(--line)}
+article pre{background:var(--ink);color:#efe9dd;border-radius:10px;padding:20px 22px;overflow-x:auto;margin:0 0 26px;font-size:.86rem;line-height:1.65}
+article code{font-family:var(--mono)}
+article p code,article li code{background:var(--paper-2);padding:2px 7px;border-radius:5px;font-size:.88em;color:var(--ink)}
+article a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.endcard{margin-top:56px;border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:28px 28px 26px;position:relative}
+.endcard .k{font-size:.8rem;font-weight:800;color:var(--red)}
+.endcard .t{font-size:1.3rem;font-weight:900;letter-spacing:-.02em;margin-top:6px;line-height:1.4}
+.endcard .s{color:var(--ink-2);font-size:.95rem;margin-top:6px}
+.endcard .stamp{position:absolute;right:18px;top:-15px;background:var(--paper);font-family:var(--mono);font-weight:700;font-size:.7rem;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:4px 10px;transform:rotate(6deg)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--paper-2)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pager .d{font-size:.78rem;font-weight:800;color:var(--muted)}
+.pager .t{font-size:.95rem;font-weight:800;line-height:1.45;margin-top:4px}
+.pager .next{text-align:right}
+.list-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.list-head .in{max-width:1160px;margin:0 auto;padding:72px 24px 52px}
+.list-head h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:16px}
+.list-head p{color:var(--ink-2);margin-top:14px;max-width:640px}
+.list-head .note{font-size:1.5rem;margin-top:10px;display:inline-block;border-bottom:2px solid var(--red);line-height:1.2}
+.list{max-width:1160px;margin:0 auto;padding:36px 24px 70px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{font-family:inherit;cursor:pointer;font-size:.88rem;font-weight:700;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink)}
+.filters button b{color:var(--red);margin-left:4px}
+.filters button.on{background:var(--ink);color:var(--paper)}
+.filters button.on b{color:#ff6a6e}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.post-card{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;transition:border-color .2s,transform .25s}
+.post-card:hover{border-color:var(--ink);transform:translateY(-3px) rotate(-.3deg)}
+.post-card .post-meta{margin-bottom:8px}
+.post-card h2{font-size:1.12rem;font-weight:800;line-height:1.5;letter-spacing:-.015em}
+.post-card p{font-size:.9rem;color:var(--ink-2);line-height:1.7;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer{border-top:1px solid var(--line);margin-top:20px}
+footer .in{max-width:1160px;margin:0 auto;padding:40px 24px 50px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600;color:var(--ink-2)}footer a:hover{color:var(--red)}
+@media (max-width:860px){.nav-links{display:none}.cards{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.pager .next{text-align:left}}
+@media (max-width:420px){.nav-in,.post-head .in,main,.list,.list-head .in,footer .in{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="logo" href="/" aria-label="MakeField AI 홈"><span>Make<u>Field</u></span><b>AI</b></a><div class="nav-links"><a class="on" href="/blog/">Field Notes</a><a href="/#fieldbook">Field Book</a><a href="/#session">Field Session</a><a href="/#author">만든 사람</a></div><a class="nav-cta" href="/#session">함께 만들기</a></div></nav>
+<div id="progress"></div>
+<header class="post-head"><div class="in">
+<div class="crumb"><span class="zone-id">N-01</span><a href="/blog/">Field Notes</a><span>·</span><span>매일의 현장 노트</span></div>
+<div class="post-meta"><span class="badge">현장 AI 실험실</span><span>2026-11-30</span></div>
+<h1>수전해 가속열화시험이란? 수만 시간 수명을 짧게 재는 EU 절차</h1>
+<span class="tested">✓ FIELD-TESTED</span>
+</div></header>
+<main>
+<article>
+<img src="img/00_title.png" alt="타이틀카드 — 00_title.png" loading="lazy">
+<p>수전해 스택은 수만 시간을 돌린다는 전제로 만들어집니다. 그런데 새 재료가 나올 때마다 수만 시간을 기다렸다가 &quot;좋다, 나쁘다&quot;를 판정할 수는 없죠. 그래서 나온 게 <strong>수전해 가속열화시험(AST, accelerated stress testing)</strong>이에요.</p>
+<p><strong>EU 공동연구센터(JRC)가 2024년에 낸 제안 문서는, 수전해 스택을 시작(BoT)과 끝(EoT)에 같은 기준조건에서 측정하고, 그 사이를 압축한 운전 프로파일과 스트레스 조건으로 채운 뒤, 전압 변화를 &#x27;1,000시간당 %&#x27;로 환산해 비교하라고 제안합니다</strong> [Malkow 2024, 6.4절·6.10절].</p>
+<p>&#x27;논문 읽는 AI&#x27; 17편, 4부 &#x27;닳는 것&#x27;의 네 번째 글입니다. 지난 편에서 4만 5천 번 껐다 켠 실험을 봤다면, 이번엔 그런 실험을 <strong>누가 해도 같은 숫자가 나오게</strong> 만드는 틀을 읽어요.</p>
+<p>읽은 문서는 EU 집행위원회 산하 공동연구센터(JRC)의 Thomas Malkow, Alberto Pilenga가 쓴 보고서(EUR 31748 EN, 2024)입니다. 표지 제목에 <strong>&quot;A proposal(제안)&quot;</strong>이 붙어 있어요. 확정된 표준이 아니라, 2023년 9월 29일 브뤼셀 워크숍 논의를 반영한 <strong>제안판</strong>이라는 점을 먼저 밝혀 둡니다 [Malkow 2024, 표지·감사의 글]. CC BY 4.0으로 공개돼 있어요.</p>
+<h2>1. 무엇을 풀려 했나요 — 연구실마다 다른 &#x27;열화&#x27;를 한 줄에 세우기</h2>
+<p><strong>같은 스택을 연구실마다 다른 조건으로 시험하면 열화 숫자를 서로 비교할 수 없어서, 알칼라인·음이온교환막·고분자전해질막 세 방식을 같은 잣대로 비교할 공동 시험 절차를 제안한 거예요</strong> [Malkow 2024, 초록·2장].</p>
+<p>문서가 밝힌 쓰임새는 세 가지입니다 [Malkow 2024, 2장].</p>
+<ol><li>연구개발 진척을 평가할 때</li><li>비용 목표·개발 이정표·기술 기준점을 정할 때</li><li>어떤 스택 기술을 고를지 사업 판단을 할 때</li></ol>
+<p>대상은 100 °C 아래에서 도는 <strong>저온 수전해 스택</strong> 세 종류예요 [Malkow 2024, 2장].</p>
+<ul><li><strong>AWE</strong>: 알칼라인 수전해. 수산화칼륨 수용액을 씀</li><li><strong>AEMWE</strong>: 음이온 교환막 수전해. 셋 중 가장 덜 성숙한 기술 [Malkow 2024, 3.4절]</li><li><strong>PEMWE</strong>: 고분자전해질(양성자 교환)막 수전해</li></ul>
+<p>해수 전해, 폐수 전해, 바이폴라막 전해는 범위 밖이라고 못 박았어요 [Malkow 2024, 2장].</p>
+<p>먼저 용어 두 개를 구분해야 합니다. 이 문서는 &#x27;가속&#x27;이 붙은 시험을 둘로 나눠 정의해요.</p>
+<img src="img/01_alt_vs_ast.png" alt="가속수명시험(ALT)과 가속열화시험(AST) 비교 — 01_alt_vs_ast.png" loading="lazy">
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>가속수명시험(ALT)</th><th>가속열화시험(AST)</th></tr></thead><tbody><tr><td>목적</td><td>고장 모드를 빨리 드러내 신뢰성·잔여수명 평가</td><td>오래 썼을 때와 <strong>같은 열화 메커니즘</strong>을 짧은 시간에 유발</td></tr><tr><td>파괴 여부</td><td>파괴 시험</td><td>의도적으로 비파괴</td></tr><tr><td>운전 프로파일</td><td>원래 길이 그대로(압축계수 1)</td><td>시간을 압축 + 스트레스 조건 추가</td></tr><tr><td>출처</td><td>[Malkow 2024, 4.2.1·6.5절]</td><td>[Malkow 2024, 4.2.2·6.5절]</td></tr></tbody></table></div>
+<p>핵심은 AST 정의의 한 구절이에요. 높은 스트레스를 주되 <strong>&quot;정상 조건에서 오래 썼을 때 일어날 것과 같은 열화 메커니즘&quot;</strong>을 일으키려 한다는 것 [Malkow 2024, 4.2.2]. 다른 방식으로 망가뜨리면 시간을 줄인 의미가 없다는 뜻이죠.</p>
+<h2>2. 어떻게 했나요 — 시작과 끝을 같은 자로 잰다</h2>
+<p><strong>수전해 가속열화시험 캠페인의 뼈대는 &#x27;길들이기 → BoT 성능시험 → 내구시험 → EoT 성능시험 → KPI 계산&#x27;이고, BoT와 EoT의 분극곡선·EIS는 반드시 같은 기준조건에서 재야 해요</strong> [Malkow 2024, 6.1절·6.4절].</p>
+<img src="img/02_test_flow.png" alt="AST 캠페인 흐름 BoT → 내구시험 → EoT → KPI — 02_test_flow.png" loading="lazy">
+<p>순서대로 보면 이렇습니다.</p>
+<ol><li><strong>길들이기</strong>: 시험 시작점(BoT)은 스택의 첫 가동(BoL)이 아니어야 해요. 처음 돌릴 때 흔한 초기 급열화 구간을 넘기도록 제조사 권장 기간, <strong>최소 1,000시간</strong>을 먼저 돌립니다 [Malkow 2024, 6.9.1절]</li><li><strong>BoT 성능시험</strong>: 기준조건에서 분극곡선(전류-전압 곡선), EIS(전기화학 임피던스 분광), 효율을 잽니다 [Malkow 2024, 6.4절]</li><li><strong>내구시험</strong>: 정격 운전(정전류·정전압) 또는 변동 운전 프로파일로 돌려요. 한 구간은 원래 기준 <strong>1,000시간 이상</strong>이 바람직하다고 적었어요 [Malkow 2024, 6.9.1절]</li><li><strong>중간 성능시험(선택)</strong>: 구간 k=1, 2, …마다 KPI를 잴 수 있어요 [Malkow 2024, 6.9.1절]</li><li><strong>EoT 성능시험(필수)</strong>: BoT와 같은 기준조건에서 다시 잽니다 [Malkow 2024, 6.1절·6.4절]</li></ol>
+<p>그럼 &#x27;기준조건&#x27;은 뭘까요. 문서가 권장한 값은 이렇습니다.</p>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>AWE</th><th>AEMWE</th><th>PEMWE</th></tr></thead><tbody><tr><td>스택 전류밀도</td><td>0.4 A/cm² (±2.5%)</td><td>1.0 A/cm² (±1%)</td><td>2.0 A/cm² (±0.5%)</td></tr><tr><td>운전 온도</td><td>353.15 K(80 °C) ±2 K</td><td>333.15 K(60 °C) ±2 K</td><td>353.15 K(80 °C) ±2 K</td></tr><tr><td>수소 압력(게이지)</td><td>100 kPa ±2%</td><td>100 kPa ±2%</td><td>100 kPa ±2%</td></tr></tbody></table></div>
+<p>출처: [Malkow 2024, 표 6.1]</p>
+<p>몇 가지 단서가 붙어요. 전류밀도는 BoL 때의 최대 전류밀도에 맞춘 값이고, 세 기술을 직접 비교하는 캠페인이면 전류밀도와 온도를 같게 잡아도 된다고 했어요 [Malkow 2024, 6.4절·표 6.1 주]. 압력은 EU 연구혁신 의제(SRIA)가 3 MPa를 내다보지만, 모든 시험장비가 그 압력을 감당하진 못해서 고르지 않았다고 해요 [Malkow 2024, 표 6.1 주4].</p>
+<p><strong>정격 운전 vs 변동 운전</strong>, 두 갈래의 내구시험도 구체적이에요.</p>
+<ul><li><strong>정격(일정) 운전</strong>: 방법 A는 전류를 고정하고 모든 셀 전압이 ±5 mV 안으로 안정되면 시험을 시작, 방법 B는 전압을 고정하고 전류가 ±2% 안으로 안정되면 시작해요 [Malkow 2024, 6.9.2절]</li><li><strong>변동 운전</strong>: 전력·전류·전압을 운전 프로파일에 따라 바꿔 가며, 정해진 시간 또는 정해진 전압에 닿을 때까지 돌립니다 [Malkow 2024, 6.9.3절]</li></ul>
+<p>변동 운전용 프로파일로 문서는 <strong>벨기에 송전망의 15분 단위 공개 데이터</strong>를 썼어요. 태양광·육상풍력·해상풍력 발전량을 최대값으로 나눠 정규화한 일간·연간 프로파일을 예시로 실었습니다 [Malkow 2024, 6.8.1절·Fig.6.4~6.7]. 제조사가 출력 0 운전을 허용하지 않으면 양(+)의 오프셋을 더해 고쳐 쓰라고 했고요 [Malkow 2024, 6.8.2절].</p>
+<p>지난 편과 이어지는 대목도 있어요. <strong>AWE는 분극곡선을 잴 때 전류 0(OCV)을 측정점으로 쓰지 말라</strong>고 적혀 있습니다. 역전류가 흘러 재료가 상하기 때문이에요 [Malkow 2024, 6.7.11절·6.5절].</p>
+<h2>3. 짧게 끝내는 두 가지 손잡이 — 스트레스와 압축계수</h2>
+<p><strong>시험 시간을 줄이는 방법은 둘이에요. 스트레스 조건을 세게 걸거나, 실제 운전 프로파일을 압축계수 f만큼 짧게 줄여 반복하는 것</strong> [Malkow 2024, 6.1절·6.5절].</p>
+<img src="img/03_stress_compression.png" alt="스트레스 조건 7가지와 압축계수 원리 — 03_stress_compression.png" loading="lazy">
+<p>문서가 꼽은 주요 스트레스 조건입니다 [Malkow 2024, 6.5절].</p>
+<div class="table-wrap"><table><thead><tr><th>스트레스</th><th>내용</th></tr></thead><tbody><tr><td>고전류밀도</td><td>권장값보다 높게, 예컨대 최대 200%까지</td></tr><tr><td>동적 운전</td><td>변동 전력·전류·전압, 잦은 ON/OFF</td></tr><tr><td>AC 리플</td><td>교류→직류 변환기에서 피할 수 없는 전류 흔들림</td></tr><tr><td>운전 온도</td><td>열중성 전압·과전압·반응 속도에 영향</td></tr><tr><td>압력</td><td>예: 공칭 압력의 60~100% 사이 압력 사이클</td></tr><tr><td>유량</td><td>너무 적으면 마름·기포 정체, 너무 많으면 촉매 침식</td></tr><tr><td>불순물</td><td>칼슘·구리·철·염화물 등을 일부러 첨가</td></tr></tbody></table></div>
+<p>단, 모든 값은 <strong>제조사 사양 범위 안</strong>이어야 하고 안전을 해치면 안 된다고 반복해서 적었어요 [Malkow 2024, 6.1절].</p>
+<p><strong>압축계수(f)</strong>는 압축한 프로파일 시간을 원래 프로파일 시간으로 나눈 값이에요 [Malkow 2024, 식 6.5.1].</p>
+<pre><code>f = 압축 후 시간(h) ÷ 원래 시간(h),   0 &lt; f &lt; 1</code></pre>
+<p>f는 시험장비가 따라갈 수 있어야 하고, 압축 때문에 생긴 램프율(전력 변화 속도)이 제조사 허용치를 넘으면 안 된다는 조건이 붙어요 [Malkow 2024, 6.5절].</p>
+<h2>4. 무엇을 알아냈나요 — 열화를 &#x27;비교 가능한 숫자&#x27;로 바꾸는 식</h2>
+<p><strong>열화율은 EoT 전압에서 BoT 전압을 빼 경과 시간으로 나누고 압축계수를 곱해 µV/h로, 또는 BoT 대비 비율을 1,000시간 기준으로 환산해 %/1,000h로 냅니다. 양수면 열화, 음수면 개선이에요</strong> [Malkow 2024, 식 6.10.1·6.10.2].</p>
+<img src="img/04_kpi_rate.png" alt="열화율 계산식과 EU SRIA 열화 목표 — 04_kpi_rate.png" loading="lazy">
+<pre><code>전압 변화율(µV/h)     = (U(t_k) - U(t_0)) ÷ (t_k - t_0) × f
+상대 변화율(%/1,000h) = (U(t_k) ÷ U(t_0) - 1) × 1,000h × f ÷ t_k × 100</code></pre>
+<p>여기서 압축계수를 곱하는 게 요점이에요. 시험장에서 흐른 시간을 <strong>원래 운전 시간 기준으로 되돌리는</strong> 장치입니다. 예를 들어 f=0.1로 압축해 100시간 돌렸더니 전압이 10 mV 올랐다면, 시험 시간 기준 100 µV/h에 0.1을 곱해 원래 운전 1시간당 10 µV/h가 돼요. 이 숫자는 <strong>해설자의 예시 계산</strong>이고 문서에 실린 값은 아닙니다. 가속수명시험(ALT)이면 f=1이에요 [Malkow 2024, 각주 40].</p>
+<p>두 시점의 전압은 아무 때나 읽는 게 아니라 <strong>정전류 분극곡선</strong>에서, 보통 BoT 때 열중성 전압에 해당하는 전류밀도에서 읽습니다 [Malkow 2024, 6.10절].</p>
+<p>전압 하나로 끝나지 않아요. 같은 BoT-EoT 비교 틀로 문서가 정의한 KPI는 이렇습니다 [Malkow 2024, 6.10절].</p>
+<div class="table-wrap"><table><thead><tr><th>KPI</th><th>무엇을 보나</th><th>측정 근거</th></tr></thead><tbody><tr><td>전압 변화율(절대·상대)</td><td>같은 전류에서 전압이 얼마나 올랐나</td><td>분극곡선</td></tr><tr><td>전력 변화율</td><td>정전압 시험끼리 비교할 때</td><td>분극곡선</td></tr><tr><td>수소 유량당 전압·에너지 변화</td><td>누설·크로스오버로 수소가 줄어든 몫까지 반영</td><td>분극곡선 + 수소 유량</td></tr><tr><td>셀 전압 산포 변화(MAE·SD)</td><td>열화가 셀마다 고르게 오나</td><td>셀별 전압</td></tr><tr><td>면적비저항·옴 저항 변화율</td><td>저항이 얼마나 늘었나</td><td>EIS</td></tr><tr><td>효율 변화율(HHV·LHV 4종)</td><td>효율이 얼마나 떨어졌나</td><td>효율 측정</td></tr></tbody></table></div>
+<p>세 번째 줄이 눈여겨볼 대목이에요. 문서는 전압 변화율만으로는 <strong>누설·기체 크로스오버로 수소 생산량이 줄어드는 변화를 담지 못한다</strong>며, 전압을 수소 유량으로 나눈 지표도 같이 보라고 했어요 [Malkow 2024, 6.10절].</p>
+<p>참고 기준도 하나 있어요. 각주에 EU 연구혁신 의제(SRIA)의 1,000시간당 열화 목표가 적혀 있습니다 [Malkow 2024, 각주 38].</p>
+<div class="table-wrap"><table><thead><tr><th>기술</th><th>2024 목표</th><th>2030 목표</th></tr></thead><tbody><tr><td>AWE</td><td>0.11 %/1,000h</td><td>0.10 %/1,000h</td></tr><tr><td>PEMWE</td><td>0.15 %/1,000h</td><td>0.12 %/1,000h</td></tr><tr><td>AEMWE</td><td>0.9 %/1,000h</td><td>0.5 %/1,000h</td></tr></tbody></table></div>
+<p><strong>이 문서의 한계도 짚어 둘게요.</strong></p>
+<ul><li><strong>제안판이다</strong>: 표지부터 &quot;A proposal&quot;이에요. 확정 표준이 아니므로 이후 판에서 조건·수치가 바뀔 수 있습니다(이 문장은 해설자의 판단).</li><li><strong>같은 열화가 재현된다는 보장이 없다</strong>: 저자 스스로 결론에서, 스트레스를 조합하고 실험계획법(DoE)을 써도 앞서 확인된 열화 현상이 꼭 유도되는 건 아니라고 적었어요 [Malkow 2024, 8장].</li><li><strong>&#x27;몇 시간 = 실제 몇 시간&#x27;의 환산식은 아직 없다</strong>: 가속 조건과 실제 열화를 잇는 전달함수(transfer function)는 앞으로 데이터·물리 모델·머신러닝으로 만들어야 할 과제로 남겨 뒀어요 [Malkow 2024, 6.5절·8장].</li><li><strong>실측 데이터는 없다</strong>: 절차를 제안하는 문서라 시험 결과 수치는 싣지 않았습니다. 사용자가 시험 종류를 골라 쓰고 방법을 바꿔 써도 된다는 유연성을 일부러 남겼어요 [Malkow 2024, 2장·8장].</li></ul>
+<h2>5. 83쪽 보고서를 AI로 읽으며 원문과 대조한 네 곳</h2>
+<p>이번 문서는 실험 논문이 아니라 <strong>83쪽짜리 절차서</strong>였어요. 식과 표준 번호가 빽빽해서, PDF를 텍스트로 뽑아 AI에게 넘기고 절 단위로 읽혔습니다. 함정은 내용보다 <strong>추출과 표기</strong>에 있었어요.</p>
+<img src="img/05_ai_crosscheck.png" alt="이 보고서에서 AI 요약과 원문을 대조한 4곳 — 05_ai_crosscheck.png" loading="lazy">
+<p><strong>① 쪽수부터 셌다.</strong> 추출한 텍스트에서 줄번호만 지우는 정리를 했더니, 결과 파일이 <strong>19쪽에서 끝나 있었어요.</strong> 정리 도구가 파일 중간의 특수문자를 보고 이진 파일로 판단해 나머지를 버린 거예요. 그대로 요약을 시켰다면 시험 절차(6장)가 통째로 빠진 &#x27;용어 해설&#x27;만 읽을 뻔했습니다. 페이지 구분 표시를 세어 83쪽 전부가 들어온 걸 확인한 뒤에 읽기 시작했어요.</p>
+<pre><code>원본 추출: 페이지 표시 83개
+정리 후:   페이지 표시 19개  ← 여기서 잘림
+옵션 수정 후: 83개</code></pre>
+<p><strong>② 단위는 손으로 계산했다.</strong> 효율 식 아래 수소 고위발열량(HHV)이 &quot;79,4 kWh/mol&quot;로 적혀 있어요 [Malkow 2024, 6.7.13절]. 수소 1몰의 고위발열량 약 286 kJ을 3,600으로 나누면 약 0.0794 kWh, 즉 <strong>79.4 Wh/mol</strong>이 됩니다. 이 대조는 해설자의 계산이고, 원문 표기는 그대로 옮기지 않았어요. 식을 AI에게 그대로 계산시키면 1,000배 틀린 효율이 나올 수 있는 자리입니다.</p>
+<p><strong>③ 핵심 숫자는 각주에 있었다.</strong> 열화 목표치(AWE 0.11 %/1,000h 등)는 본문이 아니라 <strong>각주 38</strong>에 있어요. &quot;열화 목표를 요약해 줘&quot;라고만 물으면 본문 위주로 훑다 놓치기 쉬워서, 각주를 따로 모아 달라고 다시 물었습니다.</p>
+<p><strong>④ 그림은 글로 안 나온다.</strong> 벨기에 송전망 기반 운전 프로파일(Fig.6.4~6.7)은 텍스트 추출 시 <strong>캡션만</strong> 나와요. 그래서 이 글에선 &quot;15분 단위 정규화 데이터&quot;라는 본문 설명까지만 옮기고 그래프 모양은 묘사하지 않았어요. 덤으로, 6.10절 본문에는 BoT 시점이어야 할 자리에 t_k가 두 번 적힌 오타도 있었습니다. 식(6.10.6a)과 대조해 바로잡아 읽었어요.</p>
+<p>자기 분야 보고서·표준 초안에 그대로 붙여 쓸 수 있는 지시문입니다.</p>
+<pre><code>1) 추출한 텍스트의 페이지 수를 세서 원본 PDF 쪽수와 같은지 먼저 보고해.
+   다르면 요약하지 말고 멈춰.
+2) 수치가 나오는 식은 단위만 따로 뽑아 차원 분석을 해. 자릿수가 이상하면 표시해.
+3) 각주·표 주석에 있는 수치를 본문과 별도로 목록으로 만들어.
+4) 그림 번호마다 &quot;텍스트로 읽힌 내용&quot;과 &quot;그림에서만 볼 수 있는 내용&quot;을 나눠 적어.
+5) 문서 지위(제안·초안·확정)를 표지 문구 그대로 인용해.</code></pre>
+<h2>6. 자주 묻는 질문</h2>
+<p><strong>Q. 수전해 가속열화시험은 가속수명시험과 뭐가 다른가요?</strong><br>
+가속수명시험(ALT)은 파괴를 전제로 고장 모드를 빨리 드러내는 시험이고, 가속열화시험(AST)은 비파괴를 의도하며 오래 썼을 때와 같은 열화 메커니즘을 짧은 시간에 일으키려는 시험이에요 [Malkow 2024, 4.2.1·4.2.2]. 이 문서에서 ALT는 원래 길이의 프로파일(f=1)을, AST는 압축한 프로파일과 스트레스 조건을 씁니다 [Malkow 2024, 6.5절].</p>
+<p><strong>Q. 수전해 열화율은 어떻게 계산하나요?</strong><br>
+같은 기준조건의 정전류 분극곡선에서 BoT와 EoT 전압을 읽고, 그 차이를 경과 시간으로 나눈 뒤 압축계수를 곱해 µV/h로 냅니다. 비율로 보려면 BoT 대비 변화를 1,000시간 기준으로 환산해 %/1,000h로 표시해요 [Malkow 2024, 식 6.10.1·6.10.2].</p>
+<p><strong>Q. 시험 시작 전에 왜 1,000시간을 먼저 돌리나요?</strong><br>
+처음 가동할 때 흔한 초기 급열화 구간을 넘기기 위해서예요. 그래서 시험 시작점(BoT)은 스택의 첫 가동(BoL)이 아니어야 하고, 제조사 권장 기간 최소 1,000시간 운전 뒤로 잡으라고 했습니다 [Malkow 2024, 6.9.1절].</p>
+<hr>
+<p>정리하면, 수전해 가속열화시험에 대한 이 EU 제안은 수만 시간을 줄이는 마법이 아니라 <strong>&quot;시작과 끝을 같은 자로 재고, 압축한 만큼 되돌려 계산하라&quot;</strong>는 약속이었어요. 그래야 다른 연구실, 다른 기술의 열화 숫자가 한 표에 나란히 설 수 있습니다. 다만 가속한 시간이 실제 몇 시간인지 잇는 환산식은 아직 숙제로 남아 있어요.</p>
+<p>다음 편은 이 열화를 경제성 계산에 넣으면 수소 값이 얼마나 달라지는지 읽습니다. 오늘 본 %/1,000h가 거기서 돈으로 바뀌어요.</p>
+<p>여러분은 AI에게 긴 PDF를 넘길 때, 페이지가 다 들어갔는지 먼저 세어 보시나요?</p>
+<p>긴 보고서·표준 문서를 AI로 읽을 때 쓰는 대조 지시문은 makefield.ai에 정리해 두고 있어요.</p>
+<p>원문: <a href="https://doi.org/10.2760/988717" target="_blank" rel="noopener">https://doi.org/10.2760/988717</a> (CC BY 4.0)</p>
+</article>
+<div class="endcard">
+<span class="stamp">MakeField AI</span>
+<div class="k">S-01 · Field Session</div>
+<div class="t">이 글처럼, 당신의 업무에도 AI가 일할 자리를.</div>
+<div class="s">업무 하나를 가져오면 그 자리에서 같이 만들고 그대로 넘겨드립니다. 소규모 기업 방문 강의도 하니, 부담 없이 언제든 문의 주세요.</div>
+<div class="btns"><a class="btn btn-ink" data-track="blog_session_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카톡으로 방문 강의 문의</a><a class="btn btn-line" href="/#session">Field Session 보기</a><a class="btn btn-line" data-track="blog_session_inquiry" href="mailto:contact@makefield.ai?subject=%5BMakeField%20AI%5D%20%EB%B0%A9%EB%AC%B8%20%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98">메일 문의</a><a class="btn btn-line" href="/blog/">다른 노트 보기</a><a class="btn btn-line" href="https://blog.naver.com/makefield_ai/224497557209" target="_blank" rel="noopener">네이버 블로그에서 보기</a></div>
+</div>
+<div class="pager"><a class="prev" href="/blog/20261129-semiconductor-ultrapure-water-sewage-reuse/"><div class="d">← 이전 노트</div><div class="t">반도체 초순수란? 하수처리수로 웨이퍼를 씻으려는 이유와 돈의 흐름</div></a><a class="next" href="/blog/20261130-setpoint-vs-actual-column-rate-100-while-stopped/"><div class="d">다음 노트 →</div><div class="t">지령값 실제값 구분하는 법, 이름 같은 &#x27;가동률&#x27; 열 두 개를 전류로 갈랐더니 하나는 멈춰 있어도 100이었어요</div></a></div>
+</main>
+<footer><div class="in"><div>&copy; 2026 MakeField AI &middot; AI가 일할 현장을 만든다</div><div><a href="/">홈</a> &nbsp;&middot;&nbsp; <a href="/blog/">Field Notes</a> &nbsp;&middot;&nbsp; <a href="https://blog.naver.com/makefield_ai" rel="noopener">네이버 블로그</a> &nbsp;&middot;&nbsp; <a href="/book_1st/">독자 부록</a> &nbsp;&middot;&nbsp; <a data-track="footer_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카카오톡 문의</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@makefield.ai">메일</a></div></div></footer>
+<script>(function(){var b=document.getElementById("progress");if(!b)return;function u(){var h=document.documentElement;var m=h.scrollHeight-innerHeight;b.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>
