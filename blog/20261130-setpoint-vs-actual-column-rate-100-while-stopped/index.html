@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>지령값 실제값 구분하는 법, 이름 같은 &#x27;가동률&#x27; 열 두 개를 전류로 갈랐더니 하나는 멈춰 있어도 100이었어요 | Field Notes · MakeField AI</title>
+<meta name="description" content="AI가 대략 이런 내용으로 물어 왔어요.">
+<link rel="canonical" href="https://makefield.ai/blog/20261130-setpoint-vs-actual-column-rate-100-while-stopped/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="지령값 실제값 구분하는 법, 이름 같은 &#x27;가동률&#x27; 열 두 개를 전류로 갈랐더니 하나는 멈춰 있어도 100이었어요 | Field Notes · MakeField AI">
+<meta property="og:description" content="AI가 대략 이런 내용으로 물어 왔어요.">
+<meta property="og:url" content="https://makefield.ai/blog/20261130-setpoint-vs-actual-column-rate-100-while-stopped/">
+<meta property="og:image" content="https://makefield.ai/blog/20261130-setpoint-vs-actual-column-rate-100-while-stopped/img/01_title.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="/assets/mf-analytics.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "지령값 실제값 구분하는 법, 이름 같은 '가동률' 열 두 개를 전류로 갈랐더니 하나는 멈춰 있어도 100이었어요", "datePublished": "2026-11-30", "inLanguage": "ko", "author": {"@type": "Organization", "name": "MakeField AI"}, "mainEntityOfPage": "https://makefield.ai/blog/20261130-setpoint-vs-actual-column-rate-100-while-stopped/"}</script>
+<style>
+:root{--paper:#f2ede3;--paper-2:#e8e1d3;--card:#f9f6f0;--ink:#171512;--ink-2:#4b463f;--muted:#857e73;--red:#d4252b;--line:rgba(23,21,18,.14);--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.pen{font-family:'Nanum Pen Script',cursive;color:var(--red);font-weight:400}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+nav{position:sticky;top:0;z-index:60;background:rgba(242,237,227,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;letter-spacing:-.025em;text-decoration:none;font-size:1.12rem;display:inline-flex;align-items:baseline;gap:.2em;color:var(--ink);line-height:1;padding-bottom:.3em}.logo u{text-decoration:none;position:relative}.logo u::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-.36em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2,6.5 Q48,13 98,2.5 Q48,8.6 2,6.5Z' fill='%23d4252b' stroke='%23d4252b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}.logo b{color:var(--red);font-weight:900;font-size:.6em;letter-spacing:0}
+.nav-links{display:flex;gap:24px;font-size:.88rem;font-weight:700}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+.nav-cta{font-size:.85rem;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.nav-cta:hover{background:var(--ink);color:var(--paper)}
+.zone-id{display:inline-block;font-family:var(--mono);font-weight:700;font-size:.74rem;color:#fff;background:var(--red);border-radius:5px;padding:2px 8px;letter-spacing:.04em}
+.post-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.post-head .in{max-width:760px;margin:0 auto;padding:64px 24px 48px}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:22px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--red)}
+.post-meta{display:flex;gap:12px;align-items:center;font-size:.86rem;color:var(--muted);font-weight:600;margin-bottom:14px}
+.badge{color:var(--red);font-weight:800}
+.post-head h1{font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:900;line-height:1.3;letter-spacing:-.035em}
+.post-head .tested{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-family:var(--mono);font-weight:700;font-size:.72rem;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:3px 10px;letter-spacing:.04em;transform:rotate(-2deg)}
+main{max-width:760px;margin:0 auto;padding:52px 24px 40px}
+article{font-size:1.06rem}
+article h2{font-size:1.45rem;font-weight:900;letter-spacing:-.025em;line-height:1.4;margin:56px 0 18px;padding-top:18px;border-top:2px solid var(--ink);position:relative}
+article h2::before{content:"§";position:absolute;right:0;top:14px;font-family:var(--mono);color:var(--red);font-size:1rem}
+article h3{font-size:1.14rem;font-weight:800;margin:36px 0 12px;padding-left:12px;border-left:3px solid var(--red)}
+article p{margin:0 0 22px;color:var(--ink)}
+article .table-wrap{overflow-x:auto;margin:0 0 26px;-webkit-overflow-scrolling:touch;border:1px solid #c9c1b2;border-radius:10px;background:#fff}
+article table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.6}
+article th{background:var(--ink);color:#fff;font-weight:700;text-align:left;padding:10px 14px}
+article td{padding:10px 14px;border-top:1px solid #e3ddd1;vertical-align:top;color:var(--ink)}
+article tbody tr:nth-child(even) td{background:#faf8f3}
+article table.rowhead td:first-child{background:var(--paper);font-weight:700}
+article ul,article ol{margin:0 0 22px;padding-left:1.4em}
+article li{margin:0 0 8px}
+article li::marker{color:var(--red)}
+article blockquote{margin:0 0 22px;padding:14px 18px;border-left:4px solid var(--red);background:#faf8f3;color:var(--ink-2)}
+article hr{border:0;border-top:1px dashed #c9c1b2;margin:34px 0}
+@media (max-width:640px){article table{font-size:.84rem}article th,article td{padding:8px 10px}}
+article strong{font-weight:800}
+article strong.u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+article img{display:block;margin:10px 0 30px;border-radius:6px;background:#fff;padding:8px;box-shadow:0 18px 30px -18px rgba(70,48,16,.45),0 0 0 1px var(--line)}
+article pre{background:var(--ink);color:#efe9dd;border-radius:10px;padding:20px 22px;overflow-x:auto;margin:0 0 26px;font-size:.86rem;line-height:1.65}
+article code{font-family:var(--mono)}
+article p code,article li code{background:var(--paper-2);padding:2px 7px;border-radius:5px;font-size:.88em;color:var(--ink)}
+article a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.endcard{margin-top:56px;border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:28px 28px 26px;position:relative}
+.endcard .k{font-size:.8rem;font-weight:800;color:var(--red)}
+.endcard .t{font-size:1.3rem;font-weight:900;letter-spacing:-.02em;margin-top:6px;line-height:1.4}
+.endcard .s{color:var(--ink-2);font-size:.95rem;margin-top:6px}
+.endcard .stamp{position:absolute;right:18px;top:-15px;background:var(--paper);font-family:var(--mono);font-weight:700;font-size:.7rem;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:4px 10px;transform:rotate(6deg)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--paper-2)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pager .d{font-size:.78rem;font-weight:800;color:var(--muted)}
+.pager .t{font-size:.95rem;font-weight:800;line-height:1.45;margin-top:4px}
+.pager .next{text-align:right}
+.list-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.list-head .in{max-width:1160px;margin:0 auto;padding:72px 24px 52px}
+.list-head h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:16px}
+.list-head p{color:var(--ink-2);margin-top:14px;max-width:640px}
+.list-head .note{font-size:1.5rem;margin-top:10px;display:inline-block;border-bottom:2px solid var(--red);line-height:1.2}
+.list{max-width:1160px;margin:0 auto;padding:36px 24px 70px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{font-family:inherit;cursor:pointer;font-size:.88rem;font-weight:700;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink)}
+.filters button b{color:var(--red);margin-left:4px}
+.filters button.on{background:var(--ink);color:var(--paper)}
+.filters button.on b{color:#ff6a6e}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.post-card{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;transition:border-color .2s,transform .25s}
+.post-card:hover{border-color:var(--ink);transform:translateY(-3px) rotate(-.3deg)}
+.post-card .post-meta{margin-bottom:8px}
+.post-card h2{font-size:1.12rem;font-weight:800;line-height:1.5;letter-spacing:-.015em}
+.post-card p{font-size:.9rem;color:var(--ink-2);line-height:1.7;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer{border-top:1px solid var(--line);margin-top:20px}
+footer .in{max-width:1160px;margin:0 auto;padding:40px 24px 50px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600;color:var(--ink-2)}footer a:hover{color:var(--red)}
+@media (max-width:860px){.nav-links{display:none}.cards{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.pager .next{text-align:left}}
+@media (max-width:420px){.nav-in,.post-head .in,main,.list,.list-head .in,footer .in{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="logo" href="/" aria-label="MakeField AI 홈"><span>Make<u>Field</u></span><b>AI</b></a><div class="nav-links"><a class="on" href="/blog/">Field Notes</a><a href="/#fieldbook">Field Book</a><a href="/#session">Field Session</a><a href="/#author">만든 사람</a></div><a class="nav-cta" href="/#session">함께 만들기</a></div></nav>
+<div id="progress"></div>
+<header class="post-head"><div class="in">
+<div class="crumb"><span class="zone-id">N-01</span><a href="/blog/">Field Notes</a><span>·</span><span>매일의 현장 노트</span></div>
+<div class="post-meta"><span class="badge">AI 오답 노트</span><span>2026-11-30</span></div>
+<h1>지령값 실제값 구분하는 법, 이름 같은 &#x27;가동률&#x27; 열 두 개를 전류로 갈랐더니 하나는 멈춰 있어도 100이었어요</h1>
+<span class="tested">✓ FIELD-TESTED</span>
+</div></header>
+<main>
+<article>
+<img src="img/01_title.png" alt="01_ 타이틀카드 — &quot;지령값 실제값 구분하는 법 / 이름 같은 &#x27;가동률&#x27; 열, 하나는 멈춰 있어도 100이었어요&quot;" loading="lazy">
+<p>AI가 대략 이런 내용으로 물어 왔어요.</p>
+<p>&quot;풀부하 시간을 어느 열로 셀지, 후보가 두 개라 확인이 필요합니다.&quot;</p>
+<p>후보 열 이름은 둘 다 &#x27;가동률&#x27;이었어요. 앞에 붙은 말만 달랐죠. 하나는 지령, 하나는 실제.<br>
+그리고 어느 열로 세느냐에 따라 풀부하 시간이 <strong>20배 넘게</strong> 차이 났습니다.</p>
+<p><strong>지령값 실제값 구분은 열 이름이 아니라 물리량과 같이 놓고 봐야 정확합니다. 설비가 멈춰서 전류가 0인 구간에도 100을 찍고 있는 열은 &#x27;실제로 낸 부하&#x27;가 아니라 &#x27;내려 준 명령&#x27;이에요.</strong> 2026년 11월 24일, 설비 운전 데이터에 말로 묻는 AI 봇을 만들다 실제로 겪은 일입니다.</p>
+<p>제어 일을 15년 하다 보면 설정값과 현재값이 다르다는 건 숨 쉬듯 당연한 얘기예요. 그런데 그 상식이 엑셀처럼 생긴 열 목록 앞에서는 잘 안 꺼내지더라고요.</p>
+<h2>1. &quot;확인 부탁드려요&quot;가 두 건 올라왔어요</h2>
+<p>그때 하던 일은 정답 카드 만들기였어요.<br>
+업무용 GPU 서버에 올린 로컬 LLM 봇한테 &quot;이 기간에 풀부하로 몇 시간 돌았어?&quot; 같은 질문을 던지고, 봇의 답을 채점할 기준 답을 미리 적어 두는 작업이요. 이런 회귀시험을 왜 하는지는 <a href="https://blog.naver.com/makefield_ai/224493844479" target="_blank" rel="noopener">로컬 LLM 회귀시험</a> 글에 따로 적어 뒀어요.</p>
+<p>풀부하 시간을 세려면 0~100으로 움직이는 부하율 열이 필요했는데, 데이터에 후보가 둘이었어요.</p>
+<pre><code>후보 A: 지령 가동률   (0~100)
+후보 B: 실제 가동률   (100을 넘는 값도 있음)
+→ 100 이상인 시간: A로 세면 B보다 20배 넘게 김</code></pre>
+<p>여기에 하나가 더 얹혔어요. 운전 모드 번호를 이름으로 바꿔 주는 대응표가 문서 두 개에 있었는데, 서로 달랐고 한 문서에는 번호 하나가 아예 없었습니다.</p>
+<p>AI는 이 두 건을 정리해서 &quot;확인 대기&quot;로 저한테 올렸어요.<br>
+깔끔하긴 했어요. 선택지도 나란히 적혀 있었고요.</p>
+<p>근데 제가 답하면 뭘 보고 답했을까요. 아마 저도 열 이름이랑 문서 둘을 번갈아 보다가 그럴듯한 쪽을 골랐을 거예요.. 그래서 이렇게 돌려보냈습니다.</p>
+<pre><code>&quot;네가 일단 먼저 확인하라 … 꼭 내 답이 필요한것들인가?&quot;</code></pre>
+<p>사람한테 넘기는 게 왜 늘 답은 아닌지는 예전에 <a href="https://blog.naver.com/makefield_ai/224398867817" target="_blank" rel="noopener">AI가 확인해달라고 할 때</a> 글에서 한 번 다뤘어요. 이번 글은 그다음, <strong>데이터로 어떻게 판별했느냐</strong> 쪽입니다.</p>
+<h2>2. 지령값 실제값 구분, 이름 말고 전류를 같이 봤어요</h2>
+<p>AI가 다시 해 온 건 단순했어요. 가동률 열 옆에 <strong>전류</strong>를 붙여 놓고 본 거예요.</p>
+<p>설비 두 대 데이터로 확인했어요.</p>
+<ul><li>작은 설비: 실제 가동률이 &#x27;전류 ÷ 최대 전류&#x27;와 거의 그대로 맞았어요. 실제 가동률이 100일 때 전류는 정격과 같았고요.</li><li>큰 설비: 지령 가동률이 100인 행만 모아서 그때 전류를 봤더니, 중앙값이 <strong>0</strong>이었습니다.</li></ul>
+<p>설비가 서 있는데 지령은 100. 운전이 멈춰도 지령값은 그대로 남아서, 말 그대로 <strong class="u">정지 중에도 100</strong>이었던 거예요. 그러니 지령 열로 풀부하를 세면 멈춰 있던 시간까지 &#x27;풀부하&#x27;로 잡혀요.</p>
+<p>판별 방식을 일반 열 이름으로 옮기면 이런 모양이에요(제가 쓴 코드 그대로가 아니라 같은 판별을 pandas로 옮긴 재구성 예시예요).</p>
+<pre><code># 재구성 예시 — 열 이름·파일명은 일반명으로 바꿈
+import pandas as pd
+
+df = pd.read_csv(&quot;운전데이터.csv&quot;)
+for col in [&quot;지령_가동률&quot;, &quot;실제_가동률&quot;]:
+    full = df[df[col] &gt;= 100]
+    print(col, &quot;| 100 이상 행:&quot;, len(full),
+          &quot;| 그때 전류 중앙값:&quot;, full[&quot;전류&quot;].median())</code></pre>
+<pre><code># 결과 요지 — 실제 수치는 지움
+지령_가동률  100 이상 → 전류 중앙값 0         ← 멈춰 있는데 100
+실제_가동률  100 이상 → 전류 중앙값 ≈ 정격</code></pre>
+<p>평균이 아니라 중앙값을 본 게 이번엔 잘 맞았어요. 멈춘 구간과 도는 구간이 섞여 있으면 평균은 어중간한 값이 나와서 판단이 흐려지거든요. 중앙값이 0이면 &quot;그 행의 절반 이상이 전류 0&quot;이라는 말이라 해석이 한 줄로 끝납니다.</p>
+<img src="img/02_setpoint_vs_current.png" alt="02_ 시간축 그래프 2단 — 위 칸 &#x27;지령 가동률&#x27; 잉크 선이 100에서 평평하게 유지, 아래 칸 &#x27;전류&#x27; 잉크 선이 중간에 0으로 뚝 떨어진 구간. 그 구간 위에 빨간 형광 띠와 빨간 펜 &#x27;정지 중에도 100&#x27;, 실제 가동률 선은 전류를 따라 내려가며 초록 체크" loading="lazy">
+<h2>3. 모드 대응표는 &#x27;값이 버티는 시간&#x27;으로 갈랐어요</h2>
+<p>문서 두 개가 서로 다르던 운전 모드 대응표도 같은 방식으로 풀었어요. 문서를 하나 더 찾는 대신, 모드 번호별로 실제 데이터 파형을 잘라서 <strong>값이 한 번 바뀐 뒤 얼마나 버티는지</strong>를 쟀어요.</p>
+<p>몇 시간씩 버티는 번호, 일정 간격으로 계단처럼 오르내리는 번호, 1~2초 단위로 출렁이는 번호가 확연히 갈렸습니다. 모드 성격이 파형 길이에 그대로 찍혀 있었던 거죠.</p>
+<p>결과는 좀 민망했어요. 정본이라고 믿고 있던 기존 문서의 표에서 번호 하나가 잘못 분류돼 있었고, 하나는 빠져 있었어요. 기록이 너무 짧아서 끝내 판별 못 한 번호도 하나 남았고요. 이건 억지로 채우지 않고 &#x27;판별 불가&#x27;로 적어 뒀어요.</p>
+<img src="img/03_judge_order.png" alt="03_ 판별 순서 흐름 — 잉크 박스 &#x27;이름 비슷한 열 2개&#x27; → &#x27;물리량 하나 옆에 붙이기(전류·상태)&#x27; → &#x27;조건별 중앙값 비교&#x27; → &#x27;기준 문서와 대조&#x27;, 맨 끝 박스 옆 빨간 펜 &#x27;문서가 틀릴 수도 있다&#x27;, 마지막에 초록 체크 &#x27;판별 불가는 빈칸으로&#x27;" loading="lazy">
+<h2>4. 지령값 실제값 구분, 열 이름이 헷갈릴 때 판별 순서</h2>
+<p>이번에 실제로 쓴 순서를 표로 정리하면 이래요.</p>
+<div class="table-wrap"><table><thead><tr><th>헷갈리는 것</th><th>같이 붙여 볼 것</th><th>이번에 나온 것</th></tr></thead><tbody><tr><td>가동률 열 2개 (지령/실제)</td><td>전류</td><td>지령 100인데 전류 중앙값 0 → 지령은 부하율 아님</td></tr><tr><td>실제 가동률이 맞는지</td><td>전류 ÷ 최대 전류</td><td>거의 그대로 일치, 100일 때 정격 전류</td></tr><tr><td>모드 번호 대응표 2개</td><td>모드별 파형 유지 시간</td><td>기존 표 1개 오분류·1개 누락, 1개 판별 불가</td></tr></tbody></table></div>
+<p>지령값(setpoint)은 &quot;이만큼 해라&quot;고 내려 준 목표, 실제값(현재값, PV)은 센서가 잰 결과예요. 둘은 이름이 비슷하게 붙는 일이 흔하고, 설비가 멈추면 지령은 남고 실제값만 떨어집니다. 그래서 <strong>멈춘 구간</strong>이 두 열을 가르는 가장 쉬운 시험대예요.</p>
+<h2>5. 자주 묻는 질문</h2>
+<p><strong>Q. 열 설명서(태그 사전)가 있으면 이 확인은 안 해도 되나요?</strong><br>
+사전이 있으면 먼저 보는 게 맞아요. 다만 이번엔 대응표가 문서마다 달랐고, 정본이라 믿은 표도 틀려 있었어요. 문서끼리 다르면 원데이터가 심판입니다.</p>
+<p><strong>Q. 전류 같은 물리량 열이 없으면요?</strong><br>
+운전/정지 상태 열이 있으면 그걸로 &#x27;멈춘 구간&#x27;을 잘라도 돼요. 핵심은 이름이 아니라 <strong>설비가 실제로 서 있던 시간</strong>에 그 열이 무슨 값을 내는지 보는 겁니다.</p>
+<p><strong>Q. AI가 &quot;확인 부탁드려요&quot;를 올리면 무조건 돌려보내나요?</strong><br>
+아니요. 사람만 아는 사정(정책·결정)이면 답해 줘요. 이번처럼 데이터 안에 답이 있을 법하면 &quot;데이터로 판별 가능한가?&quot;부터 되묻습니다.</p>
+<img src="img/04_checklist.png" alt="04_ 체크리스트 카드 &#x27;이름 비슷한 열 앞에서&#x27; — 잉크 체크 3줄 &#x27;물리량 하나 옆에 붙였나&#x27; &#x27;멈춘 구간 값 봤나&#x27; &#x27;문서끼리 다르면 원데이터로&#x27;, 아래 빨간 펜 &#x27;이름만 보고 고르기 금지&#x27;" loading="lazy">
+<p>돌아보면 AI의 질문이 틀린 건 아니었어요. 열 두 개 중 하나를 고르는 건 맞는 질문이었고, 다만 그 답이 제 머릿속이 아니라 데이터 안에 있었던 거죠. 여러분 데이터에도 이름만 비슷하고 정체는 다른 열, 하나쯤 숨어 있지 않나요?</p>
+<hr>
+<p>설비 데이터에 AI를 붙이면서 열 하나, 숫자 하나를 두고 판별한 과정은 makefield.ai에도 차곡차곡 옮겨 두고 있어요.</p>
+<h2>참고</h2>
+<ul><li>pandas 공식 문서 — Series.median(중앙값 계산) → <a href="https://pandas.pydata.org/docs/reference/api/pandas.Series.median.html" target="_blank" rel="noopener">https://pandas.pydata.org/docs/reference/api/pandas.Series.median.html</a></li><li>실측: 2026년 11월 개인 작업 기록(후보 열 2개 집계 차이 비율·전류 중앙값 판별·모드 대응표 대조 결과. 회사·서비스·설비 이름, 열 원래 이름, 설비 용량·전류·운전 시간 수치 제외)</li></ul>
+<p>태그: #지령값실제값구분 #설정값현재값 #setpoint #PV #가동률 #설비데이터 #운전데이터분석 #데이터열이름 #데이터검증 #pandas #AI데이터분석 #로컬LLM #AI검증 #AI오답노트 #MakeFieldAI</p>
+</article>
+<div class="endcard">
+<span class="stamp">MakeField AI</span>
+<div class="k">S-01 · Field Session</div>
+<div class="t">이 글처럼, 당신의 업무에도 AI가 일할 자리를.</div>
+<div class="s">업무 하나를 가져오면 그 자리에서 같이 만들고 그대로 넘겨드립니다. 소규모 기업 방문 강의도 하니, 부담 없이 언제든 문의 주세요.</div>
+<div class="btns"><a class="btn btn-ink" data-track="blog_session_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카톡으로 방문 강의 문의</a><a class="btn btn-line" href="/#session">Field Session 보기</a><a class="btn btn-line" data-track="blog_session_inquiry" href="mailto:contact@makefield.ai?subject=%5BMakeField%20AI%5D%20%EB%B0%A9%EB%AC%B8%20%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98">메일 문의</a><a class="btn btn-line" href="/blog/">다른 노트 보기</a><a class="btn btn-line" href="https://blog.naver.com/makefield_ai/224497495630" target="_blank" rel="noopener">네이버 블로그에서 보기</a></div>
+</div>
+<div class="pager"><a class="prev" href="/blog/20261129-semiconductor-ultrapure-water-sewage-reuse/"><div class="d">← 이전 노트</div><div class="t">반도체 초순수란? 하수처리수로 웨이퍼를 씻으려는 이유와 돈의 흐름</div></a><span></span></div>
+</main>
+<footer><div class="in"><div>&copy; 2026 MakeField AI &middot; AI가 일할 현장을 만든다</div><div><a href="/">홈</a> &nbsp;&middot;&nbsp; <a href="/blog/">Field Notes</a> &nbsp;&middot;&nbsp; <a href="https://blog.naver.com/makefield_ai" rel="noopener">네이버 블로그</a> &nbsp;&middot;&nbsp; <a href="/book_1st/">독자 부록</a> &nbsp;&middot;&nbsp; <a data-track="footer_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카카오톡 문의</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@makefield.ai">메일</a></div></div></footer>
+<script>(function(){var b=document.getElementById("progress");if(!b)return;function u(){var h=document.documentElement;var m=h.scrollHeight-innerHeight;b.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>
