@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>반도체 물 재활용률이란? TSMC 88%와 한국 40%대, 폐수를 다시 초순수로 돌리는 돈의 흐름 | Field Notes · MakeField AI</title>
+<meta name="description" content="반도체 공장이 물을 많이 쓴다는 얘기는 이제 꽤 알려졌죠. 그런데 공장끼리 진짜로 차이가 나는 숫자는 &#x27;얼마나 쓰느냐&#x27;보다 &#x27;쓴 물을 얼마나 다시 쓰느냐&#x27;예요. 이걸 반도체 물 재활용률(재이용률)이라고 부릅니다.">
+<link rel="canonical" href="https://makefield.ai/blog/20261130-semiconductor-water-recycling-rate/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="반도체 물 재활용률이란? TSMC 88%와 한국 40%대, 폐수를 다시 초순수로 돌리는 돈의 흐름 | Field Notes · MakeField AI">
+<meta property="og:description" content="반도체 공장이 물을 많이 쓴다는 얘기는 이제 꽤 알려졌죠. 그런데 공장끼리 진짜로 차이가 나는 숫자는 &#x27;얼마나 쓰느냐&#x27;보다 &#x27;쓴 물을 얼마나 다시 쓰느냐&#x27;예요. 이걸 반도체 물 재활용률(재이용률)이라고 부릅니다.">
+<meta property="og:url" content="https://makefield.ai/blog/20261130-semiconductor-water-recycling-rate/">
+<meta property="og:image" content="https://makefield.ai/blog/20261130-semiconductor-water-recycling-rate/img/01_.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="/assets/mf-analytics.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "반도체 물 재활용률이란? TSMC 88%와 한국 40%대, 폐수를 다시 초순수로 돌리는 돈의 흐름", "datePublished": "2026-11-30", "inLanguage": "ko", "author": {"@type": "Organization", "name": "MakeField AI"}, "mainEntityOfPage": "https://makefield.ai/blog/20261130-semiconductor-water-recycling-rate/"}</script>
+<style>
+:root{--paper:#f2ede3;--paper-2:#e8e1d3;--card:#f9f6f0;--ink:#171512;--ink-2:#4b463f;--muted:#857e73;--red:#d4252b;--line:rgba(23,21,18,.14);--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.pen{font-family:'Nanum Pen Script',cursive;color:var(--red);font-weight:400}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+nav{position:sticky;top:0;z-index:60;background:rgba(242,237,227,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;letter-spacing:-.025em;text-decoration:none;font-size:1.12rem;display:inline-flex;align-items:baseline;gap:.2em;color:var(--ink);line-height:1;padding-bottom:.3em}.logo u{text-decoration:none;position:relative}.logo u::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-.36em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2,6.5 Q48,13 98,2.5 Q48,8.6 2,6.5Z' fill='%23d4252b' stroke='%23d4252b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}.logo b{color:var(--red);font-weight:900;font-size:.6em;letter-spacing:0}
+.nav-links{display:flex;gap:24px;font-size:.88rem;font-weight:700}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+.nav-cta{font-size:.85rem;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.nav-cta:hover{background:var(--ink);color:var(--paper)}
+.zone-id{display:inline-block;font-family:var(--mono);font-weight:700;font-size:.74rem;color:#fff;background:var(--red);border-radius:5px;padding:2px 8px;letter-spacing:.04em}
+.post-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.post-head .in{max-width:760px;margin:0 auto;padding:64px 24px 48px}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:22px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--red)}
+.post-meta{display:flex;gap:12px;align-items:center;font-size:.86rem;color:var(--muted);font-weight:600;margin-bottom:14px}
+.badge{color:var(--red);font-weight:800}
+.post-head h1{font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:900;line-height:1.3;letter-spacing:-.035em}
+.post-head .tested{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-family:var(--mono);font-weight:700;font-size:.72rem;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:3px 10px;letter-spacing:.04em;transform:rotate(-2deg)}
+main{max-width:760px;margin:0 auto;padding:52px 24px 40px}
+article{font-size:1.06rem}
+article h2{font-size:1.45rem;font-weight:900;letter-spacing:-.025em;line-height:1.4;margin:56px 0 18px;padding-top:18px;border-top:2px solid var(--ink);position:relative}
+article h2::before{content:"§";position:absolute;right:0;top:14px;font-family:var(--mono);color:var(--red);font-size:1rem}
+article h3{font-size:1.14rem;font-weight:800;margin:36px 0 12px;padding-left:12px;border-left:3px solid var(--red)}
+article p{margin:0 0 22px;color:var(--ink)}
+article .table-wrap{overflow-x:auto;margin:0 0 26px;-webkit-overflow-scrolling:touch;border:1px solid #c9c1b2;border-radius:10px;background:#fff}
+article table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.6}
+article th{background:var(--ink);color:#fff;font-weight:700;text-align:left;padding:10px 14px}
+article td{padding:10px 14px;border-top:1px solid #e3ddd1;vertical-align:top;color:var(--ink)}
+article tbody tr:nth-child(even) td{background:#faf8f3}
+article table.rowhead td:first-child{background:var(--paper);font-weight:700}
+article ul,article ol{margin:0 0 22px;padding-left:1.4em}
+article li{margin:0 0 8px}
+article li::marker{color:var(--red)}
+article blockquote{margin:0 0 22px;padding:14px 18px;border-left:4px solid var(--red);background:#faf8f3;color:var(--ink-2)}
+article hr{border:0;border-top:1px dashed #c9c1b2;margin:34px 0}
+@media (max-width:640px){article table{font-size:.84rem}article th,article td{padding:8px 10px}}
+article strong{font-weight:800}
+article strong.u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+article img{display:block;margin:10px 0 30px;border-radius:6px;background:#fff;padding:8px;box-shadow:0 18px 30px -18px rgba(70,48,16,.45),0 0 0 1px var(--line)}
+article pre{background:var(--ink);color:#efe9dd;border-radius:10px;padding:20px 22px;overflow-x:auto;margin:0 0 26px;font-size:.86rem;line-height:1.65}
+article code{font-family:var(--mono)}
+article p code,article li code{background:var(--paper-2);padding:2px 7px;border-radius:5px;font-size:.88em;color:var(--ink)}
+article a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.endcard{margin-top:56px;border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:28px 28px 26px;position:relative}
+.endcard .k{font-size:.8rem;font-weight:800;color:var(--red)}
+.endcard .t{font-size:1.3rem;font-weight:900;letter-spacing:-.02em;margin-top:6px;line-height:1.4}
+.endcard .s{color:var(--ink-2);font-size:.95rem;margin-top:6px}
+.endcard .stamp{position:absolute;right:18px;top:-15px;background:var(--paper);font-family:var(--mono);font-weight:700;font-size:.7rem;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:4px 10px;transform:rotate(6deg)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--paper-2)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pager .d{font-size:.78rem;font-weight:800;color:var(--muted)}
+.pager .t{font-size:.95rem;font-weight:800;line-height:1.45;margin-top:4px}
+.pager .next{text-align:right}
+.list-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.list-head .in{max-width:1160px;margin:0 auto;padding:72px 24px 52px}
+.list-head h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:16px}
+.list-head p{color:var(--ink-2);margin-top:14px;max-width:640px}
+.list-head .note{font-size:1.5rem;margin-top:10px;display:inline-block;border-bottom:2px solid var(--red);line-height:1.2}
+.list{max-width:1160px;margin:0 auto;padding:36px 24px 70px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{font-family:inherit;cursor:pointer;font-size:.88rem;font-weight:700;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink)}
+.filters button b{color:var(--red);margin-left:4px}
+.filters button.on{background:var(--ink);color:var(--paper)}
+.filters button.on b{color:#ff6a6e}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.post-card{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;transition:border-color .2s,transform .25s}
+.post-card:hover{border-color:var(--ink);transform:translateY(-3px) rotate(-.3deg)}
+.post-card .post-meta{margin-bottom:8px}
+.post-card h2{font-size:1.12rem;font-weight:800;line-height:1.5;letter-spacing:-.015em}
+.post-card p{font-size:.9rem;color:var(--ink-2);line-height:1.7;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer{border-top:1px solid var(--line);margin-top:20px}
+footer .in{max-width:1160px;margin:0 auto;padding:40px 24px 50px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600;color:var(--ink-2)}footer a:hover{color:var(--red)}
+@media (max-width:860px){.nav-links{display:none}.cards{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.pager .next{text-align:left}}
+@media (max-width:420px){.nav-in,.post-head .in,main,.list,.list-head .in,footer .in{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="logo" href="/" aria-label="MakeField AI 홈"><span>Make<u>Field</u></span><b>AI</b></a><div class="nav-links"><a class="on" href="/blog/">Field Notes</a><a href="/#fieldbook">Field Book</a><a href="/#session">Field Session</a><a href="/#author">만든 사람</a></div><a class="nav-cta" href="/#session">함께 만들기</a></div></nav>
+<div id="progress"></div>
+<header class="post-head"><div class="in">
+<div class="crumb"><span class="zone-id">N-01</span><a href="/blog/">Field Notes</a><span>·</span><span>매일의 현장 노트</span></div>
+<div class="post-meta"><span class="badge">Next Field</span><span>2026-11-30</span></div>
+<h1>반도체 물 재활용률이란? TSMC 88%와 한국 40%대, 폐수를 다시 초순수로 돌리는 돈의 흐름</h1>
+<span class="tested">✓ FIELD-TESTED</span>
+</div></header>
+<main>
+<article>
+<img src="img/01_.png" alt="타이틀카드 — &quot;반도체 물 재활용률이란? / TSMC 88%와 한국 40%대, 돈의 흐름&quot;" loading="lazy">
+<p>반도체 공장이 물을 많이 쓴다는 얘기는 이제 꽤 알려졌죠. 그런데 공장끼리 진짜로 차이가 나는 숫자는 &#x27;얼마나 쓰느냐&#x27;보다 &#x27;쓴 물을 얼마나 다시 쓰느냐&#x27;예요. 이걸 <strong>반도체 물 재활용률</strong>(재이용률)이라고 부릅니다.</p>
+<p><strong>한 줄 요약: TSMC의 물 재이용률은 2024년 88.1%(TSMC 보고서 기준, 아시아경제 2026-07)인 반면, SK하이닉스는 2025년 국내 사업장 47%·국내외 전체 43%이고 삼성전자는 재이용률을 따로 공개하지 않는다(아시아경제 2026-07, 조세금융신문 2026-08).</strong></p>
+<p>이 글은 2026년 11월 기준 공개 자료로, 반도체 공장이 왜 물을 다시 돌려야 하는지, 재활용률 차이는 어디서 나는지, 그리고 이 &#x27;되돌리는 물&#x27;에 누가 돈을 내고 누가 버는지 차례로 풀어 봅니다.</p>
+<h2>1. 반도체 물 재활용률이란 무엇인가요</h2>
+<p><strong>반도체 물 재활용률이란 공장이 쓰는 물 가운데 한 번 쓰고 버리지 않고 다시 처리해 쓴 물의 비율이다.</strong></p>
+<p>반도체 공장은 웨이퍼를 씻을 때 아주 깨끗한 물을 대량으로 써요. 쓰고 나온 물에는 약품과 찌꺼기가 섞여 있어서, 예전엔 처리해 내보내는 게 기본이었습니다. 재활용률이 높다는 건 이 물을 다시 걸러 냉각·세정 등에 또 쓰고, 가능하면 다시 초순수로까지 되돌린다는 뜻이에요.</p>
+<blockquote>💡 초순수(UPW, Ultra-Pure Water) — 물 분자 말고는 이온·유기물·미세 입자를 거의 다 걷어 낸 물. 반도체 웨이퍼를 씻는 데 쓴다.</blockquote>
+<blockquote>💡 웨이퍼 — 반도체 회로를 새기는 얇고 둥근 실리콘 원판.</blockquote>
+<blockquote>💡 재이용률 — 회사 보고서에서 &#x27;재활용률&#x27;과 거의 같은 뜻으로 쓰는 말. 다만 무엇을 분모·분자로 넣는지는 회사마다 다르다(6장에서 다시 다룬다).</blockquote>
+<img src="img/02_.png" alt="왼쪽 위 잉크 박스 &#x27;강·댐에서 받은 물(취수)&#x27; → &#x27;초순수 설비&#x27; → &#x27;웨이퍼 세정&#x27; → 빨간 테두리 &#x27;폐수&#x27;. 폐수에서 두 갈래 화살표: 아래 빨간 화살표 &#x27;처리 후 방류(한 번 쓰고 끝)&#x27;, 위로 휘어 돌아가는 초록 화살표 &#x27;재생 설비 → 다시 초순수 설비로&#x27;. 초록 화살표 옆 손글씨 &#x27;이 고리가 재활용률&#x27;. 캡션 &#x27;개념도 — 공정 단계는 회사마다 다름&#x27;" loading="lazy">
+<p>그림을 글로 옮기면, 공장은 바깥에서 물을 받아 초순수로 만들고, 웨이퍼를 씻고 나온 폐수를 그냥 내보내거나(한 번 쓰고 끝) 재생 설비로 다시 돌려 쓴다는 거예요. 이 &#x27;되돌아가는 고리&#x27;가 굵을수록 재활용률이 높습니다.</p>
+<h2>2. 왜 지금 물을 다시 돌려야 하나요</h2>
+<p><strong>반도체에 들어가는 물이 10년 안에 두 배 넘게 늘 것으로 전망되는데, 새 물을 끌어오는 데는 한계가 있기 때문이다.</strong></p>
+<p>규모부터 보면 이래요.</p>
+<ul><li><strong>세계</strong>: 영국 시장조사사 IDTechEx는 지난해 전 세계 반도체 생산에 투입된 물이 9억 톤을 넘었고, 2035년에는 20억 톤이 들어갈 것으로 전망했어요(아시아경제 2026-07, 전망치).</li><li><strong>한국 두 회사</strong>: 삼성전자와 SK하이닉스의 물 사용량은 지난해 2억 6,251만 톤으로 역대 최고치였어요(아시아경제 2026-07). 삼성전자 반도체(DS) 부문의 국내외 취수량은 2025년 1억 7,901만 톤, 그중 초순수 공급량이 7,668만 톤입니다(조세금융신문 2026-07).</li><li><strong>초순수의 비효율</strong>: 세계경제포럼(WEF) 기고에 따르면 초순수 1,000갤런을 만들려면 수돗물 약 1,400~1,600갤런이 들어요(WEF 2024-07). 깨끗한 물 1을 얻으려면 원수 1.4~1.6을 넣어야 한다는 뜻이에요(단순 계산).</li></ul>
+<blockquote>💡 취수량 — 강·댐·상수도에서 공장으로 새로 끌어온 물의 양. 재활용한 물은 여기에 들어가지 않는다.</blockquote>
+<blockquote>💡 세계경제포럼(WEF) — 다보스 포럼을 여는 국제기구. 인용한 숫자는 기고자의 글이라 기구 공식 통계는 아니다.</blockquote>
+<p>물이 끊기면 어떻게 되는지는 이미 한 번 보였어요. 2021년 대만이 50여 년 만의 최악 가뭄을 겪었을 때, TSMC 등 대만 반도체 회사들은 트럭으로 물을 실어 와 공장에 대기 시작했습니다(Fortune 2021-06, Tom&#x27;s Hardware 2021-02). 공장을 늘릴수록 새 물을 더 끌어오는 것보다 이미 받은 물을 여러 번 쓰는 쪽이 현실적인 답이 된 거예요.</p>
+<h2>3. 재활용률, 회사마다 얼마나 다른가요</h2>
+<p><strong>공개된 숫자 기준으로 TSMC는 80% 후반~90%, SK하이닉스는 40%대이고, 삼성전자는 비율 대신 재이용량만 공개한다.</strong></p>
+<div class="table-wrap"><table><thead><tr><th>회사</th><th>공개된 재활용률·재이용 수치</th><th>출처</th></tr></thead><tbody><tr><td>TSMC</td><td>2022년 85.7% → 2023년 90.3% → 2024년 88.1%</td><td>아시아경제 2026-07(TSMC 보고서 기준)</td></tr><tr><td>SK하이닉스</td><td>국내 사업장 2023년 44% → 2025년 47% / 국내외 전체 2022년 35% → 2025년 43%</td><td>아시아경제 2026-07, 조세금융신문 2026-08</td></tr><tr><td>삼성전자</td><td>재이용률 비공개(업계는 40% 안팎으로 추정). DS 부문 재이용량 국내외 2025년 1억 3,130만 톤, 초순수 회수량 2,515만 톤</td><td>아시아경제 2026-07, 조세금융신문 2026-08</td></tr></tbody></table></div>
+<img src="img/03_.png" alt="가로 막대 4개. &#x27;TSMC 2024 — 88.1%&#x27; 긴 잉크 막대, &#x27;SK하이닉스 국내 2025 — 47%&#x27; 잉크 막대, &#x27;SK하이닉스 국내외 2025 — 43%&#x27; 잉크 막대, &#x27;삼성전자 — 비공개(업계 추정 40% 안팎)&#x27; 점선 막대. 88.1%와 47% 사이에 빨간 손글씨 &#x27;약 40%p 차이&#x27;. 캡션 &#x27;출처: 아시아경제 2026-07, 조세금융신문 2026-08 · 회사마다 산식 다름&#x27;" loading="lazy">
+<p>양으로 보면 한국도 적지 않아요. 지난해 삼성전자가 국내 사업장에서 재이용한 물은 1억 797만 톤, SK하이닉스는 6,055만 톤으로, 두 회사 합계 약 1억 6,852만 톤, 하루 평균 약 46만 톤입니다(머니투데이 2026-09). SK하이닉스 국내 재이용량은 2023년 4,646만 톤에서 약 30% 늘었어요(머니투데이 2026-09).</p>
+<p>정리하면 &#x27;얼마나 되돌리느냐&#x27;는 늘고 있지만, 비율로는 아직 TSMC와 차이가 크다는 게 공개 숫자가 말해 주는 그림이에요.</p>
+<h2>4. 돈의 흐름 — 되돌리는 물로 누가 버나요</h2>
+<p><strong>돈은 ① 재생·초순수 설비를 짓는 계약 ② 공장 안 물 설비를 통째로 운영해 주는 &#x27;물 공급 서비스&#x27; ③ 폐수를 한 방울도 안 내보내는 무방류 설비, 세 칸으로 흐른다.</strong></p>
+<div class="table-wrap"><table><thead><tr><th>칸</th><th>어떻게 버나</th><th>확인된 예시</th></tr></thead><tbody><tr><td>① 설비 계약</td><td>신규 공장의 초순수·재생 설비를 설계·시공하고 대금을 받는다</td><td>베올리아(프랑스)는 2026년 연초 이후 반도체(마이크로전자) 분야에서 3억 4,300만 유로를 수주했다(Water Online 2026-07)</td></tr><tr><td>② 물 공급 서비스</td><td>설비를 팔지 않고 고객 공장 안에 지어 소유·운영하며, 고객은 쓴 물만큼 낸다</td><td>쿠리타(일본)는 2002년 초순수 공급 사업을 시작했고, 기본 계약 기간은 10년이다(쿠리타 공식 페이지)</td></tr><tr><td>③ 재생·무방류(ZLD)</td><td>폐수를 다시 쓸 수 있는 물로 되돌리고, 밖으로 내보내는 물을 0에 가깝게 줄이는 설비</td><td>베올리아가 한 반도체 회사와 맺은 2건 합계 2억 4,300만 유로 중 1건이 미국 캠퍼스의 폐수 재생·무방류 설비다(Water Online 2026-07)</td></tr></tbody></table></div>
+<blockquote>💡 ZLD(무방류, Zero Liquid Discharge) — 폐수를 밖으로 거의 한 방울도 내보내지 않고, 재생해서 다시 쓰거나 증발시켜 고체만 남기는 처리 방식.</blockquote>
+<blockquote>💡 BOO(건설·소유·운영) — 민간 회사가 설비를 짓고, 소유하고, 계속 운영하면서 사용료를 받는 방식. 쿠리타의 물 공급 서비스가 이런 형태로 소개된다.</blockquote>
+<img src="img/04_.png" alt="잉크 박스 3개 세로. &#x27;① 설비 계약 — 한 번 짓고 대금&#x27;, &#x27;② 물 공급 서비스 — 쓴 물만큼 매달(기본 10년)&#x27;, &#x27;③ 재생·무방류 — 폐수를 다시 물로&#x27;. ②번 박스만 초록 테두리, 옆 손글씨 &#x27;가동률 따라 반복 매출&#x27;. 왼쪽에 &#x27;사는 쪽 = 반도체 공장&#x27; 잉크 라벨. 캡션 &#x27;출처: Water Online 2026-07, 쿠리타 공식 페이지&#x27;" loading="lazy">
+<p>가장 눈여겨볼 칸은 ②번이에요. 쿠리타는 고객 공장 안에 설비를 짓고 직접 소유하며 운영·정비까지 묶어 제공하고, 고객은 쓴 물만큼만 돈을 냅니다(쿠리타 공식 페이지). 설비를 한 번 팔고 끝나는 게 아니라, 공장이 돌아가는 동안 매달 들어오는 매출이에요. 공장 쪽에서는 큰 설비 투자와 운영 인력을 외부에 맡기는 셈입니다.</p>
+<p>시장이 얼마나 커질지에 대해선 회사 목표가 하나 나와 있어요. 베올리아는 2030년까지 데이터센터와 마이크로전자 분야에서 연 매출 10억 유로를 내겠다는 목표를 걸었습니다(Water Online 2026-07). AI 데이터센터 냉각수도 같은 정수·재생 기술을 쓰기 때문에 두 시장을 묶어 본 거예요.</p>
+<blockquote>※ 위 기업명과 수치는 산업 구조를 설명하기 위한 예시입니다. 특정 종목의 매수·매도를 권하는 글이 아닙니다.</blockquote>
+<h2>5. 누가 앞서가고 있나요</h2>
+<p><strong>대형 상용 사례로는 TSMC 애리조나 공장의 산업용수 재생 플랜트가 가장 구체적이고, 한국은 재이용량을 빠르게 늘리는 중이다.</strong></p>
+<p>TSMC는 미국 애리조나 피닉스 공장 부지에 15에이커(약 6만㎡, 단순 환산) 규모의 산업용수 재생 플랜트를 짓기 시작했어요. 2028년 가동 예정이고, 가동 초기에는 재활용률 85%, 이후 90% 이상을 목표로 합니다. 산업 폐수를 다시 반도체 공정에 필요한 &#x27;초순수&#x27; 기준으로 되돌리고, &#x27;거의 무방류(Near ZLD)&#x27;를 노리는 설계예요(AZ Tech Council). 현재 애리조나 공장은 필요한 물의 65%를 재활용수로 채우고 있다고 보도됐어요(조세금융신문 2026-08).</p>
+<div class="table-wrap"><table><thead><tr><th>지역·회사</th><th>움직임</th><th>출처</th></tr></thead><tbody><tr><td>TSMC(대만·미국)</td><td>전체 재이용률 88.1%(2024), 애리조나 재생 플랜트 2028년 가동·재활용률 85% → 90%+ 목표</td><td>아시아경제 2026-07, AZ Tech Council</td></tr><tr><td>SK하이닉스(한국)</td><td>국내 재이용률 44% → 47%(2023→2025), 국내 재이용량 6,055만 톤</td><td>아시아경제 2026-07, 머니투데이 2026-09</td></tr><tr><td>삼성전자(한국)</td><td>국내 재이용량 1억 797만 톤(2023년 9,266만 톤 대비 약 16.5% 증가)</td><td>머니투데이 2026-09</td></tr><tr><td>베올리아·쿠리타(프랑스·일본)</td><td>재생·초순수 설비 수주, 공장 안 물 공급 서비스</td><td>Water Online 2026-07, 쿠리타 공식 페이지</td></tr></tbody></table></div>
+<h2>6. 언제 오나요, 한계는 무엇인가요</h2>
+<p><strong>대형 재생 플랜트는 2028년 전후가 첫 시험대이고, 회사마다 재활용률 산식이 달라 숫자를 그대로 줄 세우기는 어렵다.</strong></p>
+<ul><li><strong>산식이 다르다</strong>: 같은 SK하이닉스도 국내만 보면 47%, 국내외 전체로 보면 43%예요(조세금융신문 2026-08). 무엇을 &#x27;재이용&#x27;으로 세는지, 냉각수를 넣는지는 회사 보고서마다 다를 수 있어서, TSMC 88%와 한국 40%대 차이를 &#x27;기술력 차이&#x27;로만 읽으면 과장이 됩니다.</li><li><strong>삼성은 비율이 없다</strong>: 삼성전자는 재이용률을 따로 공개하지 않아요. &#x27;40% 안팎&#x27;은 업계 추정일 뿐입니다(아시아경제 2026-07).</li><li><strong>TSMC도 오르기만 하진 않았다</strong>: 2023년 90.3%에서 2024년 88.1%로 오히려 내려갔어요(아시아경제 2026-07). 공장이 새로 늘면 초기에는 재활용 설비가 따라오기까지 시간이 걸릴 수 있습니다(추정).</li><li><strong>애리조나는 아직 계획이다</strong>: 재생 플랜트는 2028년 가동 목표라, 85~90% 달성은 그 뒤에 확인될 일이에요(AZ Tech Council).</li><li><strong>물 공급 서비스 금액은 비공개다</strong>: 쿠리타 계약의 톤당 요금이나 계약 규모는 공개되지 않았어요. 구조만 알 수 있고 돈의 크기는 알 수 없는 칸입니다.</li></ul>
+<h2>자주 묻는 질문</h2>
+<p><strong>Q. 반도체 공장은 물을 몇 번이나 다시 쓰나요?</strong><br>
+횟수로 공개되진 않고, 비율로 나와요. TSMC는 2024년 재이용률 88.1%, SK하이닉스는 2025년 국내 47%입니다(아시아경제 2026-07).</p>
+<p><strong>Q. 재활용한 물로 다시 웨이퍼를 씻을 수 있나요?</strong><br>
+그걸 목표로 하는 설비가 있어요. TSMC 애리조나 재생 플랜트는 산업 폐수를 다시 초순수 기준으로 되돌리도록 설계됐고, 2028년 가동 예정입니다(AZ Tech Council).</p>
+<p><strong>Q. 물 공급 서비스는 설비를 사는 것과 뭐가 다른가요?</strong><br>
+설비를 사면 공장이 투자하고 직접 운영해요. 쿠리타식 물 공급 서비스는 업체가 공장 안에 설비를 지어 소유·운영하고, 공장은 쓴 물만큼 요금을 냅니다. 기본 계약은 10년이에요(쿠리타 공식 페이지).</p>
+<h2>오늘의 용어 정리</h2>
+<ul><li><strong>반도체 물 재활용률(재이용률)</strong> — 공장에서 쓰는 물 중 다시 처리해 쓴 물의 비율, 산식은 회사마다 다름</li><li><strong>초순수(UPW)</strong> — 물 분자 말고는 거의 아무것도 없는 물, 웨이퍼 세정용</li><li><strong>웨이퍼</strong> — 반도체 회로를 새기는 실리콘 원판</li><li><strong>취수량</strong> — 바깥에서 새로 끌어온 물의 양</li><li><strong>ZLD(무방류)</strong> — 폐수를 밖으로 거의 내보내지 않고 재생·증발로 처리하는 방식</li><li><strong>BOO</strong> — 민간이 짓고 소유하며 계속 운영해 사용료를 받는 방식</li><li><strong>물 공급 서비스</strong> — 설비를 팔지 않고 쓴 물만큼 요금을 받는 계약 형태</li><li><strong>세계경제포럼(WEF)</strong> — 다보스 포럼을 여는 국제기구</li></ul>
+<p>지난 Next Field에서는 하수처리수를 초순수 원수로 쓰려는 움직임을 봤어요. 오늘은 공장 안에서 이미 쓴 물을 다시 돌리는 쪽을 따라가 봤습니다. 새 물을 끌어오는 것과 쓴 물을 되돌리는 것, 앞으로 어느 쪽에 돈이 더 몰릴 거라고 보시나요?</p>
+<h2>출처</h2>
+<p><strong>[1] 아시아경제(2026-07)</strong> — IDTechEx 세계 반도체 물 투입 9억 톤·2035년 20억 톤 전망, TSMC 재이용률 85.7%·90.3%·88.1%, SK하이닉스 국내 44%→47%, 삼성 재이용률 비공개·업계 40% 안팎 추정, 삼성·SK 물 사용량 2억 6,251만 톤<br>
+→ <a href="https://view.asiae.co.kr/article/2026071011262388296" target="_blank" rel="noopener">https://view.asiae.co.kr/article/2026071011262388296</a></p>
+<p><strong>[2] 조세금융신문(2026-07)</strong> — 삼성전자 DS 부문 국내외 취수량 1억 7,901만 톤·초순수 공급량 7,668만 톤(2025)<br>
+→ <a href="https://www.tfmedia.co.kr/mobile/article.html?no=205816" target="_blank" rel="noopener">https://www.tfmedia.co.kr/mobile/article.html?no=205816</a></p>
+<p><strong>[3] 조세금융신문(2026-08)</strong> — SK하이닉스 재이용률 국내외 35%→43%·국내 37%→47%, 삼성 DS 재이용량 1억 3,130만 톤·초순수 회수량 2,515만 톤, TSMC 애리조나 필요 물의 65% 재활용수 충당<br>
+→ <a href="https://www.tfmedia.co.kr/mobile/article.html?no=206354" target="_blank" rel="noopener">https://www.tfmedia.co.kr/mobile/article.html?no=206354</a></p>
+<p><strong>[4] 머니투데이(2026-09)</strong> — 삼성전자 국내 재이용량 1억 797만 톤·SK하이닉스 6,055만 톤, 합계 1억 6,852만 톤·하루 약 46만 톤<br>
+→ <a href="https://www.mt.co.kr/article/2026092311055075916" target="_blank" rel="noopener">https://www.mt.co.kr/article/2026092311055075916</a></p>
+<p><strong>[5] WEF(2024-07)</strong> — 초순수 1,000갤런에 수돗물 약 1,400~1,600갤런 필요(기고)<br>
+→ <a href="https://www.weforum.org/stories/2024/07/the-water-challenge-for-semiconductor-manufacturing-and-big-tech-what-needs-to-be-done/" target="_blank" rel="noopener">https://www.weforum.org/stories/2024/07/the-water-challenge-for-semiconductor-manufacturing-and-big-tech-what-needs-to-be-done/</a></p>
+<p><strong>[6] Fortune(2021-06)</strong> — 대만 50여 년 만의 최악 가뭄과 반도체 공장 물 사용<br>
+→ <a href="https://fortune.com/2021/06/12/chip-shortage-taiwan-drought-tsmc-water-usage/" target="_blank" rel="noopener">https://fortune.com/2021/06/12/chip-shortage-taiwan-drought-tsmc-water-usage/</a></p>
+<p><strong>[7] Tom&#x27;s Hardware(2021-02)</strong> — 가뭄 중 TSMC·UMC가 트럭으로 물을 실어 와 공장에 공급<br>
+→ <a href="https://www.tomshardware.com/news/tsmc-umc-hit-by-drought-trucking-in-water" target="_blank" rel="noopener">https://www.tomshardware.com/news/tsmc-umc-hit-by-drought-trucking-in-water</a></p>
+<p><strong>[8] Water Online(2026-07)</strong> — 베올리아 2026년 연초 이후 마이크로전자 수주 3억 4,300만 유로, 한 반도체 회사와 2건 합계 2억 4,300만 유로(싱가포르 초순수·미국 폐수 재생·무방류), 2030년 데이터센터·마이크로전자 연 매출 10억 유로 목표<br>
+→ <a href="https://www.wateronline.com/doc/veolia-accelerates-growth-in-microelectronics-with-m-in-water-technology-bookings-0001" target="_blank" rel="noopener">https://www.wateronline.com/doc/veolia-accelerates-growth-in-microelectronics-with-m-in-water-technology-bookings-0001</a></p>
+<p><strong>[9] 쿠리타 공식 페이지</strong> — 2002년 초순수 공급 사업 시작, 고객 공장 안에 설비를 짓고 소유·운영, 기본 계약 10년·쓴 물만큼 요금<br>
+→ <a href="https://www.kurita.co.jp/english/our_business/service/water_supply.html" target="_blank" rel="noopener">https://www.kurita.co.jp/english/our_business/service/water_supply.html</a></p>
+<p><strong>[10] AZ Tech Council</strong> — TSMC 애리조나 15에이커 산업용수 재생 플랜트 착공, 2028년 가동, 재활용률 85%→90% 이상 목표, 산업 폐수를 초순수 기준으로 재생, 거의 무방류 설계<br>
+→ <a href="https://www.aztechcouncil.org/tsmc-breaks-ground-on-near-zero-discharge-water-plant-to-back-fabs/" target="_blank" rel="noopener">https://www.aztechcouncil.org/tsmc-breaks-ground-on-near-zero-discharge-water-plant-to-back-fabs/</a></p>
+<p>태그: #반도체물재활용률 #반도체물재활용 #물재이용률 #반도체폐수 #무방류 #초순수 #반도체용수 #TSMC #SK하이닉스 #삼성전자 #베올리아 #쿠리타 #물산업 #NextField #MakeFieldAI</p>
+</article>
+<div class="endcard">
+<span class="stamp">MakeField AI</span>
+<div class="k">S-01 · Field Session</div>
+<div class="t">이 글처럼, 당신의 업무에도 AI가 일할 자리를.</div>
+<div class="s">업무 하나를 가져오면 그 자리에서 같이 만들고 그대로 넘겨드립니다. 소규모 기업 방문 강의도 하니, 부담 없이 언제든 문의 주세요.</div>
+<div class="btns"><a class="btn btn-ink" data-track="blog_session_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카톡으로 방문 강의 문의</a><a class="btn btn-line" href="/#session">Field Session 보기</a><a class="btn btn-line" data-track="blog_session_inquiry" href="mailto:contact@makefield.ai?subject=%5BMakeField%20AI%5D%20%EB%B0%A9%EB%AC%B8%20%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98">메일 문의</a><a class="btn btn-line" href="/blog/">다른 노트 보기</a><a class="btn btn-line" href="https://blog.naver.com/makefield_ai/224497583081" target="_blank" rel="noopener">네이버 블로그에서 보기</a></div>
+</div>
+<div class="pager"><a class="prev" href="/blog/20261130-electrolyser-accelerated-stress-test/"><div class="d">← 이전 노트</div><div class="t">수전해 가속열화시험이란? 수만 시간 수명을 짧게 재는 EU 절차</div></a><a class="next" href="/blog/20261130-setpoint-vs-actual-column-rate-100-while-stopped/"><div class="d">다음 노트 →</div><div class="t">지령값 실제값 구분하는 법, 이름 같은 &#x27;가동률&#x27; 열 두 개를 전류로 갈랐더니 하나는 멈춰 있어도 100이었어요</div></a></div>
+</main>
+<footer><div class="in"><div>&copy; 2026 MakeField AI &middot; AI가 일할 현장을 만든다</div><div><a href="/">홈</a> &nbsp;&middot;&nbsp; <a href="/blog/">Field Notes</a> &nbsp;&middot;&nbsp; <a href="https://blog.naver.com/makefield_ai" rel="noopener">네이버 블로그</a> &nbsp;&middot;&nbsp; <a href="/book_1st/">독자 부록</a> &nbsp;&middot;&nbsp; <a data-track="footer_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카카오톡 문의</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@makefield.ai">메일</a></div></div></footer>
+<script>(function(){var b=document.getElementById("progress");if(!b)return;function u(){var h=document.documentElement;var m=h.scrollHeight-innerHeight;b.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>
