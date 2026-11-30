@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>로컬 LLM 답변이 영어로 나올 때, 숫자 검사기는 메모 한 줄을 통과시켰어요 | Field Notes · MakeField AI</title>
+<meta name="description" content="질문은 한국어였어요. 돌아온 답은 이 한 줄이 전부였습니다.">
+<link rel="canonical" href="https://makefield.ai/blog/20261201-local-llm-english-memo-answer-number-guard-pass/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="로컬 LLM 답변이 영어로 나올 때, 숫자 검사기는 메모 한 줄을 통과시켰어요 | Field Notes · MakeField AI">
+<meta property="og:description" content="질문은 한국어였어요. 돌아온 답은 이 한 줄이 전부였습니다.">
+<meta property="og:url" content="https://makefield.ai/blog/20261201-local-llm-english-memo-answer-number-guard-pass/">
+<meta property="og:image" content="https://makefield.ai/blog/20261201-local-llm-english-memo-answer-number-guard-pass/img/01_title.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="/assets/mf-analytics.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "로컬 LLM 답변이 영어로 나올 때, 숫자 검사기는 메모 한 줄을 통과시켰어요", "datePublished": "2026-12-01", "inLanguage": "ko", "author": {"@type": "Organization", "name": "MakeField AI"}, "mainEntityOfPage": "https://makefield.ai/blog/20261201-local-llm-english-memo-answer-number-guard-pass/"}</script>
+<style>
+:root{--paper:#f2ede3;--paper-2:#e8e1d3;--card:#f9f6f0;--ink:#171512;--ink-2:#4b463f;--muted:#857e73;--red:#d4252b;--line:rgba(23,21,18,.14);--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.pen{font-family:'Nanum Pen Script',cursive;color:var(--red);font-weight:400}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+nav{position:sticky;top:0;z-index:60;background:rgba(242,237,227,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;letter-spacing:-.025em;text-decoration:none;font-size:1.12rem;display:inline-flex;align-items:baseline;gap:.2em;color:var(--ink);line-height:1;padding-bottom:.3em}.logo u{text-decoration:none;position:relative}.logo u::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-.36em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2,6.5 Q48,13 98,2.5 Q48,8.6 2,6.5Z' fill='%23d4252b' stroke='%23d4252b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}.logo b{color:var(--red);font-weight:900;font-size:.6em;letter-spacing:0}
+.nav-links{display:flex;gap:24px;font-size:.88rem;font-weight:700}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+.nav-cta{font-size:.85rem;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.nav-cta:hover{background:var(--ink);color:var(--paper)}
+.zone-id{display:inline-block;font-family:var(--mono);font-weight:700;font-size:.74rem;color:#fff;background:var(--red);border-radius:5px;padding:2px 8px;letter-spacing:.04em}
+.post-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.post-head .in{max-width:760px;margin:0 auto;padding:64px 24px 48px}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:22px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--red)}
+.post-meta{display:flex;gap:12px;align-items:center;font-size:.86rem;color:var(--muted);font-weight:600;margin-bottom:14px}
+.badge{color:var(--red);font-weight:800}
+.post-head h1{font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:900;line-height:1.3;letter-spacing:-.035em}
+.post-head .tested{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-family:var(--mono);font-weight:700;font-size:.72rem;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:3px 10px;letter-spacing:.04em;transform:rotate(-2deg)}
+main{max-width:760px;margin:0 auto;padding:52px 24px 40px}
+article{font-size:1.06rem}
+article h2{font-size:1.45rem;font-weight:900;letter-spacing:-.025em;line-height:1.4;margin:56px 0 18px;padding-top:18px;border-top:2px solid var(--ink);position:relative}
+article h2::before{content:"§";position:absolute;right:0;top:14px;font-family:var(--mono);color:var(--red);font-size:1rem}
+article h3{font-size:1.14rem;font-weight:800;margin:36px 0 12px;padding-left:12px;border-left:3px solid var(--red)}
+article p{margin:0 0 22px;color:var(--ink)}
+article .table-wrap{overflow-x:auto;margin:0 0 26px;-webkit-overflow-scrolling:touch;border:1px solid #c9c1b2;border-radius:10px;background:#fff}
+article table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.6}
+article th{background:var(--ink);color:#fff;font-weight:700;text-align:left;padding:10px 14px}
+article td{padding:10px 14px;border-top:1px solid #e3ddd1;vertical-align:top;color:var(--ink)}
+article tbody tr:nth-child(even) td{background:#faf8f3}
+article table.rowhead td:first-child{background:var(--paper);font-weight:700}
+article ul,article ol{margin:0 0 22px;padding-left:1.4em}
+article li{margin:0 0 8px}
+article li::marker{color:var(--red)}
+article blockquote{margin:0 0 22px;padding:14px 18px;border-left:4px solid var(--red);background:#faf8f3;color:var(--ink-2)}
+article hr{border:0;border-top:1px dashed #c9c1b2;margin:34px 0}
+@media (max-width:640px){article table{font-size:.84rem}article th,article td{padding:8px 10px}}
+article strong{font-weight:800}
+article strong.u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+article img{display:block;margin:10px 0 30px;border-radius:6px;background:#fff;padding:8px;box-shadow:0 18px 30px -18px rgba(70,48,16,.45),0 0 0 1px var(--line)}
+article pre{background:var(--ink);color:#efe9dd;border-radius:10px;padding:20px 22px;overflow-x:auto;margin:0 0 26px;font-size:.86rem;line-height:1.65}
+article code{font-family:var(--mono)}
+article p code,article li code{background:var(--paper-2);padding:2px 7px;border-radius:5px;font-size:.88em;color:var(--ink)}
+article a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.endcard{margin-top:56px;border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:28px 28px 26px;position:relative}
+.endcard .k{font-size:.8rem;font-weight:800;color:var(--red)}
+.endcard .t{font-size:1.3rem;font-weight:900;letter-spacing:-.02em;margin-top:6px;line-height:1.4}
+.endcard .s{color:var(--ink-2);font-size:.95rem;margin-top:6px}
+.endcard .stamp{position:absolute;right:18px;top:-15px;background:var(--paper);font-family:var(--mono);font-weight:700;font-size:.7rem;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:4px 10px;transform:rotate(6deg)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--paper-2)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pager .d{font-size:.78rem;font-weight:800;color:var(--muted)}
+.pager .t{font-size:.95rem;font-weight:800;line-height:1.45;margin-top:4px}
+.pager .next{text-align:right}
+.list-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.list-head .in{max-width:1160px;margin:0 auto;padding:72px 24px 52px}
+.list-head h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:16px}
+.list-head p{color:var(--ink-2);margin-top:14px;max-width:640px}
+.list-head .note{font-size:1.5rem;margin-top:10px;display:inline-block;border-bottom:2px solid var(--red);line-height:1.2}
+.list{max-width:1160px;margin:0 auto;padding:36px 24px 70px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{font-family:inherit;cursor:pointer;font-size:.88rem;font-weight:700;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink)}
+.filters button b{color:var(--red);margin-left:4px}
+.filters button.on{background:var(--ink);color:var(--paper)}
+.filters button.on b{color:#ff6a6e}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.post-card{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;transition:border-color .2s,transform .25s}
+.post-card:hover{border-color:var(--ink);transform:translateY(-3px) rotate(-.3deg)}
+.post-card .post-meta{margin-bottom:8px}
+.post-card h2{font-size:1.12rem;font-weight:800;line-height:1.5;letter-spacing:-.015em}
+.post-card p{font-size:.9rem;color:var(--ink-2);line-height:1.7;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer{border-top:1px solid var(--line);margin-top:20px}
+footer .in{max-width:1160px;margin:0 auto;padding:40px 24px 50px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600;color:var(--ink-2)}footer a:hover{color:var(--red)}
+@media (max-width:860px){.nav-links{display:none}.cards{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.pager .next{text-align:left}}
+@media (max-width:420px){.nav-in,.post-head .in,main,.list,.list-head .in,footer .in{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="logo" href="/" aria-label="MakeField AI 홈"><span>Make<u>Field</u></span><b>AI</b></a><div class="nav-links"><a class="on" href="/blog/">Field Notes</a><a href="/#fieldbook">Field Book</a><a href="/#session">Field Session</a><a href="/#author">만든 사람</a></div><a class="nav-cta" href="/#session">함께 만들기</a></div></nav>
+<div id="progress"></div>
+<header class="post-head"><div class="in">
+<div class="crumb"><span class="zone-id">N-01</span><a href="/blog/">Field Notes</a><span>·</span><span>매일의 현장 노트</span></div>
+<div class="post-meta"><span class="badge">막힐 때 해결</span><span>2026-12-01</span></div>
+<h1>로컬 LLM 답변이 영어로 나올 때, 숫자 검사기는 메모 한 줄을 통과시켰어요</h1>
+<span class="tested">✓ FIELD-TESTED</span>
+</div></header>
+<main>
+<article>
+<img src="img/01_title.png" alt="01_ 타이틀카드 — &quot;로컬 LLM 답변이 영어로 나올 때 / 숫자 검사기는 메모 한 줄을 통과시켰어요&quot;" loading="lazy">
+<p>질문은 한국어였어요.<br>
+돌아온 답은 이 한 줄이 전부였습니다.</p>
+<pre><code>Provide answer with citation.</code></pre>
+<p>&quot;출처 달아서 답해라.&quot; AI가 자기한테 남긴 메모예요.<br>
+답이 아니라 할 일 목록 한 줄이 화면에 그대로 나온 거죠.</p>
+<p>더 곤란한 건 그다음이었어요. 제 챗봇에는 AI 답을 내보내기 전에 거르는 검사기가 붙어 있었는데, 이 한 줄은 그 검사기를 <strong>그냥 통과하는 모양</strong>이었거든요. 숫자가 하나도 없어서요.</p>
+<p><strong>로컬 LLM 답변이 영어로 나오거나 메모 한 줄로 끝나는 결함은, 답 속 숫자만 원자료와 맞춰 보는 검사기로는 잡히지 않습니다. 숫자가 없으면 틀릴 숫자도 없어서 &#x27;통과&#x27;가 되기 때문이에요. 언어·길이·머리말을 보는 검사를 따로 하나 더 둬야 합니다.</strong> 2026년 11월 21일부터 23일까지 실제로 겪고 고친 일이에요.</p>
+<p>15년째 공장 설비 제어를 만지는 엔지니어입니다. 올해는 업무용 GPU 서버에 AI를 올려서, 설비 운전 데이터에 말로 묻는 챗봇을 만들고 있어요.</p>
+<h2>1. 숫자 지어내기부터 막으려고 검사기를 달았어요</h2>
+<p>이 챗봇에서 제일 무서운 건 그럴듯한 숫자예요. 같은 데이터를 다루던 앞선 시험에서, AI가 하루 합계를 실제값의 10배 넘게 답한 적이 있거든요.<br>
+그래서 11월 21일 밤, 답이 나가기 전에 한 번 거르는 장치를 붙였어요.</p>
+<ol><li>AI가 데이터 조회 도구를 불러 결과를 받는다 (최대 6번)</li><li>답을 쓰면, 답 속 숫자를 도구 결과와 하나씩 맞춘다</li><li>도구 결과에 없는 숫자가 있으면 한 번 다시 쓰게 한다</li><li>그래도 남으면 답 끝에 경고문을 붙인다</li></ol>
+<p>시험 5문항을 돌렸더니 숫자가 전부 맞았어요.<br>
+그런데 5번 문항 끝에 경고문이 붙어 있더라고요.</p>
+<h2>2. 처음 걸린 건 지어낸 숫자가 아니라 정답이었어요</h2>
+<p>열어 보니 틀린 숫자가 아니었어요. AI가 정답 숫자의 천 단위를 <strong>쉼표 대신 공백</strong>으로 끊어 썼더라고요. 형식만 옮기면 이런 모양이에요(실제 값은 지우고 형식 예시로 바꿨어요).</p>
+<pre><code>도구 결과 :  1234.56
+AI 답     :  1 234.56   ← 검사기는 &#x27;1&#x27; 과 &#x27;234.56&#x27; 두 숫자로 읽음</code></pre>
+<p>검사기는 이걸 둘로 쪼개 읽고 &quot;도구 결과에 없는 숫자&quot;라며 경고를 띄운 거죠.<br>
+비교하기 전에 쉼표·공백을 걷어 내는 정규화가 빠져 있었어요. 그 자리에서 고쳤습니다.</p>
+<p>여기까진 흔한 <strong class="u">오탐</strong>이에요. 눈에 띄니까 금방 고쳐요. 진짜 구멍은 반대편, 아무 경고도 안 뜨는 쪽에 있었어요.</p>
+<img src="img/02_false_alarm_vs_miss.png" alt="02_ 2×2 판정표 — 가로축 &#x27;실제 답: 정상 / 헛답&#x27;, 세로축 &#x27;검사기: 경고 / 통과&#x27;. 정상×경고 칸 = 빨간 펜 동그라미 &quot;오탐: 공백 천 단위 정답(눈에 띔·바로 고침)&quot;, 헛답×통과 칸 = 빨간 X &quot;미탐: 숫자 없는 메모 한 줄(아무 경고 없음)&quot;, 나머지 두 칸은 잉크 &quot;정상 통과&quot;·&quot;지어낸 숫자 잡음&quot;(초록 체크)" loading="lazy">
+<h2>3. 다른 서버의 114번 시험에서 메모 한 줄이 8번 나왔어요</h2>
+<p>이틀 뒤 아침, 다른 업무용 서버에서 쉬지 않고 돌던 회귀시험 결과를 봤어요. 같은 계열의 오픈 모델로 문서 질의를 하는 봇인데, 22문항짜리 시험을 30시간 남짓 동안 114번 반복한 기록이에요.</p>
+<div class="table-wrap"><table><thead><tr><th>결과</th><th>횟수</th></tr></thead><tbody><tr><td>22문항 전부 정답</td><td>81회 (71%)</td></tr><tr><td>1문항 틀림</td><td>30회</td></tr><tr><td>2문항 틀림</td><td>3회</td></tr></tbody></table></div>
+<p>문항 기준 정답률은 약 98.6%. 숫자만 보면 훌륭하죠.<br>
+그런데 틀린 문항을 유형별로 모아 보니, 그중 하나가 맨 위에서 보여 드린 메모 한 줄짜리 답이었어요. 114번 중 <strong>8번</strong>.</p>
+<p>게다가 그 시험에는 &#x27;내부 문장이 답에 새어 나왔는지&#x27; 세는 검사가 따로 붙어 있었는데, 이 형태는 그것도 못 잡았어요.<br>
+검사기 두 개가 나란히 서 있었는데 둘 다 빈손이었던 거예요..</p>
+<h2>4. 제 챗봇도 같은 구멍인지 AI한테 물었어요</h2>
+<p>그 결과를 AI한테 붙여 주고 의견을 물었어요.<br>
+AI가 제 챗봇 코드를 다시 보더니 바로 답하더라고요. 최종 검사는 <strong>숫자로만</strong> 한다, 숫자 없는 메모 한 줄은 그대로 통과한다, 같은 결함에 노출된 상태다.</p>
+<p>실제로 나온 적이 있는지도 봤어요. 11월 17일 이후 웹 채팅에 저장된 AI 답 38건 중, 한국어가 없고 120자 미만인 답은 0건이었어요. 다만 업무용 웹에서 API로 들어오는 질문은 대화로 저장되지 않아서, 그쪽은 확인을 못 했습니다.</p>
+<p>재밌는 건 AI가 여기서 검사기를 하나 더 붙이자는 권고까지만 하고 멈춰 있었다는 거예요. 제가 &quot;진행하는건 어떻게 생각하는가?&quot; 한마디 하자 그제야 붙였죠. 권고와 실행 사이에 사람 한마디가 끼어 있었던 셈이에요.</p>
+<h2>5. 두 번째 검사기는 숫자 말고 &#x27;말&#x27;을 봐요</h2>
+<p>로컬 LLM 답변이 영어 메모로 새는 걸 막는 규칙은 단순해요. 판정 기준을 파이썬 모양으로 옮겨 적으면 이렇습니다(실제 코드가 아니라 요지만 재구성했어요).</p>
+<pre><code>def memo_only(question, answer):
+    # 한국어로 물었는데 답에 한국어가 없음
+    if has_hangul(question) and not has_hangul(answer):
+        return True
+    # 짧고, 메모 머리말로 시작하고, 한국어가 거의 없음
+    if (len(answer) &lt; 300
+            and answer.startswith((&quot;We&quot;, &quot;Let&#x27;s&quot;, &quot;Provide&quot;, &quot;Final&quot;))
+            and count_hangul(answer) &lt; 5):
+        return True
+    return False</code></pre>
+<p>걸리면 한 번 다시 쓰게 하고, 그래도 같으면 메모 대신 미리 정해 둔 안내문을 내보내요.</p>
+<p>판정 함수만 따로 넣어 본 시험 8개 경우는 8/8 통과. 실제 경로로 &quot;지금 상태&quot;와 &quot;누적값&quot;을 물었을 땐 둘 다 11초 만에 정상 답이 나왔어요. 1차 검사기에서 오탐을 한 번 당했으니, 정상 답을 잘못 막지 않는지까지 본 거예요.</p>
+<img src="img/03_two_layer_guard.png" alt="03_ 두 겹 검사 흐름 — &#x27;AI 답&#x27; 카드 → &#x27;1차 숫자 대조: 도구 결과에 없는 숫자?&#x27; 박스 → &#x27;2차 말 검사: 한국어 없음 / 300자 미만+메모 머리말&#x27; 박스 → &#x27;사용자 화면&#x27;. 각 박스에서 빨간 화살표 &#x27;1회 다시 쓰기&#x27;가 AI 답으로 되돌아가는 루프, 박스 아래 작은 글씨 &#x27;그래도 같으면 → 경고문 / 안내문&#x27;, 마지막 화살표는 초록" loading="lazy">
+<h2>6. 두 검사기가 각각 못 보는 칸이 있어요</h2>
+<div class="table-wrap"><table><thead><tr><th>검사기</th><th>잡는 것</th><th>못 잡는 것</th></tr></thead><tbody><tr><td>1차 숫자 대조</td><td>도구 결과에 없는 지어낸 숫자</td><td>숫자 없는 헛답, 도구 결과에 우연히 있는 틀린 숫자</td></tr><tr><td>2차 말 검사</td><td>한국어 없는 답, 짧은 메모 머리말 답</td><td>한국어로 쓴 그럴듯한 오답</td></tr></tbody></table></div>
+<p>같은 114번 시험에서 제일 많이 나온 오답은 따로 있었어요. 도구를 안 쓰고 직접 계산해서 <strong>그럴듯하게 틀린 숫자</strong>를 낸 경우가 12번. 이건 두 번째 검사기 몫이 아니라 숫자 대조와 도구 사용 규칙 쪽 몫이에요. 그런데 숫자 대조도 도구 결과에 우연히 같은 숫자가 있으면 통과시켜요. 그리고 AI 답 원문을 남기는 기록도 아직 못 붙였어요. 숨기지 않고 남은 일로 적어 둡니다.</p>
+<img src="img/04_wrong_answer_types.png" alt="04_ 114회 오답 유형 막대 — 잉크 막대 &#x27;그럴듯한 틀린 숫자 12회&#x27;, 빨간 막대 &#x27;메모 한 줄 답 8회&#x27;, 잉크 메모 &quot;12회 쪽 → 1차 숫자 대조·도구 규칙 몫&quot;, 빨간 펜 메모 &quot;8회 쪽 → 숫자 검사기는 못 봄&quot;, 아래 초록 펜 &quot;→ 2차 말 검사 추가&quot;" loading="lazy">
+<p><strong>Q. 모델이 왜 메모를 답으로 내보내나요?</strong><br>
+정확한 원인은 아직 몰라요. 답 원문 기록이 없어서 그 순간을 다시 볼 수 없었거든요. 그래서 원인을 짐작해 프롬프트를 고치기보다, 답이 나가는 문을 먼저 막는 쪽을 택했어요.</p>
+<p><strong>Q. 저장된 답 38건에서 0건이면 안 고쳐도 되지 않았나요?</strong><br>
+그 38건에는 API로 들어온 질문이 빠져 있었어요. 확인 못 한 구간이 있는데 다른 서버에서는 114번 중 8번 나왔으니, 막는 비용이 훨씬 싸다고 봤어요.</p>
+<p>돌아보면 이 사흘 동안 검사기 하나에서 두 방향 실패가 다 나왔어요. 정답을 잡은 오탐, 헛답을 놓친 <strong class="u">미탐</strong>.<br>
+그래서 이제는 검사기를 하나 붙이면 일부러 두 가지를 찾아봐요. 그 검사기가 정상 답을 잘못 잡는 경우 하나, 그 검사기가 아예 보지 않는 실패 유형 하나. <strong>&quot;검사 통과&quot;는 &quot;좋은 답&quot;이 아니라 &quot;그 검사기가 보는 축에서는 문제없음&quot;일 뿐</strong>이더라고요.</p>
+<p>숫자 대조를 처음 붙이게 된 사연, 그러니까 챗봇이 데이터 없이 일반론만 답하던 단계는 <a href="https://blog.naver.com/makefield_ai/224497455592" target="_blank" rel="noopener">AI 챗봇 API 연결</a> 글에 적어 뒀어요.</p>
+<p>AI 답이 사람 눈에 닿기 전에 몇 겹을 둘지, 우리 데이터 기준으로 같이 따져 보고 싶다면 makefield.ai로 연락 주세요.</p>
+<h2>참고</h2>
+<ul><li>실측: 2026년 11월 21~23일 개인 작업 기록(숫자 대조 시험 5문항·공백 천 단위 오탐, 회귀시험 114회 결과 분포·오답 유형 횟수, 저장된 답 38건 확인, 판정 함수 시험 8/8·실경로 응답 11초. 회사·서비스·서버·모델 이름, 설비 데이터 수치 제외)</li></ul>
+<p>태그: #로컬LLM답변영어로 #LLM영어답변 #로컬LLM #LLM답변검증 #챗봇헛답 #AI숫자대조 #오탐미탐 #가드레일 #회귀시험 #데이터챗봇 #업무용AI #숫자정규화 #AI검증 #막힐때해결 #MakeFieldAI</p>
+</article>
+<div class="endcard">
+<span class="stamp">MakeField AI</span>
+<div class="k">S-01 · Field Session</div>
+<div class="t">이 글처럼, 당신의 업무에도 AI가 일할 자리를.</div>
+<div class="s">업무 하나를 가져오면 그 자리에서 같이 만들고 그대로 넘겨드립니다. 소규모 기업 방문 강의도 하니, 부담 없이 언제든 문의 주세요.</div>
+<div class="btns"><a class="btn btn-ink" data-track="blog_session_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카톡으로 방문 강의 문의</a><a class="btn btn-line" href="/#session">Field Session 보기</a><a class="btn btn-line" data-track="blog_session_inquiry" href="mailto:contact@makefield.ai?subject=%5BMakeField%20AI%5D%20%EB%B0%A9%EB%AC%B8%20%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98">메일 문의</a><a class="btn btn-line" href="/blog/">다른 노트 보기</a><a class="btn btn-line" href="https://blog.naver.com/makefield_ai/224498989192" target="_blank" rel="noopener">네이버 블로그에서 보기</a></div>
+</div>
+<div class="pager"><a class="prev" href="/blog/20261130-setpoint-vs-actual-column-rate-100-while-stopped/"><div class="d">← 이전 노트</div><div class="t">지령값 실제값 구분하는 법, 이름 같은 &#x27;가동률&#x27; 열 두 개를 전류로 갈랐더니 하나는 멈춰 있어도 100이었어요</div></a><span></span></div>
+</main>
+<footer><div class="in"><div>&copy; 2026 MakeField AI &middot; AI가 일할 현장을 만든다</div><div><a href="/">홈</a> &nbsp;&middot;&nbsp; <a href="/blog/">Field Notes</a> &nbsp;&middot;&nbsp; <a href="https://blog.naver.com/makefield_ai" rel="noopener">네이버 블로그</a> &nbsp;&middot;&nbsp; <a href="/book_1st/">독자 부록</a> &nbsp;&middot;&nbsp; <a data-track="footer_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카카오톡 문의</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@makefield.ai">메일</a></div></div></footer>
+<script>(function(){var b=document.getElementById("progress");if(!b)return;function u(){var h=document.documentElement;var m=h.scrollHeight-innerHeight;b.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>
