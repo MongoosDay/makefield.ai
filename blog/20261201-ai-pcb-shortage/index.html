@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PCB 부족이란? AI 서버가 기판을 빨아들여 노트북·자동차까지 줄 서는 이유 | Field Notes · MakeField AI</title>
+<meta name="description" content="반도체 칩은 혼자서는 아무 일도 못 해요. 칩을 올려 전기를 잇는 초록색 판, 인쇄회로기판(PCB) 이 있어야 노트북도 자동차도 서버도 돌아갑니다. 2026년 11월, 이 기판이 모자라기 시작했다는 경보가 나왔어요.">
+<link rel="canonical" href="https://makefield.ai/blog/20261201-ai-pcb-shortage/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="PCB 부족이란? AI 서버가 기판을 빨아들여 노트북·자동차까지 줄 서는 이유 | Field Notes · MakeField AI">
+<meta property="og:description" content="반도체 칩은 혼자서는 아무 일도 못 해요. 칩을 올려 전기를 잇는 초록색 판, 인쇄회로기판(PCB) 이 있어야 노트북도 자동차도 서버도 돌아갑니다. 2026년 11월, 이 기판이 모자라기 시작했다는 경보가 나왔어요.">
+<meta property="og:url" content="https://makefield.ai/blog/20261201-ai-pcb-shortage/">
+<meta property="og:image" content="https://makefield.ai/blog/20261201-ai-pcb-shortage/img/01_.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="/assets/mf-analytics.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "PCB 부족이란? AI 서버가 기판을 빨아들여 노트북·자동차까지 줄 서는 이유", "datePublished": "2026-12-01", "inLanguage": "ko", "author": {"@type": "Organization", "name": "MakeField AI"}, "mainEntityOfPage": "https://makefield.ai/blog/20261201-ai-pcb-shortage/"}</script>
+<style>
+:root{--paper:#f2ede3;--paper-2:#e8e1d3;--card:#f9f6f0;--ink:#171512;--ink-2:#4b463f;--muted:#857e73;--red:#d4252b;--line:rgba(23,21,18,.14);--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.pen{font-family:'Nanum Pen Script',cursive;color:var(--red);font-weight:400}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+nav{position:sticky;top:0;z-index:60;background:rgba(242,237,227,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;letter-spacing:-.025em;text-decoration:none;font-size:1.12rem;display:inline-flex;align-items:baseline;gap:.2em;color:var(--ink);line-height:1;padding-bottom:.3em}.logo u{text-decoration:none;position:relative}.logo u::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-.36em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2,6.5 Q48,13 98,2.5 Q48,8.6 2,6.5Z' fill='%23d4252b' stroke='%23d4252b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}.logo b{color:var(--red);font-weight:900;font-size:.6em;letter-spacing:0}
+.nav-links{display:flex;gap:24px;font-size:.88rem;font-weight:700}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+.nav-cta{font-size:.85rem;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.nav-cta:hover{background:var(--ink);color:var(--paper)}
+.zone-id{display:inline-block;font-family:var(--mono);font-weight:700;font-size:.74rem;color:#fff;background:var(--red);border-radius:5px;padding:2px 8px;letter-spacing:.04em}
+.post-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.post-head .in{max-width:760px;margin:0 auto;padding:64px 24px 48px}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:22px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--red)}
+.post-meta{display:flex;gap:12px;align-items:center;font-size:.86rem;color:var(--muted);font-weight:600;margin-bottom:14px}
+.badge{color:var(--red);font-weight:800}
+.post-head h1{font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:900;line-height:1.3;letter-spacing:-.035em}
+.post-head .tested{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-family:var(--mono);font-weight:700;font-size:.72rem;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:3px 10px;letter-spacing:.04em;transform:rotate(-2deg)}
+main{max-width:760px;margin:0 auto;padding:52px 24px 40px}
+article{font-size:1.06rem}
+article h2{font-size:1.45rem;font-weight:900;letter-spacing:-.025em;line-height:1.4;margin:56px 0 18px;padding-top:18px;border-top:2px solid var(--ink);position:relative}
+article h2::before{content:"§";position:absolute;right:0;top:14px;font-family:var(--mono);color:var(--red);font-size:1rem}
+article h3{font-size:1.14rem;font-weight:800;margin:36px 0 12px;padding-left:12px;border-left:3px solid var(--red)}
+article p{margin:0 0 22px;color:var(--ink)}
+article .table-wrap{overflow-x:auto;margin:0 0 26px;-webkit-overflow-scrolling:touch;border:1px solid #c9c1b2;border-radius:10px;background:#fff}
+article table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.6}
+article th{background:var(--ink);color:#fff;font-weight:700;text-align:left;padding:10px 14px}
+article td{padding:10px 14px;border-top:1px solid #e3ddd1;vertical-align:top;color:var(--ink)}
+article tbody tr:nth-child(even) td{background:#faf8f3}
+article table.rowhead td:first-child{background:var(--paper);font-weight:700}
+article ul,article ol{margin:0 0 22px;padding-left:1.4em}
+article li{margin:0 0 8px}
+article li::marker{color:var(--red)}
+article blockquote{margin:0 0 22px;padding:14px 18px;border-left:4px solid var(--red);background:#faf8f3;color:var(--ink-2)}
+article hr{border:0;border-top:1px dashed #c9c1b2;margin:34px 0}
+@media (max-width:640px){article table{font-size:.84rem}article th,article td{padding:8px 10px}}
+article strong{font-weight:800}
+article strong.u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+article img{display:block;margin:10px 0 30px;border-radius:6px;background:#fff;padding:8px;box-shadow:0 18px 30px -18px rgba(70,48,16,.45),0 0 0 1px var(--line)}
+article pre{background:var(--ink);color:#efe9dd;border-radius:10px;padding:20px 22px;overflow-x:auto;margin:0 0 26px;font-size:.86rem;line-height:1.65}
+article code{font-family:var(--mono)}
+article p code,article li code{background:var(--paper-2);padding:2px 7px;border-radius:5px;font-size:.88em;color:var(--ink)}
+article a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.endcard{margin-top:56px;border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:28px 28px 26px;position:relative}
+.endcard .k{font-size:.8rem;font-weight:800;color:var(--red)}
+.endcard .t{font-size:1.3rem;font-weight:900;letter-spacing:-.02em;margin-top:6px;line-height:1.4}
+.endcard .s{color:var(--ink-2);font-size:.95rem;margin-top:6px}
+.endcard .stamp{position:absolute;right:18px;top:-15px;background:var(--paper);font-family:var(--mono);font-weight:700;font-size:.7rem;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:4px 10px;transform:rotate(6deg)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--paper-2)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pager .d{font-size:.78rem;font-weight:800;color:var(--muted)}
+.pager .t{font-size:.95rem;font-weight:800;line-height:1.45;margin-top:4px}
+.pager .next{text-align:right}
+.list-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.list-head .in{max-width:1160px;margin:0 auto;padding:72px 24px 52px}
+.list-head h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:16px}
+.list-head p{color:var(--ink-2);margin-top:14px;max-width:640px}
+.list-head .note{font-size:1.5rem;margin-top:10px;display:inline-block;border-bottom:2px solid var(--red);line-height:1.2}
+.list{max-width:1160px;margin:0 auto;padding:36px 24px 70px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{font-family:inherit;cursor:pointer;font-size:.88rem;font-weight:700;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink)}
+.filters button b{color:var(--red);margin-left:4px}
+.filters button.on{background:var(--ink);color:var(--paper)}
+.filters button.on b{color:#ff6a6e}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.post-card{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;transition:border-color .2s,transform .25s}
+.post-card:hover{border-color:var(--ink);transform:translateY(-3px) rotate(-.3deg)}
+.post-card .post-meta{margin-bottom:8px}
+.post-card h2{font-size:1.12rem;font-weight:800;line-height:1.5;letter-spacing:-.015em}
+.post-card p{font-size:.9rem;color:var(--ink-2);line-height:1.7;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer{border-top:1px solid var(--line);margin-top:20px}
+footer .in{max-width:1160px;margin:0 auto;padding:40px 24px 50px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600;color:var(--ink-2)}footer a:hover{color:var(--red)}
+@media (max-width:860px){.nav-links{display:none}.cards{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.pager .next{text-align:left}}
+@media (max-width:420px){.nav-in,.post-head .in,main,.list,.list-head .in,footer .in{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="logo" href="/" aria-label="MakeField AI 홈"><span>Make<u>Field</u></span><b>AI</b></a><div class="nav-links"><a class="on" href="/blog/">Field Notes</a><a href="/#fieldbook">Field Book</a><a href="/#session">Field Session</a><a href="/#author">만든 사람</a></div><a class="nav-cta" href="/#session">함께 만들기</a></div></nav>
+<div id="progress"></div>
+<header class="post-head"><div class="in">
+<div class="crumb"><span class="zone-id">N-01</span><a href="/blog/">Field Notes</a><span>·</span><span>매일의 현장 노트</span></div>
+<div class="post-meta"><span class="badge">Next Field</span><span>2026-12-01</span></div>
+<h1>PCB 부족이란? AI 서버가 기판을 빨아들여 노트북·자동차까지 줄 서는 이유</h1>
+<span class="tested">✓ FIELD-TESTED</span>
+</div></header>
+<main>
+<article>
+<img src="img/01_.png" alt="타이틀카드 — &quot;PCB 부족이란? / AI 서버가 기판을 빨아들이는 이유&quot;" loading="lazy">
+<p>반도체 칩은 혼자서는 아무 일도 못 해요. 칩을 올려 전기를 잇는 초록색 판, <strong>인쇄회로기판(PCB)</strong> 이 있어야 노트북도 자동차도 서버도 돌아갑니다. 2026년 11월, 이 기판이 모자라기 시작했다는 경보가 나왔어요.</p>
+<p><strong>한 줄 요약: 세계전자협회(옛 IPC)에 따르면 2026년 9월까지 1년간 PCB 주문은 56.1% 늘었지만 출하는 13.3%만 늘었고, 의미 있는 해소는 2028년 중반 전에는 어렵다(Global Electronics Association 2026-11).</strong></p>
+<blockquote>💡 인쇄회로기판(PCB, Printed Circuit Board) — 칩과 부품을 꽂고 그 사이를 구리 선으로 이어 주는 판. 전자제품의 &#x27;도로망&#x27;이라고 보면 된다.</blockquote>
+<blockquote>💡 세계전자협회(Global Electronics Association) — 전자 제조 업계 단체. 예전 이름이 IPC로, 기판 품질 규격을 만드는 곳으로 알려져 있다.</blockquote>
+<p>협회는 이 상황이 &quot;2021년 반도체 대란에 맞먹을 수 있다&quot;고 경고했어요(Global Electronics Association 2026-11). 이 글은 2026년 12월 1일 기준 공개 자료로, PCB 부족이 왜 생겼는지, 돈이 어디로 흐르는지, 한국 기업과 생활에 어떤 영향이 오는지 차례로 풀어 봅니다.</p>
+<h2>1. PCB 부족이란 무엇인가요</h2>
+<p><strong>PCB 부족이란 AI 서버용 고층 기판이 원자재와 생산 능력을 먼저 가져가면서, 기판과 그 재료의 주문이 출하를 크게 앞지르는 현상이다.</strong></p>
+<p>기판은 얇은 판을 여러 장 겹쳐 만들어요. 한 장 한 장이 유리섬유 천에 수지(레진)를 먹이고 구리 박(동박)을 붙인 판이고, 이걸 <strong>동박적층판(CCL)</strong> 이라고 부릅니다.</p>
+<blockquote>💡 동박적층판(CCL, Copper Clad Laminate) — 유리섬유 천+수지로 된 절연판 위에 얇은 구리 막을 붙인 판. 기판의 &#x27;원단&#x27;에 해당한다.</blockquote>
+<blockquote>💡 유리섬유 천 — 유리를 실처럼 뽑아 짠 천. 기판이 휘거나 열에 늘어나지 않게 뼈대 역할을 한다.</blockquote>
+<p>문제는 층수예요. 일반 PC 기판은 약 12층인데, AI 서버 기판은 40~60층 이상으로 가고 있습니다. 층이 하나 늘 때마다 유리섬유 천·수지·동박·적층판이 그만큼 더 들어가요(Global Electronics Association 2026-11).</p>
+<img src="img/02_.png" alt="왼쪽 얇은 잉크 단면 &#x27;일반 PC 기판 약 12층&#x27;, 오른쪽 몇 배 두꺼운 단면 &#x27;AI 서버 기판 40~60층+&#x27; (빨간 테두리). 아래 잉크 칩 4개 &#x27;유리섬유 천 · 수지 · 동박 · 적층판&#x27;, 손글씨 &#x27;층마다 재료가 더 든다&#x27;. 캡션 &#x27;출처: Global Electronics Association 2026-11&#x27;" loading="lazy">
+<p>그림을 글로 옮기면, 같은 &#x27;기판 한 장&#x27;이라도 AI 서버용은 일반 PC용보다 층이 3~5배 많아서 재료를 몇 배로 먹는다는 뜻이에요. 기판 업체 뷔르트 엘렉트로닉도 AI 서버 기판이 일반 제품보다 층이 &quot;3~5배 많다&quot;고 설명했습니다(디지털투데이 2026-11).</p>
+<h2>2. 왜 지금 기판이 모자라나요</h2>
+<p><strong>AI 서버 주문이 기판 공장과 재료를 먼저 차지하는데, 재료 공급은 2027년 중반 전까지 크게 늘기 어렵기 때문이다.</strong></p>
+<p>숫자로 보면 이렇습니다.</p>
+<div class="table-wrap"><table><thead><tr><th>지표</th><th>수치</th><th>출처</th></tr></thead><tbody><tr><td>PCB 주문 증가(9월까지 1년)</td><td>+56.1%</td><td>Global Electronics Association 2026-11</td></tr><tr><td>PCB 출하 증가(같은 기간)</td><td>+13.3%</td><td>Global Electronics Association 2026-11</td></tr><tr><td>고층 기판 납기</td><td>16~20주 이상</td><td>Global Electronics Association 2026-11</td></tr><tr><td>범용 FR-4 적층판 납기</td><td>1년 전 2~3주 → 6~8주</td><td>The Register 2026-11</td></tr><tr><td>고급 저손실 적층판 납기</td><td>14~18주</td><td>The Register 2026-11</td></tr></tbody></table></div>
+<blockquote>💡 FR-4 — 가장 흔한 기판 원단 등급. 가전·자동차 부품 등 일반 제품 대부분이 이걸 쓴다.</blockquote>
+<blockquote>💡 저손실 적층판 — 고속 신호가 덜 새도록 만든 고급 원단. AI 서버·통신 장비용이다.</blockquote>
+<img src="img/03_.png" alt="가로 막대 2개. &#x27;주문 +56.1%&#x27; 긴 빨간 막대, &#x27;출하 +13.3%&#x27; 짧은 잉크 막대, 사이에 손글씨 &#x27;이 차이만큼 줄이 선다&#x27;. 아래 작은 비교 &#x27;FR-4 납기 2~3주 → 6~8주&#x27; 잉크 화살표. 캡션 &#x27;출처: Global Electronics Association 2026-11, The Register 2026-11&#x27;" loading="lazy">
+<p>가장 좁은 목은 유리섬유 천, 그중에서도 열에 잘 늘어나지 않는 특수 천이에요. 이 시장은 일본 닛토보가 약 90%를 쥐고 있고(Tom&#x27;s Hardware 2026-03, 딜사이트 2026-09), 월 생산능력이 50만㎡로 대만·중국 경쟁사 몇 곳을 다 합쳐도 못 미친다는 분석이 있습니다(딜사이트 2026-09, Prismark 자료 인용). 닛토보의 증설 물량은 이르면 2027년 중반부터 나올 전망이에요(딜사이트 2026-09).</p>
+<blockquote>💡 T글래스(저열팽창 유리섬유 천) — 열을 받아도 거의 늘어나지 않는 특수 유리섬유 천. 크고 뜨거운 AI 칩을 올리는 기판에 필요하다.</blockquote>
+<p>대만 기판사 유니마이크론 회장은 저열팽창 유리섬유·CCL·ABF 기판 재료가 2027년 수요보다 약 20% 모자랄 수 있다고 경고했어요(디지털투데이 2026-11).</p>
+<h2>3. 돈의 흐름 — 누가 사고, 누가 팔고, 누가 줄 서나요</h2>
+<p><strong>돈은 &#x27;유리섬유 천 → 동박적층판 → 기판 → AI 서버&#x27; 사슬을 따라 위로 흐르고, 마진 높은 AI 물량이 먼저 받는 동안 PC·자동차·의료·방산은 줄 뒤로 밀린다.</strong></p>
+<img src="img/04_.png" alt="왼쪽에서 오른쪽 잉크 박스 사슬 &#x27;유리섬유 천(닛토보 약 90%)&#x27; → &#x27;동박적층판 CCL&#x27; → &#x27;PCB 기판사&#x27; → &#x27;AI 서버(빅테크)&#x27; (마지막 박스 초록 테두리, 손글씨 &#x27;먼저 받는다&#x27;). 아래 줄에 빨간 테두리 박스 &#x27;PC · 자동차 · 의료 · 방산&#x27;, 손글씨 &#x27;줄 뒤로&#x27;. 캡션 &#x27;출처: Global Electronics Association 2026-11, 딜사이트 2026-09&#x27;" loading="lazy">
+<div class="table-wrap"><table><thead><tr><th>사슬 칸</th><th>무슨 일이 일어나나</th><th>확인된 예시</th></tr></thead><tbody><tr><td>재료(유리섬유 천·구리)</td><td>일부 E-글라스 천 값 300% 상승, 구리 1년간 37% 상승</td><td>The Register 2026-11</td></tr><tr><td>원단(CCL)</td><td>9월 적층판 값 30% 인상. 파나소닉은 일부 CCL을 2027년 1월부터 200% 인상(기존의 3배) 통보</td><td>The Register 2026-11, SBS Biz 2026-10</td></tr><tr><td>기판 공장</td><td>지난 3년간 동남아 신규 PCB 공장에 최소 100억 달러, 중국에도 그만큼 투자</td><td>Global Electronics Association 2026-11</td></tr><tr><td>사는 쪽(빅테크)</td><td>아마존이 9월 대만 기판사 골드서킷일렉트로닉스에 약 15억 9천만 대만달러(약 650억 원) 투자</td><td>디지털투데이 2026-11</td></tr><tr><td>줄 서는 쪽</td><td>자동차·산업·의료·방산·통신 고객의 납기가 길어짐</td><td>Global Electronics Association 2026-11</td></tr></tbody></table></div>
+<blockquote>💡 E-글라스 — 가장 흔한 일반 유리섬유. 고급 천보다 싸지만 이번엔 이것까지 값이 뛰었다.</blockquote>
+<p>여기서 중요한 건 <strong>공장만 늘려선 안 풀린다</strong>는 점이에요. 협회는 새 기판 라인이 유리섬유 천·수지·동박·적층판에 의존하는데 그 재료 자체가 부족하다고 짚었습니다(Global Electronics Association 2026-11). 일본 미쓰이금속의 말레이시아 동박 공장은 2031년 4월에야 생산을 시작할 예정이라, 재료 증설은 기판 공장보다 훨씬 느려요(Evertiq 2026-11).</p>
+<p>빅테크가 지분 투자로 물량을 직접 잡는 이유도 여기 있어요. 7월에는 한 중국 AI 기판 업체가 &quot;7월 10일까지 주문하지 않으면 2028년 전엔 공급이 어렵다&quot;고 고객에게 알렸다는 증언도 나왔습니다(Evertiq 2026-11).</p>
+<blockquote>※ 위 기업명과 수치는 산업 구조를 설명하기 위한 예시입니다. 특정 종목의 매수·매도를 권하는 글이 아닙니다.</blockquote>
+<h2>4. 노트북·PC 값에도 영향이 오나요</h2>
+<p><strong>PC 업체는 2027년 생산용 기판 확보에 애를 먹고 있지만, 기판은 노트북 원가에서 작은 비중이라 곧바로 값이 크게 오른다고 단정하긴 어렵다.</strong></p>
+<ul><li><strong>확보난</strong>: HP와 델이 2027년 제품 생산에 필요한 기판 물량 확보에 어려움을 겪고 있다고 보도됐어요(디지털투데이 2026-11).</li><li><strong>출하 감소</strong>: IDC 집계로 2026년 3분기 세계 PC 출하는 6,270만 대로 1년 전보다 20.1% 줄었고, HP는 30.9%, 델은 25% 감소했어요. 다만 IDC는 값 인상을 앞두고 유통 재고를 줄인 영향도 함께 꼽았습니다(디지털투데이 2026-11). 기판 부족만의 결과로 읽으면 과장이에요.</li><li><strong>납기 30개월설</strong>: 일부 기판 주문 납기가 최대 30개월이라는 보도가 있었지만, 이는 업계 평균이 아니라 익명 공급사가 말한 일부 사례예요(디지털투데이 2026-11).</li><li><strong>값</strong>: 주요 PC 업체들이 2026년 하반기부터 15~20% 인상을 예고했지만, 원가 변수로는 메모리가 더 크다는 분석이에요(디지털투데이 2026-11).</li></ul>
+<h2>5. 한국 기업과 일자리에는 무슨 의미인가요</h2>
+<p><strong>한국은 &#x27;버는 쪽&#x27;과 &#x27;더 비싸게 사는 쪽&#x27;이 동시에 있다. 고급 CCL·AI 기판 업체는 수요가 넘치지만, 같은 업계 안에서도 원재료 매입 부담은 커지고 있다.</strong></p>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>확인된 내용</th><th>출처</th></tr></thead><tbody><tr><td>고급 CCL(두산 전자BG)</td><td>2025년 영업이익률 26%(대만 EMC 20%). 판매단가를 2024년보다 35% 올렸고, 국내 공장 가동률 100% 웃돎. 국내·중국에 약 9,700억 원 투자해 2028년 하반기부터 순차 가동</td><td>한국경제 2026-04, SBS Biz 2026-10</td></tr><tr><td>해외 기지</td><td>두산이 태국에 CCL 생산기지 구축 중</td><td>Evertiq 2026-11</td></tr><tr><td>AI 기판(MLB)</td><td>이수페타시스가 AI 가속기·네트워크 스위치용 고다층 기판 주력 업체로 꼽힘. 국내 비메모리 기판 가동률은 지난해 90% 웃돎</td><td>한국경제 2026-04</td></tr><tr><td>원가 압박</td><td>2026년 1분기 CCL·프리프레그 매입액이 삼성전기 228억→325억 원(+42%), LG이노텍 253억→327억 원(+29.1%)</td><td>뉴스토마토 2026-08</td></tr><tr><td>대체재</td><td>두산이 중국 소재 업체와 일본산 T글래스 대체재를 개발·평가 중이나, 두산 대표는 아직 &quot;성능 차이가 있다&quot;고 언급</td><td>딜사이트 2026-09</td></tr></tbody></table></div>
+<blockquote>💡 MLB(Multi-Layer Board, 고다층 기판) — 층을 아주 많이 쌓은 기판. AI 가속기와 고속 네트워크 장비에 들어간다.</blockquote>
+<blockquote>💡 프리프레그 — 수지를 반쯤 굳혀 먹인 유리섬유 천. 기판 층과 층 사이를 붙이는 접착 시트 역할을 한다.</blockquote>
+<p>생활과 산업 쪽에서 보면, 범용 FR-4 납기가 2~3주에서 6~8주로 늘었다는 건 해외 집계지만(The Register 2026-11), 같은 원단을 쓰는 국내 중소 전자·자동차 부품 제조사도 납기 지연과 단가 상승을 떠안을 가능성이 있어요(추정). 반대로 고급 원단·고다층 기판 쪽은 증설 투자가 이어지고 있어, 소재·공정 엔지니어 수요가 늘 수 있는 칸이기도 합니다(추정).</p>
+<h2>6. 언제 풀리나요, 반대 근거는 없나요</h2>
+<p><strong>재료 부족은 최소 2027년 상반기까지 이어지고, 의미 있는 해소는 2028년 중반 이후로 전망된다. 다만 이 전망에는 몇 가지 단서가 붙는다.</strong></p>
+<ul><li><strong>타임라인</strong>: 협회는 최소 2027년 상반기까지 부족이 이어지고 2028년 중반 전엔 의미 있는 해소가 어렵다고 봤어요(Global Electronics Association 2026-11). 닛토보 증설분은 이르면 2027년 중반부터예요(딜사이트 2026-09).</li><li><strong>AI 수요가 꺾이면</strong>: 이 부족은 AI 서버 투자가 계속된다는 전제 위에 있어요. 투자 속도가 느려지면 고층 기판 쏠림도 줄 수 있습니다(추정).</li><li><strong>대체재가 따라오면</strong>: 대만 남아플라스틱은 2027년까지 닛토보 천의 약 20%를 직조할 예정이고, 중국·대만 업체들도 대체 천을 개발 중이에요(Tom&#x27;s Hardware 2026-03, 딜사이트 2026-09). 다만 수율과 성능 차이가 아직 걸림돌입니다.</li><li><strong>장기 성장은 고층 쪽에 쏠린다</strong>: 시장조사사 욜(Yole)은 18층 이상 기판이 2031년까지 연 15.7% 자라는 반면, 4~6층 기판은 연 2.3%에 그칠 것으로 봤어요(Evertiq 2026-11, 전망치). 부족이 풀려도 공장이 범용 기판으로 돌아오지 않을 수 있다는 뜻이에요.</li></ul>
+<h2>자주 묻는 질문</h2>
+<p><strong>Q. PCB 부족은 2021년 반도체 대란과 같은 건가요?</strong><br>
+같은 사건은 아니에요. 2021년엔 칩이 모자랐고, 이번엔 칩을 올리는 기판과 그 원재료가 모자랍니다. 협회는 그 충격이 2021년 반도체 대란에 맞먹을 수 있다고 경고했어요(Global Electronics Association 2026-11).</p>
+<p><strong>Q. 왜 공장을 더 지으면 해결되지 않나요?</strong><br>
+동남아에 최소 100억 달러가 투입됐지만, 기판의 원료인 유리섬유 천·동박 공급이 같이 늘지 않으면 새 라인도 돌 재료가 없어요(Global Electronics Association 2026-11). 특수 유리섬유 천은 한 회사가 약 90%를 쥐고 있습니다(딜사이트 2026-09).</p>
+<p><strong>Q. 일반 소비자가 체감하는 건 언제일까요?</strong><br>
+PC 업체들은 2026년 하반기부터 15~20% 값 인상을 예고했지만, 원인은 메모리 비중이 더 크다는 분석이에요(디지털투데이 2026-11). 기판만으로 생기는 체감 시점은 아직 확인되지 않았습니다.</p>
+<h2>오늘의 용어 정리</h2>
+<ul><li><strong>인쇄회로기판(PCB)</strong> — 칩과 부품을 구리 선으로 잇는 판</li><li><strong>동박적층판(CCL)</strong> — 유리섬유 천+수지 판에 구리 막을 붙인 기판 원단</li><li><strong>유리섬유 천</strong> — 기판이 휘지 않게 잡아 주는 유리 실로 짠 천</li><li><strong>T글래스(저열팽창 유리섬유 천)</strong> — 열에 거의 늘어나지 않는 특수 천, AI 칩 기판용</li><li><strong>E-글라스</strong> — 가장 흔한 일반 유리섬유</li><li><strong>FR-4</strong> — 일반 제품용 표준 기판 원단 등급</li><li><strong>저손실 적층판</strong> — 고속 신호용 고급 원단</li><li><strong>MLB(고다층 기판)</strong> — 층을 아주 많이 쌓은 기판</li><li><strong>프리프레그</strong> — 층 사이를 붙이는 반경화 수지 시트</li><li><strong>세계전자협회</strong> — 옛 IPC, 전자 제조 업계 단체</li></ul>
+<p>지난 Next Field에서는 데이터센터 변압기가 몇 년씩 밀린 이유를 봤어요. 이번엔 서버 안쪽, 칩 밑에 깔리는 판 한 장에서도 같은 줄이 서고 있다는 걸 따라가 봤습니다. AI 수요가 기판 공장을 계속 끌어당길지, 아니면 대체 소재가 먼저 줄을 풀어 줄지, 어느 쪽이 빠를 거라고 보시나요?</p>
+<h2>출처</h2>
+<p><strong>[1] Global Electronics Association(2026-11)</strong> — PCB 주문 56.1%·출하 13.3% 증가, 고층 기판 납기 16~20주 이상, PC 약 12층 vs AI 서버 40~60층 이상, 최소 2027년 상반기까지 부족·2028년 중반 전 해소 어려움, 2021년 반도체 대란 비교, 동남아 신규 공장 최소 100억 달러, 자동차·의료·방산 등 줄 뒤로<br>
+→ <a href="https://www.electronics.org/news-release/global-electronics-association-growing-shortages-across-pcb-supply-chain-threaten-next" target="_blank" rel="noopener">https://www.electronics.org/news-release/global-electronics-association-growing-shortages-across-pcb-supply-chain-threaten-next</a></p>
+<p><strong>[2] Evertiq(2026-11)</strong> — 욜 전망(18층 이상 연 15.7%·4~6층 연 2.3%), 중국 AI 기판 업체의 &#x27;2028년 전 공급 불가&#x27; 통보 증언, 두산 태국 CCL 기지, 미쓰이금속 말레이시아 동박 공장 2031년 4월 가동<br>
+→ <a href="https://evertiq.com/news/2026-11-19-pcb-shortage-could-rival-2021-chip-crisis-industry-association-warns" target="_blank" rel="noopener">https://evertiq.com/news/2026-11-19-pcb-shortage-could-rival-2021-chip-crisis-industry-association-warns</a></p>
+<p><strong>[3] The Register(2026-11)</strong> — FR-4 납기 2~3주→6~8주, 저손실 적층판 14~18주, 9월 적층판 30% 인상, 일부 E-글라스 천 300% 상승, 구리 1년간 37% 상승<br>
+→ <a href="https://www.theregister.com/systems/2026/11/20/ai-boom-threatens-circuit-board-crunch-to-rival-pandemic-era-chip-shortage/5311335" target="_blank" rel="noopener">https://www.theregister.com/systems/2026/11/20/ai-boom-threatens-circuit-board-crunch-to-rival-pandemic-era-chip-shortage/5311335</a></p>
+<p><strong>[4] 디지털투데이(2026-11)</strong> — HP·델 2027년 기판 확보난, IDC 3분기 PC 출하 20.1% 감소(HP 30.9%·델 25%), 납기 30개월은 일부 사례, 유니마이크론 회장 &#x27;재료 2027년 수요 대비 약 20% 부족&#x27; 경고, 아마존의 골드서킷 투자, 뷔르트 &#x27;층수 3~5배&#x27;, PC 15~20% 인상 예고<br>
+→ <a href="https://www.digitaltoday.co.kr/en/view/125553/ai-boom-pushes-pcb-lead-times-to-up-to-30-months-hp-and-dell-scramble-to-secure-2027-supply" target="_blank" rel="noopener">https://www.digitaltoday.co.kr/en/view/125553/ai-boom-pushes-pcb-lead-times-to-up-to-30-months-hp-and-dell-scramble-to-secure-2027-supply</a></p>
+<p><strong>[5] 한국경제(2026-04)</strong> — 두산 전자BG 2025년 영업이익률 26%·대만 EMC 20%, 이수페타시스 AI용 고다층 기판 주력, 국내 비메모리 기판 가동률 90% 웃돎<br>
+→ <a href="https://www.hankyung.com/article/2026042037941" target="_blank" rel="noopener">https://www.hankyung.com/article/2026042037941</a></p>
+<p><strong>[6] SBS Biz(2026-10)</strong> — 파나소닉 일부 CCL 2027년 1월부터 200% 인상 통보, 두산 판매단가 2024년 대비 35% 인상, 국내 공장 가동률 100% 웃돎, 국내·중국 약 9,700억 원 투자·2028년 하반기 순차 가동<br>
+→ <a href="https://biz.sbs.co.kr/amp/article/20000340203" target="_blank" rel="noopener">https://biz.sbs.co.kr/amp/article/20000340203</a></p>
+<p><strong>[7] 뉴스토마토(2026-08)</strong> — 2026년 1분기 CCL·프리프레그 매입액 삼성전기 42%·LG이노텍 29.1% 증가<br>
+→ <a href="https://www.newstomato.com/ReadNews.aspx?no=1310238" target="_blank" rel="noopener">https://www.newstomato.com/ReadNews.aspx?no=1310238</a></p>
+<p><strong>[8] 딜사이트(2026-09)</strong> — 닛토보 특수 유리섬유 천 점유율 약 90%·월 50만㎡, 증설분 이르면 2027년 중반, 두산의 중국산 대체재 개발과 &#x27;성능 차이&#x27; 언급<br>
+→ <a href="https://dealsite.co.kr/articles/169158" target="_blank" rel="noopener">https://dealsite.co.kr/articles/169158</a></p>
+<p><strong>[9] Tom&#x27;s Hardware(2026-03)</strong> — 닛토보의 T글래스 약 90% 장악, 남아플라스틱이 2027년까지 닛토보 천 약 20% 직조 예정, 대체재 수율 문제<br>
+→ <a href="https://www.tomshardware.com/tech-industry/shortages-of-crucial-chip-packaging-material-threatens-ai-accelerator-supply-chains-nittobos-fukushima-plant-is-tripling-capacity-but-itll-take-years-before-market" target="_blank" rel="noopener">https://www.tomshardware.com/tech-industry/shortages-of-crucial-chip-packaging-material-threatens-ai-accelerator-supply-chains-nittobos-fukushima-plant-is-tripling-capacity-but-itll-take-years-before-market</a></p>
+<p>태그: #PCB부족 #PCB공급부족 #인쇄회로기판 #동박적층판 #CCL #유리섬유천 #T글래스 #AI서버 #기판대란 #닛토보 #두산전자BG #이수페타시스 #반도체공급망 #NextField #MakeFieldAI</p>
+</article>
+<div class="endcard">
+<span class="stamp">MakeField AI</span>
+<div class="k">S-01 · Field Session</div>
+<div class="t">이 글처럼, 당신의 업무에도 AI가 일할 자리를.</div>
+<div class="s">업무 하나를 가져오면 그 자리에서 같이 만들고 그대로 넘겨드립니다. 소규모 기업 방문 강의도 하니, 부담 없이 언제든 문의 주세요.</div>
+<div class="btns"><a class="btn btn-ink" data-track="blog_session_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카톡으로 방문 강의 문의</a><a class="btn btn-line" href="/#session">Field Session 보기</a><a class="btn btn-line" data-track="blog_session_inquiry" href="mailto:contact@makefield.ai?subject=%5BMakeField%20AI%5D%20%EB%B0%A9%EB%AC%B8%20%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98">메일 문의</a><a class="btn btn-line" href="/blog/">다른 노트 보기</a><a class="btn btn-line" href="https://blog.naver.com/makefield_ai/224499076652" target="_blank" rel="noopener">네이버 블로그에서 보기</a></div>
+</div>
+<div class="pager"><a class="prev" href="/blog/20261130-setpoint-vs-actual-column-rate-100-while-stopped/"><div class="d">← 이전 노트</div><div class="t">지령값 실제값 구분하는 법, 이름 같은 &#x27;가동률&#x27; 열 두 개를 전류로 갈랐더니 하나는 멈춰 있어도 100이었어요</div></a><a class="next" href="/blog/20261201-local-llm-english-memo-answer-number-guard-pass/"><div class="d">다음 노트 →</div><div class="t">로컬 LLM 답변이 영어로 나올 때, 숫자 검사기는 메모 한 줄을 통과시켰어요</div></a></div>
+</main>
+<footer><div class="in"><div>&copy; 2026 MakeField AI &middot; AI가 일할 현장을 만든다</div><div><a href="/">홈</a> &nbsp;&middot;&nbsp; <a href="/blog/">Field Notes</a> &nbsp;&middot;&nbsp; <a href="https://blog.naver.com/makefield_ai" rel="noopener">네이버 블로그</a> &nbsp;&middot;&nbsp; <a href="/book_1st/">독자 부록</a> &nbsp;&middot;&nbsp; <a data-track="footer_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카카오톡 문의</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@makefield.ai">메일</a></div></div></footer>
+<script>(function(){var b=document.getElementById("progress");if(!b)return;function u(){var h=document.documentElement;var m=h.scrollHeight-innerHeight;b.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>
