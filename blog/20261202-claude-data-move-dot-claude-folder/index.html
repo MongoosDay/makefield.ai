@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>클로드 데이터 옮기는법, 프로그램은 새로 깔고 .claude 폴더만 챙기면 됩니다 | Field Notes · MakeField AI</title>
+<meta name="description" content="클로드 데이터 옮기는법은 &#x27;어느 클로드냐&#x27;에 따라 두 갈래예요. 웹·앱(claude.ai) 대화는 설정 &gt; 개인정보의 &#x27;데이터 내보내기&#x27;로 받고, 클로드 코드(터미널 CLI)는 프로그램이 아니라 내 사용자 폴더의 .claude 폴더와 .claude.json 파일을 옮기면 됩니다">
+<link rel="canonical" href="https://makefield.ai/blog/20261202-claude-data-move-dot-claude-folder/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="클로드 데이터 옮기는법, 프로그램은 새로 깔고 .claude 폴더만 챙기면 됩니다 | Field Notes · MakeField AI">
+<meta property="og:description" content="클로드 데이터 옮기는법은 &#x27;어느 클로드냐&#x27;에 따라 두 갈래예요. 웹·앱(claude.ai) 대화는 설정 &gt; 개인정보의 &#x27;데이터 내보내기&#x27;로 받고, 클로드 코드(터미널 CLI)는 프로그램이 아니라 내 사용자 폴더의 .claude 폴더와 .claude.json 파일을 옮기면 됩니다">
+<meta property="og:url" content="https://makefield.ai/blog/20261202-claude-data-move-dot-claude-folder/">
+<meta property="og:image" content="https://makefield.ai/blog/20261202-claude-data-move-dot-claude-folder/img/01_.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="/assets/mf-analytics.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "클로드 데이터 옮기는법, 프로그램은 새로 깔고 .claude 폴더만 챙기면 됩니다", "datePublished": "2026-12-02", "inLanguage": "ko", "author": {"@type": "Organization", "name": "MakeField AI"}, "mainEntityOfPage": "https://makefield.ai/blog/20261202-claude-data-move-dot-claude-folder/"}</script>
+<style>
+:root{--paper:#f2ede3;--paper-2:#e8e1d3;--card:#f9f6f0;--ink:#171512;--ink-2:#4b463f;--muted:#857e73;--red:#d4252b;--line:rgba(23,21,18,.14);--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.pen{font-family:'Nanum Pen Script',cursive;color:var(--red);font-weight:400}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+nav{position:sticky;top:0;z-index:60;background:rgba(242,237,227,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;letter-spacing:-.025em;text-decoration:none;font-size:1.12rem;display:inline-flex;align-items:baseline;gap:.2em;color:var(--ink);line-height:1;padding-bottom:.3em}.logo u{text-decoration:none;position:relative}.logo u::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-.36em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2,6.5 Q48,13 98,2.5 Q48,8.6 2,6.5Z' fill='%23d4252b' stroke='%23d4252b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}.logo b{color:var(--red);font-weight:900;font-size:.6em;letter-spacing:0}
+.nav-links{display:flex;gap:24px;font-size:.88rem;font-weight:700}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+.nav-cta{font-size:.85rem;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.nav-cta:hover{background:var(--ink);color:var(--paper)}
+.zone-id{display:inline-block;font-family:var(--mono);font-weight:700;font-size:.74rem;color:#fff;background:var(--red);border-radius:5px;padding:2px 8px;letter-spacing:.04em}
+.post-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.post-head .in{max-width:760px;margin:0 auto;padding:64px 24px 48px}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:22px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--red)}
+.post-meta{display:flex;gap:12px;align-items:center;font-size:.86rem;color:var(--muted);font-weight:600;margin-bottom:14px}
+.badge{color:var(--red);font-weight:800}
+.post-head h1{font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:900;line-height:1.3;letter-spacing:-.035em}
+.post-head .tested{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-family:var(--mono);font-weight:700;font-size:.72rem;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:3px 10px;letter-spacing:.04em;transform:rotate(-2deg)}
+main{max-width:760px;margin:0 auto;padding:52px 24px 40px}
+article{font-size:1.06rem}
+article h2{font-size:1.45rem;font-weight:900;letter-spacing:-.025em;line-height:1.4;margin:56px 0 18px;padding-top:18px;border-top:2px solid var(--ink);position:relative}
+article h2::before{content:"§";position:absolute;right:0;top:14px;font-family:var(--mono);color:var(--red);font-size:1rem}
+article h3{font-size:1.14rem;font-weight:800;margin:36px 0 12px;padding-left:12px;border-left:3px solid var(--red)}
+article p{margin:0 0 22px;color:var(--ink)}
+article .table-wrap{overflow-x:auto;margin:0 0 26px;-webkit-overflow-scrolling:touch;border:1px solid #c9c1b2;border-radius:10px;background:#fff}
+article table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.6}
+article th{background:var(--ink);color:#fff;font-weight:700;text-align:left;padding:10px 14px}
+article td{padding:10px 14px;border-top:1px solid #e3ddd1;vertical-align:top;color:var(--ink)}
+article tbody tr:nth-child(even) td{background:#faf8f3}
+article table.rowhead td:first-child{background:var(--paper);font-weight:700}
+article ul,article ol{margin:0 0 22px;padding-left:1.4em}
+article li{margin:0 0 8px}
+article li::marker{color:var(--red)}
+article blockquote{margin:0 0 22px;padding:14px 18px;border-left:4px solid var(--red);background:#faf8f3;color:var(--ink-2)}
+article hr{border:0;border-top:1px dashed #c9c1b2;margin:34px 0}
+@media (max-width:640px){article table{font-size:.84rem}article th,article td{padding:8px 10px}}
+article strong{font-weight:800}
+article strong.u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+article img{display:block;margin:10px 0 30px;border-radius:6px;background:#fff;padding:8px;box-shadow:0 18px 30px -18px rgba(70,48,16,.45),0 0 0 1px var(--line)}
+article pre{background:var(--ink);color:#efe9dd;border-radius:10px;padding:20px 22px;overflow-x:auto;margin:0 0 26px;font-size:.86rem;line-height:1.65}
+article code{font-family:var(--mono)}
+article p code,article li code{background:var(--paper-2);padding:2px 7px;border-radius:5px;font-size:.88em;color:var(--ink)}
+article a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.endcard{margin-top:56px;border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:28px 28px 26px;position:relative}
+.endcard .k{font-size:.8rem;font-weight:800;color:var(--red)}
+.endcard .t{font-size:1.3rem;font-weight:900;letter-spacing:-.02em;margin-top:6px;line-height:1.4}
+.endcard .s{color:var(--ink-2);font-size:.95rem;margin-top:6px}
+.endcard .stamp{position:absolute;right:18px;top:-15px;background:var(--paper);font-family:var(--mono);font-weight:700;font-size:.7rem;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:4px 10px;transform:rotate(6deg)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--paper-2)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pager .d{font-size:.78rem;font-weight:800;color:var(--muted)}
+.pager .t{font-size:.95rem;font-weight:800;line-height:1.45;margin-top:4px}
+.pager .next{text-align:right}
+.list-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.list-head .in{max-width:1160px;margin:0 auto;padding:72px 24px 52px}
+.list-head h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:16px}
+.list-head p{color:var(--ink-2);margin-top:14px;max-width:640px}
+.list-head .note{font-size:1.5rem;margin-top:10px;display:inline-block;border-bottom:2px solid var(--red);line-height:1.2}
+.list{max-width:1160px;margin:0 auto;padding:36px 24px 70px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{font-family:inherit;cursor:pointer;font-size:.88rem;font-weight:700;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink)}
+.filters button b{color:var(--red);margin-left:4px}
+.filters button.on{background:var(--ink);color:var(--paper)}
+.filters button.on b{color:#ff6a6e}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.post-card{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;transition:border-color .2s,transform .25s}
+.post-card:hover{border-color:var(--ink);transform:translateY(-3px) rotate(-.3deg)}
+.post-card .post-meta{margin-bottom:8px}
+.post-card h2{font-size:1.12rem;font-weight:800;line-height:1.5;letter-spacing:-.015em}
+.post-card p{font-size:.9rem;color:var(--ink-2);line-height:1.7;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer{border-top:1px solid var(--line);margin-top:20px}
+footer .in{max-width:1160px;margin:0 auto;padding:40px 24px 50px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600;color:var(--ink-2)}footer a:hover{color:var(--red)}
+@media (max-width:860px){.nav-links{display:none}.cards{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.pager .next{text-align:left}}
+@media (max-width:420px){.nav-in,.post-head .in,main,.list,.list-head .in,footer .in{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="logo" href="/" aria-label="MakeField AI 홈"><span>Make<u>Field</u></span><b>AI</b></a><div class="nav-links"><a class="on" href="/blog/">Field Notes</a><a href="/#fieldbook">Field Book</a><a href="/#session">Field Session</a><a href="/#author">만든 사람</a></div><a class="nav-cta" href="/#session">함께 만들기</a></div></nav>
+<div id="progress"></div>
+<header class="post-head"><div class="in">
+<div class="crumb"><span class="zone-id">N-01</span><a href="/blog/">Field Notes</a><span>·</span><span>매일의 현장 노트</span></div>
+<div class="post-meta"><span class="badge">막힐 때 해결</span><span>2026-12-02</span></div>
+<h1>클로드 데이터 옮기는법, 프로그램은 새로 깔고 .claude 폴더만 챙기면 됩니다</h1>
+<span class="tested">✓ FIELD-TESTED</span>
+</div></header>
+<main>
+<article>
+<img src="img/01_.png" alt="01_ 타이틀카드 — &quot;클로드 데이터 옮기는법 / 프로그램은 새로 깔고 .claude 폴더만 챙기기&quot;" loading="lazy">
+<p><strong>클로드 데이터 옮기는법은 &#x27;어느 클로드냐&#x27;에 따라 두 갈래예요.</strong> 웹·앱(claude.ai) 대화는 설정 &gt; 개인정보의 &#x27;데이터 내보내기&#x27;로 받고, 클로드 코드(터미널 CLI)는 프로그램이 아니라 내 사용자 폴더의 <strong><code>.claude</code> 폴더와 <code>.claude.json</code> 파일</strong>을 옮기면 됩니다.</p>
+<p><strong>핵심 사실 한 줄: 윈도우에서 클로드 코드의 설정·대화 기록·메모리는 프로그램 설치 경로가 아니라 <code>%USERPROFILE%\.claude</code>에 따로 쌓이고, 대화 기록은 기본 30일만 보관됩니다(Claude Code 공식 문서, 2026년 12월 기준).</strong></p>
+<p>제가 이걸 확인한 건 9월 27일이에요. 클로드 코드를 winget 설치에서 공식 설치 스크립트로 통째로 갈아탔는데, 설정은 새 프로그램으로 그대로 이어졌거든요. 문제는 <strong>따라오지 말았으면 하는 설정까지</strong> 따라왔다는 거였죠..</p>
+<p>PC 앞에서 15년째 설비 제어를 붙잡고 사는 현장 엔지니어예요. 요즘은 일의 꽤 많은 부분을 터미널 AI랑 같이 합니다.</p>
+<h2>1. 클로드 데이터는 어디에 저장되나요</h2>
+<p><strong>클로드 데이터는 &#x27;계정 쪽&#x27;과 &#x27;내 PC 쪽&#x27; 두 곳에 나뉘어 있어요.</strong> 웹·앱에서 나눈 대화는 계정 쪽, 클로드 코드가 쓰는 설정·작업 기록은 내 PC 쪽입니다. 옮기는 방법이 완전히 달라요.</p>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>어디에 있나</th><th>옮기는 방법</th></tr></thead><tbody><tr><td>claude.ai 웹·앱 대화</td><td>계정</td><td>설정 &gt; 개인정보 &gt; 데이터 내보내기</td></tr><tr><td>클로드 코드 설정</td><td><code>%USERPROFILE%\.claude\settings.json</code></td><td>폴더 복사</td></tr><tr><td>클로드 코드 대화 기록·메모리</td><td><code>%USERPROFILE%\.claude\projects\</code></td><td>폴더 복사 (기본 30일치만 남아 있음)</td></tr><tr><td>내 공통 지침</td><td><code>%USERPROFILE%\.claude\CLAUDE.md</code></td><td>폴더 복사</td></tr><tr><td>계정·MCP 서버·프로젝트별 상태</td><td><code>%USERPROFILE%\.claude.json</code> (폴더 밖 파일)</td><td>파일 복사 또는 새로 로그인</td></tr></tbody></table></div>
+<p>공식 문서도 <code>.claude</code> 폴더에 &quot;transcripts, prompt history&quot;가 쌓인다고 적고 있어요(→ <a href="https://code.claude.com/docs/en/claude-directory)." target="_blank" rel="noopener">https://code.claude.com/docs/en/claude-directory).</a></p>
+<img src="img/02_.png" alt="02_ 클로드 데이터 두 갈래 — 왼쪽 &#x27;claude.ai 웹·앱 → 계정 → 데이터 내보내기(메일 링크 24시간)&#x27;, 오른쪽 &#x27;클로드 코드 → 내 PC → .claude 폴더 + .claude.json 복사&#x27;. 가운데 세로선, 하단 펜 메모 &#x27;프로그램(.exe)은 옮길 필요 없음&#x27;" loading="lazy">
+<h2>2. 설치 방식을 바꿨더니 설정이 그대로 따라왔어요</h2>
+<p>제 경우는 PC가 아니라 <strong>설치 방식</strong>을 옮긴 상황이었어요. winget 설치본이 새 모델을 못 따라와서 공식 설치 스크립트로 다시 깔았습니다.</p>
+<pre><code>irm https://claude.ai/install.ps1 | iex</code></pre>
+<p>새 프로그램은 <code>%USERPROFILE%\.local\bin\claude.exe</code>에 깔렸고, 예전 설정 파일을 그대로 썼습니다. 설정이 프로그램 폴더가 아니라 <code>.claude</code> 폴더에 있으니까요.</p>
+<p>그 설정 안에 이 줄이 있었어요.</p>
+<pre><code>&quot;model&quot;: &quot;opus[1m]&quot;</code></pre>
+<p>이전 모델을 콕 집은 값이라 새로 깔아도 새 모델 선택을 막았고, <code>&quot;opus&quot;</code>로 고치고서야 풀렸어요. 자세한 건 <a href="https://blog.naver.com/makefield_ai/224430806987" target="_blank" rel="noopener">지난 글</a>에 있습니다.</p>
+<p><strong>프로그램과 데이터는 따로 산다.</strong> 옮길 땐 데이터만 챙기면 되고, 옛 설정 찌꺼기도 같이 따라온다는 걸 알고 옮기면 됩니다.</p>
+<img src="img/03_.png" alt="03_ 프로그램과 데이터는 따로 산다 — 위 칸 &#x27;프로그램: winget 설치본(그대로 남음) / 새 설치본 .local\bin\claude.exe&#x27;, 아래 칸 &#x27;데이터: %USERPROFILE%\.claude\settings.json&#x27; 하나. 두 프로그램에서 아래 데이터로 화살표가 둘 다 꽂힘. 펜 메모 &#x27;&quot;opus[1m]&quot;도 같이 따라옴&#x27;" loading="lazy">
+<h2>3. 새 PC로 클로드 데이터 옮기는법, 클로드 코드 순서</h2>
+<p>먼저 솔직하게 적어 둘게요. <strong>저는 PC를 바꿔서 옮겨 본 적은 아직 없어요.</strong> 아래 순서는 위의 설치 전환 경험과 공식 문서에 적힌 저장 위치를 합친 겁니다.</p>
+<ol><li><strong>새 PC에 클로드 코드 설치</strong> — 공식 스크립트 설치본은 자동 업데이트되고, winget 설치본은 안 됩니다(→ <a href="https://code.claude.com/docs/en/setup)." target="_blank" rel="noopener">https://code.claude.com/docs/en/setup).</a></li></ol>
+<pre><code>irm https://claude.ai/install.ps1 | iex</code></pre>
+<ol start="2"><li><strong>기존 PC에서 클로드 코드를 전부 종료</strong></li></ol>
+<ol start="3"><li><strong><code>.claude</code> 폴더를 압축해서 가져가기</strong></li></ol>
+<pre><code>Compress-Archive -Path &quot;$env:USERPROFILE\.claude&quot; -DestinationPath &quot;D:\claude_backup.zip&quot;</code></pre>
+<ol start="4"><li><strong>새 PC의 사용자 폴더에 풀기</strong> — 결과가 <code>%USERPROFILE%\.claude</code>가 되게요.</li></ol>
+<pre><code>Expand-Archive -Path &quot;D:\claude_backup.zip&quot; -DestinationPath &quot;$env:USERPROFILE&quot;</code></pre>
+<ol start="5"><li><strong><code>.claude.json</code>은 선택</strong> — 계정 정보·MCP 서버 설정이 든 파일이에요(→ <a href="https://code.claude.com/docs/en/settings)." target="_blank" rel="noopener">https://code.claude.com/docs/en/settings).</a> 저라면 안 옮기고 새로 로그인하겠어요.</li></ol>
+<ol start="6"><li><strong><code>settings.json</code>의 <code>model</code> 값 확인</strong> — 제가 걸렸던 자리예요.</li></ol>
+<ol start="7"><li><strong>스크립트에 박아 둔 프로그램 경로 확인</strong> — 9월에 보니 제 무인 자동화 여섯 개가 옛 설치 경로를 절대경로로 박아 쓰고 있었어요. 이런 스크립트는 새 PC에서 조용히 죽습니다.</li></ol>
+<h2>4. 제대로 옮겨졌는지 확인하는 법</h2>
+<p>새 터미널을 열고 세 가지만 봅니다.</p>
+<pre><code>claude --version
+claude --resume</code></pre>
+<ul><li>버전이 나오면 설치는 끝</li><li><code>--resume</code> 목록에 예전 작업이 보이면 대화 기록이 넘어온 것</li><li>클로드 코드 안에서 <code>/model</code>을 열어 원하는 모델이 회색이 아니면 설정도 정상</li></ul>
+<p><code>--resume</code> 목록이 비면 작업 폴더 경로를 의심해 보세요. 기록은 <code>projects\</code> 아래 작업 폴더 기준으로 나뉘어 저장돼서(→ <a href="https://code.claude.com/docs/en/memory)," target="_blank" rel="noopener">https://code.claude.com/docs/en/memory),</a> 폴더 위치가 달라지면 같은 프로젝트로 안 잡힐 수 있어요. 직접 확인한 건 아니라 &#x27;추정&#x27;입니다.</p>
+<img src="img/04_.png" alt="04_ 옮긴 뒤 확인 3단 — &#x27;① claude --version → 설치 확인&#x27; &#x27;② claude --resume → 대화 기록 확인&#x27; &#x27;③ /model → 설정 확인&#x27; 세로 체크리스트, 각 칸 오른쪽 초록 체크. 하단 펜 메모 &#x27;목록이 비면 작업 폴더 경로부터&#x27;" loading="lazy">
+<h2>5. 같은 증상, 다른 경우</h2>
+<ul><li>새 모델이 회색으로 잠겨서 설치 방식을 바꾼 이야기 → <a href="https://blog.naver.com/makefield_ai/224430806987" target="_blank" rel="noopener">클로드 코드 새 모델 선택 안될 때</a></li><li>챗GPT에 쌓아 둔 기억을 클로드로 가져가고 싶을 때 → <a href="https://blog.naver.com/makefield_ai/224461688025" target="_blank" rel="noopener">클로드 메모리 옮기는법</a></li><li>한 번 옮기는 게 아니라 맥·윈도우 두 대에서 계속 같이 쓰고 싶을 때 → <a href="https://blog.naver.com/makefield_ai/224452610302" target="_blank" rel="noopener">Claude Code 맥 윈도우 같이 쓰기</a></li></ul>
+<h2>6. 자주 묻는 질문</h2>
+<p><strong>Q. claude.ai 웹 대화는 어떻게 백업하나요?</strong><br>
+설정 &gt; 개인정보(Privacy)에서 &#x27;데이터 내보내기(Export data)&#x27;를 누르면 다운로드 링크가 메일로 와요. 링크는 24시간 뒤 만료되니 바로 받으세요. 올렸던 첨부 파일 원본은 안 들어갑니다(→ <a href="https://support.claude.com/en/articles/9450526-how-can-i-export-my-claude-data)." target="_blank" rel="noopener">https://support.claude.com/en/articles/9450526-how-can-i-export-my-claude-data).</a></p>
+<p><strong>Q. 클로드 코드 대화 기록이 오래된 건 왜 없나요?</strong><br>
+기본 30일이 지나면 지워집니다. <code>settings.json</code>의 <code>cleanupPeriodDays</code>로 기간을 늘릴 수 있어요(→ <a href="https://code.claude.com/docs/en/data-usage)." target="_blank" rel="noopener">https://code.claude.com/docs/en/data-usage).</a></p>
+<p><strong>Q. 프로그램 폴더(.local\bin)도 같이 복사해야 하나요?</strong><br>
+아니요. 프로그램은 새로 깔고, 옮길 건 데이터 쪽뿐이에요.</p>
+<p>PC를 실제로 옮겨 보신 분 중에 <code>--resume</code> 목록이 비어서 고생하신 분 있으면, 어떤 경로였는지 댓글로 알려 주세요. 제 &#x27;추정&#x27; 칸을 실측으로 바꿔 보겠습니다.</p>
+<hr>
+<p>AI 도구를 여러 PC·여러 사람에게 깔 때 설정을 어떻게 한 벌로 맞출지 고민되시면 makefield.ai로 연락 주세요.</p>
+<h2>출처</h2>
+<ul><li>Claude Code 설정 파일 위치·<code>.claude.json</code> 내용 → <a href="https://code.claude.com/docs/en/settings" target="_blank" rel="noopener">https://code.claude.com/docs/en/settings</a></li><li><code>.claude</code> 폴더 구성·대화 기록 기본 30일 → <a href="https://code.claude.com/docs/en/claude-directory" target="_blank" rel="noopener">https://code.claude.com/docs/en/claude-directory</a></li><li>자동 메모리 위치(<code>projects\&lt;project&gt;\memory\</code>)·PC 간 공유 안 됨 → <a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">https://code.claude.com/docs/en/memory</a></li><li>대화 기록 로컬 저장·<code>cleanupPeriodDays</code> → <a href="https://code.claude.com/docs/en/data-usage" target="_blank" rel="noopener">https://code.claude.com/docs/en/data-usage</a></li><li>공식 설치 스크립트·winget 자동 업데이트 없음 → <a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener">https://code.claude.com/docs/en/setup</a></li><li>claude.ai 데이터 내보내기 절차 → <a href="https://support.claude.com/en/articles/9450526-how-can-i-export-my-claude-data" target="_blank" rel="noopener">https://support.claude.com/en/articles/9450526-how-can-i-export-my-claude-data</a></li><li>실측: 2026년 9월 27일 개인 PC 개발도구 기록(winget→공식 설치 전환, <code>settings.json</code> model 값 수정, 삭제·덮어쓴 것 없음, 자동화 6곳 절대경로 하드코딩). 공식 문서 확인일 2026-12-02</li></ul>
+<p>태그: #클로드데이터옮기는법 #클로드데이터내보내기 #클로드코드 #ClaudeCode #클로드코드설정 #클로드코드백업 #claude폴더 #settingsjson #클로드코드새PC #클로드코드재설치 #클로드대화기록 #AI도구이전 #막힐때해결 #개인AI에이전트 #MakeFieldAI</p>
+</article>
+<div class="endcard">
+<span class="stamp">MakeField AI</span>
+<div class="k">S-01 · Field Session</div>
+<div class="t">이 글처럼, 당신의 업무에도 AI가 일할 자리를.</div>
+<div class="s">업무 하나를 가져오면 그 자리에서 같이 만들고 그대로 넘겨드립니다. 소규모 기업 방문 강의도 하니, 부담 없이 언제든 문의 주세요.</div>
+<div class="btns"><a class="btn btn-ink" data-track="blog_session_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카톡으로 방문 강의 문의</a><a class="btn btn-line" href="/#session">Field Session 보기</a><a class="btn btn-line" data-track="blog_session_inquiry" href="mailto:contact@makefield.ai?subject=%5BMakeField%20AI%5D%20%EB%B0%A9%EB%AC%B8%20%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98">메일 문의</a><a class="btn btn-line" href="/blog/">다른 노트 보기</a><a class="btn btn-line" href="https://blog.naver.com/makefield_ai/224500536221" target="_blank" rel="noopener">네이버 블로그에서 보기</a></div>
+</div>
+<div class="pager"><a class="prev" href="/blog/20261202-ai-knowledge-base-two-docs-conflict-datasheet/"><div class="d">← 이전 노트</div><div class="t">AI 지식베이스 오류, 문서 두 개가 같은 부품을 서로 다르게 틀리고 있었어요</div></a><span></span></div>
+</main>
+<footer><div class="in"><div>&copy; 2026 MakeField AI &middot; AI가 일할 현장을 만든다</div><div><a href="/">홈</a> &nbsp;&middot;&nbsp; <a href="/blog/">Field Notes</a> &nbsp;&middot;&nbsp; <a href="https://blog.naver.com/makefield_ai" rel="noopener">네이버 블로그</a> &nbsp;&middot;&nbsp; <a href="/book_1st/">독자 부록</a> &nbsp;&middot;&nbsp; <a data-track="footer_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카카오톡 문의</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@makefield.ai">메일</a></div></div></footer>
+<script>(function(){var b=document.getElementById("progress");if(!b)return;function u(){var h=document.documentElement;var m=h.scrollHeight-innerHeight;b.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>
