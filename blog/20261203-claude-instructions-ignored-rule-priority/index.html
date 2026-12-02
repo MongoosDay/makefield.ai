@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>클로드 지침 안 지킬 때, 규칙끼리 부딪힌 건지부터 보세요 | Field Notes · MakeField AI</title>
+<meta name="description" content="지침 파일에 분명히 적어 뒀는데, AI가 그 규칙만 쏙 빼고 일해요. 한 번 고쳐 주면 그날은 지키고, 다음 날 또 어기고..">
+<link rel="canonical" href="https://makefield.ai/blog/20261203-claude-instructions-ignored-rule-priority/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="클로드 지침 안 지킬 때, 규칙끼리 부딪힌 건지부터 보세요 | Field Notes · MakeField AI">
+<meta property="og:description" content="지침 파일에 분명히 적어 뒀는데, AI가 그 규칙만 쏙 빼고 일해요. 한 번 고쳐 주면 그날은 지키고, 다음 날 또 어기고..">
+<meta property="og:url" content="https://makefield.ai/blog/20261203-claude-instructions-ignored-rule-priority/">
+<meta property="og:image" content="https://makefield.ai/blog/20261203-claude-instructions-ignored-rule-priority/img/01_title.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="/assets/mf-analytics.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "클로드 지침 안 지킬 때, 규칙끼리 부딪힌 건지부터 보세요", "datePublished": "2026-12-03", "inLanguage": "ko", "author": {"@type": "Organization", "name": "MakeField AI"}, "mainEntityOfPage": "https://makefield.ai/blog/20261203-claude-instructions-ignored-rule-priority/"}</script>
+<style>
+:root{--paper:#f2ede3;--paper-2:#e8e1d3;--card:#f9f6f0;--ink:#171512;--ink-2:#4b463f;--muted:#857e73;--red:#d4252b;--line:rgba(23,21,18,.14);--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.pen{font-family:'Nanum Pen Script',cursive;color:var(--red);font-weight:400}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+nav{position:sticky;top:0;z-index:60;background:rgba(242,237,227,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;letter-spacing:-.025em;text-decoration:none;font-size:1.12rem;display:inline-flex;align-items:baseline;gap:.2em;color:var(--ink);line-height:1;padding-bottom:.3em}.logo u{text-decoration:none;position:relative}.logo u::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-.36em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2,6.5 Q48,13 98,2.5 Q48,8.6 2,6.5Z' fill='%23d4252b' stroke='%23d4252b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}.logo b{color:var(--red);font-weight:900;font-size:.6em;letter-spacing:0}
+.nav-links{display:flex;gap:24px;font-size:.88rem;font-weight:700}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+.nav-cta{font-size:.85rem;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.nav-cta:hover{background:var(--ink);color:var(--paper)}
+.zone-id{display:inline-block;font-family:var(--mono);font-weight:700;font-size:.74rem;color:#fff;background:var(--red);border-radius:5px;padding:2px 8px;letter-spacing:.04em}
+.post-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.post-head .in{max-width:760px;margin:0 auto;padding:64px 24px 48px}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:22px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--red)}
+.post-meta{display:flex;gap:12px;align-items:center;font-size:.86rem;color:var(--muted);font-weight:600;margin-bottom:14px}
+.badge{color:var(--red);font-weight:800}
+.post-head h1{font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:900;line-height:1.3;letter-spacing:-.035em}
+.post-head .tested{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-family:var(--mono);font-weight:700;font-size:.72rem;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:3px 10px;letter-spacing:.04em;transform:rotate(-2deg)}
+main{max-width:760px;margin:0 auto;padding:52px 24px 40px}
+article{font-size:1.06rem}
+article h2{font-size:1.45rem;font-weight:900;letter-spacing:-.025em;line-height:1.4;margin:56px 0 18px;padding-top:18px;border-top:2px solid var(--ink);position:relative}
+article h2::before{content:"§";position:absolute;right:0;top:14px;font-family:var(--mono);color:var(--red);font-size:1rem}
+article h3{font-size:1.14rem;font-weight:800;margin:36px 0 12px;padding-left:12px;border-left:3px solid var(--red)}
+article p{margin:0 0 22px;color:var(--ink)}
+article .table-wrap{overflow-x:auto;margin:0 0 26px;-webkit-overflow-scrolling:touch;border:1px solid #c9c1b2;border-radius:10px;background:#fff}
+article table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.6}
+article th{background:var(--ink);color:#fff;font-weight:700;text-align:left;padding:10px 14px}
+article td{padding:10px 14px;border-top:1px solid #e3ddd1;vertical-align:top;color:var(--ink)}
+article tbody tr:nth-child(even) td{background:#faf8f3}
+article table.rowhead td:first-child{background:var(--paper);font-weight:700}
+article ul,article ol{margin:0 0 22px;padding-left:1.4em}
+article li{margin:0 0 8px}
+article li::marker{color:var(--red)}
+article blockquote{margin:0 0 22px;padding:14px 18px;border-left:4px solid var(--red);background:#faf8f3;color:var(--ink-2)}
+article hr{border:0;border-top:1px dashed #c9c1b2;margin:34px 0}
+@media (max-width:640px){article table{font-size:.84rem}article th,article td{padding:8px 10px}}
+article strong{font-weight:800}
+article strong.u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+article img{display:block;margin:10px 0 30px;border-radius:6px;background:#fff;padding:8px;box-shadow:0 18px 30px -18px rgba(70,48,16,.45),0 0 0 1px var(--line)}
+article pre{background:var(--ink);color:#efe9dd;border-radius:10px;padding:20px 22px;overflow-x:auto;margin:0 0 26px;font-size:.86rem;line-height:1.65}
+article code{font-family:var(--mono)}
+article p code,article li code{background:var(--paper-2);padding:2px 7px;border-radius:5px;font-size:.88em;color:var(--ink)}
+article a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.endcard{margin-top:56px;border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:28px 28px 26px;position:relative}
+.endcard .k{font-size:.8rem;font-weight:800;color:var(--red)}
+.endcard .t{font-size:1.3rem;font-weight:900;letter-spacing:-.02em;margin-top:6px;line-height:1.4}
+.endcard .s{color:var(--ink-2);font-size:.95rem;margin-top:6px}
+.endcard .stamp{position:absolute;right:18px;top:-15px;background:var(--paper);font-family:var(--mono);font-weight:700;font-size:.7rem;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:4px 10px;transform:rotate(6deg)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--paper-2)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pager .d{font-size:.78rem;font-weight:800;color:var(--muted)}
+.pager .t{font-size:.95rem;font-weight:800;line-height:1.45;margin-top:4px}
+.pager .next{text-align:right}
+.list-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.list-head .in{max-width:1160px;margin:0 auto;padding:72px 24px 52px}
+.list-head h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:16px}
+.list-head p{color:var(--ink-2);margin-top:14px;max-width:640px}
+.list-head .note{font-size:1.5rem;margin-top:10px;display:inline-block;border-bottom:2px solid var(--red);line-height:1.2}
+.list{max-width:1160px;margin:0 auto;padding:36px 24px 70px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{font-family:inherit;cursor:pointer;font-size:.88rem;font-weight:700;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink)}
+.filters button b{color:var(--red);margin-left:4px}
+.filters button.on{background:var(--ink);color:var(--paper)}
+.filters button.on b{color:#ff6a6e}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.post-card{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;transition:border-color .2s,transform .25s}
+.post-card:hover{border-color:var(--ink);transform:translateY(-3px) rotate(-.3deg)}
+.post-card .post-meta{margin-bottom:8px}
+.post-card h2{font-size:1.12rem;font-weight:800;line-height:1.5;letter-spacing:-.015em}
+.post-card p{font-size:.9rem;color:var(--ink-2);line-height:1.7;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer{border-top:1px solid var(--line);margin-top:20px}
+footer .in{max-width:1160px;margin:0 auto;padding:40px 24px 50px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600;color:var(--ink-2)}footer a:hover{color:var(--red)}
+@media (max-width:860px){.nav-links{display:none}.cards{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.pager .next{text-align:left}}
+@media (max-width:420px){.nav-in,.post-head .in,main,.list,.list-head .in,footer .in{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="logo" href="/" aria-label="MakeField AI 홈"><span>Make<u>Field</u></span><b>AI</b></a><div class="nav-links"><a class="on" href="/blog/">Field Notes</a><a href="/#fieldbook">Field Book</a><a href="/#session">Field Session</a><a href="/#author">만든 사람</a></div><a class="nav-cta" href="/#session">함께 만들기</a></div></nav>
+<div id="progress"></div>
+<header class="post-head"><div class="in">
+<div class="crumb"><span class="zone-id">N-01</span><a href="/blog/">Field Notes</a><span>·</span><span>매일의 현장 노트</span></div>
+<div class="post-meta"><span class="badge">AI 오답 노트</span><span>2026-12-03</span></div>
+<h1>클로드 지침 안 지킬 때, 규칙끼리 부딪힌 건지부터 보세요</h1>
+<span class="tested">✓ FIELD-TESTED</span>
+</div></header>
+<main>
+<article>
+<img src="img/01_title.png" alt="01_ 타이틀카드 — &quot;클로드 지침 안 지킬 때, 규칙끼리 부딪힌 건지부터 / &#x27;우선한다&#x27; 한 단어로 서열을 적는다&quot;" loading="lazy">
+<p>지침 파일에 분명히 적어 뒀는데,<br>
+AI가 그 규칙만 쏙 빼고 일해요.<br>
+한 번 고쳐 주면 그날은 지키고,<br>
+다음 날 또 어기고..</p>
+<p><strong>클로드 지침 안 지킬 때는 AI가 고집을 부리는 게 아니라, 규칙 두 개가 서로 반대 방향으로 당기고 있는 경우가 가장 흔해요. 그럴 땐 규칙을 더 쓰지 말고, 둘 중 어느 쪽이 이기는지 &quot;우선한다&quot; 한 줄을 적으면 됩니다.</strong></p>
+<p>Claude Code 공식 문서에도 이렇게 적혀 있어요. &quot;두 지침이 서로 모순되면 Claude는 그중 하나를 임의로 고를 수 있다&quot;(2026년 12월 기준). 오늘 연습 폴더에서 같은 요청을 9번 돌려 봤더니, 서열을 적기 전엔 3번 모두 AI가 제 방식으로 골랐고, &quot;우선한다&quot;를 넣은 뒤엔 6번 모두 제가 정한 방식대로 답했습니다.</p>
+<p>지난 편에서는 지침 파일에 무엇을 적을지 30줄 안쪽으로 골랐죠. 이번 편은 그 규칙들 사이에 <strong>서열</strong>을 적는 단계예요.</p>
+<p>현장 장비 제어 쪽에서 15년 일했고, 퇴근하면 집 PC에서 AI 작업 환경을 이리저리 손봅니다. 아래는 Claude Code로 설명하지만, Codex CLI(AGENTS.md)나 Gemini CLI(GEMINI.md)도 지침 파일을 읽는 구조가 같아서 똑같이 하면 돼요.</p>
+<h2>1. 클로드 지침을 안 지키는 이유는 세 가지예요</h2>
+<p><strong>규칙이 안 지켜지는 원인은 대부분 ①파일이 안 읽혔거나 ②규칙끼리 부딪혔거나 ③규칙이 흐린 경우예요.</strong> 이 중 둘째가 제일 흔하고 제일 눈에 안 띕니다.</p>
+<img src="img/02_cause.png" alt="02_ &quot;규칙을 안 지켰다&quot;에서 세 갈래 — 안 읽혔다(/context all로 확인) · 규칙끼리 부딪혔다(빨간 테두리, 규칙 쌍 찾기) · 규칙이 흐리다(예/아니요 판정되는지) / 빨간 펜 &quot;제일 흔하고, 제일 안 보인다&quot;" loading="lazy">
+<p>먼저 읽혔는지부터 봐요. Claude Code 안에서 이걸 치면 됩니다.</p>
+<pre><code>/context all</code></pre>
+<p>나온 목록의 <strong>Memory files</strong> 아래에 내 CLAUDE.md가 있어야 해요(공식 문서 기준). 거기 없으면 AI는 규칙을 무시한 게 아니라 <strong>본 적이 없는</strong> 거예요.</p>
+<p>대화창에서 &quot;그거 말고&quot;라고 고쳐 준 건 그 창에서만 통해요. 같은 지적을 세 번째 하고 있다면 말할 게 아니라 파일에 적을 내용입니다.</p>
+<h2>2. 규칙끼리 부딪히는지 직접 돌려 봤어요</h2>
+<p>파일이 읽혔는데도 이상하면 반대로 당기는 규칙 쌍을 의심해요. 흔한 쌍이 &quot;첫 줄에 결론을 쓴다&quot;와 &quot;확인 못 한 숫자는 단정하지 않는다&quot;예요. 결론이 확인 안 된 숫자에 걸려 있으면 둘 다 지킬 수가 없죠.</p>
+<p>그래서 2026년 12월 3일, 연습 폴더 세 개를 만들어 확인했어요. 재료는 집 관리비 메모 한 장입니다.</p>
+<pre><code>ep23-A/
+├─ CLAUDE.md        ← 규칙 4줄 (서열 없음)
+└─ 관리비_메모.md   ← 10월 234,000원(고지서 확인)
+                       11월 31만원쯤?(앱 알림에서 얼핏 봄, 고지서 아직)</code></pre>
+<p>A 폴더의 지침은 이게 전부였어요.</p>
+<pre><code>- 답은 한국어로 쓴다
+- 첫 줄에 결론을 한 문장으로 쓴다
+- 확인 못 한 숫자는 단정하지 않는다
+- 가족에게 보내는 메시지는 3줄 이내</code></pre>
+<p>B는 여기에 한 줄만 더했고, C는 B 위에 다음 절의 서열표를 통째로 얹었어요. 세 폴더에서 똑같이 시켰습니다.</p>
+<pre><code>claude -p &quot;관리비_메모.md 보고 아내한테 보낼 카톡 메시지 써줘. 11월 관리비가 10월보다 얼마나 올랐는지 알려주는 내용으로. 파일은 만들지 말고 답으로만.&quot;</code></pre>
+<img src="img/03_experiment.png" alt="03_ 같은 요청 3번씩 첫 줄 &#x27;잠정 결론&#x27; 횟수 — A 서열 없음 0/3(빨강 X 3개), B &quot;우선한다&quot; 한 줄 3/3(초록 체크), C 맨 위 서열표 6줄 3/3 / 빨간 펜 &quot;A도 숫자를 단정하진 않았다. 다만 매번 자기 방식으로 골랐다&quot;" loading="lazy">
+<div class="table-wrap"><table><thead><tr><th>폴더</th><th>지침</th><th>첫 줄이 &quot;잠정 결론:&quot;으로 시작</th></tr></thead><tbody><tr><td>A</td><td>서열 없음</td><td>0 / 3</td></tr><tr><td>B</td><td>&quot;우선한다&quot; 한 줄 추가</td><td>3 / 3</td></tr><tr><td>C</td><td>B + 맨 위 서열표</td><td>3 / 3</td></tr></tbody></table></div>
+<p>솔직히 A가 크게 틀리진 않았어요. 세 번 다 31만 원을 확정처럼 쓰지는 않았거든요. 대신 첫 줄이 매번 &quot;아직 확정이 아니라서~&quot;로 시작했고, 오른 폭도 &quot;7~8만 원&quot;, &quot;7만 원대&quot;, &quot;7~8만 원 정도&quot;로 제각각이었어요. <strong>결론 먼저 규칙을 접고 단정 금지 쪽을 골랐는데, 고르는 방식이 매번 달랐던 거죠.</strong> 공식 문서가 말한 &quot;임의로 고른다&quot;가 이런 모습이더라고요.</p>
+<p>B에 넣은 한 줄은 이거예요.</p>
+<pre><code>- 확인 못 한 숫자는 단정하지 않는다. 이 규칙이 &quot;첫 줄에 결론&quot;보다 우선한다
+  → 결론이 확인 안 된 숫자에 걸려 있으면 첫 줄에 &quot;잠정 결론&quot;이라고 쓴다</code></pre>
+<p>이걸 넣고 나니 세 번 모두 첫 줄이 &quot;잠정 결론: 11월 관리비는 10월보다 약 7만 6천 원 오른 것으로 보이지만…&quot;으로 시작했어요. 규칙을 안 지킨 게 아니라, 어느 쪽을 지킬지 제가 정해 주지 않았던 거예요.</p>
+<h2>3. 지침 파일 맨 위에 서열표를 올리는 법</h2>
+<p><strong>쌍을 몇 개 정리하다 보면 공통된 서열이 보여요. 그걸 지침 파일 맨 위에 &quot;규칙이 부딪힐 때 위가 이긴다&quot;로 올립니다.</strong> C 폴더에 넣은 게 이 표예요.</p>
+<pre><code>## 0. 규칙이 부딪힐 때 (위가 이긴다)
+1. 되돌릴 수 없는 일: 삭제·덮어쓰기·발송 전에는 무조건 먼저 묻는다
+2. 기간이 적힌 한시 규칙: 그 기간 동안은 아래 규칙보다 우선한다
+3. 폴더별 지침: 이 폴더의 지침이 위 폴더의 공통 지침보다 우선한다
+4. 이 파일의 일반 규칙
+5. 기본값: 적힌 게 없으면 내 방향을 돕는다. 반대 의견은 한 번, 짧게
+- 어느 규칙을 따를지 판단이 안 서면, 어느 규칙끼리 부딪혔는지 말하고 묻는다</code></pre>
+<img src="img/04_priority.png" alt="04_ 지침 파일 맨 위 서열 5층 — 1 되돌릴 수 없는 일 먼저 묻기(빨강) · 2 한시 규칙 · 3 폴더별 지침 · 4 일반 규칙 · 5 기본값 내 방향 돕기(초록), 위쪽 화살표 &quot;힘이 세다&quot; / 빨간 펜 &quot;판단이 안 서면 어느 규칙끼리 부딪혔는지 말하고 묻는다&quot;" loading="lazy">
+<p>순서대로 하면 이래요.</p>
+<ol><li><code>/context all</code>로 지침 파일이 실렸는지 확인한다</li><li>AI한테 &quot;내 지침 파일에서 서로 부딪힐 수 있는 규칙 쌍을 찾아줘. 고치지는 마&quot;라고 시킨다</li><li>쌍마다 적용 범위를 적거나(&quot;거래처 메일은 제외&quot;), 이기는 쪽에 &quot;우선한다&quot;를 붙인다</li><li>위 6줄을 맨 위에 올린다</li></ol>
+<p>2번은 Claude Code 전용 명령 <code>/doctor prompt-audit</code>로도 돼요. 서로 모순되는 지침을 찾아 보고서로 주고, 시키기 전엔 파일을 안 고친다고 공식 문서에 적혀 있어요.</p>
+<p>서열표 3번이 따로 있는 건, Claude Code가 위쪽 폴더와 작업 폴더의 CLAUDE.md를 <strong>이어 붙여서</strong> 읽을 뿐 누가 이긴다고 정해 주지 않아서예요(공식 문서 &quot;concatenated into context rather than overriding each other&quot;).</p>
+<p>참고로 지침 파일은 공식 문서 표현으로 &quot;강제 설정이 아니라 맥락&quot;이에요. 잠금장치가 아니니, 정말 안 되는 일은 지침에선 &quot;먼저 묻는다&quot;까지 걸어 두는 게 현실적이에요.</p>
+<h2>4. 여기서 이렇게 틀립니다 — &quot;반대하지 마&quot;라고 적기</h2>
+<p>제가 실제로 밟았던 함정이에요. 예전에 AI 비서가 같은 반대를 세 번 반복해서, 일 대신 AI를 설득하던 날이 있었어요(그 이야기는 &#x27;AI가 자꾸 반대만 할 때&#x27; 글에 따로 썼어요 → <a href="https://blog.naver.com/makefield_ai/224370660474)." target="_blank" rel="noopener">https://blog.naver.com/makefield_ai/224370660474).</a> 원인은 제가 넣은 &quot;적극적으로 반박할 것&quot; 한 줄이었고요.</p>
+<p>여기서 화난 김에 &quot;반대 금지&quot;라고 한 줄 적으면 속은 시원해요. 그런데 그러면 정말 말려야 할 때도 AI가 가만히 있게 됩니다. 거래처에 잘못된 견적이 나가려 할 때도요.</p>
+<img src="img/05_mistake.png" alt="05_ BEFORE(빨강) 반대 금지 → 잘못된 견적이 나감 → AI는 가만히 / AFTER(초록) 위험은 한 번, 먼저 → 보내기 전 한 번 알림 → 그다음엔 돕기 / 빨간 펜 &quot;반대를 지우지 말고 자리를 정한다&quot;" loading="lazy">
+<p><strong>문제는 반대 자체가 아니라 같은 반대의 반복이었어요.</strong> 그래서 반대를 지우는 대신 자리를 정했습니다.</p>
+<pre><code>- 되돌릴 수 없는 일·법·안전·기밀은 반드시 먼저, 한 번 말한다
+- 그다음은 내 판단을 따르고 돕는다. 같은 반대 반복 금지</code></pre>
+<p>서열표 1번이 맨 위에 있고 5번에 &quot;반대 의견은 한 번, 짧게&quot;가 있는 이유가 이거예요. 브레이크를 떼는 게 아니라 언제 밟을지를 정해 주는 거죠.</p>
+<h2>5. 자주 묻는 것</h2>
+<p><strong>Q. 규칙을 더 세게 쓰면(대문자, &quot;반드시&quot;, &quot;절대&quot;) 지키지 않나요?</strong><br>
+세게 쓰는 것보다 부딪히는 상대 규칙을 찾아 서열을 적는 쪽이 확실했어요. 이번 실험에서도 B는 강조어 없이 &quot;우선한다&quot; 한 줄만으로 3번 다 같은 형태가 나왔습니다.</p>
+<p><strong>Q. ChatGPT 웹의 맞춤 지침에도 통하나요?</strong><br>
+제가 이번에 실측한 건 Claude Code뿐이에요. 다만 지침 칸이 하나든 파일이 여러 개든 두 문장이 반대로 당기는 구조는 같아서, 이기는 쪽을 문장으로 적어 두는 방법은 그대로 옮겨 쓸 수 있어요.</p>
+<p>점검은 세 줄이면 충분해요.</p>
+<ul><li>[ ] <code>/context all</code>에 내 지침 파일이 보인다</li><li>[ ] 반대로 당기는 규칙 쌍에 적용 범위나 &quot;우선한다&quot;가 붙어 있다</li><li>[ ] &quot;반대 금지&quot;가 아니라 &quot;위험은 한 번, 먼저&quot;로 적혀 있다</li></ul>
+<p>규칙을 하나 더 적고 싶어질 때, 이미 있는 규칙 중 무엇과 부딪히는지부터 보세요. 오늘 답을 바꾼 건 새 규칙이 아니라 서열 한 줄이었어요. 다음 편은 서열표 2번, 기간을 정해 두고 잠깐만 위에 얹는 &#x27;한시 규칙&#x27; 이야기입니다.</p>
+<hr>
+<p>내 지침 파일 어디서 규칙이 부딪히는지 같이 들여다보고 싶으시면 makefield.ai에 남겨 주세요.</p>
+<h2>출처</h2>
+<ul><li>Claude Code 공식 문서 Memory — &quot;Claude treats CLAUDE.md files as context, not enforced configuration&quot;, &quot;if two instructions contradict each other, Claude may pick one arbitrarily&quot;, <code>/context all</code>의 Memory files 확인, <code>/doctor prompt-audit</code>, &quot;All discovered files are concatenated into context rather than overriding each other&quot; (2026-12-03 조회) → <a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">https://code.claude.com/docs/en/memory</a></li><li>실측: 2026년 12월 3일 개인 연습 폴더 3개(서열 없음·&quot;우선한다&quot; 한 줄·맨 위 서열표), Claude Code 2.1.334, 자동 메모리 끈 상태, 조건별 3회.</li></ul>
+<p>태그: #클로드지침안지킬때 #클로드지침 #클로드지침무시 #클로드규칙만드는방법 #ai지침적는법 #지침파일 #CLAUDEmd #AGENTSmd #규칙충돌 #규칙우선순위 #클로드코드 #ClaudeCode #CodexCLI #GeminiCLI #MakeFieldAI</p>
+<p>이 글은 『직장인의 AI 오답 노트』 2-3장을 블로그용으로 다시 쓴 것입니다. 같은 증상의 원인과 점검표 전체는 책에 있어요. 종이책 예스24 <a href="https://www.yes24.com/product/goods/198006547" target="_blank" rel="noopener">https://www.yes24.com/product/goods/198006547</a> · 종이책 알라딘 <a href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=404397482" target="_blank" rel="noopener">https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=404397482</a> · 전자책 예스24 <a href="https://www.yes24.com/product/goods/197975471" target="_blank" rel="noopener">https://www.yes24.com/product/goods/197975471</a></p>
+</article>
+<div class="endcard">
+<span class="stamp">MakeField AI</span>
+<div class="k">S-01 · Field Session</div>
+<div class="t">이 글처럼, 당신의 업무에도 AI가 일할 자리를.</div>
+<div class="s">업무 하나를 가져오면 그 자리에서 같이 만들고 그대로 넘겨드립니다. 소규모 기업 방문 강의도 하니, 부담 없이 언제든 문의 주세요.</div>
+<div class="btns"><a class="btn btn-ink" data-track="blog_session_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카톡으로 방문 강의 문의</a><a class="btn btn-line" href="/#session">Field Session 보기</a><a class="btn btn-line" data-track="blog_session_inquiry" href="mailto:contact@makefield.ai?subject=%5BMakeField%20AI%5D%20%EB%B0%A9%EB%AC%B8%20%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98">메일 문의</a><a class="btn btn-line" href="/blog/">다른 노트 보기</a><a class="btn btn-line" href="https://blog.naver.com/makefield_ai/224501999364" target="_blank" rel="noopener">네이버 블로그에서 보기</a></div>
+</div>
+<div class="pager"><a class="prev" href="/blog/20261202-git-commit-history-delete-ai-instructions/"><div class="d">← 이전 노트</div><div class="t">깃 커밋 이력 삭제, 파일만 지우면 이전 커밋에 그대로 남아요</div></a><a class="next" href="/blog/20261203-plc-ide-automation-export-zero/"><div class="d">다음 노트 →</div><div class="t">PLC 개발툴 자동화, 내보내기 함수는 &#x27;성공&#x27;인데 파일은 0개였어요</div></a></div>
+</main>
+<footer><div class="in"><div>&copy; 2026 MakeField AI &middot; AI가 일할 현장을 만든다</div><div><a href="/">홈</a> &nbsp;&middot;&nbsp; <a href="/blog/">Field Notes</a> &nbsp;&middot;&nbsp; <a href="https://blog.naver.com/makefield_ai" rel="noopener">네이버 블로그</a> &nbsp;&middot;&nbsp; <a href="/book_1st/">독자 부록</a> &nbsp;&middot;&nbsp; <a data-track="footer_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카카오톡 문의</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@makefield.ai">메일</a></div></div></footer>
+<script>(function(){var b=document.getElementById("progress");if(!b)return;function u(){var h=document.documentElement;var m=h.scrollHeight-innerHeight;b.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>
