@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GPU를 빌려주기만 해도 수출통제에 걸리나? 미국이 해외 데이터센터 원격 접속까지 막는 이유 | Field Notes · MakeField AI</title>
+<meta name="description" content="칩을 한 개도 중국에 보내지 않았는데, 말레이시아 데이터센터가 중국 회사에 GPU를 &#x27;빌려주는&#x27; 것도 미국 수출통제에 걸릴까요? 2026년 11월부터는 걸립니다. 미국 상무부 산업안보국(BIS)이 반도체가 국경을 넘는 순간이 아니라, 연산 능력이 인터넷을 타고 빠져나가는 순간까">
+<link rel="canonical" href="https://makefield.ai/blog/20261203-gpu-remote-access-export-control/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="GPU를 빌려주기만 해도 수출통제에 걸리나? 미국이 해외 데이터센터 원격 접속까지 막는 이유 | Field Notes · MakeField AI">
+<meta property="og:description" content="칩을 한 개도 중국에 보내지 않았는데, 말레이시아 데이터센터가 중국 회사에 GPU를 &#x27;빌려주는&#x27; 것도 미국 수출통제에 걸릴까요? 2026년 11월부터는 걸립니다. 미국 상무부 산업안보국(BIS)이 반도체가 국경을 넘는 순간이 아니라, 연산 능력이 인터넷을 타고 빠져나가는 순간까">
+<meta property="og:url" content="https://makefield.ai/blog/20261203-gpu-remote-access-export-control/">
+<meta property="og:image" content="https://makefield.ai/blog/20261203-gpu-remote-access-export-control/img/01_.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="/assets/mf-analytics.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "GPU를 빌려주기만 해도 수출통제에 걸리나? 미국이 해외 데이터센터 원격 접속까지 막는 이유", "datePublished": "2026-12-03", "inLanguage": "ko", "author": {"@type": "Organization", "name": "MakeField AI"}, "mainEntityOfPage": "https://makefield.ai/blog/20261203-gpu-remote-access-export-control/"}</script>
+<style>
+:root{--paper:#f2ede3;--paper-2:#e8e1d3;--card:#f9f6f0;--ink:#171512;--ink-2:#4b463f;--muted:#857e73;--red:#d4252b;--line:rgba(23,21,18,.14);--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.pen{font-family:'Nanum Pen Script',cursive;color:var(--red);font-weight:400}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+nav{position:sticky;top:0;z-index:60;background:rgba(242,237,227,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;letter-spacing:-.025em;text-decoration:none;font-size:1.12rem;display:inline-flex;align-items:baseline;gap:.2em;color:var(--ink);line-height:1;padding-bottom:.3em}.logo u{text-decoration:none;position:relative}.logo u::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-.36em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2,6.5 Q48,13 98,2.5 Q48,8.6 2,6.5Z' fill='%23d4252b' stroke='%23d4252b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}.logo b{color:var(--red);font-weight:900;font-size:.6em;letter-spacing:0}
+.nav-links{display:flex;gap:24px;font-size:.88rem;font-weight:700}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+.nav-cta{font-size:.85rem;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.nav-cta:hover{background:var(--ink);color:var(--paper)}
+.zone-id{display:inline-block;font-family:var(--mono);font-weight:700;font-size:.74rem;color:#fff;background:var(--red);border-radius:5px;padding:2px 8px;letter-spacing:.04em}
+.post-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.post-head .in{max-width:760px;margin:0 auto;padding:64px 24px 48px}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:22px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--red)}
+.post-meta{display:flex;gap:12px;align-items:center;font-size:.86rem;color:var(--muted);font-weight:600;margin-bottom:14px}
+.badge{color:var(--red);font-weight:800}
+.post-head h1{font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:900;line-height:1.3;letter-spacing:-.035em}
+.post-head .tested{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-family:var(--mono);font-weight:700;font-size:.72rem;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:3px 10px;letter-spacing:.04em;transform:rotate(-2deg)}
+main{max-width:760px;margin:0 auto;padding:52px 24px 40px}
+article{font-size:1.06rem}
+article h2{font-size:1.45rem;font-weight:900;letter-spacing:-.025em;line-height:1.4;margin:56px 0 18px;padding-top:18px;border-top:2px solid var(--ink);position:relative}
+article h2::before{content:"§";position:absolute;right:0;top:14px;font-family:var(--mono);color:var(--red);font-size:1rem}
+article h3{font-size:1.14rem;font-weight:800;margin:36px 0 12px;padding-left:12px;border-left:3px solid var(--red)}
+article p{margin:0 0 22px;color:var(--ink)}
+article .table-wrap{overflow-x:auto;margin:0 0 26px;-webkit-overflow-scrolling:touch;border:1px solid #c9c1b2;border-radius:10px;background:#fff}
+article table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.6}
+article th{background:var(--ink);color:#fff;font-weight:700;text-align:left;padding:10px 14px}
+article td{padding:10px 14px;border-top:1px solid #e3ddd1;vertical-align:top;color:var(--ink)}
+article tbody tr:nth-child(even) td{background:#faf8f3}
+article table.rowhead td:first-child{background:var(--paper);font-weight:700}
+article ul,article ol{margin:0 0 22px;padding-left:1.4em}
+article li{margin:0 0 8px}
+article li::marker{color:var(--red)}
+article blockquote{margin:0 0 22px;padding:14px 18px;border-left:4px solid var(--red);background:#faf8f3;color:var(--ink-2)}
+article hr{border:0;border-top:1px dashed #c9c1b2;margin:34px 0}
+@media (max-width:640px){article table{font-size:.84rem}article th,article td{padding:8px 10px}}
+article strong{font-weight:800}
+article strong.u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+article img{display:block;margin:10px 0 30px;border-radius:6px;background:#fff;padding:8px;box-shadow:0 18px 30px -18px rgba(70,48,16,.45),0 0 0 1px var(--line)}
+article pre{background:var(--ink);color:#efe9dd;border-radius:10px;padding:20px 22px;overflow-x:auto;margin:0 0 26px;font-size:.86rem;line-height:1.65}
+article code{font-family:var(--mono)}
+article p code,article li code{background:var(--paper-2);padding:2px 7px;border-radius:5px;font-size:.88em;color:var(--ink)}
+article a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.endcard{margin-top:56px;border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:28px 28px 26px;position:relative}
+.endcard .k{font-size:.8rem;font-weight:800;color:var(--red)}
+.endcard .t{font-size:1.3rem;font-weight:900;letter-spacing:-.02em;margin-top:6px;line-height:1.4}
+.endcard .s{color:var(--ink-2);font-size:.95rem;margin-top:6px}
+.endcard .stamp{position:absolute;right:18px;top:-15px;background:var(--paper);font-family:var(--mono);font-weight:700;font-size:.7rem;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:4px 10px;transform:rotate(6deg)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--paper-2)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pager .d{font-size:.78rem;font-weight:800;color:var(--muted)}
+.pager .t{font-size:.95rem;font-weight:800;line-height:1.45;margin-top:4px}
+.pager .next{text-align:right}
+.list-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.list-head .in{max-width:1160px;margin:0 auto;padding:72px 24px 52px}
+.list-head h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:16px}
+.list-head p{color:var(--ink-2);margin-top:14px;max-width:640px}
+.list-head .note{font-size:1.5rem;margin-top:10px;display:inline-block;border-bottom:2px solid var(--red);line-height:1.2}
+.list{max-width:1160px;margin:0 auto;padding:36px 24px 70px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{font-family:inherit;cursor:pointer;font-size:.88rem;font-weight:700;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink)}
+.filters button b{color:var(--red);margin-left:4px}
+.filters button.on{background:var(--ink);color:var(--paper)}
+.filters button.on b{color:#ff6a6e}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.post-card{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;transition:border-color .2s,transform .25s}
+.post-card:hover{border-color:var(--ink);transform:translateY(-3px) rotate(-.3deg)}
+.post-card .post-meta{margin-bottom:8px}
+.post-card h2{font-size:1.12rem;font-weight:800;line-height:1.5;letter-spacing:-.015em}
+.post-card p{font-size:.9rem;color:var(--ink-2);line-height:1.7;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer{border-top:1px solid var(--line);margin-top:20px}
+footer .in{max-width:1160px;margin:0 auto;padding:40px 24px 50px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600;color:var(--ink-2)}footer a:hover{color:var(--red)}
+@media (max-width:860px){.nav-links{display:none}.cards{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.pager .next{text-align:left}}
+@media (max-width:420px){.nav-in,.post-head .in,main,.list,.list-head .in,footer .in{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="logo" href="/" aria-label="MakeField AI 홈"><span>Make<u>Field</u></span><b>AI</b></a><div class="nav-links"><a class="on" href="/blog/">Field Notes</a><a href="/#fieldbook">Field Book</a><a href="/#session">Field Session</a><a href="/#author">만든 사람</a></div><a class="nav-cta" href="/#session">함께 만들기</a></div></nav>
+<div id="progress"></div>
+<header class="post-head"><div class="in">
+<div class="crumb"><span class="zone-id">N-01</span><a href="/blog/">Field Notes</a><span>·</span><span>매일의 현장 노트</span></div>
+<div class="post-meta"><span class="badge">Next Field</span><span>2026-12-03</span></div>
+<h1>GPU를 빌려주기만 해도 수출통제에 걸리나? 미국이 해외 데이터센터 원격 접속까지 막는 이유</h1>
+<span class="tested">✓ FIELD-TESTED</span>
+</div></header>
+<main>
+<article>
+<img src="img/01_.png" alt="타이틀카드 — &quot;GPU를 빌려주기만 해도 수출통제? / 미국이 해외 데이터센터 원격 접속까지 막는 이유&quot;" loading="lazy">
+<p>칩을 한 개도 중국에 보내지 않았는데, 말레이시아 데이터센터가 중국 회사에 GPU를 &#x27;빌려주는&#x27; 것도 미국 수출통제에 걸릴까요? 2026년 11월부터는 <strong>걸립니다.</strong> 미국 상무부 산업안보국(BIS)이 반도체가 국경을 넘는 순간이 아니라, <strong>연산 능력이 인터넷을 타고 빠져나가는 순간</strong>까지 규제하기 시작했어요.</p>
+<p><strong>한 줄 요약: 미국 상무부는 2026년 11월 16일 발표하고 11월 19일 시행한 잠정 최종규칙으로, 중국·마카오 등 우려국에 본사를 둔 기업에 합계 1,200만 TPP(엔비디아 H100 약 760개 분량)를 넘는 연산을 제공하는 데이터센터는 세계 어디에 있든 첨단 AI 칩을 받으려면 미국 허가를 받게 했고, 이미 그런 서비스를 하던 곳은 2027년 2월 17일까지 허가를 받아야 한다(Latham &amp; Watkins 2026-11).</strong></p>
+<p>이 글은 2026년 12월 3일까지 공개된 자료로 ① &#x27;GPU 원격 접속 수출통제&#x27;가 정확히 뭔지 ② 왜 지금 나왔는지 ③ 돈은 누가 잃고 누가 얻는지 ④ 한국 기업에는 무엇이 남는지를 차례로 풉니다.</p>
+<h2>1. GPU 원격 접속 수출통제, 한마디로 뭔가요</h2>
+<p><strong>물건(칩)이 아니라 &#x27;칩을 쓸 권리&#x27;를 통제하는 규칙이다.</strong> 지금까지 수출통제는 칩이 어느 나라로 실려 가는지를 봤어요. 그런데 칩이 말레이시아 데이터센터에 그대로 꽂혀 있고, 중국 회사는 인터넷으로 접속해 빌려 쓰기만 하면 기존 규칙으로는 막기 어려웠습니다(지디넷코리아 2026-11).</p>
+<blockquote>💡 수출통제 — 국가 안보에 민감한 물건·기술이 특정 나라로 넘어가지 않게 정부 허가를 받게 하는 제도. 공항 보안검색대처럼 &#x27;나가는 문&#x27;을 지킨다.<br>
+💡 BIS(미국 상무부 산업안보국) — 미국의 수출통제를 실제로 운영하는 기관. 어떤 칩을 누구에게 팔 수 있는지 허가를 내준다.</blockquote>
+<p>새 규칙의 핵심은 세 가지예요(Latham &amp; Watkins 2026-11, 법률신문 2026-11).</p>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>대상 데이터센터</td><td>위치 무관, 세계 어디든</td></tr><tr><td>대상 고객</td><td>중국·마카오 등 우려국(D:5 그룹)에 본사 또는 최상위 모회사가 있는 기업</td></tr><tr><td>문턱</td><td>합계 1,200만 TPP 초과 연산 제공(H100 약 760개 분량)</td></tr><tr><td>합산 방식</td><td>물리적으로 떨어져 있어도 네트워크로 연결된 데이터센터는 합쳐서 계산</td></tr><tr><td>예외</td><td>상품 추천 전용 시스템은 제외, 생성형 AI는 예외 아님</td></tr><tr><td>기존 서비스</td><td>시행일부터 90일 안(2027-02-17)까지 허가 취득</td></tr></tbody></table></div>
+<blockquote>💡 TPP(총처리성능) — 칩의 계산 능력을 숫자 하나로 나타낸 점수. 자동차의 &#x27;마력&#x27;처럼 클수록 강한 칩이다.<br>
+💡 D:5 그룹 — 미국이 무기 금수 대상으로 묶어 둔 나라 목록. 중국·러시아·이란·북한 등 22개국이 들어 있다(Latham &amp; Watkins 2026-11).</blockquote>
+<p>네트워크로 연결된 데이터센터까지 합산하게 한 이유는, <strong>여러 곳에 조금씩 쪼개 빌려주는 방식</strong>을 막으려는 것으로 읽힙니다. 중국 회사를 위해 모델을 대신 학습시켜 주는 &#x27;중간 업체&#x27;도 대상에 들어갔어요(Let&#x27;s Data Science 2026-11).</p>
+<h2>2. 왜 지금 이 규칙이 나왔나요</h2>
+<p><strong>칩 직수출을 막자, 중국 AI 기업이 동남아 데이터센터에서 GPU를 빌려 쓰는 길로 돌아갔기 때문이다.</strong></p>
+<img src="img/02_.png" alt="&#x27;칩은 안 나갔는데 연산은 나갔다&#x27;. 위(BEFORE): 미국 칩 → 말레이시아 데이터센터 → 인터넷 → 중국 AI 기업, 국경 검사는 칩에만, 인터넷 구간이 빨간 구멍. 아래(AFTER): 같은 흐름에 데이터센터 앞 &#x27;미국 허가&#x27; 관문(초록 체크)" loading="lazy">
+<p>그림을 글로 옮기면, 예전 규칙은 &#x27;칩이 중국으로 가는가&#x27;만 봤고 새 규칙은 &#x27;칩이 꽂힌 데이터센터가 누구에게 연산을 파는가&#x27;를 봅니다. 우회로가 실제로 쓰였다는 보도도 쌓였어요.</p>
+<ul><li>바이트댄스·알리바바·텐센트가 태국·말레이시아·일본 데이터센터를 통해 미국 첨단 칩을 썼다는 보도가 있었습니다(Kharon 2026-11, CNBC 2026-08 보도 인용).</li><li>싱가포르 AI 인프라 기업 메가스피드는 동남아 GPU로 중국 기업에 연산을 제공한 의혹을 받아, 엔비디아가 2025년 6월 판매 금지 목록에 올렸고 미국 법무부가 형사 수사를 이끌고 있어요. 회사는 &quot;합법적인 사업&quot;이라고 밝혔습니다(지디넷코리아 2026-11, Let&#x27;s Data Science 2026-11).</li><li>말레이시아·싱가포르를 거친 약 3억 달러 규모 AI 서버 밀수 의혹도 함께 거론됐어요(TechRepublic 2026-11).</li></ul>
+<p>그래서 이번 규칙은 동남아 4개국(싱가포르·말레이시아·태국·인도네시아)과 브라질을 따로 지정해, 이 나라로 가는 첨단 칩 자체에도 허가를 받게 했습니다. BIS는 이 다섯 나라가 &quot;통상보다 높은 우회 위험&quot;을 가진다고 밝혔어요(Latham &amp; Watkins 2026-11). 한국은 이 다섯 나라에 들어 있지 않습니다.</p>
+<blockquote>💡 우회 수출 — 금지된 나라로 직접 못 보내니 제3국을 거쳐 돌려보내는 것. 택배를 이웃집 주소로 받아 다시 넘기는 것과 비슷하다.</blockquote>
+<h2>3. 돈의 흐름 — 누가 잃고, 누가 얻나요</h2>
+<p><strong>동남아에서 중국 고객에게 GPU를 빌려주던 데이터센터가 가장 크게 맞고, 허가에서 빠지는 미국 클라우드가 반사이익을 얻는 구조다.</strong> 대만 시장조사업체 트렌드포스는 이번 규칙으로 중국 고객을 받던 동남아 GPU 클라우드가 가장 큰 타격을 입고 미국 클라우드 사업자가 유리해지며, 중국 개발자는 자국산 칩 의존이 커질 것으로 봤어요(TrendForce 2026-11).</p>
+<blockquote>💡 네오클라우드 — 아마존·마이크로소프트 같은 대형 클라우드가 아니라, GPU 임대만 전문으로 하는 신생 클라우드 업체. &#x27;GPU 렌터카 회사&#x27;라고 보면 된다.</blockquote>
+<div class="table-wrap"><table><thead><tr><th>역할</th><th>누가(예시)</th><th>이번 규칙의 영향</th><th>출처</th></tr></thead><tbody><tr><td>칩을 파는 쪽</td><td>엔비디아 등 칩 회사</td><td>싱가포르 청구 매출 회계연도 2025년 약 240억 달러(전체 약 18%), 중국 고객 비중 높은 데이터센터 판매에 제동</td><td>Let&#x27;s Data Science 2026-11(Bloomberg 인용)</td></tr><tr><td>빌려주는 쪽</td><td>동남아 데이터센터·네오클라우드</td><td>중국 고객 매출 유지하려면 허가 필요, 심사는 건별</td><td>Latham &amp; Watkins 2026-11</td></tr><tr><td>빌려 쓰는 쪽</td><td>중국 AI 기업</td><td>해외 임대 길이 좁아지고 자국산 칩으로 이동</td><td>TrendForce 2026-11</td></tr><tr><td>덜 막히는 쪽</td><td>미국 본사 클라우드</td><td>다섯 나라 허가에서 제외(매월 보고 조건)</td><td>Latham &amp; Watkins 2026-11</td></tr></tbody></table></div>
+<blockquote>※ 위 기업명은 산업 구조를 설명하기 위한 예시입니다. 특정 종목의 매수·매도를 권하는 글이 아닙니다.</blockquote>
+<p>싱가포르 청구 매출은 <strong>&#x27;싱가포르로 청구서가 간 매출&#x27;</strong>이지 싱가포르에 칩이 다 깔렸다는 뜻은 아니에요. 엔비디아는 이후 지역별 매출 공시 방식을 바꿨습니다(Let&#x27;s Data Science 2026-11). 그래도 이 숫자가 시장이 동남아 경로를 얼마나 크게 보는지 보여 줍니다. 발표 당일 필라델피아 반도체지수는 장중 최대 5.5%, 엔비디아 주가는 4.1% 떨어졌어요. 다만 엔비디아 하락은 같은 시기 회사 내부 악재도 겹친 결과로 보도됐습니다(Let&#x27;s Data Science 2026-11).</p>
+<p>칩 회사는 규칙보다 먼저 움직였어요. 엔비디아는 GPU 용량의 50% 넘게 중국 기업에 빌려주는 고객에게는 당분간 칩을 팔지 않겠다고 했고, 향후 계약에서 최소 51%를 중국 밖 고객에게 쓰라고 요구했다는 보도가 나왔습니다(코리아헤럴드비즈 2026-11, CNBC·FT 보도 인용).</p>
+<img src="img/03_.png" alt="&#x27;임대료가 흐르던 길&#x27;. 엔비디아 칩 → 동남아 데이터센터(빨강, 중국 고객 매출 막힘) → 중국 AI 기업(빨강, 자국산 칩으로 이동). 옆 갈래: 미국 본사 클라우드(초록, 다섯 나라 허가 제외). 아래 메모: 허가 심사=건별" loading="lazy">
+<p>동남아 데이터센터 붐의 대표 지역은 말레이시아 조호르예요. 컨설팅사 나이트프랭크 집계로 조호르의 가동 중 IT 용량은 1,110MW로 싱가포르(1,118MW)와 비슷하고, 추가로 들어올 예정인 용량은 8,542MW, 빈 자리 비율은 0.7%에 불과합니다(TechRepublic 2026-08). 이 수요 가운데 중국 고객 비중이 얼마인지는 공개 자료로 확인되지 않아요. 그래서 허가제가 <strong>공실과 임대료</strong>에 어떤 영향을 줄지는 아직 지켜봐야 할 부분입니다.</p>
+<h2>4. 한국 기업에는 무엇이 남나요</h2>
+<p><strong>한국은 허가 국가가 아니지만 세 갈래로 영향권에 있다: 칩 설계사의 경과 기한, 데이터센터·클라우드 사업자의 고객 확인, 그리고 아직 통과 안 된 원격접근보안법이다.</strong></p>
+<div class="table-wrap"><table><thead><tr><th>누구</th><th>무엇을 봐야 하나</th><th>기한·상태</th><th>출처</th></tr></thead><tbody><tr><td>칩 설계 회사</td><td>파운드리에 맡길 때 &#x27;인가 IC 설계자&#x27; 지위. 한국 등은 2026년 말까지 인정, 이후엔 &#x27;승인 설계자&#x27;를 신청해야 유지, 신청 후 180일이 지나면 인가 지위 종료</td><td>2026-12-31</td><td>법률신문 2026-11, Latham &amp; Watkins 2026-11</td></tr><tr><td>데이터센터·클라우드 사업자</td><td>중국계 고객의 최상위 모회사 위치, 제3국 현지법인 여부 확인, 기존 계약 점검</td><td>시행 중</td><td>법률신문 2026-11</td></tr><tr><td>해외 클라우드로 AI 개발하는 기업</td><td>접속 차단 시나리오, 계약 조건, 사업 연속성 계획</td><td>법안 계류 중</td><td>지디넷코리아 2026-11</td></tr><tr><td>메모리 회사</td><td>고대역폭메모리(HBM)는 이번 데이터센터 규칙에서 빠졌지만 별도 규제는 그대로</td><td>시행 중</td><td>법률신문 2026-11</td></tr></tbody></table></div>
+<blockquote>💡 KYC(고객 확인) — 거래 상대가 실제로 누구인지, 뒤에 누가 있는지 확인하는 절차. 은행이 계좌 열 때 신분증을 보는 것과 같다.<br>
+💡 파운드리 — 설계도만 받아 칩을 대신 만들어 주는 공장. TSMC·삼성전자 파운드리가 대표적이다.</blockquote>
+<p>고객 확인은 이제 &#x27;해도 되는 일&#x27;이 아니라 <strong>칩을 받기 위한 조건</strong>이 됐어요. 칩을 파는 쪽은 데이터센터의 고객 확인 정보를 받아야 하고, 데이터센터가 이를 거부하면 위험 신호로 보아 위반을 알았던 것으로 추정될 수 있습니다(Latham &amp; Watkins 2026-11).</p>
+<p>더 큰 변수는 <strong>원격접근보안법(RASA)</strong>이에요. 미국 하원은 2026년 1월 12일 이 법안을 369대 22로 통과시켰고, 상원 은행위원회에 계류 중입니다(법률신문 2026-11). 하원안은 접근하는 사람을 특정 나라로 한정하지 않고 <strong>외국인 전반</strong>으로 잡아, 미국산 GPU를 해외 클라우드로 쓰는 한국 기업도 대상이 될 가능성을 배제할 수 없어요. 상원안은 중국·러시아·이란·북한·마카오·홍콩 관련 &#x27;우려 외국인&#x27;으로 좁혔고 10년 뒤 효력이 끝나는 일몰 조항이 있습니다. 두 안 모두 쓰는 쪽뿐 아니라 <strong>제공하는 쪽도 처벌</strong>할 수 있게 했어요(법률신문 2026-11, 지디넷코리아 2026-11).</p>
+<img src="img/04_.png" alt="&#x27;날짜로 보는 원격 접속 통제&#x27;. 2026-01-12 RASA 하원 통과 → 11-16 BIS 규칙 발표 → 11-19 시행 → 12-31 인가 설계자 경과 기한(빨강) → 2027-01-18 의견 마감 → 02-17 기존 서비스 허가 마감(빨강). 위에 &#x27;상원 계류 중&#x27; 메모" loading="lazy">
+<p>법률 자문 쪽에서 권하는 준비는 비슷합니다. 고객 확인 기록과 접속 기록(접속 지역·IP·권한·감사 로그)을 보관 기간과 책임자까지 정해 남겨 두라는 것이에요. 나중에 제재 분쟁이 생기면 이 기록이 방어 증거가 될 수 있기 때문입니다(법률신문 2026-11, 지디넷코리아 2026-11).</p>
+<h2>5. 언제까지, 그리고 한계는</h2>
+<ul><li><strong>아직 &#x27;잠정&#x27; 규칙이다</strong>: 2027년 1월 18일까지 의견을 받은 뒤 바뀔 수 있어요(Latham &amp; Watkins 2026-11).</li><li><strong>&#x27;상당한 연산&#x27;의 정의가 없다</strong>: 기존 서비스 업체가 90일 안에 허가받을 대상의 기준인 &#x27;상당한&#x27; 연산 제공이 규칙에 정의돼 있지 않습니다(Latham &amp; Watkins 2026-11).</li><li><strong>미국 안 데이터센터는 직접 대상이 아니다</strong>: 이번 규칙은 미국 내 데이터센터를 직접 규제하지 않고, 그 공백을 메우려는 것이 RASA예요(Latham &amp; Watkins 2026-11).</li><li><strong>집행 부담이 크다</strong>: BIS는 이번 규칙으로 허가 신청이 연간 약 100건 늘 것으로 봤어요(Let&#x27;s Data Science 2026-11). 건별 심사라 승인 속도가 사업을 좌우할 수 있습니다.</li><li><strong>중국의 자국산 전환을 앞당길 수 있다</strong>: 해외 임대 길이 막히면 중국 개발자는 자국산 칩으로 더 빨리 옮긴다는 전망도 있어요(TrendForce 2026-11).</li><li><strong>해당 국가의 반발</strong>: 싱가포르 정부는 영향받는 기업들과 협의하고 있다고 밝혔습니다(Let&#x27;s Data Science 2026-11).</li></ul>
+<h2>자주 묻는 질문</h2>
+<p><strong>Q. 칩을 수출하지 않고 클라우드로 GPU만 빌려줘도 미국 수출통제에 걸리나요?</strong><br>
+네. 2026년 11월 19일부터 중국·마카오 등 우려국 본사 기업에 합계 1,200만 TPP를 넘는 연산을 제공하는 데이터센터는, 세계 어디에 있든 첨단 칩을 받으려면 미국 허가가 필요합니다(Latham &amp; Watkins 2026-11).</p>
+<p><strong>Q. 한국 데이터센터도 허가를 받아야 하나요?</strong><br>
+한국은 별도 허가 국가(싱가포르·말레이시아·태국·인도네시아·브라질)가 아닙니다. 다만 중국계 고객에게 문턱 이상의 연산을 제공한다면 위치와 관계없이 대상이라, 고객의 최상위 모회사까지 확인해야 해요(법률신문 2026-11).</p>
+<p><strong>Q. 원격접근보안법(RASA)은 이미 시행 중인가요?</strong><br>
+아닙니다. 2026년 1월 하원을 369대 22로 통과했지만 상원 은행위원회에 계류 중이고, 최종 문안과 일정은 정해지지 않았어요(법률신문 2026-11).</p>
+<p><strong>Q. 1,200만 TPP는 어느 정도 규모인가요?</strong><br>
+엔비디아 H100 약 760개 분량으로 추산됩니다(Latham &amp; Watkins 2026-11). 다른 추산으로는 H100·H200 약 750개예요(Let&#x27;s Data Science 2026-11).</p>
+<h2>오늘의 용어 정리</h2>
+<ul><li><strong>수출통제</strong> — 민감한 물건·기술의 해외 이전에 정부 허가를 받게 하는 제도</li><li><strong>BIS</strong> — 미국 상무부 산업안보국, 수출통제 운영 기관</li><li><strong>GPU 원격 접속 수출통제</strong> — 칩이 아니라 칩의 연산을 인터넷으로 빌려 쓰는 것까지 허가 대상으로 묶은 규칙</li><li><strong>TPP</strong> — 칩 계산 능력을 숫자 하나로 나타낸 점수</li><li><strong>D:5 그룹</strong> — 미국 무기 금수 대상국 목록(중국·러시아·이란·북한 등)</li><li><strong>우회 수출</strong> — 제3국을 거쳐 금지국으로 보내는 것</li><li><strong>네오클라우드</strong> — GPU 임대 전문 신생 클라우드 업체</li><li><strong>KYC</strong> — 거래 상대와 그 배후를 확인하는 절차</li><li><strong>파운드리</strong> — 설계를 받아 칩을 대신 만드는 공장</li><li><strong>RASA(원격접근보안법)</strong> — 원격 접속 자체를 수출통제 대상으로 만드는 미국 법안, 상원 계류 중</li></ul>
+<p>정리하면, 수출통제의 &#x27;문&#x27;이 국경에서 <strong>데이터센터의 고객 명단</strong>으로 옮겨 갔어요. 칩을 만드는 회사보다 칩을 빌려주는 회사가 먼저 규제 비용을 떠안는 구조입니다. 다음 Next Field에서는 이 규칙으로 덕을 볼 수 있다는 미국 클라우드와 GPU 임대 전문 업체가 실제로 어떻게 돈을 버는지 살펴볼 생각이에요. 여러분이 쓰는 해외 클라우드는 GPU가 어느 나라에 있는지 알고 계신가요?</p>
+<h2>출처</h2>
+<p><strong>[1] Latham &amp; Watkins(2026-11)</strong> — BIS 11-16 발표·11-19 시행 잠정 최종규칙, §744.24 위치 무관 데이터센터 1,200만 TPP(H100 약 760개), D:5·마카오 본사 기업, 기존 서비스 2027-02-17까지 허가, 의견 2027-01-18까지, KYC 거부=위험 신호, 5개국 허가·미국 본사 제외(매월 보고), 인가 IC 설계자 2026-12-31·신청 후 180일, AI 확산 규칙 폐지, RASA 하원 통과·미국 내 데이터센터 비대상<br>
+→ <a href="https://www.lw.com/en/insights/us-commerce-department-adopts-rule-restricting-remote-access-to-advanced-ai-chips" target="_blank" rel="noopener">https://www.lw.com/en/insights/us-commerce-department-adopts-rule-restricting-remote-access-to-advanced-ai-chips</a></p>
+<p><strong>[2] 법률신문(2026-11)</strong> — 규칙 4개 축 요약, 연결 데이터센터 합산, 인가 IC 설계자에 한국 포함, 국내 데이터센터 사업자 기존 계약 점검, HBM 이번 규칙 제외·별도 규제<br>
+→ <a href="https://www.lawtimes.co.kr/news/articleView.html?idxno=229695" target="_blank" rel="noopener">https://www.lawtimes.co.kr/news/articleView.html?idxno=229695</a></p>
+<p><strong>[3] 법률신문(2026-11, 법무법인 태평양 기고)</strong> — RASA 하원 2026-01-12 369대 22 통과·상원 은행위 계류, 하원안 외국인 전반·상원안 우려 외국인·10년 일몰, 제공자 처벌, KYC·접속 기록 보관 권고<br>
+→ <a href="https://www.lawtimes.co.kr/news/articleView.html?idxno=229258" target="_blank" rel="noopener">https://www.lawtimes.co.kr/news/articleView.html?idxno=229258</a></p>
+<p><strong>[4] 지디넷코리아(2026-11)</strong> — 해외 데이터센터 원격 GPU 이용 규제·동남아 4개국과 브라질 허가 강화, 말레이시아 데이터센터 사례, 메가스피드 수사<br>
+→ <a href="https://zdnet.co.kr/view?no=20261117152056" target="_blank" rel="noopener">https://zdnet.co.kr/view?no=20261117152056</a></p>
+<p><strong>[5] 지디넷코리아(2026-11)</strong> — RASA로 한국 AI 기업 영향권, 해외 클라우드 AI 개발 기업·중국계 고객 보유 사업자 점검, 고객 확인·접속 기록·사업 연속성 계획 권고<br>
+→ <a href="https://zdnet.co.kr/view?no=20261109134146" target="_blank" rel="noopener">https://zdnet.co.kr/view?no=20261109134146</a></p>
+<p><strong>[6] Let&#x27;s Data Science(2026-11)</strong> — 엔비디아 싱가포르 청구 매출 회계연도 2025 약 240억 달러(약 18%), 반도체지수 최대 5.5%·엔비디아 4.1% 하락, 허가 연간 약 100건 증가 예상, 중간 업체 포함, 메가스피드, 싱가포르 정부 기업 협의<br>
+→ <a href="https://letsdatascience.com/blog/chinese-ai-firms-rented-gpus-overseas-data-center-license" target="_blank" rel="noopener">https://letsdatascience.com/blog/chinese-ai-firms-rented-gpus-overseas-data-center-license</a></p>
+<p><strong>[7] Kharon(2026-11)</strong> — 바이트댄스·알리바바·텐센트의 태국·말레이시아·일본 데이터센터 경유 칩 이용 보도(CNBC 2026-08 인용), RASA 상원 S.3519<br>
+→ <a href="https://www.kharon.com/resources/guide/export-controls/understanding-remote-access-controls-the-ai-remote-access-rule-and-the-remote-access-security-act" target="_blank" rel="noopener">https://www.kharon.com/resources/guide/export-controls/understanding-remote-access-controls-the-ai-remote-access-rule-and-the-remote-access-security-act</a></p>
+<p><strong>[8] TechRepublic(2026-11)</strong> — 상품 추천 전용 시스템 예외·생성형 AI 비해당, 말레이시아·싱가포르 경유 약 3억 달러 AI 서버 밀수 의혹<br>
+→ <a href="https://www.techrepublic.com/article/news-us-ai-chip-cloud-access-restrictions/" target="_blank" rel="noopener">https://www.techrepublic.com/article/news-us-ai-chip-cloud-access-restrictions/</a></p>
+<p><strong>[9] TrendForce(2026-11)</strong> — 중국 고객 동남아 GPU 클라우드 최대 타격, 미국 클라우드 유리, 중국 개발자 자국산 칩 의존<br>
+→ <a href="https://www.trendforce.com/research/download/RP261117GX" target="_blank" rel="noopener">https://www.trendforce.com/research/download/RP261117GX</a></p>
+<p><strong>[10] 헤럴드경제(2026-11)</strong> — 엔비디아, GPU 용량 50% 넘게 중국 기업에 빌려주는 고객에 판매 중단·51% 중국 외 고객 요구 보도(CNBC·FT 인용), 고객에 RASA 법적 위험 경고<br>
+→ <a href="https://biz.heraldcorp.com/article/10942293" target="_blank" rel="noopener">https://biz.heraldcorp.com/article/10942293</a></p>
+<p><strong>[11] TechRepublic(2026-08)</strong> — 나이트프랭크: 조호르 가동 IT 용량 1,110MW(싱가포르 1,118MW), 예정 8,542MW, 공실률 0.7%(싱가포르 4.9%)<br>
+→ <a href="https://www.techrepublic.com/article/news-data-center-johor-apac-malaysia/" target="_blank" rel="noopener">https://www.techrepublic.com/article/news-data-center-johor-apac-malaysia/</a></p>
+</article>
+<div class="endcard">
+<span class="stamp">MakeField AI</span>
+<div class="k">S-01 · Field Session</div>
+<div class="t">이 글처럼, 당신의 업무에도 AI가 일할 자리를.</div>
+<div class="s">업무 하나를 가져오면 그 자리에서 같이 만들고 그대로 넘겨드립니다. 소규모 기업 방문 강의도 하니, 부담 없이 언제든 문의 주세요.</div>
+<div class="btns"><a class="btn btn-ink" data-track="blog_session_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카톡으로 방문 강의 문의</a><a class="btn btn-line" href="/#session">Field Session 보기</a><a class="btn btn-line" data-track="blog_session_inquiry" href="mailto:contact@makefield.ai?subject=%5BMakeField%20AI%5D%20%EB%B0%A9%EB%AC%B8%20%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98">메일 문의</a><a class="btn btn-line" href="/blog/">다른 노트 보기</a><a class="btn btn-line" href="https://blog.naver.com/makefield_ai/224502028684" target="_blank" rel="noopener">네이버 블로그에서 보기</a></div>
+</div>
+<div class="pager"><a class="prev" href="/blog/20261203-claude-instructions-ignored-rule-priority/"><div class="d">← 이전 노트</div><div class="t">클로드 지침 안 지킬 때, 규칙끼리 부딪힌 건지부터 보세요</div></a><a class="next" href="/blog/20261203-plc-ide-automation-export-zero/"><div class="d">다음 노트 →</div><div class="t">PLC 개발툴 자동화, 내보내기 함수는 &#x27;성공&#x27;인데 파일은 0개였어요</div></a></div>
+</main>
+<footer><div class="in"><div>&copy; 2026 MakeField AI &middot; AI가 일할 현장을 만든다</div><div><a href="/">홈</a> &nbsp;&middot;&nbsp; <a href="/blog/">Field Notes</a> &nbsp;&middot;&nbsp; <a href="https://blog.naver.com/makefield_ai" rel="noopener">네이버 블로그</a> &nbsp;&middot;&nbsp; <a href="/book_1st/">독자 부록</a> &nbsp;&middot;&nbsp; <a data-track="footer_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카카오톡 문의</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@makefield.ai">메일</a></div></div></footer>
+<script>(function(){var b=document.getElementById("progress");if(!b)return;function u(){var h=document.documentElement;var m=h.scrollHeight-innerHeight;b.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>
