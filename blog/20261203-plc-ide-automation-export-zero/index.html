@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PLC 개발툴 자동화, 내보내기 함수는 &#x27;성공&#x27;인데 파일은 0개였어요 | Field Notes · MakeField AI</title>
+<meta name="description" content="AI가 짠 PLC 코드를 복사하고, 개발툴에 붙여넣고, 컴파일 누르고, 빨간 오류 메시지를 긁어서, 다시 AI 창에 붙여넣고.. 반복 반복 반복..">
+<link rel="canonical" href="https://makefield.ai/blog/20261203-plc-ide-automation-export-zero/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="PLC 개발툴 자동화, 내보내기 함수는 &#x27;성공&#x27;인데 파일은 0개였어요 | Field Notes · MakeField AI">
+<meta property="og:description" content="AI가 짠 PLC 코드를 복사하고, 개발툴에 붙여넣고, 컴파일 누르고, 빨간 오류 메시지를 긁어서, 다시 AI 창에 붙여넣고.. 반복 반복 반복..">
+<meta property="og:url" content="https://makefield.ai/blog/20261203-plc-ide-automation-export-zero/">
+<meta property="og:image" content="https://makefield.ai/blog/20261203-plc-ide-automation-export-zero/img/01_title.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="/assets/mf-analytics.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "PLC 개발툴 자동화, 내보내기 함수는 '성공'인데 파일은 0개였어요", "datePublished": "2026-12-03", "inLanguage": "ko", "author": {"@type": "Organization", "name": "MakeField AI"}, "mainEntityOfPage": "https://makefield.ai/blog/20261203-plc-ide-automation-export-zero/"}</script>
+<style>
+:root{--paper:#f2ede3;--paper-2:#e8e1d3;--card:#f9f6f0;--ink:#171512;--ink-2:#4b463f;--muted:#857e73;--red:#d4252b;--line:rgba(23,21,18,.14);--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.pen{font-family:'Nanum Pen Script',cursive;color:var(--red);font-weight:400}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+nav{position:sticky;top:0;z-index:60;background:rgba(242,237,227,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;letter-spacing:-.025em;text-decoration:none;font-size:1.12rem;display:inline-flex;align-items:baseline;gap:.2em;color:var(--ink);line-height:1;padding-bottom:.3em}.logo u{text-decoration:none;position:relative}.logo u::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-.36em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2,6.5 Q48,13 98,2.5 Q48,8.6 2,6.5Z' fill='%23d4252b' stroke='%23d4252b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}.logo b{color:var(--red);font-weight:900;font-size:.6em;letter-spacing:0}
+.nav-links{display:flex;gap:24px;font-size:.88rem;font-weight:700}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+.nav-cta{font-size:.85rem;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.nav-cta:hover{background:var(--ink);color:var(--paper)}
+.zone-id{display:inline-block;font-family:var(--mono);font-weight:700;font-size:.74rem;color:#fff;background:var(--red);border-radius:5px;padding:2px 8px;letter-spacing:.04em}
+.post-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.post-head .in{max-width:760px;margin:0 auto;padding:64px 24px 48px}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:22px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--red)}
+.post-meta{display:flex;gap:12px;align-items:center;font-size:.86rem;color:var(--muted);font-weight:600;margin-bottom:14px}
+.badge{color:var(--red);font-weight:800}
+.post-head h1{font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:900;line-height:1.3;letter-spacing:-.035em}
+.post-head .tested{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-family:var(--mono);font-weight:700;font-size:.72rem;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:3px 10px;letter-spacing:.04em;transform:rotate(-2deg)}
+main{max-width:760px;margin:0 auto;padding:52px 24px 40px}
+article{font-size:1.06rem}
+article h2{font-size:1.45rem;font-weight:900;letter-spacing:-.025em;line-height:1.4;margin:56px 0 18px;padding-top:18px;border-top:2px solid var(--ink);position:relative}
+article h2::before{content:"§";position:absolute;right:0;top:14px;font-family:var(--mono);color:var(--red);font-size:1rem}
+article h3{font-size:1.14rem;font-weight:800;margin:36px 0 12px;padding-left:12px;border-left:3px solid var(--red)}
+article p{margin:0 0 22px;color:var(--ink)}
+article .table-wrap{overflow-x:auto;margin:0 0 26px;-webkit-overflow-scrolling:touch;border:1px solid #c9c1b2;border-radius:10px;background:#fff}
+article table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.6}
+article th{background:var(--ink);color:#fff;font-weight:700;text-align:left;padding:10px 14px}
+article td{padding:10px 14px;border-top:1px solid #e3ddd1;vertical-align:top;color:var(--ink)}
+article tbody tr:nth-child(even) td{background:#faf8f3}
+article table.rowhead td:first-child{background:var(--paper);font-weight:700}
+article ul,article ol{margin:0 0 22px;padding-left:1.4em}
+article li{margin:0 0 8px}
+article li::marker{color:var(--red)}
+article blockquote{margin:0 0 22px;padding:14px 18px;border-left:4px solid var(--red);background:#faf8f3;color:var(--ink-2)}
+article hr{border:0;border-top:1px dashed #c9c1b2;margin:34px 0}
+@media (max-width:640px){article table{font-size:.84rem}article th,article td{padding:8px 10px}}
+article strong{font-weight:800}
+article strong.u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+article img{display:block;margin:10px 0 30px;border-radius:6px;background:#fff;padding:8px;box-shadow:0 18px 30px -18px rgba(70,48,16,.45),0 0 0 1px var(--line)}
+article pre{background:var(--ink);color:#efe9dd;border-radius:10px;padding:20px 22px;overflow-x:auto;margin:0 0 26px;font-size:.86rem;line-height:1.65}
+article code{font-family:var(--mono)}
+article p code,article li code{background:var(--paper-2);padding:2px 7px;border-radius:5px;font-size:.88em;color:var(--ink)}
+article a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.endcard{margin-top:56px;border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:28px 28px 26px;position:relative}
+.endcard .k{font-size:.8rem;font-weight:800;color:var(--red)}
+.endcard .t{font-size:1.3rem;font-weight:900;letter-spacing:-.02em;margin-top:6px;line-height:1.4}
+.endcard .s{color:var(--ink-2);font-size:.95rem;margin-top:6px}
+.endcard .stamp{position:absolute;right:18px;top:-15px;background:var(--paper);font-family:var(--mono);font-weight:700;font-size:.7rem;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:4px 10px;transform:rotate(6deg)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--paper-2)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pager .d{font-size:.78rem;font-weight:800;color:var(--muted)}
+.pager .t{font-size:.95rem;font-weight:800;line-height:1.45;margin-top:4px}
+.pager .next{text-align:right}
+.list-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.list-head .in{max-width:1160px;margin:0 auto;padding:72px 24px 52px}
+.list-head h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:16px}
+.list-head p{color:var(--ink-2);margin-top:14px;max-width:640px}
+.list-head .note{font-size:1.5rem;margin-top:10px;display:inline-block;border-bottom:2px solid var(--red);line-height:1.2}
+.list{max-width:1160px;margin:0 auto;padding:36px 24px 70px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{font-family:inherit;cursor:pointer;font-size:.88rem;font-weight:700;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink)}
+.filters button b{color:var(--red);margin-left:4px}
+.filters button.on{background:var(--ink);color:var(--paper)}
+.filters button.on b{color:#ff6a6e}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.post-card{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;transition:border-color .2s,transform .25s}
+.post-card:hover{border-color:var(--ink);transform:translateY(-3px) rotate(-.3deg)}
+.post-card .post-meta{margin-bottom:8px}
+.post-card h2{font-size:1.12rem;font-weight:800;line-height:1.5;letter-spacing:-.015em}
+.post-card p{font-size:.9rem;color:var(--ink-2);line-height:1.7;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer{border-top:1px solid var(--line);margin-top:20px}
+footer .in{max-width:1160px;margin:0 auto;padding:40px 24px 50px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600;color:var(--ink-2)}footer a:hover{color:var(--red)}
+@media (max-width:860px){.nav-links{display:none}.cards{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.pager .next{text-align:left}}
+@media (max-width:420px){.nav-in,.post-head .in,main,.list,.list-head .in,footer .in{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="logo" href="/" aria-label="MakeField AI 홈"><span>Make<u>Field</u></span><b>AI</b></a><div class="nav-links"><a class="on" href="/blog/">Field Notes</a><a href="/#fieldbook">Field Book</a><a href="/#session">Field Session</a><a href="/#author">만든 사람</a></div><a class="nav-cta" href="/#session">함께 만들기</a></div></nav>
+<div id="progress"></div>
+<header class="post-head"><div class="in">
+<div class="crumb"><span class="zone-id">N-01</span><a href="/blog/">Field Notes</a><span>·</span><span>매일의 현장 노트</span></div>
+<div class="post-meta"><span class="badge">자동화 만들기</span><span>2026-12-03</span></div>
+<h1>PLC 개발툴 자동화, 내보내기 함수는 &#x27;성공&#x27;인데 파일은 0개였어요</h1>
+<span class="tested">✓ FIELD-TESTED</span>
+</div></header>
+<main>
+<article>
+<img src="img/01_title.png" alt="01_ 타이틀카드 — &quot;PLC 개발툴 자동화 / 내보내기 함수는 &#x27;성공&#x27;인데 파일은 0개&quot;" loading="lazy">
+<p>AI가 짠 PLC 코드를 복사하고,<br>
+개발툴에 붙여넣고,<br>
+컴파일 누르고,<br>
+빨간 오류 메시지를 긁어서,<br>
+다시 AI 창에 붙여넣고..<br>
+반복 반복 반복..</p>
+<p>2026년 12월 2일, 이 왕복을 끊으려고 AI한테 개발툴을 직접 만지게 했어요. 결과는 <strong>복사본 프로젝트 기준 38초, 사람 손 0번</strong>이었습니다.</p>
+<p><strong>결론부터: 오래된 PLC 개발툴 자동화에서 &#x27;예외 없이 끝났다&#x27;는 성공이 아니에요. 공식 내보내기 함수가 오류 하나 없이 끝났는데 내보낸 파일이 0개였거든요. 결과물 개수를 직접 세서 확인해야 하고, 실제 장비에 쓰는 기능은 처음부터 도구에서 빼야 합니다.</strong></p>
+<p>공장 설비가 돌아가게 하는 제어 코드를 15년째 짜 온 엔지니어예요. 요즘 그 코드의 첫 초안은 AI가 먼저 씁니다. 그러니 제가 하는 일이 점점 &#x27;코드 배달부&#x27;가 돼 가더라고요.</p>
+<h2>1. PLC 코드를 AI한테 맡기면 왜 사람이 배달부가 되나요</h2>
+<p><strong>AI는 코드를 쓸 줄 알지만, 오래된 PLC 개발툴 안으로 들어가 컴파일 버튼을 누를 손이 없어서예요.</strong> 그 손 역할을 사람이 하는 거죠.</p>
+<p>웹 개발이면 AI가 터미널에서 빌드하고 오류를 바로 읽어요. 그런데 현장 PLC 개발툴은 대부분 창을 띄워 마우스로 쓰는 프로그램이고, 제가 쓰는 건 꽤 오래된 버전이에요. 그래서 AI 쪽에 남은 건 &quot;붙여넣어 주시고 오류를 알려 주세요&quot;뿐이었습니다.</p>
+<p>여러분도 AI가 짠 코드를 사람 손으로 옮기는 구간, 하나쯤 있으시죠?</p>
+<img src="img/02_round_trip.png" alt="왼쪽 &#x27;이전&#x27; — AI 코드 작성 → 사람이 붙여넣기 → 사람이 컴파일 → 사람이 오류 복사 → 다시 AI, 사람 칸 3개를 빨간 펜으로 표시 / 오른쪽 &#x27;이후&#x27; — AI가 스크립트로 가져오기·컴파일·오류 수집·팝업 처리까지, 사람 개입 0, 복사본 38초를 초록으로 표시" loading="lazy">
+<p>다행히 그 개발툴에는 &#x27;화면 없이 스크립트를 실행&#x27;하는 옵션이 있었어요. 파이썬 계열(IronPython 2.7) 스크립트로 프로젝트 열기, 코드 가져오기·내보내기, 컴파일을 시킬 수 있다고 돼 있었고요. 여기까지 보면 쉬워 보였죠.</p>
+<h2>2. 개발툴이 세 번 조용히 거짓말을 했어요</h2>
+<p><strong>문제는 실패해도 실패라고 말하지 않는 곳이 세 군데나 있었다는 거예요.</strong> 오류 메시지라도 뜨면 AI가 고치는데, 아무 말이 없으니 고칠 단서가 없었습니다.</p>
+<p>첫 번째. 실행 프로필 인자를 빼먹으면 아무 일도 안 하고 종료 코드 1만 남기고 끝나요. 화면에도 로그에도 아무것도 없습니다. 스크립트 안의 <code>print</code>도 안 보여서, 결국 로그를 파일에 직접 쓰게 바꿨어요.</p>
+<p>두 번째가 제목의 그 장면이에요.</p>
+<pre><code>export 함수 호출 → 예외 없음 → 정상 종료
+내보낸 코드 파일 수: 0</code></pre>
+<p>공식 내보내기 함수가 예외 하나 없이 끝났는데, 폴더를 열어 보니 비어 있었어요. AI가 &quot;끝났다&quot;고 판단할 근거는 전부 갖춰졌는데 결과물이 없는 상태죠. <strong>예외가 없다는 것과 결과가 있다는 건 전혀 다른 얘기</strong>였습니다.</p>
+<img src="img/03_count_to_verify.png" alt="&#x27;끝났다&#x27;를 판정하는 순서 — 함수 호출 → 예외 없음(여기서 멈추면 빨간 X) → 폴더 열어 파일 개수 세기 → 0개면 실패 처리 → 1개 이상이면 초록 체크" loading="lazy">
+<p>세 번째. 스크립트 경로에 한글이 들어 있으면 출력 0으로 조용히 꺼졌어요. 스크립트 첫 줄에 <code># -*- coding: utf-8 -*-</code>를 넣고 경로를 유니코드 문자열로 바꾸고 나서야 돌았습니다.</p>
+<h2>3. 팝업 &#x27;아니요&#x27; 버튼을 못 누른 범인은 BOM 한 글자였어요</h2>
+<p><strong>&#x27;화면 없음&#x27; 옵션인데도 옛 편집기 창과 대화창은 그대로 떴어요.</strong> 대화창을 자동으로 OK 하는 명령도 일부만 먹혔고, &quot;저장하고 닫을까요?&quot; 같은 예/아니요 창은 그대로 남았죠.</p>
+<p>그래서 창 제목과 버튼 이름을 보고 대신 눌러 주는 감시 스크립트(파워쉘)를 따로 만들었어요. 그런데 &#x27;아니요&#x27;를 못 누르더라고요. 원인은 스크립트 파일 인코딩이었어요. <strong>UTF-8로 저장은 했는데 BOM이 없었던 거죠.</strong> 윈도우 파워쉘 5.1은 BOM 없는 스크립트를 시스템 기본 코드페이지로 읽어요(마이크로소프트 공식 문서). 그래서 스크립트 안의 &#x27;아니요&#x27;가 깨진 글자가 됐고, 화면의 진짜 &#x27;아니요&#x27; 버튼과 이름이 안 맞았던 겁니다. BOM을 붙여 다시 저장하니 바로 눌렸어요.</p>
+<div class="table-wrap"><table><thead><tr><th>증상</th><th>실제 원인</th><th>바꾼 방법</th></tr></thead><tbody><tr><td>아무 일 없이 종료 코드 1</td><td>실행 프로필 인자 누락</td><td>프로필 인자 필수로 고정</td></tr><tr><td>내보내기 &#x27;성공&#x27;, 파일 0개</td><td>공식 함수가 코드를 안 내보냄</td><td>객체별 내보내기 명령으로 교체</td></tr><tr><td>컴파일 결과 파일이 안 생김</td><td>결과 저장 명령 실패</td><td>화면의 메시지 창(ListBox)을 직접 읽음</td></tr><tr><td>한글 경로에서 출력 0</td><td>스크립트 인코딩 선언 없음</td><td>첫 줄 coding 선언 + 유니코드 경로</td></tr><tr><td>&#x27;아니요&#x27; 버튼 클릭 실패</td><td>감시 스크립트에 BOM 없음</td><td>UTF-8 BOM으로 저장</td></tr><tr><td>프로그램 여러 개를 못 찾음</td><td>이름 목록이 공백으로 합쳐짐</td><td>인자를 <code>[string[]]</code> 배열로</td></tr></tbody></table></div>
+<p>컴파일 결과는 메시지 창을 직접 읽었어요. 창 안의 목록 칸(ListBox)에서 줄 수를 세고 한 줄씩 꺼내니 천 줄이 넘는 메시지가 그대로 나왔습니다. 끝부분에 깨진 글자 줄이 섞여 있어서, 출력 가능한 글자 줄만 남기게 걸렀고요.</p>
+<pre><code>Error 4001: ZZ_CLAUDE_TEST (3): Identifier &#x27;XUNDECLARED&#x27; not defined
+2 Error(s), 0 Warning(s).</code></pre>
+<p>시험용으로 일부러 틀리게 넣은 코드의 오류가 이렇게 AI 손에 들어오면, 그다음 고치는 건 AI 몫이에요.</p>
+<h2>4. 강제 종료하면 다음 사람한테 팝업이 떠요</h2>
+<p><strong>AI가 막혔을 때 프로그램을 강제로 끄면, 그 대가는 다음에 툴을 켜는 사람이 치러요.</strong> 개발툴을 강제 종료한 뒤 다음에 켜면 &quot;저장 안 된 프로젝트가 있습니다, 복구할까요?&quot; 창이 뜨거든요. 사람이 화면으로 켤 때도요.</p>
+<p>AI 혼자 쓰는 PC가 아니라면 이게 꽤 거슬려요. 같은 PC를 보고 있는데 갑자기 옛 편집기 창이 떴다 사라지는 것도 마찬가지고요. 그래서 팝업 종류를 전부 목록으로 만들어 감시 스크립트가 처리하게 하고, 강제 종료는 마지막 수단으로만 남겼어요.</p>
+<h2>5. AI한테 맡길 범위는 어디까지로 그었나요</h2>
+<p><strong>코드 가져오기·내보내기·컴파일·오류 수집까지는 AI 몫, 실제 장비로 내려보내는 다운로드와 온라인 쓰기는 도구에서 아예 뺐어요.</strong> 사람이 명시적으로 시킬 때만 따로 합니다.</p>
+<img src="img/04_scope_line.png" alt="선 하나로 나눈 두 칸 — 왼쪽 &#x27;AI가 혼자 해도 되는 것&#x27;(가져오기·내보내기·컴파일·오류 수집·팝업 처리, 초록 체크) / 오른쪽 &#x27;사람이 시킬 때만&#x27;(실제 장비 다운로드·온라인 쓰기, 빨간 펜 경고) / 아래에 &#x27;시험은 복사본으로, 원본 무변경&#x27;" loading="lazy">
+<p>컴파일은 틀려도 화면에 빨간 줄이 생길 뿐인데, 장비에 쓰는 건 되돌리기 어려운 일이잖아요. 시험도 전부 원본이 아니라 복사본 프로젝트로 했습니다. 그렇게 해서 나온 숫자가 38초, 개입 0이에요.</p>
+<h2>자주 묻는 질문</h2>
+<p><strong>Q. 개발툴에 스크립트 기능이 없으면요?</strong><br>
+제가 쓴 툴은 화면 없는 실행 옵션이 있어서 가능했어요. 그런 옵션이 없는 툴이라면 창을 직접 조작하는 쪽으로 가야 하는데, 그건 이번에 해 보지 않아서 말씀드리기 어렵습니다.</p>
+<p><strong>Q. 화면 잠금 상태에서도 돌아가나요?</strong><br>
+버튼 누르기와 창 글자 읽기는 화면이 잠겨 있어도 됐어요. 화면 캡처만 실패해서, 캡처 단계는 실패해도 넘어가게 처리했습니다.</p>
+<p><strong>Q. &#x27;예외 없음&#x27;을 왜 못 믿나요?</strong><br>
+이번처럼 함수가 할 일을 안 하고도 정상 종료할 수 있어서예요. 그래서 완료 조건은 결과 폴더의 파일 개수, 오류 메시지 줄 수처럼 눈으로 셀 수 있는 걸로 잡아야 한다고 봐요.</p>
+<p>PLC 개발툴 자동화에서 제가 얻은 건 38초라는 숫자보다 &#x27;끝났다는 말을 세어 보고 믿는다&#x27;는 습관 쪽이었어요. 화면이 잠겨 있어도 버튼은 눌리는데 캡처는 안 되는 이유는 다음 글에서 따로 풀어 볼게요.</p>
+<hr>
+<p>오래된 현장 툴에 AI 손을 붙이고 싶은데 어디까지 맡겨도 될지 애매하다면, makefield.ai에서 같이 선을 그어 봐요.</p>
+<h2>출처</h2>
+<ul><li>Microsoft Learn, about_Character_Encoding — Windows PowerShell 5.1은 BOM 없는 스크립트 파일을 기본(ANSI) 인코딩으로 읽음 → <a href="https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_character_encoding" target="_blank" rel="noopener">https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_character_encoding</a></li><li>실측: 2026년 12월 2일 개인 작업 기록과 실측 메모(화면 없는 스크립트 실행, 프로필 인자 누락 시 종료 코드 1, 내보내기 함수 예외 없이 0개, 메시지 창 직접 읽기, 한글 경로 coding 선언, BOM 없는 감시 스크립트의 &#x27;아니요&#x27; 클릭 실패, 강제 종료 후 복구 팝업, 복사본 기준 38초·개입 0). 툴 제품명·장비 형번·프로젝트·경로는 뺐습니다.</li></ul>
+<p>태그: #PLC개발툴자동화 #PLC코드AI #PLC자동화 #AI코딩자동화 #개발툴무인조작 #조용한실패 #파워쉘BOM #파워쉘한글깨짐 #UTF8BOM #팝업자동클릭 #컴파일자동화 #현장엔지니어AI #AI에이전트 #자동화만들기 #MakeFieldAI</p>
+</article>
+<div class="endcard">
+<span class="stamp">MakeField AI</span>
+<div class="k">S-01 · Field Session</div>
+<div class="t">이 글처럼, 당신의 업무에도 AI가 일할 자리를.</div>
+<div class="s">업무 하나를 가져오면 그 자리에서 같이 만들고 그대로 넘겨드립니다. 소규모 기업 방문 강의도 하니, 부담 없이 언제든 문의 주세요.</div>
+<div class="btns"><a class="btn btn-ink" data-track="blog_session_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카톡으로 방문 강의 문의</a><a class="btn btn-line" href="/#session">Field Session 보기</a><a class="btn btn-line" data-track="blog_session_inquiry" href="mailto:contact@makefield.ai?subject=%5BMakeField%20AI%5D%20%EB%B0%A9%EB%AC%B8%20%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98">메일 문의</a><a class="btn btn-line" href="/blog/">다른 노트 보기</a><a class="btn btn-line" href="https://blog.naver.com/makefield_ai/224501941452" target="_blank" rel="noopener">네이버 블로그에서 보기</a></div>
+</div>
+<div class="pager"><a class="prev" href="/blog/20261202-git-commit-history-delete-ai-instructions/"><div class="d">← 이전 노트</div><div class="t">깃 커밋 이력 삭제, 파일만 지우면 이전 커밋에 그대로 남아요</div></a><span></span></div>
+</main>
+<footer><div class="in"><div>&copy; 2026 MakeField AI &middot; AI가 일할 현장을 만든다</div><div><a href="/">홈</a> &nbsp;&middot;&nbsp; <a href="/blog/">Field Notes</a> &nbsp;&middot;&nbsp; <a href="https://blog.naver.com/makefield_ai" rel="noopener">네이버 블로그</a> &nbsp;&middot;&nbsp; <a href="/book_1st/">독자 부록</a> &nbsp;&middot;&nbsp; <a data-track="footer_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카카오톡 문의</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@makefield.ai">메일</a></div></div></footer>
+<script>(function(){var b=document.getElementById("progress");if(!b)return;function u(){var h=document.documentElement;var m=h.scrollHeight-innerHeight;b.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>
