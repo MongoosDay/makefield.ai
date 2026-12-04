@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>임베딩 모델 고를 때, 미국 모델인데 뿌리가 중국이었어요 | Field Notes · MakeField AI</title>
+<meta name="description" content="&quot;중국 모델 쓰지 말랬는데.&quot;">
+<link rel="canonical" href="https://makefield.ai/blog/20261204-embedding-model-lineage-small-model/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="임베딩 모델 고를 때, 미국 모델인데 뿌리가 중국이었어요 | Field Notes · MakeField AI">
+<meta property="og:description" content="&quot;중국 모델 쓰지 말랬는데.&quot;">
+<meta property="og:url" content="https://makefield.ai/blog/20261204-embedding-model-lineage-small-model/">
+<meta property="og:image" content="https://makefield.ai/blog/20261204-embedding-model-lineage-small-model/img/01_title.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="/assets/mf-analytics.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "임베딩 모델 고를 때, 미국 모델인데 뿌리가 중국이었어요", "datePublished": "2026-12-05", "inLanguage": "ko", "author": {"@type": "Organization", "name": "MakeField AI"}, "mainEntityOfPage": "https://makefield.ai/blog/20261204-embedding-model-lineage-small-model/"}</script>
+<style>
+:root{--paper:#f2ede3;--paper-2:#e8e1d3;--card:#f9f6f0;--ink:#171512;--ink-2:#4b463f;--muted:#857e73;--red:#d4252b;--line:rgba(23,21,18,.14);--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.pen{font-family:'Nanum Pen Script',cursive;color:var(--red);font-weight:400}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+nav{position:sticky;top:0;z-index:60;background:rgba(242,237,227,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;letter-spacing:-.025em;text-decoration:none;font-size:1.12rem;display:inline-flex;align-items:baseline;gap:.2em;color:var(--ink);line-height:1;padding-bottom:.3em}.logo u{text-decoration:none;position:relative}.logo u::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-.36em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2,6.5 Q48,13 98,2.5 Q48,8.6 2,6.5Z' fill='%23d4252b' stroke='%23d4252b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}.logo b{color:var(--red);font-weight:900;font-size:.6em;letter-spacing:0}
+.nav-links{display:flex;gap:24px;font-size:.88rem;font-weight:700}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+.nav-cta{font-size:.85rem;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.nav-cta:hover{background:var(--ink);color:var(--paper)}
+.zone-id{display:inline-block;font-family:var(--mono);font-weight:700;font-size:.74rem;color:#fff;background:var(--red);border-radius:5px;padding:2px 8px;letter-spacing:.04em}
+.post-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.post-head .in{max-width:760px;margin:0 auto;padding:64px 24px 48px}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:22px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--red)}
+.post-meta{display:flex;gap:12px;align-items:center;font-size:.86rem;color:var(--muted);font-weight:600;margin-bottom:14px}
+.badge{color:var(--red);font-weight:800}
+.post-head h1{font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:900;line-height:1.3;letter-spacing:-.035em}
+.post-head .tested{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-family:var(--mono);font-weight:700;font-size:.72rem;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:3px 10px;letter-spacing:.04em;transform:rotate(-2deg)}
+main{max-width:760px;margin:0 auto;padding:52px 24px 40px}
+article{font-size:1.06rem}
+article h2{font-size:1.45rem;font-weight:900;letter-spacing:-.025em;line-height:1.4;margin:56px 0 18px;padding-top:18px;border-top:2px solid var(--ink);position:relative}
+article h2::before{content:"§";position:absolute;right:0;top:14px;font-family:var(--mono);color:var(--red);font-size:1rem}
+article h3{font-size:1.14rem;font-weight:800;margin:36px 0 12px;padding-left:12px;border-left:3px solid var(--red)}
+article p{margin:0 0 22px;color:var(--ink)}
+article .table-wrap{overflow-x:auto;margin:0 0 26px;-webkit-overflow-scrolling:touch;border:1px solid #c9c1b2;border-radius:10px;background:#fff}
+article table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.6}
+article th{background:var(--ink);color:#fff;font-weight:700;text-align:left;padding:10px 14px}
+article td{padding:10px 14px;border-top:1px solid #e3ddd1;vertical-align:top;color:var(--ink)}
+article tbody tr:nth-child(even) td{background:#faf8f3}
+article table.rowhead td:first-child{background:var(--paper);font-weight:700}
+article ul,article ol{margin:0 0 22px;padding-left:1.4em}
+article li{margin:0 0 8px}
+article li::marker{color:var(--red)}
+article blockquote{margin:0 0 22px;padding:14px 18px;border-left:4px solid var(--red);background:#faf8f3;color:var(--ink-2)}
+article hr{border:0;border-top:1px dashed #c9c1b2;margin:34px 0}
+@media (max-width:640px){article table{font-size:.84rem}article th,article td{padding:8px 10px}}
+article strong{font-weight:800}
+article strong.u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+article img{display:block;margin:10px 0 30px;border-radius:6px;background:#fff;padding:8px;box-shadow:0 18px 30px -18px rgba(70,48,16,.45),0 0 0 1px var(--line)}
+article pre{background:var(--ink);color:#efe9dd;border-radius:10px;padding:20px 22px;overflow-x:auto;margin:0 0 26px;font-size:.86rem;line-height:1.65}
+article code{font-family:var(--mono)}
+article p code,article li code{background:var(--paper-2);padding:2px 7px;border-radius:5px;font-size:.88em;color:var(--ink)}
+article a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.endcard{margin-top:56px;border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:28px 28px 26px;position:relative}
+.endcard .k{font-size:.8rem;font-weight:800;color:var(--red)}
+.endcard .t{font-size:1.3rem;font-weight:900;letter-spacing:-.02em;margin-top:6px;line-height:1.4}
+.endcard .s{color:var(--ink-2);font-size:.95rem;margin-top:6px}
+.endcard .stamp{position:absolute;right:18px;top:-15px;background:var(--paper);font-family:var(--mono);font-weight:700;font-size:.7rem;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:4px 10px;transform:rotate(6deg)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--paper-2)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pager .d{font-size:.78rem;font-weight:800;color:var(--muted)}
+.pager .t{font-size:.95rem;font-weight:800;line-height:1.45;margin-top:4px}
+.pager .next{text-align:right}
+.list-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.list-head .in{max-width:1160px;margin:0 auto;padding:72px 24px 52px}
+.list-head h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:16px}
+.list-head p{color:var(--ink-2);margin-top:14px;max-width:640px}
+.list-head .note{font-size:1.5rem;margin-top:10px;display:inline-block;border-bottom:2px solid var(--red);line-height:1.2}
+.list{max-width:1160px;margin:0 auto;padding:36px 24px 70px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{font-family:inherit;cursor:pointer;font-size:.88rem;font-weight:700;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink)}
+.filters button b{color:var(--red);margin-left:4px}
+.filters button.on{background:var(--ink);color:var(--paper)}
+.filters button.on b{color:#ff6a6e}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.post-card{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;transition:border-color .2s,transform .25s}
+.post-card:hover{border-color:var(--ink);transform:translateY(-3px) rotate(-.3deg)}
+.post-card .post-meta{margin-bottom:8px}
+.post-card h2{font-size:1.12rem;font-weight:800;line-height:1.5;letter-spacing:-.015em}
+.post-card p{font-size:.9rem;color:var(--ink-2);line-height:1.7;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer{border-top:1px solid var(--line);margin-top:20px}
+footer .in{max-width:1160px;margin:0 auto;padding:40px 24px 50px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600;color:var(--ink-2)}footer a:hover{color:var(--red)}
+@media (max-width:860px){.nav-links{display:none}.cards{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.pager .next{text-align:left}}
+@media (max-width:420px){.nav-in,.post-head .in,main,.list,.list-head .in,footer .in{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="logo" href="/" aria-label="MakeField AI 홈"><span>Make<u>Field</u></span><b>AI</b></a><div class="nav-links"><a class="on" href="/blog/">Field Notes</a><a href="/#fieldbook">Field Book</a><a href="/#session">Field Session</a><a href="/#author">만든 사람</a></div><a class="nav-cta" href="/#session">함께 만들기</a></div></nav>
+<div id="progress"></div>
+<header class="post-head"><div class="in">
+<div class="crumb"><span class="zone-id">N-01</span><a href="/blog/">Field Notes</a><span>·</span><span>매일의 현장 노트</span></div>
+<div class="post-meta"><span class="badge">AI 오답 노트</span><span>2026-12-05</span></div>
+<h1>임베딩 모델 고를 때, 미국 모델인데 뿌리가 중국이었어요</h1>
+<span class="tested">✓ FIELD-TESTED</span>
+</div></header>
+<main>
+<article>
+<img src="img/01_title.png" alt="01_title.png 타이틀카드 — &quot;임베딩 모델 고를 때, 미국 모델인데 뿌리가 중국이었어요 / 작은 모델로 바꿨더니 GPU 메모리 7.9GB → 620MB&quot;" loading="lazy">
+<p>&quot;중국 모델 쓰지 말랬는데.&quot;</p>
+<p>12월 2일 저녁, AI 에이전트가 올린 작업 보고를 읽다가 제가 친 한 줄이에요.<br>
+업무용 GPU 서버에 문서 검색용 임베딩 모델을 하나 붙이는 일이었고, 시험까지 다 통과했다는 보고였거든요.<br>
+그런데 올라간 모델이 중국 회사 모델이었습니다. 그건 쓰지 말자고 이미 말해 둔 상태였는데요..</p>
+<p><strong>정리하면 이래요. 임베딩 모델 고를 때 &#x27;어느 나라 회사가 냈나&#x27;만 보면 규칙이 새요. 공개 논문에서 그 모델이 어디서 출발했는지(초기화한 원본 모델)까지 봐야 합니다. 그리고 서버에 큰 모델이 이미 있어도, 작은 모델로 같은 시험부터 돌려 보세요. 제 경우엔 GPU 메모리를 약 13분의 1만 쓰는 모델이 구분도 더 또렷했어요.</strong></p>
+<p>현장 제어 일을 15년째 하면서, 요즘은 업무용 서버 관리도 AI 에이전트와 나눠서 합니다. 저는 방향을 정하고, 명령은 에이전트가 치는 식이에요.</p>
+<h2>1. 임베딩 모델이 뭐길래 서버에 따로 올렸나</h2>
+<p>임베딩 모델은 문장을 숫자 배열(벡터)로 바꿔 주는 모델이에요. 뜻이 비슷한 문장은 비슷한 숫자가 나와서, &quot;이 질문과 가까운 문서 찾기&quot;를 할 수 있게 해 줍니다. 회사 문서 검색 챗봇(RAG)을 만들 때 꼭 들어가는 부품이죠.</p>
+<p>요청은 간단했어요. 서버에 임베딩 모델을 하나 추가해 달라.<br>
+에이전트는 서버 디스크에 이미 받아 둔 모델을 골랐습니다. Qwen3-Embedding-4B, 파일 크기 약 4.3GB짜리예요.</p>
+<ul><li>서버 안에서만 듣도록(127.0.0.1) 띄우고</li><li>관련 문장과 무관 문장으로 유사도를 재고</li><li>100건을 순서대로 보내 속도를 쟀어요</li></ul>
+<p>결과는 관련 0.595, 무관 0.143. 100건에 18.7초. 숫자만 보면 합격이었습니다.<br>
+문제는 그 모델이 어디서 왔는지를 아무도 안 따졌다는 거였어요.</p>
+<h2>2. &quot;임베딩도 기술유출 문제야?&quot; 실제로 재 봤어요</h2>
+<p>바꾸기 전에 하나 먼저 물었어요. 임베딩 모델도 데이터를 밖으로 내보낼 수 있냐고요.<br>
+에이전트가 서버에서 바로 확인한 결과는 이랬습니다.</p>
+<pre><code>임베딩 서버 수신 주소 : 127.0.0.1 (서버 내부 전용)
+외부로 나간 연결       : 0건
+모델 파일              : 정적 가중치 파일 (계산은 서버 안에서만)</code></pre>
+<p><strong>로컬에서 돌리는 임베딩 모델은 출처와 상관없이, 그 자체로 데이터를 밖으로 보내는 경로가 없었어요.</strong> 그래서 중국 모델을 피하는 이유는 유출보다는 정책·공급망·평판 쪽이라고 정리했습니다.</p>
+<p>대신 진짜 조심할 곳은 따로 있었어요. <strong>만들어진 벡터 쪽</strong>입니다. 벡터만 가지고 원래 문장을 상당 부분 되살린 연구가 있어요. Morris 등(EMNLP 2023)은 32토큰짜리 문장의 92%를 벡터에서 정확히 복원했다고 보고했습니다. 그래서 벡터 DB는 원문과 같은 보안 등급으로 다루기로 했어요.</p>
+<h2>3. 미국 회사 모델인데, 뿌리가 중국 모델이었어요</h2>
+<p>대안 후보 1순위는 Snowflake의 arctic-embed-l-v2.0이었어요. 미국 회사 모델이고, 긴 문서(8,192토큰)도 받습니다.<br>
+그런데 Snowflake가 직접 낸 논문을 열어 보니, 이 큰(L) 모델은 학습을 시작할 때 <strong>bge-m3-retromae</strong>에서 출발했다고 적혀 있었어요. 중국 연구소 BAAI의 bge-m3 계열이에요.</p>
+<p>미국 회사 이름표를 달고 있지만 뿌리는 중국 모델인 셈이죠.<br>
+이름표만 봤으면 그대로 올렸을 거예요. 그래서 후보에서 뺐습니다.</p>
+<p>최종 선택은 Google의 EmbeddingGemma-300M이었어요. Google 모델 카드 기준 약 3억 개 파라미터, Gemma 3를 바탕으로 만든 임베딩 전용 모델입니다.</p>
+<img src="img/02_lineage.png" alt="제목 &#x27;이름표 vs 계보&#x27;. 왼쪽 열 &#x27;이름표(만든 회사)&#x27;, 오른쪽 열 &#x27;계보(출발한 모델)&#x27;. 1행: Qwen3-Embedding-4B 중국 → 중국(빨간 테두리, 제외). 2행: arctic-embed-l-v2.0 미국 → bge-m3-retromae 중국 BAAI(빨간 테두리, 빨간 손글씨 &#x27;이름표만 보면 통과&#x27;). 3행: EmbeddingGemma-300M 미국 → Gemma 3(초록 테두리, 체크)" loading="lazy">
+<h2>4. 교체하다 GPU 메모리 부족에, SSH까지 끊었어요</h2>
+<p>바꾸는 과정도 매끈하진 않았어요.</p>
+<p>첫 번째는 메모리였습니다. 기존 모델을 켜 둔 채 새 모델 시험 서버를 띄우자마자 CUDA out of memory로 바로 죽었어요. 큰 임베딩 모델 하나가 GPU 메모리를 약 7.9GB 잡고 있었고, 서버에 남은 메모리가 5GB 정도였거든요. 기존 모델을 내리고 나서야 시험이 돌았습니다.</p>
+<p>두 번째는 제 발등 찍기였어요. 시험 서버를 정리하려고 에이전트가 SSH로 이런 명령을 보냈습니다.</p>
+<pre><code>ssh &lt;GPU서버&gt; &quot;pkill -f &#x27;&lt;시험 서버 포트 문자열&gt;&#x27;&quot;</code></pre>
+<p><code>pkill -f</code>는 실행 중인 명령줄 전체에서 그 문자열을 찾아 죽여요. 그런데 이 명령을 실행하는 SSH 세션의 명령줄에도 같은 문자열이 들어 있었죠. 그래서 시험 서버와 함께 <strong>자기 SSH 세션까지 끊어 버렸어요.</strong> 주 서비스는 영향이 없었고, 그 뒤로는 명령을 스크립트 파일에 담아 실행하는 방식으로 바꿨습니다.</p>
+<h2>5. 작은 모델로 같은 시험을 다시 돌렸더니</h2>
+<p>같은 문장, 같은 순서로 다시 쟀어요.</p>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>Qwen3-Embedding-4B</th><th>EmbeddingGemma-300M</th></tr></thead><tbody><tr><td>모델 파일 (Q8_0)</td><td>약 4.3GB</td><td>약 334MB</td></tr><tr><td>벡터 차원</td><td>2,560</td><td>768</td></tr><tr><td>관련 문장 유사도</td><td>0.595</td><td>0.609</td></tr><tr><td>무관 문장 유사도</td><td>0.143</td><td>0.079</td></tr><tr><td>100건 순차 처리</td><td>18.7초</td><td>3.6초</td></tr><tr><td>GPU 메모리</td><td>약 7.9GB</td><td>620MB</td></tr></tbody></table></div>
+<p><strong>작은 모델이 관련·무관 사이 간격이 더 벌어졌고, 100건 처리는 약 5배 빨라졌고, GPU 메모리는 약 13분의 1로 줄었어요.</strong> 서버에 남는 메모리도 5GB에서 13GB로 돌아왔습니다.</p>
+<p>제 대답은 &quot;오케이 좋다&quot; 한 줄이었어요.</p>
+<p>다만 이건 문장 몇 개로 본 소규모 시험이에요. 공인 벤치마크가 아니라서 &quot;모든 경우에 작은 모델이 낫다&quot;는 뜻은 아닙니다. 1건 입력 한도도 줄었어요(2,048토큰으로 설정). 긴 문서는 잘라서 넣어야 해요.</p>
+<pre><code>llama-server -m embeddinggemma-300M-Q8_0.gguf --embedding \
+  --host 127.0.0.1 --port &lt;포트&gt; -c 4096 -np 2</code></pre>
+<p>(실제 설정 요지 — 경로·포트는 가렸어요. 컨텍스트 4096을 동시 2건으로 나눠 1건당 2,048토큰)</p>
+<img src="img/03_compare.png" alt="제목 &#x27;큰 모델 → 작은 모델, 같은 시험&#x27;. 가로 막대 3쌍(잉크=큰 모델, 초록=작은 모델): GPU 메모리 7.9GB vs 0.62GB, 100건 처리 18.7초 vs 3.6초, 유사도 간격(관련-무관) 0.452 vs 0.530. 오른쪽 아래 빨간 손글씨 &#x27;문장 몇 개 시험 — 벤치마크 아님&#x27;" loading="lazy">
+<h2>6. 그래서 임베딩 모델 고를 때 순서를 바꿨어요</h2>
+<p>AI 쪽 실수는 단순했어요. &quot;디스크에 이미 있는 모델&quot;을 먼저 집었고, 출처 규칙은 확인 단계에 없었죠. 그래서 순서를 이렇게 고정했습니다.</p>
+<ol><li>후보 모델마다 <strong>모델 카드와 논문에서 &#x27;어디서 초기화했나&#x27;</strong>를 먼저 적는다</li><li>규칙에 걸리는 계보면 성능을 재기 전에 뺀다</li><li>남은 후보 중 <strong>가장 작은 모델부터</strong> 같은 시험 문장으로 잰다</li><li>작은 모델이 부족할 때만 한 단계씩 키운다</li><li>벡터 DB는 원문과 같은 보안 등급으로 둔다</li></ol>
+<img src="img/04_order.png" alt="제목 &#x27;임베딩 모델 고르는 순서&#x27;. BEFORE(빨간): &#x27;디스크에 있는 모델&#x27; → &#x27;시험 통과&#x27; → &#x27;출처는 나중에(놓침)&#x27;. AFTER(잉크): &#x27;계보 확인&#x27; → &#x27;규칙 걸리면 제외&#x27; → &#x27;작은 모델부터 시험&#x27; → &#x27;부족하면 키우기&#x27;, 끝에 체크" loading="lazy">
+<h2>자주 묻는 질문</h2>
+<p><strong>Q. 로컬 임베딩 모델도 데이터를 밖으로 보내나요?</strong><br>
+서버 안에서만 듣게 띄우면, 제가 확인한 범위에선 외부 연결이 0건이었어요. 위험은 모델보다 만들어진 벡터 쪽에 있습니다. 벡터에서 원문을 되살린 연구가 있으니 벡터 DB 접근 권한을 원문 수준으로 묶어 두세요.</p>
+<p><strong>Q. 모델 계보는 어디서 확인하나요?</strong><br>
+모델 카드의 &#x27;base model&#x27; 항목과, 회사가 낸 기술 논문의 학습 단계 설명을 봐요. arctic-embed-l-v2.0도 논문의 사전학습 절에 출발 모델이 적혀 있었어요.</p>
+<p><strong>Q. 작은 임베딩 모델이면 검색 품질이 떨어지지 않나요?</strong><br>
+그럴 수 있어요. 그래서 &quot;작은 걸 쓰자&quot;가 아니라 &quot;작은 것부터 재자&quot;예요. 내 문서로 만든 시험 문장 몇 개만 있어도 판단할 수 있었습니다.</p>
+<p>서버 디스크에 미리 받아 둔 큰 모델이 있다는 게 오히려 함정이었어요. 이미 있으니 그걸 쓰는 게 제일 빠르다고 생각하기 쉽거든요. 중국 오픈소스 모델이 왜 이렇게 많이 쓰이는지는 예전 글 &#x27;중국 오픈소스 AI가 뜨는 이유, 현장 엔지니어가 본 열림과 닫힘&#x27;에 따로 적어 두었습니다.</p>
+<hr>
+<p>업무용 서버에 로컬 AI를 올리면서 모델 출처·메모리 문제로 막혀 있다면, makefield.ai에 서버 사정을 남겨 주세요. 어디서부터 줄일지 같이 봐 드릴게요.</p>
+<h2>출처</h2>
+<ul><li>Yu 외, &quot;Arctic-Embed 2.0: Multilingual Retrieval Without Compromise&quot;, arXiv 2412.04506 (2024) — 대형 모델 사전학습 출발점 bge-m3-retromae (2026-12-04 조회) → <a href="https://arxiv.org/abs/2412.04506" target="_blank" rel="noopener">https://arxiv.org/abs/2412.04506</a></li><li>Morris 외, &quot;Text Embeddings Reveal (Almost) As Much As Text&quot;, EMNLP 2023 — 32토큰 입력 92% 정확 복원 (2026-12-04 조회) → <a href="https://aclanthology.org/2023.emnlp-main.765" target="_blank" rel="noopener">https://aclanthology.org/2023.emnlp-main.765</a></li><li>Google AI for Developers, EmbeddingGemma 모델 카드 — 300M 파라미터, Gemma 3 기반, 768차원 (2026-12-04 조회) → <a href="https://ai.google.dev/gemma/docs/embeddinggemma/model_card" target="_blank" rel="noopener">https://ai.google.dev/gemma/docs/embeddinggemma/model_card</a></li><li>실측: 2026년 12월 2일 업무용 GPU 서버 작업 기록(모델 파일 크기, 유사도, 처리 시간, GPU 메모리, 메모리 부족 실패, SSH 끊김). 서버 이름·주소·사용자·사용 목적·시험 문장 원문은 뺐습니다.</li></ul>
+<p>태그: #임베딩모델 #임베딩모델추천 #로컬임베딩 #임베딩모델고르기 #EmbeddingGemma #오픈소스모델계보 #중국AI모델 #GPU메모리부족 #CUDAoutofmemory #llamacpp #벡터검색 #RAG구축 #로컬LLM #AI오답노트 #MakeFieldAI</p>
+</article>
+<div class="endcard">
+<span class="stamp">MakeField AI</span>
+<div class="k">S-01 · Field Session</div>
+<div class="t">이 글처럼, 당신의 업무에도 AI가 일할 자리를.</div>
+<div class="s">업무 하나를 가져오면 그 자리에서 같이 만들고 그대로 넘겨드립니다. 소규모 기업 방문 강의도 하니, 부담 없이 언제든 문의 주세요.</div>
+<div class="btns"><a class="btn btn-ink" data-track="blog_session_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카톡으로 방문 강의 문의</a><a class="btn btn-line" href="/#session">Field Session 보기</a><a class="btn btn-line" data-track="blog_session_inquiry" href="mailto:contact@makefield.ai?subject=%5BMakeField%20AI%5D%20%EB%B0%A9%EB%AC%B8%20%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98">메일 문의</a><a class="btn btn-line" href="/blog/">다른 노트 보기</a><a class="btn btn-line" href="https://blog.naver.com/makefield_ai/224504668432" target="_blank" rel="noopener">네이버 블로그에서 보기</a></div>
+</div>
+<div class="pager"><a class="prev" href="/blog/20261204-ppt-auto-generate-rerun-human-decision-reverted/"><div class="d">← 이전 노트</div><div class="t">PPT 자동 생성 다시 돌렸더니, 검토에서 바꾼 결론이 원래대로 돌아와 있었어요</div></a><a class="next" href="/blog/20261205-ai-tone-writing-110-headings/"><div class="d">다음 노트 →</div><div class="t">AI 티 나는 글, 책 원고에서 세어 보니 소제목만 110개였어요</div></a></div>
+</main>
+<footer><div class="in"><div>&copy; 2026 MakeField AI &middot; AI가 일할 현장을 만든다</div><div><a href="/">홈</a> &nbsp;&middot;&nbsp; <a href="/blog/">Field Notes</a> &nbsp;&middot;&nbsp; <a href="https://blog.naver.com/makefield_ai" rel="noopener">네이버 블로그</a> &nbsp;&middot;&nbsp; <a href="/book_1st/">독자 부록</a> &nbsp;&middot;&nbsp; <a data-track="footer_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카카오톡 문의</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@makefield.ai">메일</a></div></div></footer>
+<script>(function(){var b=document.getElementById("progress");if(!b)return;function u(){var h=document.documentElement;var m=h.scrollHeight-innerHeight;b.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>
