@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MLCC 품귀란? AI 서버가 쌀알만 한 부품을 쓸어 가 납기 40주가 된 이유 | Field Notes · MakeField AI</title>
+<meta name="description" content="스마트폰이나 노트북 기판을 확대해 보면, 쌀알보다 작은 갈색 직사각형이 빼곡하게 박혀 있어요. 이름은 적층세라믹콘덴서(MLCC). 존재감은 없지만, 이게 없으면 칩이 전기를 제대로 받지 못합니다. 2026년 하반기, 이 작은 부품이 AI 서버 때문에 모자라기 시작했어요.">
+<link rel="canonical" href="https://makefield.ai/blog/20261206-mlcc-shortage-ai-server/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MLCC 품귀란? AI 서버가 쌀알만 한 부품을 쓸어 가 납기 40주가 된 이유 | Field Notes · MakeField AI">
+<meta property="og:description" content="스마트폰이나 노트북 기판을 확대해 보면, 쌀알보다 작은 갈색 직사각형이 빼곡하게 박혀 있어요. 이름은 적층세라믹콘덴서(MLCC). 존재감은 없지만, 이게 없으면 칩이 전기를 제대로 받지 못합니다. 2026년 하반기, 이 작은 부품이 AI 서버 때문에 모자라기 시작했어요.">
+<meta property="og:url" content="https://makefield.ai/blog/20261206-mlcc-shortage-ai-server/">
+<meta property="og:image" content="https://makefield.ai/blog/20261206-mlcc-shortage-ai-server/img/01_title.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="/assets/mf-analytics.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "MLCC 품귀란? AI 서버가 쌀알만 한 부품을 쓸어 가 납기 40주가 된 이유", "datePublished": "2026-12-06", "inLanguage": "ko", "author": {"@type": "Organization", "name": "MakeField AI"}, "mainEntityOfPage": "https://makefield.ai/blog/20261206-mlcc-shortage-ai-server/"}</script>
+<style>
+:root{--paper:#f2ede3;--paper-2:#e8e1d3;--card:#f9f6f0;--ink:#171512;--ink-2:#4b463f;--muted:#857e73;--red:#d4252b;--line:rgba(23,21,18,.14);--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.pen{font-family:'Nanum Pen Script',cursive;color:var(--red);font-weight:400}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+nav{position:sticky;top:0;z-index:60;background:rgba(242,237,227,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;letter-spacing:-.025em;text-decoration:none;font-size:1.12rem;display:inline-flex;align-items:baseline;gap:.2em;color:var(--ink);line-height:1;padding-bottom:.3em}.logo u{text-decoration:none;position:relative}.logo u::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-.36em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2,6.5 Q48,13 98,2.5 Q48,8.6 2,6.5Z' fill='%23d4252b' stroke='%23d4252b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}.logo b{color:var(--red);font-weight:900;font-size:.6em;letter-spacing:0}
+.nav-links{display:flex;gap:24px;font-size:.88rem;font-weight:700}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+.nav-cta{font-size:.85rem;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.nav-cta:hover{background:var(--ink);color:var(--paper)}
+.zone-id{display:inline-block;font-family:var(--mono);font-weight:700;font-size:.74rem;color:#fff;background:var(--red);border-radius:5px;padding:2px 8px;letter-spacing:.04em}
+.post-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.post-head .in{max-width:760px;margin:0 auto;padding:64px 24px 48px}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:22px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--red)}
+.post-meta{display:flex;gap:12px;align-items:center;font-size:.86rem;color:var(--muted);font-weight:600;margin-bottom:14px}
+.badge{color:var(--red);font-weight:800}
+.post-head h1{font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:900;line-height:1.3;letter-spacing:-.035em}
+.post-head .tested{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-family:var(--mono);font-weight:700;font-size:.72rem;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:3px 10px;letter-spacing:.04em;transform:rotate(-2deg)}
+main{max-width:760px;margin:0 auto;padding:52px 24px 40px}
+article{font-size:1.06rem}
+article h2{font-size:1.45rem;font-weight:900;letter-spacing:-.025em;line-height:1.4;margin:56px 0 18px;padding-top:18px;border-top:2px solid var(--ink);position:relative}
+article h2::before{content:"§";position:absolute;right:0;top:14px;font-family:var(--mono);color:var(--red);font-size:1rem}
+article h3{font-size:1.14rem;font-weight:800;margin:36px 0 12px;padding-left:12px;border-left:3px solid var(--red)}
+article p{margin:0 0 22px;color:var(--ink)}
+article .table-wrap{overflow-x:auto;margin:0 0 26px;-webkit-overflow-scrolling:touch;border:1px solid #c9c1b2;border-radius:10px;background:#fff}
+article table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.6}
+article th{background:var(--ink);color:#fff;font-weight:700;text-align:left;padding:10px 14px}
+article td{padding:10px 14px;border-top:1px solid #e3ddd1;vertical-align:top;color:var(--ink)}
+article tbody tr:nth-child(even) td{background:#faf8f3}
+article table.rowhead td:first-child{background:var(--paper);font-weight:700}
+article ul,article ol{margin:0 0 22px;padding-left:1.4em}
+article li{margin:0 0 8px}
+article li::marker{color:var(--red)}
+article blockquote{margin:0 0 22px;padding:14px 18px;border-left:4px solid var(--red);background:#faf8f3;color:var(--ink-2)}
+article hr{border:0;border-top:1px dashed #c9c1b2;margin:34px 0}
+@media (max-width:640px){article table{font-size:.84rem}article th,article td{padding:8px 10px}}
+article strong{font-weight:800}
+article strong.u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+article img{display:block;margin:10px 0 30px;border-radius:6px;background:#fff;padding:8px;box-shadow:0 18px 30px -18px rgba(70,48,16,.45),0 0 0 1px var(--line)}
+article pre{background:var(--ink);color:#efe9dd;border-radius:10px;padding:20px 22px;overflow-x:auto;margin:0 0 26px;font-size:.86rem;line-height:1.65}
+article code{font-family:var(--mono)}
+article p code,article li code{background:var(--paper-2);padding:2px 7px;border-radius:5px;font-size:.88em;color:var(--ink)}
+article a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.endcard{margin-top:56px;border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:28px 28px 26px;position:relative}
+.endcard .k{font-size:.8rem;font-weight:800;color:var(--red)}
+.endcard .t{font-size:1.3rem;font-weight:900;letter-spacing:-.02em;margin-top:6px;line-height:1.4}
+.endcard .s{color:var(--ink-2);font-size:.95rem;margin-top:6px}
+.endcard .stamp{position:absolute;right:18px;top:-15px;background:var(--paper);font-family:var(--mono);font-weight:700;font-size:.7rem;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:4px 10px;transform:rotate(6deg)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--paper-2)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pager .d{font-size:.78rem;font-weight:800;color:var(--muted)}
+.pager .t{font-size:.95rem;font-weight:800;line-height:1.45;margin-top:4px}
+.pager .next{text-align:right}
+.list-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.list-head .in{max-width:1160px;margin:0 auto;padding:72px 24px 52px}
+.list-head h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:16px}
+.list-head p{color:var(--ink-2);margin-top:14px;max-width:640px}
+.list-head .note{font-size:1.5rem;margin-top:10px;display:inline-block;border-bottom:2px solid var(--red);line-height:1.2}
+.list{max-width:1160px;margin:0 auto;padding:36px 24px 70px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{font-family:inherit;cursor:pointer;font-size:.88rem;font-weight:700;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink)}
+.filters button b{color:var(--red);margin-left:4px}
+.filters button.on{background:var(--ink);color:var(--paper)}
+.filters button.on b{color:#ff6a6e}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.post-card{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;transition:border-color .2s,transform .25s}
+.post-card:hover{border-color:var(--ink);transform:translateY(-3px) rotate(-.3deg)}
+.post-card .post-meta{margin-bottom:8px}
+.post-card h2{font-size:1.12rem;font-weight:800;line-height:1.5;letter-spacing:-.015em}
+.post-card p{font-size:.9rem;color:var(--ink-2);line-height:1.7;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer{border-top:1px solid var(--line);margin-top:20px}
+footer .in{max-width:1160px;margin:0 auto;padding:40px 24px 50px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600;color:var(--ink-2)}footer a:hover{color:var(--red)}
+@media (max-width:860px){.nav-links{display:none}.cards{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.pager .next{text-align:left}}
+@media (max-width:420px){.nav-in,.post-head .in,main,.list,.list-head .in,footer .in{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="logo" href="/" aria-label="MakeField AI 홈"><span>Make<u>Field</u></span><b>AI</b></a><div class="nav-links"><a class="on" href="/blog/">Field Notes</a><a href="/#fieldbook">Field Book</a><a href="/#session">Field Session</a><a href="/#author">만든 사람</a></div><a class="nav-cta" href="/#session">함께 만들기</a></div></nav>
+<div id="progress"></div>
+<header class="post-head"><div class="in">
+<div class="crumb"><span class="zone-id">N-01</span><a href="/blog/">Field Notes</a><span>·</span><span>매일의 현장 노트</span></div>
+<div class="post-meta"><span class="badge">Next Field</span><span>2026-12-06</span></div>
+<h1>MLCC 품귀란? AI 서버가 쌀알만 한 부품을 쓸어 가 납기 40주가 된 이유</h1>
+<span class="tested">✓ FIELD-TESTED</span>
+</div></header>
+<main>
+<article>
+<img src="img/01_title.png" alt="타이틀카드 — &quot;MLCC 품귀란? / AI 서버가 쌀알만 한 부품을 쓸어 가는 이유&quot;" loading="lazy">
+<p>스마트폰이나 노트북 기판을 확대해 보면, 쌀알보다 작은 갈색 직사각형이 빼곡하게 박혀 있어요. 이름은 <strong>적층세라믹콘덴서(MLCC)</strong>. 존재감은 없지만, 이게 없으면 칩이 전기를 제대로 받지 못합니다. 2026년 하반기, 이 작은 부품이 AI 서버 때문에 모자라기 시작했어요.</p>
+<p><strong>한 줄 요약: 미래에셋증권에 따르면 MLCC 납기는 평소 12주에서 최근 40주로 3배 넘게 늘었고, 트렌드포스는 AI 서버용 고사양 MLCC 부족이 2027년 상반기까지 이어진다고 내다봤다(머니투데이 2026-11, TrendForce 2026-10).</strong></p>
+<blockquote>💡 적층세라믹콘덴서(MLCC, Multi-Layer Ceramic Capacitor) — 전기를 잠깐 담았다가 내보내는 초소형 부품. 칩 옆에 붙은 &#x27;작은 물탱크&#x27;처럼, 전압이 출렁일 때 전기를 보태거나 받아 줘서 칩이 안정적으로 돌게 한다.</blockquote>
+<blockquote>💡 납기(리드타임) — 주문한 날부터 물건을 받기까지 걸리는 기간.</blockquote>
+<p>부품 공급이 빠듯해지자 협상력도 뒤집혔어요. 삼성전기가 빅테크의 부품 가격 인하 요구를 받아들이지 않았고, 가격 협상에서 처음으로 우위를 쥐었다는 보도가 나왔습니다(머니투데이 2026-11). 이 글은 2026년 12월 6일 기준 공개 자료로, MLCC가 무엇인지, 왜 AI 서버가 이걸 쓸어 가는지, 돈이 어디로 흐르는지, 한국에는 어떤 의미인지 차례로 풀어 봅니다.</p>
+<h2>1. MLCC란 무엇인가요</h2>
+<p><strong>MLCC란 얇은 세라믹 막과 금속 전극을 여러 겹 번갈아 쌓아 구운 초소형 콘덴서로, 칩에 들어가는 전기를 고르게 만들어 주는 부품이다.</strong></p>
+<p>콘덴서는 전기를 잠깐 저장했다가 필요할 때 내보내는 부품이에요. MLCC는 이 콘덴서를 아주 작게 만들기 위해 층을 쌓습니다. 세라믹 막 한 장, 금속 전극 한 장을 번갈아 겹칠수록 같은 크기에 더 많은 전기를 담을 수 있어요.</p>
+<blockquote>💡 콘덴서(커패시터) — 전기를 잠깐 담아 두는 부품. 물이 끊기지 않게 중간에 두는 &#x27;물탱크&#x27;에 비유된다.</blockquote>
+<blockquote>💡 고용량 MLCC — 같은 크기에 전기를 더 많이 담는 MLCC. 층을 더 얇고 많이 쌓아야 해서 만들기 어렵다.</blockquote>
+<img src="img/02_mlcc_structure.png" alt="왼쪽 쌀알 옆에 더 작은 잉크 직사각형 &#x27;MLCC 한 개&#x27;, 오른쪽 확대 단면 — 잉크 줄무늬 &#x27;세라믹 막&#x27;과 &#x27;금속 전극&#x27;이 번갈아 겹친 층, 손글씨 &#x27;층이 많을수록 전기를 더 담는다&#x27;. 아래 흐름 &#x27;전원 → MLCC(작은 물탱크) → AI 칩&#x27; (칩 박스 초록 테두리). 캡션 &#x27;MakeField AI 작성 개념도&#x27;" loading="lazy">
+<p>그림을 글로 옮기면, MLCC는 칩 바로 옆에서 전기를 담았다 내주는 작은 물탱크예요. AI 칩처럼 순간적으로 전기를 많이 끌어 쓰는 칩일수록 이런 물탱크가 더 많이, 더 큰 용량으로 필요합니다.</p>
+<h2>2. 왜 지금 AI 서버 때문에 품귀가 났나요</h2>
+<p><strong>AI 서버는 일반 서버보다 MLCC를 10~15배 쓰고, 새 AI 칩 세대마다 보드 한 장에 들어가는 개수와 용량이 크게 늘기 때문이다.</strong></p>
+<p>삼성전기는 AI 서버가 일반 서버보다 MLCC를 10~15배 쓴다고 설명했어요(eeNews Europe 2026-05). 칩 세대가 바뀔수록 숫자는 더 커집니다.</p>
+<div class="table-wrap"><table><thead><tr><th>지표</th><th>수치</th><th>출처</th></tr></thead><tbody><tr><td>AI 서버 vs 일반 서버 MLCC 사용량</td><td>10~15배</td><td>eeNews Europe 2026-05(삼성전기 설명)</td></tr><tr><td>엔비디아 GB200 보드 한 장</td><td>약 6,500개</td><td>eeNews Europe 2026-05</td></tr><tr><td>엔비디아 루빈 보드 한 장</td><td>약 12,000개</td><td>eeNews Europe 2026-05</td></tr><tr><td>AMD MI450 보드의 47µF급 MLCC</td><td>1,440개 → 10,544개(+632%)</td><td>디지털데일리 2026-09(트렌드포스 인용)</td></tr></tbody></table></div>
+<blockquote>💡 µF(마이크로패럿) — 콘덴서가 전기를 얼마나 담는지 나타내는 단위. 숫자가 클수록 큰 물탱크다.</blockquote>
+<p>AMD MI450에서 고용량 MLCC가 7배 넘게 늘어난 건, 기존에 쓰던 알루미늄·탄탈 콘덴서 일부를 MLCC로 바꿨기 때문이라고 해요(디지털데일리 2026-09, 트렌드포스 인용). 엔비디아 베라 루빈은 2026년 4분기부터 출하가 매달 늘어날 예정이라, 수요는 더 붙을 전망입니다(TrendForce 2026-10).</p>
+<img src="img/03_count_leadtime.png" alt="가로 막대 비교 2묶음. 위 &#x27;보드 한 장당 MLCC&#x27; — &#x27;GB200 약 6,500개&#x27; 잉크 막대, &#x27;루빈 약 12,000개&#x27; 약 2배 길이 빨간 막대. 아래 &#x27;납기&#x27; — &#x27;평소 12주&#x27; 짧은 잉크 막대, &#x27;최근 40주&#x27; 긴 빨간 막대, 손글씨 &#x27;3배 넘게 길어졌다&#x27;. 캡션 &#x27;출처: eeNews Europe 2026-05, 머니투데이 2026-11(미래에셋증권 인용)&#x27;" loading="lazy">
+<p>공급은 빨리 못 늘어요. 무라타 경영진은 지금 생산능력이 수요에 &quot;크게 못 미친다&quot;고 인정하고 증설을 앞당겼지만, 새 생산능력은 2028년 전에는 가동되기 어렵다는 게 트렌드포스의 분석입니다(TrendForce 2026-10). 하나증권은 무라타 가동률이 이미 95%에 가깝다고 봤어요(데일리안 2026-08).</p>
+<p>납기도 제품마다 다릅니다.</p>
+<ul><li><strong>일반 규격 MLCC</strong>: 14~18주로 비교적 안정(TrendForce 2026-08, 전자신문 인용)</li><li><strong>고용량·고전압 MLCC</strong>: 15~20주(TrendForce 2026-08)</li><li><strong>일부 삼성전기 고용량 품목</strong>: 약 40주, 거의 10개월(TrendForce 2026-08, 디지키 데이터 인용)</li><li><strong>시장 전반 체감</strong>: 평소 12주에서 최근 40주(머니투데이 2026-11, 미래에셋증권 인용)</li></ul>
+<p>즉 &#x27;모든 MLCC가 40주&#x27;가 아니라, AI 서버에 들어가는 고용량 품목부터 줄이 길어졌다고 읽는 게 정확해요.</p>
+<h2>3. 돈의 흐름 — 누가 사고, 누가 팔고, 얼마나 오르나요</h2>
+<p><strong>돈은 빅테크·서버 업체가 장기계약으로 물량을 선점하는 쪽으로 흐르고, MLCC 제조사는 값을 올리며, 노트북·가전 쪽은 주문을 줄이거나 대체 공급처를 찾는 구조다.</strong></p>
+<blockquote>💡 장기공급계약(LTA, Long-Term Agreement) — 1년 이상 물량과 조건을 미리 묶어 두는 계약. 부족할 때 &#x27;줄을 미리 사 두는&#x27; 방법이다.</blockquote>
+<img src="img/04_money_flow.png" alt="왼쪽 잉크 박스 &#x27;MLCC 제조사 (무라타 · 삼성전기 · 다이요유덴)&#x27; → 위쪽 화살표 &#x27;장기계약·가격 인상&#x27; → 초록 테두리 박스 &#x27;AI 서버 (빅테크 · 서버 제조사)&#x27;, 손글씨 &#x27;먼저 받는다&#x27;. 아래쪽 화살표 → 빨간 테두리 박스 &#x27;노트북 · 가전 · 일부 차량용&#x27;, 손글씨 &#x27;주문 축소 · 대체처 시험&#x27;. 캡션 &#x27;출처: 머니투데이 2026-11·12, TrendForce 2026-10&#x27;" loading="lazy">
+<div class="table-wrap"><table><thead><tr><th>흐름</th><th>확인된 내용</th><th>출처</th></tr></thead><tbody><tr><td>가격 인상</td><td>삼성전기, 중국 선전 법인 유통망 MLCC 전 품목을 8월 1일 출하분부터 30% 인상</td><td>데일리안 2026-08</td></tr><tr><td>가격 인상</td><td>삼성전기가 올해 6월·8월 두 차례 유통가 인상, 2027년 1분기 본격 인상 예정</td><td>머니투데이 2026-11(SK증권 인용)</td></tr><tr><td>가격 인상</td><td>다이요유덴, 4월 중국 유통 소비자용·일부 차량용 6~13% 인상</td><td>데일리안 2026-08</td></tr><tr><td>장기계약</td><td>삼성전기, 2027년 MLCC 생산능력의 60%를 장기계약에 배정, 계약 총액 6조~7조 원 추정</td><td>머니투데이 2026-11(iM증권 인용)</td></tr><tr><td>장기계약</td><td>삼성전기, 9월 한 글로벌 대형 고객과 1조722억 원 규모 계약(공급기간 2027년 1~12월), MLCC 장기계약 중 역대 최대</td><td>디지털데일리 2026-09</td></tr><tr><td>실적</td><td>삼성전기 컴포넌트 부문 1~3분기 매출 4조9,409억 원(+27.4%), 영업이익 8,677억 원(+84.3%), MLCC 평균 판매가격 +21.4%</td><td>CEO스코어데일리 2026-12</td></tr><tr><td>실적</td><td>무라타, 회계연도 데이터센터 매출 전망을 3,250억 엔 → 3,706억 엔으로 상향</td><td>데일리안 2026-08</td></tr></tbody></table></div>
+<p>iM증권은 고객들이 요청한 물량이 이 계약 규모보다 많지만 회사가 계약량을 제한했다고 분석했어요. 남은 물량이 줄어들수록 이후 계약 조건은 공급사에 더 유리해질 거라는 전망도 붙였습니다(머니투데이 2026-11).</p>
+<p>반대편은 양극화예요. 트렌드포스는 노트북 ODM의 2026년 4분기 주문이 1년 전보다 평균 10~15% 줄 것으로 봤고, 소비자용 저·중용량 MLCC 현물가는 10월 초 약 5% 내렸다고 집계했습니다(TrendForce 2026-10). <strong>AI용은 모자라고, 일반 소비자용은 오히려 남는</strong> 장면이 동시에 벌어지는 거예요.</p>
+<blockquote>💡 ODM — 브랜드 대신 제품을 설계·생산해 주는 위탁 제조사. 유명 노트북 상당수가 대만 ODM 공장에서 나온다.</blockquote>
+<blockquote>💡 현물가 — 장기계약이 아니라 그때그때 시장에서 거래되는 값.</blockquote>
+<blockquote>※ 위 기업명과 수치는 산업 구조를 설명하기 위한 예시입니다. 특정 종목의 매수·매도를 권하는 글이 아닙니다.</blockquote>
+<h2>4. 누가 만들고 있나요</h2>
+<p><strong>AI 서버용 고사양 MLCC는 만들 수 있는 곳이 적어, 일본 무라타와 한국 삼성전기가 사실상 양강을 이루고 다이요유덴·대만·중국 업체가 뒤를 잇는다.</strong></p>
+<ul><li><strong>무라타(일본)</strong>: 세계 최대 MLCC 업체로 소개되며(머니투데이 2026-12), 데이터센터용 MLCC 매출이 1년 새 100% 이상 늘 것으로 봤어요(데일리안 2026-08). 9월에는 일부 범용 소비자용 MLCC와 일부 차량용 제품 생산을 끝내겠다고 발표해 AI·데이터센터로 생산능력을 몰고 있습니다(머니투데이 2026-12).</li><li><strong>삼성전기(한국)</strong>: AI 서버용 MLCC 세계 시장에서 40% 이상을 차지해 무라타와 양강 구도를 이룬다고 보도됐어요(CEO스코어데일리 2026-12). 엔비디아가 기판에 이어 MLCC까지 삼성전기와 협력을 넓혔다는 보도도 있습니다(머니투데이 2026-12).</li><li><strong>다이요유덴(일본)</strong>: MLCC 점유율 3위 업체로 꼽혀요(eeNews Europe 2026-05).</li><li><strong>대만·중국 업체</strong>: 소비자용 부품에서 넘쳐 나는 주문을 받을 수혜 후보로 거론됩니다(TrendForce 2026-10). 델·HP·에이수스가 중국 MLCC 업체 제품을 시험하고 있다는 보도도 나왔어요(머니투데이 2026-12).</li></ul>
+<p>만들 수 있는 곳이 적다는 건 공급사 스스로도 말해요. 삼성전기는 최첨단 AI 서버용 MLCC는 공급할 수 있는 업체가 적다고 밝혔습니다(데일리안 2026-08). 층을 더 얇고 많이 쌓을수록 합격품 비율을 끌어올리기 어려워, 새 업체가 단기간에 따라붙기 힘든 구조로 풀이돼요(추정).</p>
+<blockquote>💡 수율 — 만든 제품 중 합격품 비율. 공정이 까다로울수록 이 비율을 높이는 데 시간이 걸린다.</blockquote>
+<h2>5. 한국 기업과 생활에는 무슨 의미인가요</h2>
+<p><strong>한국은 MLCC를 &#x27;파는 쪽&#x27;에서 가격 결정권을 쥔 드문 장면을 맞았지만, 부품을 &#x27;사는 쪽&#x27;인 중소 전자·전장 업체는 길어진 납기를 떠안게 된다.</strong></p>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>내용</th><th>근거</th></tr></thead><tbody><tr><td>파는 쪽</td><td>삼성전기가 빅테크 가격 인하 요구를 받아들이지 않고 협상 우위를 처음 확보</td><td>머니투데이 2026-11</td></tr><tr><td>파는 쪽</td><td>2027년 서버용 장기계약 비중이 MLCC 매출의 60% 이상이 될 전망</td><td>CEO스코어데일리 2026-12(키움증권 인용)</td></tr><tr><td>사는 쪽(완제품)</td><td>노트북 브랜드의 핵심 직접 구매 부품 안전재고 확보율이 약 90% → 약 60%로 하락</td><td>머니투데이 2026-12</td></tr><tr><td>사는 쪽(차량용)</td><td>무라타가 일부 차량용 MLCC 생산 종료 계획 발표</td><td>머니투데이 2026-12</td></tr></tbody></table></div>
+<blockquote>💡 안전재고 — 갑자기 부품이 끊길 때를 대비해 쌓아 두는 여유분.</blockquote>
+<p>공개 자료로 확인되지 않은 부분은 &#x27;추정&#x27;으로 나눠 봅니다.</p>
+<ul><li><strong>국내 중소 제조사의 선택지(추정)</strong>: 납기 40주짜리 고용량 품목은 같은 성능의 다른 규격·다른 제조사 제품으로 바꾸거나, 회로 설계를 고쳐 수량을 줄이거나, 재고를 앞당겨 쌓는 방법이 남아요. 다만 대체 부품은 다시 검증해야 해서 시간과 비용이 듭니다.</li><li><strong>차량·산업기기 쪽 파급(추정)</strong>: 무라타의 일부 차량용 생산 종료가 실제로 국내 전장 부품 업체 조달에 얼마나 영향을 줄지는 품목별로 달라 아직 수치로 확인되지 않았어요.</li><li><strong>일자리(추정)</strong>: 생산능력을 늘리는 공급사 쪽에서는 세라믹 소재·공정 엔지니어 수요가 늘 수 있습니다. 삼성전기는 부산 사업장을 AI용 MLCC 거점으로 키우고 있다고 보도됐어요(디지털데일리 2026-09).</li></ul>
+<h2>6. 언제 풀리나요, 반대 근거는 없나요</h2>
+<p><strong>고사양 MLCC 부족은 2027년 상반기까지 이어지고, 새 생산능력은 2028년 전엔 나오기 어렵다는 전망이 우세하다. 다만 수요 둔화와 대체 기술이라는 변수가 있다.</strong></p>
+<ul><li><strong>타임라인</strong>: ODM들은 2027년 1·2분기에 고사양 MLCC 부족이 가장 심할 것으로 봤고, 트렌드포스도 부족이 2027년 상반기까지 간다고 전망했어요(TrendForce 2026-10). 2027년 1분기 가격 협상은 11월에 시작됐고, 일본 업체들도 삼성전기를 따라 값을 올릴 가능성이 큽니다(TrendForce 2026-10).</li><li><strong>부족이 번지는 중</strong>: 부족은 광통신 모듈용 통신급 부품까지 넓어졌어요(TrendForce 2026-10).</li><li><strong>반대 근거 ① 인상 탄력 둔화</strong>: 트렌드포스는 고사양 규격의 가격 인상 탄력이 약해지고 있다고 짚었습니다(TrendForce 2026-10). 소비자용 쪽은 현물가가 오히려 떨어졌어요.</li><li><strong>반대 근거 ② 주문 조정</strong>: 한국·일본 MLCC에 대한 ODM의 4분기 소비자용 주문은 전 분기보다 20~25% 줄었고, AI 서버 주문도 2027년 1분기 증가율은 전 분기 대비 약 5%로 예상됐어요(CEO스코어데일리 2026-12, 트렌드포스 인용). 폭증이 계속된다고 단정하기는 어렵다는 뜻이에요.</li><li><strong>반대 근거 ③ 대체 기술</strong>: 아날로그디바이스(ADI)가 실리콘 커패시터 업체 엠파워를 15억 달러에 인수하는 등, MLCC 일부를 대신할 기술에도 돈이 들어가고 있어요(eeNews Europe 2026-05).</li></ul>
+<blockquote>💡 실리콘 커패시터 — 반도체 공정으로 만든 콘덴서. 칩 바로 밑에 붙일 수 있어 일부 MLCC 역할을 대신할 후보로 꼽힌다.</blockquote>
+<h2>자주 묻는 질문</h2>
+<p><strong>Q. MLCC 품귀는 2021년 반도체 대란 같은 건가요?</strong><br>
+모든 MLCC가 부족한 건 아니에요. AI 서버용 고용량·고사양 품목이 부족하고, 소비자용 저·중용량 품목은 10월 초 현물가가 약 5% 내렸습니다(TrendForce 2026-10). &#x27;고급은 모자라고 범용은 남는&#x27; 양극화에 가깝습니다.</p>
+<p><strong>Q. 왜 공장을 빨리 늘리지 못하나요?</strong><br>
+최첨단 품목은 만들 수 있는 업체 자체가 적어요(데일리안 2026-08). 무라타도 증설을 앞당겼지만 새 생산능력은 2028년 전엔 어렵다는 분석입니다(TrendForce 2026-10).</p>
+<p><strong>Q. 노트북이나 스마트폰 값도 오르나요?</strong><br>
+MLCC만으로 소비자 가격이 얼마나 오를지는 공개 자료로 확인되지 않았어요. 다만 노트북 ODM의 4분기 주문이 1년 전보다 10~15% 줄 것으로 전망됐고(TrendForce 2026-10), 노트북 브랜드들은 중국 업체 부품까지 시험하고 있습니다(머니투데이 2026-12).</p>
+<h2>오늘의 용어 정리</h2>
+<ul><li><strong>MLCC(적층세라믹콘덴서)</strong> — 세라믹 막과 전극을 겹겹이 쌓은 초소형 콘덴서</li><li><strong>콘덴서(커패시터)</strong> — 전기를 잠깐 담았다 내보내는 &#x27;작은 물탱크&#x27;</li><li><strong>고용량 MLCC</strong> — 같은 크기에 전기를 더 담는, 만들기 어려운 MLCC</li><li><strong>µF(마이크로패럿)</strong> — 콘덴서 용량 단위</li><li><strong>납기(리드타임)</strong> — 주문부터 받기까지 걸리는 기간</li><li><strong>장기공급계약(LTA)</strong> — 물량·조건을 1년 이상 미리 묶는 계약</li><li><strong>ODM</strong> — 브랜드 대신 제품을 만드는 위탁 제조사</li><li><strong>현물가</strong> — 그때그때 시장에서 거래되는 값</li><li><strong>수율</strong> — 만든 제품 중 합격품 비율</li><li><strong>안전재고</strong> — 공급이 끊길 때를 대비한 여유분</li><li><strong>실리콘 커패시터</strong> — 반도체 공정으로 만든 콘덴서, MLCC 일부 대체 후보</li></ul>
+<p>지난 Next Field에서는 AI 서버가 기판(PCB)을 빨아들이는 장면을 봤어요. 이번엔 그 기판 위에 수천~수만 개씩 박히는 쌀알만 한 부품에서도 같은 줄이 서고 있다는 걸 따라가 봤습니다. 2028년 새 공장이 먼저 줄을 풀어 줄지, 아니면 실리콘 커패시터 같은 대체 기술이 먼저 자리를 차지할지, 어느 쪽이 빠를 거라고 보시나요?</p>
+<h2>출처</h2>
+<p><strong>[1] 머니투데이(2026-11)</strong> — 삼성전기의 빅테크 가격 인하 요구 거절·협상 우위, MLCC 납기 평소 12주→40주(미래에셋증권), 6월·8월 유통가 인상과 2027년 1분기 본격 인상(SK증권), 2027년 생산능력 60% 장기계약·총액 6조~7조 원·계약량 제한(iM증권)<br>
+→ <a href="https://www.mt.co.kr/en/industry/2026/11/29/2026112911071129790" target="_blank" rel="noopener">https://www.mt.co.kr/en/industry/2026/11/29/2026112911071129790</a></p>
+<p><strong>[2] TrendForce(2026-10)</strong> — 고사양 MLCC 부족 2027년 상반기까지, 1·2분기 최대, 베라 루빈 4분기 출하 증가, 노트북 ODM 4분기 주문 10~15% 감소, 소비자용 현물가 10월 초 약 5% 하락, 광통신 부품까지 부족 확대, 무라타 증설 앞당김·새 생산능력 2028년 전 어려움, 일본 업체 가격 인상 가능성, 인상 탄력 둔화<br>
+→ <a href="https://www.trendforce.com/presscenter/news/20261029-13284.html" target="_blank" rel="noopener">https://www.trendforce.com/presscenter/news/20261029-13284.html</a></p>
+<p><strong>[3] 데일리안(2026-08)</strong> — 삼성전기 선전 법인 유통망 MLCC 8월 1일 출하분부터 30% 인상, 다이요유덴 6~13% 인상, 최첨단 AI 서버용 MLCC 공급 가능 업체 적음, 무라타 데이터센터 매출 전망 3,250억→3,706억 엔·데이터센터 MLCC 매출 100% 이상 증가, 무라타 가동률 95% 근접(하나증권)<br>
+→ <a href="https://www.dailian.co.kr/news/view/1673857" target="_blank" rel="noopener">https://www.dailian.co.kr/news/view/1673857</a></p>
+<p><strong>[4] eeNews Europe(2026-05)</strong> — AI 서버 MLCC 사용량 일반 서버의 10~15배, GB200 보드 약 6,500개·루빈 보드 약 12,000개, 다이요유덴 점유율 3위, ADI의 엠파워 15억 달러 인수<br>
+→ <a href="https://www.eenewseurope.com/en/ai-drives-mlcc-shortage" target="_blank" rel="noopener">https://www.eenewseurope.com/en/ai-drives-mlcc-shortage</a></p>
+<p><strong>[5] 디지털데일리(2026-09)</strong> — AMD MI450 47µF급 MLCC 1,440→10,544개(트렌드포스 인용), 삼성전기 1조722억 원 장기계약(2027년 1~12월 공급), 부산 사업장 AI MLCC 거점<br>
+→ <a href="https://www.ddaily.co.kr/page/view/2026092313310699525" target="_blank" rel="noopener">https://www.ddaily.co.kr/page/view/2026092313310699525</a></p>
+<p><strong>[6] TrendForce(2026-08)</strong> — 일반 MLCC 납기 14~18주, 고용량·고전압 15~20주, 일부 삼성전기 고용량 품목 약 40주(디지키 데이터)<br>
+→ <a href="https://trendforce.com/news/2026/08/18/news-mlcc-lead-times-diverge-as-high-end-products-stretch-to-5-10-months-on-ai-demand-tightness-may-extend-into-2027" target="_blank" rel="noopener">https://trendforce.com/news/2026/08/18/news-mlcc-lead-times-diverge-as-high-end-products-stretch-to-5-10-months-on-ai-demand-tightness-may-extend-into-2027</a></p>
+<p><strong>[7] CEO스코어데일리(2026-12)</strong> — 삼성전기 AI 서버용 MLCC 점유율 40% 이상, 컴포넌트 1~3분기 매출·영업이익·평균 판매가격, 2027년 서버 장기계약 비중 60% 이상(키움증권), ODM 4분기 소비자용 주문 20~25% 감소·AI 서버 1분기 주문 약 5% 증가 전망<br>
+→ <a href="https://ceoscoredaily.com/page/view/2026120117291297759" target="_blank" rel="noopener">https://ceoscoredaily.com/page/view/2026120117291297759</a></p>
+<p><strong>[8] 머니투데이(2026-12)</strong> — 무라타 일부 범용·차량용 MLCC 생산 종료 계획, 노트북 브랜드 안전재고 확보율 약 90%→60%, 델·HP·에이수스의 중국 MLCC 시험, 엔비디아의 삼성전기 MLCC 협력 확대<br>
+→ <a href="https://www.mt.co.kr/en/industry/2026/12/02/2026120214001652082" target="_blank" rel="noopener">https://www.mt.co.kr/en/industry/2026/12/02/2026120214001652082</a></p>
+<p>태그: #MLCC품귀 #MLCC #적층세라믹콘덴서 #MLCC납기 #AI서버 #수동부품 #삼성전기 #무라타 #다이요유덴 #장기공급계약 #전자부품공급망 #베라루빈 #부품대란 #NextField #MakeFieldAI</p>
+</article>
+<div class="endcard">
+<span class="stamp">MakeField AI</span>
+<div class="k">S-01 · Field Session</div>
+<div class="t">이 글처럼, 당신의 업무에도 AI가 일할 자리를.</div>
+<div class="s">업무 하나를 가져오면 그 자리에서 같이 만들고 그대로 넘겨드립니다. 소규모 기업 방문 강의도 하니, 부담 없이 언제든 문의 주세요.</div>
+<div class="btns"><a class="btn btn-ink" data-track="blog_session_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카톡으로 방문 강의 문의</a><a class="btn btn-line" href="/#session">Field Session 보기</a><a class="btn btn-line" data-track="blog_session_inquiry" href="mailto:contact@makefield.ai?subject=%5BMakeField%20AI%5D%20%EB%B0%A9%EB%AC%B8%20%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98">메일 문의</a><a class="btn btn-line" href="/blog/">다른 노트 보기</a><a class="btn btn-line" href="https://blog.naver.com/makefield_ai/224505628306" target="_blank" rel="noopener">네이버 블로그에서 보기</a></div>
+</div>
+<div class="pager"><a class="prev" href="/blog/20261206-electrolyzer-stack-replacement-timing/"><div class="d">← 이전 노트</div><div class="t">수전해 스택 교체 시기, 언제가 가장 쌀까? 열화 가정에 9년 갈린다</div></a><span></span></div>
+</main>
+<footer><div class="in"><div>&copy; 2026 MakeField AI &middot; AI가 일할 현장을 만든다</div><div><a href="/">홈</a> &nbsp;&middot;&nbsp; <a href="/blog/">Field Notes</a> &nbsp;&middot;&nbsp; <a href="https://blog.naver.com/makefield_ai" rel="noopener">네이버 블로그</a> &nbsp;&middot;&nbsp; <a href="/book_1st/">독자 부록</a> &nbsp;&middot;&nbsp; <a data-track="footer_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카카오톡 문의</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@makefield.ai">메일</a></div></div></footer>
+<script>(function(){var b=document.getElementById("progress");if(!b)return;function u(){var h=document.documentElement;var m=h.scrollHeight-innerHeight;b.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>
