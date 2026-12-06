@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI로 폴더 파일 전부 분석시키기, 42만 개를 끝낸 AI가 맨 위에 적은 건 &#x27;못 한 것&#x27;이었어요 | Field Notes · MakeField AI</title>
+<meta name="description" content="&quot;1bit 단위로 전부 파일들 다 쪼개서 어떤의미인지 하나하나 다 분석해&quot; 12월 6일 오전 11시쯤, 제가 AI한테 보낸 지시예요. 뒤에 &quot;10초 이상 넘길 연산은 아예 하지도말고&quot;, &quot;절대 멈추면안되&quot;까지 붙였죠. 오타까지 그대로입니다.">
+<link rel="canonical" href="https://makefield.ai/blog/20261206-ai-analyze-all-files-420k-scope-first/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI로 폴더 파일 전부 분석시키기, 42만 개를 끝낸 AI가 맨 위에 적은 건 &#x27;못 한 것&#x27;이었어요 | Field Notes · MakeField AI">
+<meta property="og:description" content="&quot;1bit 단위로 전부 파일들 다 쪼개서 어떤의미인지 하나하나 다 분석해&quot; 12월 6일 오전 11시쯤, 제가 AI한테 보낸 지시예요. 뒤에 &quot;10초 이상 넘길 연산은 아예 하지도말고&quot;, &quot;절대 멈추면안되&quot;까지 붙였죠. 오타까지 그대로입니다.">
+<meta property="og:url" content="https://makefield.ai/blog/20261206-ai-analyze-all-files-420k-scope-first/">
+<meta property="og:image" content="https://makefield.ai/blog/20261206-ai-analyze-all-files-420k-scope-first/img/01_title.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="/assets/mf-analytics.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "AI로 폴더 파일 전부 분석시키기, 42만 개를 끝낸 AI가 맨 위에 적은 건 '못 한 것'이었어요", "datePublished": "2026-12-07", "inLanguage": "ko", "author": {"@type": "Organization", "name": "MakeField AI"}, "mainEntityOfPage": "https://makefield.ai/blog/20261206-ai-analyze-all-files-420k-scope-first/"}</script>
+<style>
+:root{--paper:#f2ede3;--paper-2:#e8e1d3;--card:#f9f6f0;--ink:#171512;--ink-2:#4b463f;--muted:#857e73;--red:#d4252b;--line:rgba(23,21,18,.14);--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.pen{font-family:'Nanum Pen Script',cursive;color:var(--red);font-weight:400}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+nav{position:sticky;top:0;z-index:60;background:rgba(242,237,227,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;letter-spacing:-.025em;text-decoration:none;font-size:1.12rem;display:inline-flex;align-items:baseline;gap:.2em;color:var(--ink);line-height:1;padding-bottom:.3em}.logo u{text-decoration:none;position:relative}.logo u::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-.36em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2,6.5 Q48,13 98,2.5 Q48,8.6 2,6.5Z' fill='%23d4252b' stroke='%23d4252b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}.logo b{color:var(--red);font-weight:900;font-size:.6em;letter-spacing:0}
+.nav-links{display:flex;gap:24px;font-size:.88rem;font-weight:700}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+.nav-cta{font-size:.85rem;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.nav-cta:hover{background:var(--ink);color:var(--paper)}
+.zone-id{display:inline-block;font-family:var(--mono);font-weight:700;font-size:.74rem;color:#fff;background:var(--red);border-radius:5px;padding:2px 8px;letter-spacing:.04em}
+.post-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.post-head .in{max-width:760px;margin:0 auto;padding:64px 24px 48px}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:22px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--red)}
+.post-meta{display:flex;gap:12px;align-items:center;font-size:.86rem;color:var(--muted);font-weight:600;margin-bottom:14px}
+.badge{color:var(--red);font-weight:800}
+.post-head h1{font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:900;line-height:1.3;letter-spacing:-.035em}
+.post-head .tested{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-family:var(--mono);font-weight:700;font-size:.72rem;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:3px 10px;letter-spacing:.04em;transform:rotate(-2deg)}
+main{max-width:760px;margin:0 auto;padding:52px 24px 40px}
+article{font-size:1.06rem}
+article h2{font-size:1.45rem;font-weight:900;letter-spacing:-.025em;line-height:1.4;margin:56px 0 18px;padding-top:18px;border-top:2px solid var(--ink);position:relative}
+article h2::before{content:"§";position:absolute;right:0;top:14px;font-family:var(--mono);color:var(--red);font-size:1rem}
+article h3{font-size:1.14rem;font-weight:800;margin:36px 0 12px;padding-left:12px;border-left:3px solid var(--red)}
+article p{margin:0 0 22px;color:var(--ink)}
+article .table-wrap{overflow-x:auto;margin:0 0 26px;-webkit-overflow-scrolling:touch;border:1px solid #c9c1b2;border-radius:10px;background:#fff}
+article table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.6}
+article th{background:var(--ink);color:#fff;font-weight:700;text-align:left;padding:10px 14px}
+article td{padding:10px 14px;border-top:1px solid #e3ddd1;vertical-align:top;color:var(--ink)}
+article tbody tr:nth-child(even) td{background:#faf8f3}
+article table.rowhead td:first-child{background:var(--paper);font-weight:700}
+article ul,article ol{margin:0 0 22px;padding-left:1.4em}
+article li{margin:0 0 8px}
+article li::marker{color:var(--red)}
+article blockquote{margin:0 0 22px;padding:14px 18px;border-left:4px solid var(--red);background:#faf8f3;color:var(--ink-2)}
+article hr{border:0;border-top:1px dashed #c9c1b2;margin:34px 0}
+@media (max-width:640px){article table{font-size:.84rem}article th,article td{padding:8px 10px}}
+article strong{font-weight:800}
+article strong.u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+article img{display:block;margin:10px 0 30px;border-radius:6px;background:#fff;padding:8px;box-shadow:0 18px 30px -18px rgba(70,48,16,.45),0 0 0 1px var(--line)}
+article pre{background:var(--ink);color:#efe9dd;border-radius:10px;padding:20px 22px;overflow-x:auto;margin:0 0 26px;font-size:.86rem;line-height:1.65}
+article code{font-family:var(--mono)}
+article p code,article li code{background:var(--paper-2);padding:2px 7px;border-radius:5px;font-size:.88em;color:var(--ink)}
+article a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.endcard{margin-top:56px;border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:28px 28px 26px;position:relative}
+.endcard .k{font-size:.8rem;font-weight:800;color:var(--red)}
+.endcard .t{font-size:1.3rem;font-weight:900;letter-spacing:-.02em;margin-top:6px;line-height:1.4}
+.endcard .s{color:var(--ink-2);font-size:.95rem;margin-top:6px}
+.endcard .stamp{position:absolute;right:18px;top:-15px;background:var(--paper);font-family:var(--mono);font-weight:700;font-size:.7rem;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:4px 10px;transform:rotate(6deg)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--paper-2)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pager .d{font-size:.78rem;font-weight:800;color:var(--muted)}
+.pager .t{font-size:.95rem;font-weight:800;line-height:1.45;margin-top:4px}
+.pager .next{text-align:right}
+.list-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.list-head .in{max-width:1160px;margin:0 auto;padding:72px 24px 52px}
+.list-head h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:16px}
+.list-head p{color:var(--ink-2);margin-top:14px;max-width:640px}
+.list-head .note{font-size:1.5rem;margin-top:10px;display:inline-block;border-bottom:2px solid var(--red);line-height:1.2}
+.list{max-width:1160px;margin:0 auto;padding:36px 24px 70px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{font-family:inherit;cursor:pointer;font-size:.88rem;font-weight:700;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink)}
+.filters button b{color:var(--red);margin-left:4px}
+.filters button.on{background:var(--ink);color:var(--paper)}
+.filters button.on b{color:#ff6a6e}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.post-card{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;transition:border-color .2s,transform .25s}
+.post-card:hover{border-color:var(--ink);transform:translateY(-3px) rotate(-.3deg)}
+.post-card .post-meta{margin-bottom:8px}
+.post-card h2{font-size:1.12rem;font-weight:800;line-height:1.5;letter-spacing:-.015em}
+.post-card p{font-size:.9rem;color:var(--ink-2);line-height:1.7;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer{border-top:1px solid var(--line);margin-top:20px}
+footer .in{max-width:1160px;margin:0 auto;padding:40px 24px 50px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600;color:var(--ink-2)}footer a:hover{color:var(--red)}
+@media (max-width:860px){.nav-links{display:none}.cards{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.pager .next{text-align:left}}
+@media (max-width:420px){.nav-in,.post-head .in,main,.list,.list-head .in,footer .in{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="logo" href="/" aria-label="MakeField AI 홈"><span>Make<u>Field</u></span><b>AI</b></a><div class="nav-links"><a class="on" href="/blog/">Field Notes</a><a href="/#fieldbook">Field Book</a><a href="/#session">Field Session</a><a href="/#author">만든 사람</a></div><a class="nav-cta" href="/#session">함께 만들기</a></div></nav>
+<div id="progress"></div>
+<header class="post-head"><div class="in">
+<div class="crumb"><span class="zone-id">N-01</span><a href="/blog/">Field Notes</a><span>·</span><span>매일의 현장 노트</span></div>
+<div class="post-meta"><span class="badge">자동화 만들기</span><span>2026-12-07</span></div>
+<h1>AI로 폴더 파일 전부 분석시키기, 42만 개를 끝낸 AI가 맨 위에 적은 건 &#x27;못 한 것&#x27;이었어요</h1>
+<span class="tested">✓ FIELD-TESTED</span>
+</div></header>
+<main>
+<article>
+<img src="img/01_title.png" alt="01_title.png 타이틀카드 — &quot;AI로 폴더 파일 전부 분석시키기 / 42만 개를 끝낸 AI가 맨 위에 적은 건 &#x27;못 한 것&#x27;&quot;" loading="lazy">
+<p>&quot;1bit 단위로 전부 파일들 다 쪼개서 어떤의미인지 하나하나 다 분석해&quot;<br>
+12월 6일 오전 11시쯤, 제가 AI한테 보낸 지시예요. 뒤에 &quot;10초 이상 넘길 연산은 아예 하지도말고&quot;, &quot;절대 멈추면안되&quot;까지 붙였죠. 오타까지 그대로입니다.</p>
+<p>결론부터 말씀드릴게요.<br>
+<strong>폴더 파일 전부 분석은 26분 만에 끝났어요. 42만 109개 파일의 모든 바이트를 읽었고, 누락·중복·오류는 0건이었습니다. 그런데 이 일에서 제일 쓸모 있던 건 결과표가 아니라, AI가 작업 기록 맨 위에 먼저 적어 둔 &quot;이건 이렇게밖에 못 했다&quot;는 세 줄이었어요.</strong></p>
+<p>저는 공장 설비 제어를 15년 해 온 엔지니어고, 요즘은 파일 정리·점검 같은 잔일을 AI한테 꽤 넘겨요. &quot;전부&quot;, &quot;멈추지 마&quot; 같은 말도 습관처럼 던지고요. 이번엔 AI가 그 말을 곧이곧대로 받지 않았습니다.</p>
+<h2>1. &quot;1비트 단위로 의미 분석&quot; — 말 그대로는 못 하는 지시였어요</h2>
+<p>비트 하나는 0 아니면 1이라 의미가 없어요. 의미는 바이트가 모여 글자나 그림이 돼야 생깁니다.<br>
+그러니까 제 지시는 글자 그대로는 불가능했고, AI가 고를 수 있는 길은 둘이었죠.</p>
+<ul><li>조용히 범위를 줄여서 해 놓고 &quot;분석 완료했습니다&quot;라고 보고하기</li><li>못 하는 부분을 먼저 밝히고, 대신 뭘 할지 정해서 하기</li></ul>
+<p>솔직히 앞의 쪽이었으면 저는 몰랐을 거예요. 42만 개 결과를 제가 하나하나 볼 리 없으니까요..</p>
+<h2>2. 작업보다 먼저 적힌 &#x27;범위(숨기지 않음)&#x27; 세 줄</h2>
+<p>AI가 작업 기록 맨 위에 박아 둔 제목이 &quot;범위 (숨기지 않음)&quot;이었어요. 내용을 풀면 이렇습니다.</p>
+<ul><li><strong>비트 대신</strong>: 모든 파일의 모든 바이트를 끝까지 읽어 SHA-256 해시를 계산하고, 읽은 비트 수를 파일마다 기록한다</li><li><strong>의미는 규칙 분류</strong>: 확장자·파일 앞부분 서명(매직 바이트)·폴더·첫 줄로 종류를 나눈 것이지, 사람처럼 내용을 읽고 해석한 건 아니다</li><li><strong>10초 규칙 위반 1건</strong>: 계산은 9초씩 끊어 돌렸지만, 맨 처음 파일 목록 만드는 데 13.42초가 걸려 규칙을 어겼다</li></ul>
+<p>SHA-256은 파일 내용을 64자리 지문으로 바꾸는 계산이에요. 한 바이트만 달라도 지문이 완전히 달라져서, &quot;정말 끝까지 읽었나&quot;를 숫자로 증명하는 용도로 씁니다.</p>
+<p>셋째 줄이 제일 좋았어요. 아무도 신경 안 쓸 13.42초가 로그에 그대로 남아 있었거든요.</p>
+<pre><code>{&quot;phase&quot;: &quot;list&quot;, &quot;files&quot;: 420109, &quot;sec&quot;: 13.42, &quot;t&quot;: &quot;2026-12-06 11:04:43&quot;}
+{&quot;step&quot;: 1, &quot;done&quot;: 3800, &quot;upto&quot;: 3800, &quot;total&quot;: 420109, &quot;sec&quot;: 9.0, &quot;t&quot;: &quot;2026-12-06 11:05:18&quot;}</code></pre>
+<p>&quot;멈추지 마&quot;는 중간 상태 파일로 풀었어요. 끊겨도 마지막 위치부터 다시 이어 가게요.</p>
+<img src="img/02_scope.png" alt="내 지시 4개(1비트 의미 분석 / 10초 이내 / 멈추지 마 / 전부 로그) → AI가 바꾼 실제 범위(전 바이트 SHA-256+읽은 비트 수 / 9초 단위 계산, 목록 13.42초는 위반으로 기록 / 재개 지점 파일 / 파일당 1줄 기록) — 빨간 펜으로 &#x27;위반 1건&#x27; 표시" loading="lazy">
+<h2>3. 시작 1분 만에 한글 첫 줄이 깨졌어요</h2>
+<p>첫 실행은 11시 4분에 바로 멈췄어요.<br>
+텍스트 파일 첫 줄을 400바이트까지만 잘라 읽게 했는데, 한글 파일에서 첫 줄이 통째로 비어(null) 나온 거예요.</p>
+<p>원인은 바이트로 자른 데 있었어요. UTF-8에서 한글 한 글자는 3바이트예요. 400은 3으로 나눠떨어지지 않으니, 한글로 꽉 찬 줄이면 마지막 글자가 중간에 잘립니다. 잘린 글자 하나 때문에 400바이트 전체를 글자로 못 바꾸고, 결과가 빈칸이 된 거죠.</p>
+<p>고친 방법은 단순해요. 끝에서 0~3바이트를 하나씩 덜어 내며 다시 읽게 했습니다.</p>
+<pre><code>b = head[:400]
+# 끝 3바이트 안에서 글자가 잘린 것만 허용(한글 UTF-8 = 3바이트)
+for cut in range(0, 4):
+    try:
+        s = b[:len(b) - cut].decode(&quot;utf-8&quot;)
+        break
+    except UnicodeDecodeError:
+        s = None</code></pre>
+<p>1차 기록은 버리지 않고 따로 보관해 뒀어요. 나중에 열어 보니 텍스트 파일 1,837개 중 707개가 첫 줄이 비어 있었고, 고친 뒤엔 그 707개가 전부 채워졌습니다. 1분짜리 실행에서 38%가 빈칸이었던 셈이에요.</p>
+<img src="img/03_utf8_cut.png" alt="한글 133글자 = 399바이트 + 다음 글자의 첫 1바이트 = 400바이트 경계 → 글자 변환 실패 → 첫 줄 null(빨강) / 수정: 끝 1~3바이트 덜어 내고 재시도 → 정상(초록)" loading="lazy">
+<h2>4. &quot;너무느린거아니가&quot; — 8개로 쪼갰더니 0건</h2>
+<p>하나의 프로세스로 14분 동안 149,569개를 처리했어요. 남은 게 27만 개쯤.<br>
+보다 못해 한 줄 보냈죠. &quot;너무느린거아니가&quot;</p>
+<p>AI는 남은 구간을 8개로 나눠 동시에 돌렸어요. 그런데 첫 병렬 시도는 0건 처리로 헛돌았습니다.</p>
+<p>범인은 구간 목록 파일의 줄바꿈이었어요. 윈도우는 줄 끝에 보이지 않는 문자(CR)가 하나 더 붙는 CRLF 방식을 써요. 이 형식 때문에 구간을 제대로 못 읽었고, 결과는 그냥 &quot;0건 처리&quot;였어요. 줄바꿈을 고쳐 다시 돌리니 10분 남짓 만에 나머지가 끝났습니다.</p>
+<p>0건으로 끝난 작업은 에러보다 무서워요. 실패 표시가 없으니까요.</p>
+<h2>5. &quot;다 했다&quot; 대신 숫자로 닫았어요</h2>
+<p>끝났다는 증거는 AI의 말이 아니라 이 표였습니다.</p>
+<div class="table-wrap"><table><thead><tr><th>확인 항목</th><th>결과</th></tr></thead><tbody><tr><td>기록된 파일</td><td>420,109개 (목록과 같음)</td></tr><tr><td>빠진 번호 / 중복</td><td>0 / 0</td></tr><tr><td>읽기 오류</td><td>0</td></tr><tr><td>전체 비트 vs 실제 읽은 비트</td><td>701,971,208,704 = 701,971,208,704 (불일치 0)</td></tr><tr><td>무작위 5개 다른 도구로 해시 재계산</td><td>5/5 일치</td></tr><tr><td>의미 분류가 약한 파일</td><td>180,981개 &#x27;미분류 바이너리&#x27; — 대부분 동기화 프로그램 내부 파일</td></tr></tbody></table></div>
+<p>마지막 줄도 AI가 스스로 적은 한계예요.<br>
+비트 합계는 바이트로 87.7GB쯤인데, 한 비트도 안 빼고 읽었다는 걸 두 숫자가 같다는 것으로 보여 준 거죠.</p>
+<p>여러분은 AI가 &quot;완료했습니다&quot;라고 할 때 뭘 보고 믿으세요?</p>
+<img src="img/04_verify.png" alt="검증 흐름 — 파일 목록 420,109 → 파일당 1줄 기록 → 누락 0·중복 0·오류 0 → 전체 비트 = 읽은 비트 → 무작위 5개 독립 재계산 5/5(초록) → 한계: 미분류 180,981(빨간 펜 주석)" loading="lazy">
+<h2>폴더 파일 전부 분석, AI에게 맡길 때 받아 둘 것</h2>
+<p>이번 일로 제 지시 습관을 바꿨어요. &quot;전부 해&quot;라고 던지는 건 그대로 두되, 결과와 함께 아래 다섯 가지를 꼭 받습니다.</p>
+<ol><li><strong>범위 고백</strong>: 지시 중 글자 그대로는 못 하는 부분과, 대신 한 것</li><li><strong>규칙 위반 기록</strong>: 시간·용량 같은 조건을 어긴 곳이 있으면 몇 번, 얼마나</li><li><strong>합계 대조</strong>: 처리 개수·바이트 수가 원래 목록과 같은지</li><li><strong>독립 재계산</strong>: 무작위 몇 개를 다른 도구로 다시 계산한 결과</li><li><strong>못 가린 것</strong>: 분류·판정이 약한 항목의 개수</li></ol>
+<p><strong>자주 묻는 질문</strong></p>
+<p>Q. 파일 수십만 개를 해시로 다 읽어야 하나요? 목록만 뽑으면 안 되나요?<br>
+A. 목록은 파일 이름과 크기만 알려 줘요. 끝까지 읽었다는 증거가 필요하면 해시와 읽은 바이트 수가 있어야 합니다. 이번엔 그 덕분에 &quot;전체 비트 = 읽은 비트&quot;로 누락 0을 숫자로 확인할 수 있었어요.</p>
+<p>Q. 한글 파일 첫 줄을 자를 때 왜 깨지나요?<br>
+A. UTF-8 한글은 한 글자가 3바이트라 바이트 기준으로 자르면 글자 중간이 잘릴 수 있어요. 잘린 끝부분 1~3바이트만 덜어 내고 다시 읽으면 됩니다.</p>
+<p>무리한 지시를 받은 AI의 좋은 답은 &quot;네, 하겠습니다&quot;가 아니었어요. &quot;말 그대로는 안 된다, 이렇게 바꿔서 한다, 어긴 건 이거다&quot;를 먼저 적는 쪽이었습니다.</p>
+<p>공유 폴더나 NAS를 AI로 한 번 훑어보고 싶은데 결과를 어디까지 믿어야 할지 막막하다면, makefield.ai 문의란에 폴더 규모와 원하는 결과를 한 줄씩 적어 두세요. 어떤 증거부터 받아야 할지 같이 정해 볼게요.</p>
+<h2>출처</h2>
+<ul><li>RFC 3629, &quot;UTF-8, a transformation format of ISO 10646&quot; — U+0800~U+FFFF 범위(한글 음절 포함)는 3바이트로 인코딩 → <a href="https://www.rfc-editor.org/rfc/rfc3629" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc3629</a></li><li>NIST FIPS 180-4, Secure Hash Standard — SHA-256 정의(256비트 해시, 16진수 64자리) → <a href="https://csrc.nist.gov/pubs/fips/180-4/upd1/final" target="_blank" rel="noopener">https://csrc.nist.gov/pubs/fips/180-4/upd1/final</a></li><li>실측: 2026년 12월 6일 작업 폴더 전수 분석 기록(지시 원문, 범위 고백, 단계별 로그, 1차 결함 기록, 병렬 재실행, 검증 결과). 폴더 하위 이름과 업무 내용은 뺐습니다.</li></ul>
+<p>태그: #폴더파일전부분석 #파일전수조사 #AI전수조사 #파일해시 #SHA256 #파일목록만들기 #파이썬자동화 #UTF8한글깨짐 #바이트자르기 #CRLF #병렬처리 #AI검증 #AI무리한지시 #업무자동화 #MakeFieldAI</p>
+</article>
+<div class="endcard">
+<span class="stamp">MakeField AI</span>
+<div class="k">S-01 · Field Session</div>
+<div class="t">이 글처럼, 당신의 업무에도 AI가 일할 자리를.</div>
+<div class="s">업무 하나를 가져오면 그 자리에서 같이 만들고 그대로 넘겨드립니다. 소규모 기업 방문 강의도 하니, 부담 없이 언제든 문의 주세요.</div>
+<div class="btns"><a class="btn btn-ink" data-track="blog_session_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카톡으로 방문 강의 문의</a><a class="btn btn-line" href="/#session">Field Session 보기</a><a class="btn btn-line" data-track="blog_session_inquiry" href="mailto:contact@makefield.ai?subject=%5BMakeField%20AI%5D%20%EB%B0%A9%EB%AC%B8%20%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98">메일 문의</a><a class="btn btn-line" href="/blog/">다른 노트 보기</a><a class="btn btn-line" href="https://blog.naver.com/makefield_ai/224506651060" target="_blank" rel="noopener">네이버 블로그에서 보기</a></div>
+</div>
+<div class="pager"><a class="prev" href="/blog/20261206-mlcc-shortage-ai-server/"><div class="d">← 이전 노트</div><div class="t">MLCC 품귀란? AI 서버가 쌀알만 한 부품을 쓸어 가 납기 40주가 된 이유</div></a><a class="next" href="/blog/20261207-ai-career-records-resume-five-conflicts/"><div class="d">다음 노트 →</div><div class="t">AI로 경력 정리하다 보니, 이력서와 내 말이 다섯 군데 어긋났어요</div></a></div>
+</main>
+<footer><div class="in"><div>&copy; 2026 MakeField AI &middot; AI가 일할 현장을 만든다</div><div><a href="/">홈</a> &nbsp;&middot;&nbsp; <a href="/blog/">Field Notes</a> &nbsp;&middot;&nbsp; <a href="https://blog.naver.com/makefield_ai" rel="noopener">네이버 블로그</a> &nbsp;&middot;&nbsp; <a href="/book_1st/">독자 부록</a> &nbsp;&middot;&nbsp; <a data-track="footer_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카카오톡 문의</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@makefield.ai">메일</a></div></div></footer>
+<script>(function(){var b=document.getElementById("progress");if(!b)return;function u(){var h=document.documentElement;var m=h.scrollHeight-innerHeight;b.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>
