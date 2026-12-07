@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LG에너지솔루션 해킹, 왜 전 세계 공장이 한꺼번에 멈췄나? 스마트팩토리 &#x27;연결의 역설&#x27;과 돈 계산 | Field Notes · MakeField AI</title>
+<meta name="description" content="해킹은 한 곳에서 시작됐는데, 멈춘 공장은 한국·미국·중국·유럽에 흩어진 15곳 전부였습니다. 2026년 12월 6일 LG에너지솔루션에서 실제로 벌어진 일이에요. 왜 이런 일이 생기는지, 멈춘 시간은 돈으로 얼마이고 그 부담은 어디로 가는지를 차례로 풀어 봅니다.">
+<link rel="canonical" href="https://makefield.ai/blog/20261208-lges-hacking-global-plant-shutdown/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LG에너지솔루션 해킹, 왜 전 세계 공장이 한꺼번에 멈췄나? 스마트팩토리 &#x27;연결의 역설&#x27;과 돈 계산 | Field Notes · MakeField AI">
+<meta property="og:description" content="해킹은 한 곳에서 시작됐는데, 멈춘 공장은 한국·미국·중국·유럽에 흩어진 15곳 전부였습니다. 2026년 12월 6일 LG에너지솔루션에서 실제로 벌어진 일이에요. 왜 이런 일이 생기는지, 멈춘 시간은 돈으로 얼마이고 그 부담은 어디로 가는지를 차례로 풀어 봅니다.">
+<meta property="og:url" content="https://makefield.ai/blog/20261208-lges-hacking-global-plant-shutdown/">
+<meta property="og:image" content="https://makefield.ai/blog/20261208-lges-hacking-global-plant-shutdown/img/01_.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="/assets/mf-analytics.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "LG에너지솔루션 해킹, 왜 전 세계 공장이 한꺼번에 멈췄나? 스마트팩토리 '연결의 역설'과 돈 계산", "datePublished": "2026-12-08", "inLanguage": "ko", "author": {"@type": "Organization", "name": "MakeField AI"}, "mainEntityOfPage": "https://makefield.ai/blog/20261208-lges-hacking-global-plant-shutdown/"}</script>
+<style>
+:root{--paper:#f2ede3;--paper-2:#e8e1d3;--card:#f9f6f0;--ink:#171512;--ink-2:#4b463f;--muted:#857e73;--red:#d4252b;--line:rgba(23,21,18,.14);--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.pen{font-family:'Nanum Pen Script',cursive;color:var(--red);font-weight:400}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+nav{position:sticky;top:0;z-index:60;background:rgba(242,237,227,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;letter-spacing:-.025em;text-decoration:none;font-size:1.12rem;display:inline-flex;align-items:baseline;gap:.2em;color:var(--ink);line-height:1;padding-bottom:.3em}.logo u{text-decoration:none;position:relative}.logo u::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-.36em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2,6.5 Q48,13 98,2.5 Q48,8.6 2,6.5Z' fill='%23d4252b' stroke='%23d4252b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}.logo b{color:var(--red);font-weight:900;font-size:.6em;letter-spacing:0}
+.nav-links{display:flex;gap:24px;font-size:.88rem;font-weight:700}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+.nav-cta{font-size:.85rem;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.nav-cta:hover{background:var(--ink);color:var(--paper)}
+.zone-id{display:inline-block;font-family:var(--mono);font-weight:700;font-size:.74rem;color:#fff;background:var(--red);border-radius:5px;padding:2px 8px;letter-spacing:.04em}
+.post-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.post-head .in{max-width:760px;margin:0 auto;padding:64px 24px 48px}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:22px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--red)}
+.post-meta{display:flex;gap:12px;align-items:center;font-size:.86rem;color:var(--muted);font-weight:600;margin-bottom:14px}
+.badge{color:var(--red);font-weight:800}
+.post-head h1{font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:900;line-height:1.3;letter-spacing:-.035em}
+.post-head .tested{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-family:var(--mono);font-weight:700;font-size:.72rem;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:3px 10px;letter-spacing:.04em;transform:rotate(-2deg)}
+main{max-width:760px;margin:0 auto;padding:52px 24px 40px}
+article{font-size:1.06rem}
+article h2{font-size:1.45rem;font-weight:900;letter-spacing:-.025em;line-height:1.4;margin:56px 0 18px;padding-top:18px;border-top:2px solid var(--ink);position:relative}
+article h2::before{content:"§";position:absolute;right:0;top:14px;font-family:var(--mono);color:var(--red);font-size:1rem}
+article h3{font-size:1.14rem;font-weight:800;margin:36px 0 12px;padding-left:12px;border-left:3px solid var(--red)}
+article p{margin:0 0 22px;color:var(--ink)}
+article .table-wrap{overflow-x:auto;margin:0 0 26px;-webkit-overflow-scrolling:touch;border:1px solid #c9c1b2;border-radius:10px;background:#fff}
+article table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.6}
+article th{background:var(--ink);color:#fff;font-weight:700;text-align:left;padding:10px 14px}
+article td{padding:10px 14px;border-top:1px solid #e3ddd1;vertical-align:top;color:var(--ink)}
+article tbody tr:nth-child(even) td{background:#faf8f3}
+article table.rowhead td:first-child{background:var(--paper);font-weight:700}
+article ul,article ol{margin:0 0 22px;padding-left:1.4em}
+article li{margin:0 0 8px}
+article li::marker{color:var(--red)}
+article blockquote{margin:0 0 22px;padding:14px 18px;border-left:4px solid var(--red);background:#faf8f3;color:var(--ink-2)}
+article hr{border:0;border-top:1px dashed #c9c1b2;margin:34px 0}
+@media (max-width:640px){article table{font-size:.84rem}article th,article td{padding:8px 10px}}
+article strong{font-weight:800}
+article strong.u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+article img{display:block;margin:10px 0 30px;border-radius:6px;background:#fff;padding:8px;box-shadow:0 18px 30px -18px rgba(70,48,16,.45),0 0 0 1px var(--line)}
+article pre{background:var(--ink);color:#efe9dd;border-radius:10px;padding:20px 22px;overflow-x:auto;margin:0 0 26px;font-size:.86rem;line-height:1.65}
+article code{font-family:var(--mono)}
+article p code,article li code{background:var(--paper-2);padding:2px 7px;border-radius:5px;font-size:.88em;color:var(--ink)}
+article a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.endcard{margin-top:56px;border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:28px 28px 26px;position:relative}
+.endcard .k{font-size:.8rem;font-weight:800;color:var(--red)}
+.endcard .t{font-size:1.3rem;font-weight:900;letter-spacing:-.02em;margin-top:6px;line-height:1.4}
+.endcard .s{color:var(--ink-2);font-size:.95rem;margin-top:6px}
+.endcard .stamp{position:absolute;right:18px;top:-15px;background:var(--paper);font-family:var(--mono);font-weight:700;font-size:.7rem;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:4px 10px;transform:rotate(6deg)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--paper-2)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pager .d{font-size:.78rem;font-weight:800;color:var(--muted)}
+.pager .t{font-size:.95rem;font-weight:800;line-height:1.45;margin-top:4px}
+.pager .next{text-align:right}
+.list-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.list-head .in{max-width:1160px;margin:0 auto;padding:72px 24px 52px}
+.list-head h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:16px}
+.list-head p{color:var(--ink-2);margin-top:14px;max-width:640px}
+.list-head .note{font-size:1.5rem;margin-top:10px;display:inline-block;border-bottom:2px solid var(--red);line-height:1.2}
+.list{max-width:1160px;margin:0 auto;padding:36px 24px 70px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{font-family:inherit;cursor:pointer;font-size:.88rem;font-weight:700;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink)}
+.filters button b{color:var(--red);margin-left:4px}
+.filters button.on{background:var(--ink);color:var(--paper)}
+.filters button.on b{color:#ff6a6e}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.post-card{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;transition:border-color .2s,transform .25s}
+.post-card:hover{border-color:var(--ink);transform:translateY(-3px) rotate(-.3deg)}
+.post-card .post-meta{margin-bottom:8px}
+.post-card h2{font-size:1.12rem;font-weight:800;line-height:1.5;letter-spacing:-.015em}
+.post-card p{font-size:.9rem;color:var(--ink-2);line-height:1.7;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer{border-top:1px solid var(--line);margin-top:20px}
+footer .in{max-width:1160px;margin:0 auto;padding:40px 24px 50px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600;color:var(--ink-2)}footer a:hover{color:var(--red)}
+@media (max-width:860px){.nav-links{display:none}.cards{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.pager .next{text-align:left}}
+@media (max-width:420px){.nav-in,.post-head .in,main,.list,.list-head .in,footer .in{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="logo" href="/" aria-label="MakeField AI 홈"><span>Make<u>Field</u></span><b>AI</b></a><div class="nav-links"><a class="on" href="/blog/">Field Notes</a><a href="/#fieldbook">Field Book</a><a href="/#session">Field Session</a><a href="/#author">만든 사람</a></div><a class="nav-cta" href="/#session">함께 만들기</a></div></nav>
+<div id="progress"></div>
+<header class="post-head"><div class="in">
+<div class="crumb"><span class="zone-id">N-01</span><a href="/blog/">Field Notes</a><span>·</span><span>매일의 현장 노트</span></div>
+<div class="post-meta"><span class="badge">Next Field</span><span>2026-12-08</span></div>
+<h1>LG에너지솔루션 해킹, 왜 전 세계 공장이 한꺼번에 멈췄나? 스마트팩토리 &#x27;연결의 역설&#x27;과 돈 계산</h1>
+<span class="tested">✓ FIELD-TESTED</span>
+</div></header>
+<main>
+<article>
+<img src="img/01_.png" alt="타이틀카드 — &quot;LG에너지솔루션 해킹, 왜 전 세계 공장이 한꺼번에 멈췄나 / 스마트팩토리 &#x27;연결의 역설&#x27;과 멈춘 시간의 돈 계산&quot;" loading="lazy">
+<p>해킹은 한 곳에서 시작됐는데, 멈춘 공장은 한국·미국·중국·유럽에 흩어진 15곳 전부였습니다. 2026년 12월 6일 LG에너지솔루션에서 실제로 벌어진 일이에요. 왜 이런 일이 생기는지, 멈춘 시간은 돈으로 얼마이고 그 부담은 어디로 가는지를 차례로 풀어 봅니다.</p>
+<p><strong>한 줄 요약: LG에너지솔루션 해킹은 2026년 12월 6일 새벽 4시 30분 외부 공격을 확인한 회사가 약 2시간 30분 뒤 전 세계 생산 라인과 연결된 시스템을 끊어 15곳 공장이 멈춘 사건이며(서울신문 2026-12), 회사는 생산중단 분야 매출을 2025년 연결 매출의 32.4%인 7조 6,615억 원으로 공시했다(파이낸셜뉴스 2026-12).</strong></p>
+<p>공시 금액은 피해액이 아니라 거래소 공시 기준에 맞춘 국내 법인 매출이라는 점을 먼저 짚어 둘게요(코리아타임스 2026-12). 이 글은 2026년 12월 8일 기준 공개 보도로 정리했고, 조사가 진행 중이라 숫자는 바뀔 수 있습니다.</p>
+<h2>1. LG에너지솔루션 해킹, 무슨 일이 있었나요</h2>
+<p><strong>새벽에 공격을 확인한 회사가 피해 확산을 막으려고 전 세계 생산 라인을 스스로 끊었고, 다음 날 저녁까지 15곳 중 10곳이 다시 돌기 시작했다.</strong> 시간 순서로 보면 이래요.</p>
+<div class="table-wrap"><table><thead><tr><th>시점(2026년)</th><th>일어난 일</th><th>출처</th></tr></thead><tbody><tr><td>12-06 04:30</td><td>외부 사이버 공격 확인</td><td>서울신문 2026-12</td></tr><tr><td>12-06 07:00</td><td>전 세계 생산 라인과 연결된 시스템 전원 차단, 한국인터넷진흥원(KISA) 신고</td><td>서울신문 2026-12</td></tr><tr><td>12-07 오전</td><td>오창 공장 등 전 글로벌 생산시설 생산활동 중단 공시</td><td>세계일보 2026-12</td></tr><tr><td>12-07 15:00</td><td>15곳 중 7곳 점검 마치고 재가동</td><td>코리아타임스 2026-12, 뉴스1 2026-12</td></tr><tr><td>12-07 22:00 무렵</td><td>미국·중국·폴란드 등 10곳 재가동, 나머지 5곳은 점검 뒤 순차 재개</td><td>뉴스1 2026-12, 서울신문 2026-12</td></tr></tbody></table></div>
+<blockquote>💡 랜섬웨어 — 회사 컴퓨터의 파일을 몰래 암호화해 못 쓰게 만든 뒤 &quot;풀어 줄 테니 돈을 내라&quot;고 요구하는 악성 프로그램. 집 열쇠를 바꿔 걸고 열쇠값을 받는 도둑과 비슷하다.</blockquote>
+<p>공격 종류는 업계에서 랜섬웨어로 추정하지만 회사는 공식적으로 밝히지 않았어요(서울신문 2026-12). 과학기술정보통신부가 랜섬웨어 여부를 포함해 조사하고(코리아타임스 2026-12), 국가수사본부 사이버테러수사대도 수사에 나섰습니다(서울신문 2026-12). 공장 수는 대부분 보도가 15곳이지만 일부 보도는 14곳으로 적어 차이가 있어요.</p>
+<img src="img/02_.png" alt="&#x27;공격 확인부터 재가동까지&#x27;. 12-06 04:30 공격 확인(빨강) → 07:00 생산 연결 시스템 차단(빨강) → 12-07 오전 공시 → 15:00 7곳 재가동(초록) → 22:00 10곳 재가동(초록), 손글씨 &#x27;2시간 30분 만에 결단&#x27;" loading="lazy">
+<p>그림을 글로 옮기면, 공격 확인에서 차단까지 2시간 30분, 차단에서 첫 재가동까지 약 32시간이 걸렸어요. 재가동은 한 번에 켜는 방식이 아니라 공장마다 보안 점검을 통과한 순서대로 이뤄지고 있습니다.</p>
+<h2>2. 한 곳이 뚫렸는데 왜 전 세계 공장이 다 멈췄나요</h2>
+<p><strong>전 세계 공장이 같은 IT 기반을 함께 쓰는 구조에서는, 공격이 어디까지 번졌는지 확인될 때까지 연결을 통째로 끊는 것이 가장 확실한 방어이기 때문이다.</strong> 서울신문이 인용한 전문가는 LG에너지솔루션이 모든 공장에서 같은 클라우드·IT 인프라를 쓴다는 점을 짚었어요(서울신문 2026-12). 뉴스1은 이 현상을 스마트팩토리의 &#x27;연결의 역설&#x27;이라고 불렀습니다(뉴스1 2026-12).</p>
+<blockquote>💡 스마트팩토리 — 설비·생산 관리·주문 시스템을 네트워크로 묶어 데이터로 공장을 돌리는 방식. 연결할수록 효율은 오르지만, 길이 이어진 만큼 위험도 같이 다닌다.</blockquote>
+<blockquote>💡 OT(운영기술) — 공장 기계·로봇·컨베이어를 직접 움직이는 제어 기술. 이메일·회계처럼 사무실 컴퓨터 쪽은 IT라고 부른다.</blockquote>
+<p>여기서 중요한 구분이 하나 있어요. 공시만으로는 공격자가 실제 공장 제어 시스템(OT)까지 들어갔는지는 확인되지 않았습니다(Cyber Security News 2026-12). 즉 <strong>기계가 망가져서가 아니라, 기계에 일을 시키는 시스템을 믿을 수 없어서 멈췄을</strong> 가능성이 있어요. 이런 일은 흔합니다. 미국 산업보안 회사 드라고스는 2025년 대응한 모든 OT 랜섬웨어 사고에서 큰 운영 차질을 봤고, 제어 소프트웨어가 깔린 윈도 서버가 감염된 사고가 &#x27;IT 사고&#x27;로 잘못 분류되는 경우가 많다고 지적했어요(Dragos 2026-02).</p>
+<img src="img/03_.png" alt="&#x27;연결의 역설&#x27;. 왼쪽 — 공통 IT 시스템 하나에 공장 4곳이 빨간 선으로 묶여 &#x27;번지기 전에 전부 끊음&#x27;. 오른쪽 — 공장 사이에 구역 경계를 둬 뚫린 한 곳만 격리(빨강), 나머지는 계속 가동(초록)" loading="lazy">
+<p>그림을 글로 풀면 이래요. 왼쪽처럼 모든 공장이 한 시스템에 묶여 있으면, 어느 공장까지 감염됐는지 모르는 동안에는 전부 끊을 수밖에 없습니다. 오른쪽처럼 공장·구역 사이에 경계를 미리 그어 두면 뚫린 구역만 떼어 내고 나머지는 계속 돌릴 수 있어요. 뉴스1 기사가 대책으로 &#x27;네트워크 분리·자동 격리·복원력 확보&#x27;를 꼽은 이유도 여기에 있습니다(뉴스1 2026-12).</p>
+<blockquote>💡 망분리 — 업무용 인터넷망과 중요한 내부망(공장 제어망 등)을 물리적·논리적으로 갈라놓는 것. 불이 번지지 않게 방화벽(방화문)을 세우는 것과 같다.</blockquote>
+<h2>3. 돈의 흐름 — 멈춘 시간은 얼마이고, 손실은 어디로 가나요</h2>
+<p><strong>전 세계 하루 평균 생산액은 약 837억 원으로 보도됐고(서울신문 2026-12), 이 손실은 재고·완성차 일정·주가·소재 공급망으로 나뉘어 흘러간다.</strong> 숫자부터 정리하면 이래요.</p>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>숫자</th><th>의미</th><th>출처</th></tr></thead><tbody><tr><td>생산중단 분야 매출(공시)</td><td>7조 6,615억 원, 2025년 연결 매출 23조 6,717억 원의 32.4%</td><td>국내 법인 연 매출, 피해액 아님</td><td>파이낸셜뉴스 2026-12</td></tr><tr><td>국내 법인 매출 하루 환산</td><td>약 210억 원</td><td>공시 금액을 365일로 나눈 값</td><td>파이낸셜뉴스 2026-12</td></tr><tr><td>전 세계 하루 평균 생산액</td><td>약 837억 원</td><td>공장이 하루 멈출 때 못 만드는 물량의 값</td><td>서울신문 2026-12</td></tr><tr><td>주가</td><td>장중 최대 5.5% 하락</td><td>시장이 매긴 불확실성 값</td><td>Startup Fortune 2026-12</td></tr><tr><td>ESS 수주 잔고</td><td>160GWh, 30조 원 이상</td><td>납기가 걸린 미래 매출</td><td>서울경제 2026-12</td></tr></tbody></table></div>
+<blockquote>💡 ESS(에너지저장장치) — 전기를 배터리에 담아 뒀다가 필요할 때 꺼내 쓰는 대형 설비. 데이터센터·태양광 발전소 옆에 컨테이너 형태로 놓인다.</blockquote>
+<blockquote>💡 수주 잔고 — 계약은 했지만 아직 만들어 넘기지 않은 주문의 합계. 앞으로 들어올 매출의 예약표다.</blockquote>
+<p><strong>하루 837억 원은 &#x27;사라진 돈&#x27;이 아니라 &#x27;밀린 생산&#x27;에 가깝다.</strong> 공장은 재가동 뒤 생산을 늘려 일부를 따라잡을 수 있고, 창고에 쌓아 둔 재고로 당장 출하를 메울 수도 있어요. 파이낸셜뉴스도 기존 재고와 재가동 뒤 생산으로 손실을 만회할 수 있다는 시각을 전했습니다(파이낸셜뉴스 2026-12). 다만 모든 제품이 똑같지는 않아요.</p>
+<ul><li><strong>자동차·소형 배터리</strong>: 삼성증권 애널리스트는 재고가 완충 역할을 할 수 있다고 봤어요(Cyber Security News 2026-12).</li><li><strong>ESS 배터리</strong>: 같은 분석에서 매출에 더 즉각적인 영향이 갈 수 있다고 했습니다(Cyber Security News 2026-12). 업계에서는 향후 수주에서 불리해질 수 있다는 우려도 나왔어요(서울경제 2026-12).</li><li><strong>완성차 업체</strong>: 중단이 길어지면 GM·스텔란티스의 생산 일정에 영향이 갈 수 있다고 보도됐어요(서울신문 2026-12). 미국 오하이오·테네시의 GM 합작 공장(얼티엄셀즈)도 이 생산망에 들어 있습니다(Startup Fortune 2026-12).</li><li><strong>소재 공급사</strong>: 양극재를 대는 LG화학·포스코퓨처엠·엘앤에프 등도 주문 흐름이 늦어질 수 있는 곳으로 거론됐어요(서울경제 2026-12).</li></ul>
+<img src="img/04_.png" alt="&#x27;멈춘 공장의 손실은 어디로 가나&#x27;. 가운데 하루 생산액 약 837억 원(빨강) → 자동차·소형 배터리 &#x27;재고로 일부 완충&#x27;(초록) / ESS &#x27;매출 즉시 타격 가능&#x27;(빨강) / 완성차 업체 &#x27;생산 일정 영향 가능&#x27; / 소재 공급사 &#x27;주문 흐름 지연 우려&#x27;, 아래 &#x27;주가 장중 최대 5.5% 하락&#x27;, &#x27;보험 적용 여부 미공개&#x27;" loading="lazy">
+<blockquote>※ 위 기업명과 수치는 산업 구조를 설명하기 위한 예시입니다. 특정 종목의 매수·매도를 권하는 글이 아닙니다.</blockquote>
+<h3>&#x27;선제 차단&#x27;은 더 싼 선택이었을까요</h3>
+<p><strong>확인된 숫자로 단정할 수는 없지만, 계산 틀은 &#x27;확실한 하루치 손실&#x27; 대 &#x27;불확실한 몇 주치 손실&#x27;의 비교다.</strong> 하루 이틀 멈추면 손실은 하루 생산액의 배수로 대략 가늠되고, 재고로 일부를 메울 수 있어요. 반대로 감염이 공장 시스템 깊숙이 번진 뒤에 대응한 사례는 몇 주 단위였습니다.</p>
+<div class="table-wrap"><table><thead><tr><th>사례</th><th>대응</th><th>결과</th><th>출처</th></tr></thead><tbody><tr><td>LG에너지솔루션(2026-12)</td><td>확인 2시간 30분 뒤 전 공장 선제 차단</td><td>약 32시간 뒤 7곳, 그날 밤 10곳 재가동</td><td>서울신문 2026-12, 뉴스1 2026-12</td></tr><tr><td>일본 아사히(2025-09)</td><td>데이터센터 시스템 전부 차단, 몸값 지급 거부</td><td>매출 약 50억 엔·이익 약 20억 엔 영향 추정</td><td>BeverageDaily 2026-03</td></tr><tr><td>영국 재규어랜드로버(2025-09)</td><td>공장 3곳 생산 중단</td><td>약 6주 뒤 단계적 재가동</td><td>Autocar India 2025-10</td></tr></tbody></table></div>
+<p>세 사례는 회사 규모·공격 방식·업종이 달라 직접 비교는 안 돼요. 그래도 방향은 보입니다. <strong>&quot;멈춘 시간&quot;이 손실의 크기를 정하고, 멈춘 시간은 얼마나 빨리 끊고 얼마나 깨끗이 되살리느냐로 정해진다</strong>는 점이에요. 보험이 이 손실을 얼마나 메울지는 12월 8일 기준 공개되지 않았습니다.</p>
+<h2>4. 공장 랜섬웨어, 얼마나 흔해졌나요</h2>
+<p><strong>드라고스 집계로 2025년 산업 조직을 공격한 랜섬웨어 조직은 119개로 1년 전 80개보다 49% 늘었고, 피해 조직 약 3,300곳 중 3분의 2 이상이 제조업이었다(Dragos 2026-02).</strong> 공장이 랜섬웨어의 주 표적이 된 셈이에요.</p>
+<p>공장이 노려지는 이유는 단순합니다. 사무실 서버는 하루쯤 멈춰도 버티지만, 공장은 멈추는 순간 매출이 끊겨요. 그래서 공격자 입장에서는 몸값을 받아 낼 압박이 큰 곳입니다. LG에너지솔루션도 이번이 처음은 아니었어요. 2025년 11월 랜섬웨어 조직 아키라가 약 1.7TB의 자료를 빼냈다고 주장했고, 회사는 해외 특정 공장 한 곳에 대한 공격이었으며 본사와 다른 공장은 영향이 없었다고 밝혔습니다(TechRadar 2025-11).</p>
+<h2>5. 한국 독자에게 주는 시사점</h2>
+<p><strong>한국 대표 배터리 회사의 전 세계 생산이 한꺼번에 멈췄다는 것은, 수출 제조업의 &#x27;공장 간 연결&#x27;이 곧 공급망 위험이라는 신호다.</strong></p>
+<ul><li><strong>산업·일자리</strong>: 배터리는 완성차와 소재 회사를 잇는 중간 고리예요. 중단이 길어지면 소재를 대는 국내 회사들의 주문 흐름까지 흔들릴 수 있다는 우려가 나왔습니다(서울경제 2026-12).</li><li><strong>정책</strong>: 과학기술정보통신부 조사와 경찰 수사가 진행 중이에요(코리아타임스 2026-12, 서울신문 2026-12). 조사 결과에 따라 제조업 보안 점검 요구가 커질 수 있습니다. 이건 전망이지 확정된 정책은 아니에요.</li><li><strong>제조 기업이 점검할 것</strong>: 아래 표는 보도에서 거론된 대책(망분리·자동 격리·복원력)을 일반 점검 항목으로 옮긴 것입니다.</li></ul>
+<div class="table-wrap"><table><thead><tr><th>점검 질문</th><th>왜 필요한가</th></tr></thead><tbody><tr><td>공장끼리, 공장과 사무망이 어디서 연결되는지 그림으로 있는가</td><td>무엇을 끊을지 모르면 전부 끊게 된다</td></tr><tr><td>한 공장만 떼어 내는 &#x27;격리 스위치&#x27;가 있는가</td><td>전 공장 중단 대신 부분 중단이 가능해진다</td></tr><tr><td>공장별 재가동 순서와 점검 기준이 문서로 있는가</td><td>재가동이 하루 빨라질수록 하루 생산액만큼 덜 잃는다</td></tr><tr><td>제어 PC·서버를 &#x27;IT 장비&#x27;가 아닌 생산 설비로 관리하는가</td><td>드라고스가 지적한 오분류를 막는다</td></tr></tbody></table></div>
+<h2>6. 언제 정리되나, 한계는 무엇인가</h2>
+<p><strong>2026년 12월 8일 기준 15곳 중 10곳이 재가동했고, 나머지 5곳의 재개 시점과 공격 경위·피해 규모는 조사 중이다(뉴스1 2026-12).</strong> 반대 근거와 한계도 같이 적어 둘게요.</p>
+<ul><li><strong>공시 금액은 피해액이 아니다</strong>: 7조 6,615억 원은 거래소 기준에 맞춘 국내 법인 연 매출이에요(코리아타임스 2026-12).</li><li><strong>837억 원은 생산액이다</strong>: 매출 손실과 같지 않고, 재고와 회복 생산으로 일부를 메울 수 있습니다(파이낸셜뉴스 2026-12).</li><li><strong>공격 종류·경로는 미확인이다</strong>: 랜섬웨어는 업계 추정이고, 제어 시스템까지 침투했는지도 공시로 확인되지 않았어요(서울신문 2026-12, Cyber Security News 2026-12).</li><li><strong>보도 간 숫자 차이</strong>: 공장 수(14곳·15곳), 재가동 수(7곳·10곳)는 보도 시점에 따라 달라요.</li></ul>
+<h2>자주 묻는 질문</h2>
+<p><strong>Q. LG에너지솔루션 해킹으로 공장이 왜 전부 멈췄나요?</strong><br>
+공격을 확인한 회사가 감염이 전 세계 사업장으로 번지는 것을 막으려고 생산 라인과 연결된 시스템을 한꺼번에 끊었기 때문이에요. 모든 공장이 같은 IT 인프라를 쓰는 구조가 배경으로 지목됐습니다(서울신문 2026-12).</p>
+<p><strong>Q. 피해액이 7조 원이 넘나요?</strong><br>
+아니에요. 공시된 7조 6,615억 원은 생산이 멈춘 분야의 지난해 국내 법인 매출이고, 실제 피해액은 아닙니다(코리아타임스 2026-12). 실제 손실은 멈춘 기간과 재고·회복 생산에 따라 정해져요.</p>
+<p><strong>Q. 공장은 언제 다시 돌아가나요?</strong><br>
+12월 7일 오후 3시 7곳, 같은 날 밤 10곳이 재가동했고, 나머지 5곳은 보안 점검 뒤 순차 재개 예정이에요(뉴스1 2026-12).</p>
+<h2>오늘의 용어 정리</h2>
+<ul><li><strong>랜섬웨어</strong> — 파일을 암호화해 인질로 잡고 돈을 요구하는 악성 프로그램</li><li><strong>스마트팩토리</strong> — 설비와 생산 관리를 네트워크로 묶어 데이터로 돌리는 공장</li><li><strong>OT(운영기술)</strong> — 공장 기계를 직접 움직이는 제어 기술</li><li><strong>망분리</strong> — 업무망과 중요한 내부망을 갈라놓는 것</li><li><strong>ESS(에너지저장장치)</strong> — 전기를 담아 뒀다 꺼내 쓰는 대형 배터리 설비</li><li><strong>수주 잔고</strong> — 계약했지만 아직 넘기지 않은 주문의 합계</li></ul>
+<p>지난번 Next Field에서는 재규어랜드로버가 공장 해킹 손실을 보험 없이 떠안은 장부를 따라갔어요. 이번 사건은 &#x27;얼마나 빨리 끊었나&#x27;가 손실을 가르는 쪽을 보여 줍니다. 다음에는 공장을 하나씩 떼어 낼 수 있게 만드는 산업망 &#x27;구역 나누기&#x27; 표준이 실제로 어떻게 생겼는지 살펴볼 생각이에요. 여러분 일터에서 한 곳이 뚫리면, 그 한 곳만 끊을 수 있나요?</p>
+<h2>출처</h2>
+<p><strong>[1] 서울신문(2026-12)</strong> — 12월 6일 새벽 4시 30분 공격 확인, 2시간 30분 뒤 오전 7시 전 세계 생산 라인 연결 시스템 전원 차단·KISA 신고, 전 세계 하루 평균 생산액 837억 원, 같은 클라우드·IT 인프라 공유 지적, 랜섬웨어 추정(회사 미공개), 국가수사본부 수사, GM·스텔란티스 일정 영향 가능<br>
+→ <a href="https://www.seoul.co.kr/news/economy/industry/2026/12/08/20261208001004" target="_blank" rel="noopener">https://www.seoul.co.kr/news/economy/industry/2026/12/08/20261208001004</a></p>
+<p><strong>[2] 파이낸셜뉴스(2026-12)</strong> — 생산중단 분야 매출 7조 6,615억 원, 2025년 연결 매출 23조 6,717억 원의 32.4%(국내 법인 기준), 하루 약 210억 원 환산, 재고·회복 생산으로 만회 가능 시각(뉴스1 기사 전재)<br>
+→ <a href="https://www.fnnews.com/news/202612071213194264" target="_blank" rel="noopener">https://www.fnnews.com/news/202612071213194264</a></p>
+<p><strong>[3] 코리아타임스(2026-12)</strong> — 공시 금액은 손실이 아닌 지난해 국내 법인 매출, 12월 7일 오후 3시 15곳 중 7곳 재가동, 과기정통부 랜섬웨어 여부 조사<br>
+→ <a href="https://www.koreatimes.co.kr/business/tech-science/20261207/lg-energy-solution-suspends-global-production-operations-after-cyberattack" target="_blank" rel="noopener">https://www.koreatimes.co.kr/business/tech-science/20261207/lg-energy-solution-suspends-global-production-operations-after-cyberattack</a></p>
+<p><strong>[4] 뉴스1(2026-12)</strong> — 스마트팩토리 &#x27;연결의 역설&#x27;, 네트워크 분리·자동 격리·복원력 확보 필요<br>
+→ <a href="https://www.news1.kr/industry/general-industry/6378727" target="_blank" rel="noopener">https://www.news1.kr/industry/general-industry/6378727</a></p>
+<p><strong>[5] 뉴스1(2026-12)</strong> — 미국·중국·폴란드 등 15곳 중 10곳 생산 재개, 나머지 5곳 순차 재개, 전체 재가동 시점 미정·공격 경위 조사<br>
+→ <a href="https://www.news1.kr/industry/general-industry/6379007" target="_blank" rel="noopener">https://www.news1.kr/industry/general-industry/6379007</a></p>
+<p><strong>[6] 세계일보(2026-12)</strong> — 오창 공장 등 전 글로벌 생산시설 생산활동 중단 공시, 법인별 순차 재개 방침<br>
+→ <a href="https://www.segye.com/newsView/20261207505778" target="_blank" rel="noopener">https://www.segye.com/newsView/20261207505778</a></p>
+<p><strong>[7] Startup Fortune(2026-12)</strong> — 주가 장중 최대 5.5% 하락, GM 합작 얼티엄셀즈(오하이오·테네시) 등 생산망<br>
+→ <a href="https://startupfortune.com/lg-energy-solution-halts-production-at-every-plant-after-a-cyberattack/" target="_blank" rel="noopener">https://startupfortune.com/lg-energy-solution-halts-production-at-every-plant-after-a-cyberattack/</a></p>
+<p><strong>[8] Cyber Security News(2026-12)</strong> — 공시로는 제어 시스템 침투 여부 미확인, 삼성증권 애널리스트: 자동차·소형 배터리는 재고 완충, ESS는 즉각 매출 영향 가능(Cryptika 전재본)<br>
+→ <a href="https://www.cryptika.com/cyberattack-forces-lg-energy-solution-to-halt-battery-production-at-15-plants-worldwide/" target="_blank" rel="noopener">https://www.cryptika.com/cyberattack-forces-lg-energy-solution-to-halt-battery-production-at-15-plants-worldwide/</a></p>
+<p><strong>[9] 서울경제(2026-12)</strong> — ESS 수주 잔고 160GWh·30조 원 이상, 향후 수주 불이익 우려, 양극재 공급사(LG화학·포스코퓨처엠·엘앤에프) 거론<br>
+→ <a href="https://en.sedaily.com/economy/2026/12/07/lg-energy-solution-halts-all-15-plants-after-cyberattack" target="_blank" rel="noopener">https://en.sedaily.com/economy/2026/12/07/lg-energy-solution-halts-all-15-plants-after-cyberattack</a></p>
+<p><strong>[10] Dragos(2026-02)</strong> — 2025년 산업 조직 공격 랜섬웨어 조직 119개(2024년 80개, 49% 증가), 피해 조직 약 3,300곳, 제조업이 3분의 2 이상, 대응한 모든 OT 랜섬웨어 사고에서 큰 운영 차질, &#x27;IT 사고&#x27; 오분류 지적<br>
+→ <a href="https://www.dragos.com/blog/dragos-2026-ot-cybersecurity-year-in-review" target="_blank" rel="noopener">https://www.dragos.com/blog/dragos-2026-ot-cybersecurity-year-in-review</a></p>
+<p><strong>[11] BeverageDaily(2026-03)</strong> — 아사히 2025년 9월 29일 랜섬웨어, 데이터센터 시스템 전부 차단, 매출 약 50억 엔·이익 약 20억 엔 영향 추정, 몸값 지급 거부<br>
+→ <a href="https://www.beveragedaily.com/Article/2026/03/17/asahi-profit-dips-after-japan-cyberattack-europe-weather-woes" target="_blank" rel="noopener">https://www.beveragedaily.com/Article/2026/03/17/asahi-profit-dips-after-japan-cyberattack-europe-weather-woes</a></p>
+<p><strong>[12] Autocar India(2025-10)</strong> — 재규어랜드로버 공격 뒤 약 6주 중단, 단계적 재가동<br>
+→ <a href="https://www.autocarindia.com/car-news-amp/jlr-restarts-production-after-six-week-cyberattack-shutdown-437637" target="_blank" rel="noopener">https://www.autocarindia.com/car-news-amp/jlr-restarts-production-after-six-week-cyberattack-shutdown-437637</a></p>
+<p><strong>[13] TechRadar(2025-11)</strong> — 2025년 11월 아키라 약 1.7TB 탈취 주장, 회사는 해외 특정 공장 한 곳 공격·본사와 다른 공장 영향 없음 발표<br>
+→ <a href="https://www.techradar.com/pro/security/ransomware-attack-hits-lg-battery-subsidiary" target="_blank" rel="noopener">https://www.techradar.com/pro/security/ransomware-attack-hits-lg-battery-subsidiary</a></p>
+</article>
+<div class="endcard">
+<span class="stamp">MakeField AI</span>
+<div class="k">S-01 · Field Session</div>
+<div class="t">이 글처럼, 당신의 업무에도 AI가 일할 자리를.</div>
+<div class="s">업무 하나를 가져오면 그 자리에서 같이 만들고 그대로 넘겨드립니다. 소규모 기업 방문 강의도 하니, 부담 없이 언제든 문의 주세요.</div>
+<div class="btns"><a class="btn btn-ink" data-track="blog_session_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카톡으로 방문 강의 문의</a><a class="btn btn-line" href="/#session">Field Session 보기</a><a class="btn btn-line" data-track="blog_session_inquiry" href="mailto:contact@makefield.ai?subject=%5BMakeField%20AI%5D%20%EB%B0%A9%EB%AC%B8%20%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98">메일 문의</a><a class="btn btn-line" href="/blog/">다른 노트 보기</a><a class="btn btn-line" href="https://blog.naver.com/makefield_ai/224507976857" target="_blank" rel="noopener">네이버 블로그에서 보기</a></div>
+</div>
+<div class="pager"><a class="prev" href="/blog/20261208-claude-instruction-recommend-one-line/"><div class="d">← 이전 노트</div><div class="t">클로드 지침 추천, 길게 쓰기 전에 넣을 한 줄은 &#x27;확정·가설·질문 구분&#x27;</div></a><a class="next" href="/blog/20261208-variable-rename-1896-diff-zero-plc-stopped/"><div class="d">다음 노트 →</div><div class="t">변수명 일괄 변경, 1,896개 바꾸고 diff 0이었는데 PLC가 안 돌았어요</div></a></div>
+</main>
+<footer><div class="in"><div>&copy; 2026 MakeField AI &middot; AI가 일할 현장을 만든다</div><div><a href="/">홈</a> &nbsp;&middot;&nbsp; <a href="/blog/">Field Notes</a> &nbsp;&middot;&nbsp; <a href="https://blog.naver.com/makefield_ai" rel="noopener">네이버 블로그</a> &nbsp;&middot;&nbsp; <a href="/book_1st/">독자 부록</a> &nbsp;&middot;&nbsp; <a data-track="footer_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카카오톡 문의</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@makefield.ai">메일</a></div></div></footer>
+<script>(function(){var b=document.getElementById("progress");if(!b)return;function u(){var h=document.documentElement;var m=h.scrollHeight-innerHeight;b.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>
