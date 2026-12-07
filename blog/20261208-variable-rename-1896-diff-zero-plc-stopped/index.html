@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>변수명 일괄 변경, 1,896개 바꾸고 diff 0이었는데 PLC가 안 돌았어요 | Field Notes · MakeField AI</title>
+<meta name="description" content="gxIomBusy, arT, wM... 저장소에 올리기 직전의 PLC 프로그램에 이런 이름이 1,800개 넘게 깔려 있었어요. AI랑 같이 짠 코드였죠. 12월 6일 밤 10시 40분쯤, 참다못해 한 줄 보냈습니다.">
+<link rel="canonical" href="https://makefield.ai/blog/20261208-variable-rename-1896-diff-zero-plc-stopped/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="변수명 일괄 변경, 1,896개 바꾸고 diff 0이었는데 PLC가 안 돌았어요 | Field Notes · MakeField AI">
+<meta property="og:description" content="gxIomBusy, arT, wM... 저장소에 올리기 직전의 PLC 프로그램에 이런 이름이 1,800개 넘게 깔려 있었어요. AI랑 같이 짠 코드였죠. 12월 6일 밤 10시 40분쯤, 참다못해 한 줄 보냈습니다.">
+<meta property="og:url" content="https://makefield.ai/blog/20261208-variable-rename-1896-diff-zero-plc-stopped/">
+<meta property="og:image" content="https://makefield.ai/blog/20261208-variable-rename-1896-diff-zero-plc-stopped/img/01_title.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="/assets/mf-analytics.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "변수명 일괄 변경, 1,896개 바꾸고 diff 0이었는데 PLC가 안 돌았어요", "datePublished": "2026-12-08", "inLanguage": "ko", "author": {"@type": "Organization", "name": "MakeField AI"}, "mainEntityOfPage": "https://makefield.ai/blog/20261208-variable-rename-1896-diff-zero-plc-stopped/"}</script>
+<style>
+:root{--paper:#f2ede3;--paper-2:#e8e1d3;--card:#f9f6f0;--ink:#171512;--ink-2:#4b463f;--muted:#857e73;--red:#d4252b;--line:rgba(23,21,18,.14);--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.pen{font-family:'Nanum Pen Script',cursive;color:var(--red);font-weight:400}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+nav{position:sticky;top:0;z-index:60;background:rgba(242,237,227,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;letter-spacing:-.025em;text-decoration:none;font-size:1.12rem;display:inline-flex;align-items:baseline;gap:.2em;color:var(--ink);line-height:1;padding-bottom:.3em}.logo u{text-decoration:none;position:relative}.logo u::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-.36em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2,6.5 Q48,13 98,2.5 Q48,8.6 2,6.5Z' fill='%23d4252b' stroke='%23d4252b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}.logo b{color:var(--red);font-weight:900;font-size:.6em;letter-spacing:0}
+.nav-links{display:flex;gap:24px;font-size:.88rem;font-weight:700}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+.nav-cta{font-size:.85rem;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.nav-cta:hover{background:var(--ink);color:var(--paper)}
+.zone-id{display:inline-block;font-family:var(--mono);font-weight:700;font-size:.74rem;color:#fff;background:var(--red);border-radius:5px;padding:2px 8px;letter-spacing:.04em}
+.post-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.post-head .in{max-width:760px;margin:0 auto;padding:64px 24px 48px}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:22px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--red)}
+.post-meta{display:flex;gap:12px;align-items:center;font-size:.86rem;color:var(--muted);font-weight:600;margin-bottom:14px}
+.badge{color:var(--red);font-weight:800}
+.post-head h1{font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:900;line-height:1.3;letter-spacing:-.035em}
+.post-head .tested{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-family:var(--mono);font-weight:700;font-size:.72rem;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:3px 10px;letter-spacing:.04em;transform:rotate(-2deg)}
+main{max-width:760px;margin:0 auto;padding:52px 24px 40px}
+article{font-size:1.06rem}
+article h2{font-size:1.45rem;font-weight:900;letter-spacing:-.025em;line-height:1.4;margin:56px 0 18px;padding-top:18px;border-top:2px solid var(--ink);position:relative}
+article h2::before{content:"§";position:absolute;right:0;top:14px;font-family:var(--mono);color:var(--red);font-size:1rem}
+article h3{font-size:1.14rem;font-weight:800;margin:36px 0 12px;padding-left:12px;border-left:3px solid var(--red)}
+article p{margin:0 0 22px;color:var(--ink)}
+article .table-wrap{overflow-x:auto;margin:0 0 26px;-webkit-overflow-scrolling:touch;border:1px solid #c9c1b2;border-radius:10px;background:#fff}
+article table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.6}
+article th{background:var(--ink);color:#fff;font-weight:700;text-align:left;padding:10px 14px}
+article td{padding:10px 14px;border-top:1px solid #e3ddd1;vertical-align:top;color:var(--ink)}
+article tbody tr:nth-child(even) td{background:#faf8f3}
+article table.rowhead td:first-child{background:var(--paper);font-weight:700}
+article ul,article ol{margin:0 0 22px;padding-left:1.4em}
+article li{margin:0 0 8px}
+article li::marker{color:var(--red)}
+article blockquote{margin:0 0 22px;padding:14px 18px;border-left:4px solid var(--red);background:#faf8f3;color:var(--ink-2)}
+article hr{border:0;border-top:1px dashed #c9c1b2;margin:34px 0}
+@media (max-width:640px){article table{font-size:.84rem}article th,article td{padding:8px 10px}}
+article strong{font-weight:800}
+article strong.u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+article img{display:block;margin:10px 0 30px;border-radius:6px;background:#fff;padding:8px;box-shadow:0 18px 30px -18px rgba(70,48,16,.45),0 0 0 1px var(--line)}
+article pre{background:var(--ink);color:#efe9dd;border-radius:10px;padding:20px 22px;overflow-x:auto;margin:0 0 26px;font-size:.86rem;line-height:1.65}
+article code{font-family:var(--mono)}
+article p code,article li code{background:var(--paper-2);padding:2px 7px;border-radius:5px;font-size:.88em;color:var(--ink)}
+article a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.endcard{margin-top:56px;border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:28px 28px 26px;position:relative}
+.endcard .k{font-size:.8rem;font-weight:800;color:var(--red)}
+.endcard .t{font-size:1.3rem;font-weight:900;letter-spacing:-.02em;margin-top:6px;line-height:1.4}
+.endcard .s{color:var(--ink-2);font-size:.95rem;margin-top:6px}
+.endcard .stamp{position:absolute;right:18px;top:-15px;background:var(--paper);font-family:var(--mono);font-weight:700;font-size:.7rem;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:4px 10px;transform:rotate(6deg)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--paper-2)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pager .d{font-size:.78rem;font-weight:800;color:var(--muted)}
+.pager .t{font-size:.95rem;font-weight:800;line-height:1.45;margin-top:4px}
+.pager .next{text-align:right}
+.list-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.list-head .in{max-width:1160px;margin:0 auto;padding:72px 24px 52px}
+.list-head h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:16px}
+.list-head p{color:var(--ink-2);margin-top:14px;max-width:640px}
+.list-head .note{font-size:1.5rem;margin-top:10px;display:inline-block;border-bottom:2px solid var(--red);line-height:1.2}
+.list{max-width:1160px;margin:0 auto;padding:36px 24px 70px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{font-family:inherit;cursor:pointer;font-size:.88rem;font-weight:700;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink)}
+.filters button b{color:var(--red);margin-left:4px}
+.filters button.on{background:var(--ink);color:var(--paper)}
+.filters button.on b{color:#ff6a6e}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.post-card{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;transition:border-color .2s,transform .25s}
+.post-card:hover{border-color:var(--ink);transform:translateY(-3px) rotate(-.3deg)}
+.post-card .post-meta{margin-bottom:8px}
+.post-card h2{font-size:1.12rem;font-weight:800;line-height:1.5;letter-spacing:-.015em}
+.post-card p{font-size:.9rem;color:var(--ink-2);line-height:1.7;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer{border-top:1px solid var(--line);margin-top:20px}
+footer .in{max-width:1160px;margin:0 auto;padding:40px 24px 50px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600;color:var(--ink-2)}footer a:hover{color:var(--red)}
+@media (max-width:860px){.nav-links{display:none}.cards{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.pager .next{text-align:left}}
+@media (max-width:420px){.nav-in,.post-head .in,main,.list,.list-head .in,footer .in{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="logo" href="/" aria-label="MakeField AI 홈"><span>Make<u>Field</u></span><b>AI</b></a><div class="nav-links"><a class="on" href="/blog/">Field Notes</a><a href="/#fieldbook">Field Book</a><a href="/#session">Field Session</a><a href="/#author">만든 사람</a></div><a class="nav-cta" href="/#session">함께 만들기</a></div></nav>
+<div id="progress"></div>
+<header class="post-head"><div class="in">
+<div class="crumb"><span class="zone-id">N-01</span><a href="/blog/">Field Notes</a><span>·</span><span>매일의 현장 노트</span></div>
+<div class="post-meta"><span class="badge">자동화 만들기</span><span>2026-12-08</span></div>
+<h1>변수명 일괄 변경, 1,896개 바꾸고 diff 0이었는데 PLC가 안 돌았어요</h1>
+<span class="tested">✓ FIELD-TESTED</span>
+</div></header>
+<main>
+<article>
+<img src="img/01_title.png" alt="01_title.png 타이틀카드 — &quot;변수명 일괄 변경, 1,896개 바꾸고 diff 0 / 그런데 PLC가 안 돌았어요&quot;" loading="lazy">
+<p><code>gxIomBusy</code>, <code>arT</code>, <code>wM</code>...<br>
+저장소에 올리기 직전의 PLC 프로그램에 이런 이름이 1,800개 넘게 깔려 있었어요. AI랑 같이 짠 코드였죠.<br>
+12월 6일 밤 10시 40분쯤, 참다못해 한 줄 보냈습니다.</p>
+<blockquote>&quot;변수 진짜 최악이다. 알아보지도 못하는 이상한 변수들로 암호화해놓고.. 누구나 알아볼수있는 변수명으로 좀 해놔라&quot;</blockquote>
+<p>먼저 답부터 드리면,<br>
+<strong>변수명 일괄 변경은 &quot;다 바꿨다&quot;가 아니라 &quot;바꾸기 전과 결과물이 똑같다&quot;로 검증해야 해요.</strong> 저는 1,896개를 바꾸고 생성 결과를 비교해 차이 0줄을 확인했어요. 그런데 그걸 시험용 PLC에 올리자 프로그램이 안 돌았습니다. 범인은 코드가 아니라 같이 딸려 간 설정 7개였어요.</p>
+<p>저는 PLC 코드를 15년째 만지는 현장 엔지니어예요. 요즘은 이런 대청소 같은 큰 잔일을 AI와 나눠서 합니다.</p>
+<h2>1. 변수명이 왜 그렇게 &#x27;암호&#x27;가 됐을까요?</h2>
+<p>자료형 접두어 때문이에요.<br>
+<code>x</code>는 참·거짓, <code>w</code>는 16비트 정수, <code>a</code>는 배열, <code>g</code>는 전역... 이걸 이름 앞에 겹겹이 붙이는 방식(헝가리안 표기법)이었죠.<br>
+쓰는 사람은 편한데, 처음 보는 사람은 <code>gaw</code>까지 읽고 지쳐요.</p>
+<p>더 큰 문제는 짧은 이름 하나가 여러 곳에서 다른 뜻으로 쓰였다는 거예요.<br>
+<code>arT</code> 하나가 어떤 블록에선 지속 시간, 어떤 블록에선 지연 시간, 또 다른 데선 온도(가상 값)였습니다.<br>
+여러분 코드에도 <code>temp</code>, <code>buf</code>, <code>flag</code>가 몇 군데서 다른 뜻으로 살고 있지 않나요?</p>
+<h2>2. 규칙 먼저, 이름은 나중에</h2>
+<p>AI가 바로 이름부터 바꾸지 않고 규칙 문서부터 만든 게 첫 단추였어요.<br>
+예전에 잘 짜인 다른 코드에서 명명 방식을 뽑아 왔습니다.</p>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>규칙</th><th>예</th></tr></thead><tbody><tr><td>공통</td><td>자료형 접두어 금지, 소문자 snake_case, 32자 이하</td><td><code>gxIomBusy</code> → <code>io_map_busy</code></td></tr><tr><td>전역 변수</td><td><code>영역_뜻</code> (io_, cfg_, alm_ 등)</td><td>지역 변수와 안 겹치게</td></tr><tr><td>지역 변수</td><td><code>_</code> + 뜻</td><td><code>_step_timer</code></td></tr><tr><td>안 바꾸는 것</td><td>대문자 상수·블록 이름·라이브러리 이름·통신 주소</td><td>화면·외부 장치와 묶여 있어서</td></tr></tbody></table></div>
+<p>그다음 대상을 뽑았어요. PLC 변수 1,578개, 입출력 채널 264개.<br>
+이걸 6묶음으로 나눠 AI 에이전트 6개가 동시에 새 이름을 붙였습니다(320·375·325·322·236·264개).</p>
+<img src="img/02_steps.png" alt="제목 &#x27;변수명 일괄 변경 5단계&#x27;. 왼쪽에서 오른쪽 흐름 박스 5개(잉크): &#x27;① 규칙 문서&#x27;, &#x27;② 대상 추출 1,842개&#x27;, &#x27;③ 6묶음 병렬 작명&#x27;, &#x27;④ 충돌 검사&#x27;, &#x27;⑤ 치환+결과 비교&#x27;. ④ 아래 빨간 메모 &#x27;뜻 갈린 이름 36개&#x27;, ⑤ 아래 초록 체크 &#x27;diff 0줄&#x27;" loading="lazy">
+<h2>3. 따로 지은 이름을 합치니 충돌이 나왔어요</h2>
+<p>묶음마다 &quot;빠진 이름 0, 겹침 0&quot;이라고 보고했어요. 다만 몇 묶음은 단서를 달았죠. 자기 몫 안에서만 봤다고요.<br>
+합쳐서 검사를 돌리니 이런 게 나왔습니다.</p>
+<pre><code>case conflicts {&#x27;wpv&#x27;: {&#x27;pv_tag&#x27;, &#x27;pv_word&#x27;}, &#x27;rpv&#x27;: {..}, &#x27;xil&#x27;: {..}}
+global dup {&#x27;seq_hold_elapsed_sec&#x27;: {&#x27;grholdt&#x27;, &#x27;grholdtot&#x27;}}
+compromise 36
+  arT _timer_or_temp | 블록마다 뜻이 갈려 둘 다</code></pre>
+<p>같은 옛 이름에 새 이름이 둘씩 붙은 것, 다른 옛 이름 두 개가 같은 새 이름으로 모인 것, 그리고 <code>_timer_or_temp</code>처럼 뜻을 못 골라 둘 다 담은 절충 이름 36개요.<br>
+AI도 이건 어색하다고 먼저 말했어요. 그래서 이런 이름은 블록별로 따로 지었습니다. 블록 39곳에서 66개를 블록 전용 이름으로 나눴어요. 최종 대조표는 1,896항목이 됐습니다.</p>
+<h2>4. 바꿨다는 증거는 &#x27;옛 결과 = 새 결과&#x27;였어요</h2>
+<p>치환은 찾아 바꾸기 한 줄로 끝나는 일이 아니었어요. 치환기에 넣은 규칙만 이 정도입니다.</p>
+<ul><li>PLC 언어는 이름의 대소문자를 구분하지 않아요(IEC 61131-3). 그래서 대소문자 무시로 찾되</li><li><code>DONE</code>, <code>Q</code>처럼 전부 대문자인 라이브러리 이름은 건드리지 않고</li><li>주석 속 짧은 일반 단어와 화면에 뜨는 &#x27;문자열&#x27;은 손대지 않기</li></ul>
+<p>검증은 이렇게 했어요. 코드는 생성기가 만들어 내는 구조라 비교가 쉬웠습니다.</p>
+<pre><code>A = 옛 소스로 생성한 결과 → 치환기를 그대로 적용
+B = 소스를 먼저 치환한 뒤 새로 생성한 결과
+A와 B를 줄 단위로 비교 → 메인 0줄, 보조 프로그램 0줄</code></pre>
+<p>밤 10시 52분, 차이 0줄이 나왔어요.<br>
+이어서 컴파일한 코드 크기가 바이트 단위까지 그대로인지도 봤습니다. 이름만 바뀌고 메모리 배치·통신 주소는 같아야 하니까요. 오류 0, 경고 0, 크기 동일이었어요.</p>
+<img src="img/03_equivalence.png" alt="제목 &#x27;동등성 검증&#x27;. 위 줄: &#x27;옛 소스&#x27; → &#x27;생성&#x27; → &#x27;옛 결과&#x27; → &#x27;치환기&#x27; → &#x27;A&#x27;. 아래 줄: &#x27;옛 소스&#x27; → &#x27;치환기&#x27; → &#x27;새 소스&#x27; → &#x27;생성&#x27; → &#x27;B&#x27;. 오른쪽 A·B가 만나는 저울 그림에 초록 &#x27;diff 0줄 + 코드 크기 동일&#x27;" loading="lazy">
+<h2>5. 그런데 올리자마자 멈췄어요</h2>
+<p>10시 59분, 시험용 PLC에 적재했어요. 다운로드는 성공이었고 상태도 실행 중이었죠.<br>
+그런데 회귀 시험 첫 단계에서 바로 막혔습니다.</p>
+<pre><code>23:00:49 [BLOCK] S0-0 하트비트·세션 :: PLC 하트비트 3000 이 2.5 s 동안 2 진행 안 함 (h0 = 0)
+  — 프로그램 정지·게시 지연·통신 중 무엇인지 구분 필요
+23:00:51 before {&#x27;hb&#x27;: 0, &#x27;mapver&#x27;: 0, &#x27;fp&#x27;: 0, &#x27;prog&#x27;: 0, &#x27;state&#x27;: 0, ...}</code></pre>
+<p>PLC가 살아 있으면 계속 오르는 숫자(하트비트)가 0에서 안 움직였어요. 맵 버전도, 지문도 전부 0이었죠.<br>
+코드는 방금 0줄 차이를 확인했잖아요. 솔직히 순간 등골이 서늘했습니다..</p>
+<p>AI는 회귀를 멈추고 설정 파일부터 비교했어요. 원인은 올린 프로젝트 파일이었습니다.<br>
+책상 시험용 판이 아니라 저장소 공유용 작업본을 올린 거예요. 두 판은 이름·설명 빼고 딱 7개가 달랐어요.</p>
+<ul><li>CPU 오류 등급 설정 1개: 시험용 판 1, 작업본 2</li><li>구성 오류 때 실행 여부 6곳: 시험용 판 &#x27;그래도 실행&#x27;, 작업본 &#x27;실행 안 함&#x27;</li></ul>
+<p>책상 위 시험용 PLC엔 실제 입출력 카드가 다 꽂혀 있지 않아 구성 오류가 나요. 작업본 설정에선 그 오류로 프로그램이 멈춘 거죠(진단 화면으로 직접 본 건 아니라 이 경로는 추정이에요).<br>
+11시 20분, 같은 코드에 시험용 설정만 덮어 다시 올렸고 하트비트가 올라왔습니다. 자정을 넘겨 회귀 시험 9/9 통과, 실물 화면에서 새 이름이 뜨는 것까지 확인한 뒤에야 저장소에 올렸어요.</p>
+<img src="img/04_settings.png" alt="제목 &#x27;코드는 같아도 판이 다르면&#x27;. 카드 두 장 나란히: 왼쪽 &#x27;시험용 판&#x27; 초록 체크 &#x27;오류 등급 1 / 구성 오류여도 실행&#x27;, 오른쪽 &#x27;공유 작업본&#x27; 빨간 X &#x27;오류 등급 2 / 실행 안 함 ×6&#x27;. 아래 빨간 펜 &#x27;차이 7개 → 하트비트 0&#x27;" loading="lazy">
+<h2>6. 변수명 일괄 변경할 때 자주 묻는 것</h2>
+<p><strong>Q. 에디터의 &#x27;모두 바꾸기&#x27;로 하면 안 되나요?</strong><br>
+수십 개면 돼요. 그런데 같은 짧은 이름이 블록마다 다른 뜻이면 한 번에 바꾸는 순간 뜻이 섞여요. 저는 36개가 그랬습니다. 블록(범위)을 아는 치환기가 필요했어요.</p>
+<p><strong>Q. 다 바꾼 뒤 확인은 컴파일 성공이면 충분한가요?</strong><br>
+부족해요. 컴파일은 문법만 봅니다. 옛 결과에 같은 치환을 한 것과 새 결과가 한 줄도 안 다른지 비교해야 &#x27;이름만 바뀌었다&#x27;가 증명돼요.</p>
+<p><strong>Q. diff 0인데 왜 장비에서 안 돌았나요?</strong><br>
+비교한 건 코드였고, 올린 건 코드 + 설정이었어요. 저장소용 판과 시험용 판이 따로 있다면 적재 직전에 설정 차이부터 비교하세요. 저는 그 뒤로 적재할 때 어느 판인지부터 확인합니다.</p>
+<p>하트비트 0이 떴을 때 AI는 회귀를 그 자리에서 세우고, 코드 대신 설정 파일부터 열었어요. 0줄 비교를 막 통과한 직후라 코드를 의심하는 게 더 자연스러웠을 텐데요. 이번에 배운 건 결국 이거였습니다. 코드를 바꿨다는 증거와 장비가 돈다는 증거는 따로 받아야 해요.<br>
+여러분은 장비에 올리기 직전, 지금 올리는 게 어느 판인지 확인하는 단계가 따로 있으신가요?</p>
+<hr>
+<p>남이 짠, 혹은 AI랑 급하게 짠 설비 코드의 변수명이 암호처럼 쌓여 손대기 무서운 상태라면, makefield.ai에 코드 규모와 쓰는 언어만 적어 보내 주세요. 바꾸기 전 검증 순서부터 같이 잡아 볼게요.</p>
+<h2>출처</h2>
+<ul><li>IEC 61131-3:2013, Programmable controllers – Part 3: Programming languages — 식별자(변수 이름 등)의 대소문자를 구분하지 않음</li><li>실측: 2026년 12월 6일 밤 PLC 코드 변수명 전면 정리 작업 기록(지시 원문, 명명 규칙 문서, 대조표 6묶음 결과, 통합 충돌 검사 출력, 치환기 규칙, 생성 결과 비교, 적재 후 회귀 BLOCK과 설정 비교, 재적재·회귀 통과). 설비 종류, 장비 기종, 태그 이름, 프로젝트 이름은 뺐습니다.</li></ul>
+<p>태그: #변수명일괄변경 #변수명규칙 #PLC변수명 #헝가리안표기법 #스네이크케이스 #리팩토링검증 #diff #코드정리 #PLC프로그래밍 #IEC61131 #구조화텍스트 #파이썬자동화 #AI코딩 #클로드코드 #MakeFieldAI</p>
+</article>
+<div class="endcard">
+<span class="stamp">MakeField AI</span>
+<div class="k">S-01 · Field Session</div>
+<div class="t">이 글처럼, 당신의 업무에도 AI가 일할 자리를.</div>
+<div class="s">업무 하나를 가져오면 그 자리에서 같이 만들고 그대로 넘겨드립니다. 소규모 기업 방문 강의도 하니, 부담 없이 언제든 문의 주세요.</div>
+<div class="btns"><a class="btn btn-ink" data-track="blog_session_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카톡으로 방문 강의 문의</a><a class="btn btn-line" href="/#session">Field Session 보기</a><a class="btn btn-line" data-track="blog_session_inquiry" href="mailto:contact@makefield.ai?subject=%5BMakeField%20AI%5D%20%EB%B0%A9%EB%AC%B8%20%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98">메일 문의</a><a class="btn btn-line" href="/blog/">다른 노트 보기</a><a class="btn btn-line" href="https://blog.naver.com/makefield_ai/224507898446" target="_blank" rel="noopener">네이버 블로그에서 보기</a></div>
+</div>
+<div class="pager"><a class="prev" href="/blog/20261207-imo-shipping-carbon-levy/"><div class="d">← 이전 노트</div><div class="t">IMO 해운 탄소부담금이란? 배가 온실가스 1톤에 최대 380달러를 내는 제도가 또 멈춘 이유</div></a><span></span></div>
+</main>
+<footer><div class="in"><div>&copy; 2026 MakeField AI &middot; AI가 일할 현장을 만든다</div><div><a href="/">홈</a> &nbsp;&middot;&nbsp; <a href="/blog/">Field Notes</a> &nbsp;&middot;&nbsp; <a href="https://blog.naver.com/makefield_ai" rel="noopener">네이버 블로그</a> &nbsp;&middot;&nbsp; <a href="/book_1st/">독자 부록</a> &nbsp;&middot;&nbsp; <a data-track="footer_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카카오톡 문의</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@makefield.ai">메일</a></div></div></footer>
+<script>(function(){var b=document.getElementById("progress");if(!b)return;function u(){var h=document.documentElement;var m=h.scrollHeight-innerHeight;b.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>
