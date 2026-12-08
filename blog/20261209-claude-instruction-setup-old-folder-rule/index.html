@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>클로드 지침 설정, _old 폴더로 옮긴 규칙이 계속 작동할 때 | Field Notes · MakeField AI</title>
+<meta name="description" content="지난 편에선 규칙끼리 부딪힐 때 서열을 정했어요. 이번 편에선 그 위에 기간이 붙은 규칙을 한 장 얹습니다.">
+<link rel="canonical" href="https://makefield.ai/blog/20261209-claude-instruction-setup-old-folder-rule/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="클로드 지침 설정, _old 폴더로 옮긴 규칙이 계속 작동할 때 | Field Notes · MakeField AI">
+<meta property="og:description" content="지난 편에선 규칙끼리 부딪힐 때 서열을 정했어요. 이번 편에선 그 위에 기간이 붙은 규칙을 한 장 얹습니다.">
+<meta property="og:url" content="https://makefield.ai/blog/20261209-claude-instruction-setup-old-folder-rule/">
+<meta property="og:image" content="https://makefield.ai/blog/20261209-claude-instruction-setup-old-folder-rule/img/01_.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="/assets/mf-analytics.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "클로드 지침 설정, _old 폴더로 옮긴 규칙이 계속 작동할 때", "datePublished": "2026-12-09", "inLanguage": "ko", "author": {"@type": "Organization", "name": "MakeField AI"}, "mainEntityOfPage": "https://makefield.ai/blog/20261209-claude-instruction-setup-old-folder-rule/"}</script>
+<style>
+:root{--paper:#f2ede3;--paper-2:#e8e1d3;--card:#f9f6f0;--ink:#171512;--ink-2:#4b463f;--muted:#857e73;--red:#d4252b;--line:rgba(23,21,18,.14);--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.pen{font-family:'Nanum Pen Script',cursive;color:var(--red);font-weight:400}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+nav{position:sticky;top:0;z-index:60;background:rgba(242,237,227,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;letter-spacing:-.025em;text-decoration:none;font-size:1.12rem;display:inline-flex;align-items:baseline;gap:.2em;color:var(--ink);line-height:1;padding-bottom:.3em}.logo u{text-decoration:none;position:relative}.logo u::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-.36em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2,6.5 Q48,13 98,2.5 Q48,8.6 2,6.5Z' fill='%23d4252b' stroke='%23d4252b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}.logo b{color:var(--red);font-weight:900;font-size:.6em;letter-spacing:0}
+.nav-links{display:flex;gap:24px;font-size:.88rem;font-weight:700}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+.nav-cta{font-size:.85rem;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.nav-cta:hover{background:var(--ink);color:var(--paper)}
+.zone-id{display:inline-block;font-family:var(--mono);font-weight:700;font-size:.74rem;color:#fff;background:var(--red);border-radius:5px;padding:2px 8px;letter-spacing:.04em}
+.post-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.post-head .in{max-width:760px;margin:0 auto;padding:64px 24px 48px}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:22px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--red)}
+.post-meta{display:flex;gap:12px;align-items:center;font-size:.86rem;color:var(--muted);font-weight:600;margin-bottom:14px}
+.badge{color:var(--red);font-weight:800}
+.post-head h1{font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:900;line-height:1.3;letter-spacing:-.035em}
+.post-head .tested{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-family:var(--mono);font-weight:700;font-size:.72rem;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:3px 10px;letter-spacing:.04em;transform:rotate(-2deg)}
+main{max-width:760px;margin:0 auto;padding:52px 24px 40px}
+article{font-size:1.06rem}
+article h2{font-size:1.45rem;font-weight:900;letter-spacing:-.025em;line-height:1.4;margin:56px 0 18px;padding-top:18px;border-top:2px solid var(--ink);position:relative}
+article h2::before{content:"§";position:absolute;right:0;top:14px;font-family:var(--mono);color:var(--red);font-size:1rem}
+article h3{font-size:1.14rem;font-weight:800;margin:36px 0 12px;padding-left:12px;border-left:3px solid var(--red)}
+article p{margin:0 0 22px;color:var(--ink)}
+article .table-wrap{overflow-x:auto;margin:0 0 26px;-webkit-overflow-scrolling:touch;border:1px solid #c9c1b2;border-radius:10px;background:#fff}
+article table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.6}
+article th{background:var(--ink);color:#fff;font-weight:700;text-align:left;padding:10px 14px}
+article td{padding:10px 14px;border-top:1px solid #e3ddd1;vertical-align:top;color:var(--ink)}
+article tbody tr:nth-child(even) td{background:#faf8f3}
+article table.rowhead td:first-child{background:var(--paper);font-weight:700}
+article ul,article ol{margin:0 0 22px;padding-left:1.4em}
+article li{margin:0 0 8px}
+article li::marker{color:var(--red)}
+article blockquote{margin:0 0 22px;padding:14px 18px;border-left:4px solid var(--red);background:#faf8f3;color:var(--ink-2)}
+article hr{border:0;border-top:1px dashed #c9c1b2;margin:34px 0}
+@media (max-width:640px){article table{font-size:.84rem}article th,article td{padding:8px 10px}}
+article strong{font-weight:800}
+article strong.u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+article img{display:block;margin:10px 0 30px;border-radius:6px;background:#fff;padding:8px;box-shadow:0 18px 30px -18px rgba(70,48,16,.45),0 0 0 1px var(--line)}
+article pre{background:var(--ink);color:#efe9dd;border-radius:10px;padding:20px 22px;overflow-x:auto;margin:0 0 26px;font-size:.86rem;line-height:1.65}
+article code{font-family:var(--mono)}
+article p code,article li code{background:var(--paper-2);padding:2px 7px;border-radius:5px;font-size:.88em;color:var(--ink)}
+article a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.endcard{margin-top:56px;border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:28px 28px 26px;position:relative}
+.endcard .k{font-size:.8rem;font-weight:800;color:var(--red)}
+.endcard .t{font-size:1.3rem;font-weight:900;letter-spacing:-.02em;margin-top:6px;line-height:1.4}
+.endcard .s{color:var(--ink-2);font-size:.95rem;margin-top:6px}
+.endcard .stamp{position:absolute;right:18px;top:-15px;background:var(--paper);font-family:var(--mono);font-weight:700;font-size:.7rem;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:4px 10px;transform:rotate(6deg)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--paper-2)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pager .d{font-size:.78rem;font-weight:800;color:var(--muted)}
+.pager .t{font-size:.95rem;font-weight:800;line-height:1.45;margin-top:4px}
+.pager .next{text-align:right}
+.list-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.list-head .in{max-width:1160px;margin:0 auto;padding:72px 24px 52px}
+.list-head h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:16px}
+.list-head p{color:var(--ink-2);margin-top:14px;max-width:640px}
+.list-head .note{font-size:1.5rem;margin-top:10px;display:inline-block;border-bottom:2px solid var(--red);line-height:1.2}
+.list{max-width:1160px;margin:0 auto;padding:36px 24px 70px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{font-family:inherit;cursor:pointer;font-size:.88rem;font-weight:700;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink)}
+.filters button b{color:var(--red);margin-left:4px}
+.filters button.on{background:var(--ink);color:var(--paper)}
+.filters button.on b{color:#ff6a6e}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.post-card{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;transition:border-color .2s,transform .25s}
+.post-card:hover{border-color:var(--ink);transform:translateY(-3px) rotate(-.3deg)}
+.post-card .post-meta{margin-bottom:8px}
+.post-card h2{font-size:1.12rem;font-weight:800;line-height:1.5;letter-spacing:-.015em}
+.post-card p{font-size:.9rem;color:var(--ink-2);line-height:1.7;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer{border-top:1px solid var(--line);margin-top:20px}
+footer .in{max-width:1160px;margin:0 auto;padding:40px 24px 50px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600;color:var(--ink-2)}footer a:hover{color:var(--red)}
+@media (max-width:860px){.nav-links{display:none}.cards{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.pager .next{text-align:left}}
+@media (max-width:420px){.nav-in,.post-head .in,main,.list,.list-head .in,footer .in{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="logo" href="/" aria-label="MakeField AI 홈"><span>Make<u>Field</u></span><b>AI</b></a><div class="nav-links"><a class="on" href="/blog/">Field Notes</a><a href="/#fieldbook">Field Book</a><a href="/#session">Field Session</a><a href="/#author">만든 사람</a></div><a class="nav-cta" href="/#session">함께 만들기</a></div></nav>
+<div id="progress"></div>
+<header class="post-head"><div class="in">
+<div class="crumb"><span class="zone-id">N-01</span><a href="/blog/">Field Notes</a><span>·</span><span>매일의 현장 노트</span></div>
+<div class="post-meta"><span class="badge">AI 오답 노트</span><span>2026-12-09</span></div>
+<h1>클로드 지침 설정, _old 폴더로 옮긴 규칙이 계속 작동할 때</h1>
+<span class="tested">✓ FIELD-TESTED</span>
+</div></header>
+<main>
+<article>
+<img src="img/01_.png" alt="타이틀카드 — &quot;클로드 지침 설정 / _old 폴더로 옮긴 규칙이 계속 작동할 때&quot;" loading="lazy">
+<p>지난 편에선 규칙끼리 부딪힐 때 서열을 정했어요. 이번 편에선 그 위에 <strong>기간이 붙은 규칙</strong>을 한 장 얹습니다.</p>
+<p>답부터 드릴게요. 클로드 지침 설정에서 의외로 많이 걸리는 곳이 여기예요.<br>
+Claude Code는 <code>.claude\rules</code> 폴더 안의 .md 파일을 <strong>하위 폴더까지 전부</strong> 읽습니다. 그래서 다 쓴 규칙을 그 안의 <code>_old</code> 폴더로 옮겨도 계속 작동해요. 걷은 규칙은 <code>.claude</code> 폴더 <strong>바깥</strong>으로 빼야 합니다.</p>
+<p><strong>한 줄 요약: Claude Code는 .claude/rules 폴더의 .md 파일을 하위 폴더까지 재귀로 찾아 시작할 때 CLAUDE.md와 같은 우선순위로 읽으므로, rules 안의 _old 폴더는 보관함이 아니라 여전히 규칙 폴더입니다(Claude Code 공식 문서, 2026년 12월 조회 기준).</strong></p>
+<p>저는 제조 현장에서 15년째 제어 일을 하고, 퇴근 후엔 개인 AI 비서를 직접 굴려요. 이 글은 그 비서의 규칙을 몇 번 꺼뒀다 켰다 하면서 배운 순서입니다.</p>
+<h2>1. 규칙은 내 사정을 모릅니다</h2>
+<p>지난 8월, 몇 주 동안 업무 외의 일을 내려놓기로 했어요. 그런데 &quot;미루면 등을 떠밀어라&quot;라는 제 규칙이 그날도 다음 할 일을 내밀더라고요. 이 장면은 <a href="https://blog.naver.com/makefield_ai/224380504445" target="_blank" rel="noopener">예전 글</a>에 자세히 써서 여기선 한 줄만 남깁니다.</p>
+<p>이번에 꺼낼 건 그 뒤에 따라온 사고예요.<br>
+쉬는 동안 매일 아침 오던 학습 자료 자동 작업 하나를 8월 17일에 일부러 멈춰 뒀습니다.<br>
+그런데 8월 28일 점검에서 보니, 자동화 상태를 검사하는 스크립트가 그 작업을 <strong>CRITICAL(심각)</strong> 로 올리고 있었어요.</p>
+<p>고장 난 게 아니라 제가 세운 건데요..<br>
+&quot;작업이 멈추면 위험&quot;이라는 검사 규칙은 그게 일부러 세운 건지 알 길이 없습니다. 결국 &#x27;일시정지&#x27; 표시가 붙은 작업은 건너뛰는 예외를 넣고 나서야 경보가 멎었어요.</p>
+<p>정리하면 <strong>규칙은 상태를 보지 않습니다.</strong> 조건이 맞으면 그냥 발화해요. 그래서 상황이 바뀌면 규칙도 바뀐 상황을 알려줘야 합니다.</p>
+<h2>2. 지우지 말고, 기간 붙은 규칙을 위에 얹습니다</h2>
+<p>이 장에서 만드는 건 <strong>한시 규칙</strong> 한 장이에요. 한시 규칙이란 기존 규칙을 건드리지 않고, 정해진 기간에만 그 위에 우선해서 적용되는 규칙입니다.</p>
+<p>예를 들어 평소엔 &quot;개선점이 보이면 먼저 제안하라&quot;를 쓰는데, 연말 마감 2주만 그걸 멈추고 싶다면 이렇게 적어요.</p>
+<pre><code>## [한시 규칙] 연말 마감 기간
+- 기간: 2026-12-14 ~ 2026-12-26 (2주)
+- 사유: 마감 주간. 새 제안을 검토할 시간이 없음
+- 우선: 이 기간에는 「개선점이 보이면 먼저 제안」보다 이 규칙이 우선한다
+- 내용: 요청한 일만 한다. 새 아이디어 제안은 하지 않는다
+        숫자 검산·날짜 형식 규칙은 그대로 지킨다
+- 만료 후: 자동으로 원래대로 돌아가지 않는다. 내가 확인하고 다시 정한다
+- 작성: 2026-12-09</code></pre>
+<img src="img/02_.png" alt="한시 규칙 얹기 구조 — 아래층 카드 &quot;기존 규칙: 개선점 보이면 먼저 제안&quot;(잉크, 손대지 않음 표시), 그 위에 겹쳐 얹은 카드 &quot;한시 규칙 12-14~12-26: 요청한 일만&quot;(빨간 펜 테두리, &#x27;우선&#x27; 도장). 옆에 X 친 &quot;삭제&quot; 경로(빨강: 원문·이유 사라짐)와 체크한 &quot;얹기&quot; 경로(초록: 원문 보존, 기간 뒤 다시 정함) 비교. 캡션 &quot;지우면 맥락까지 사라진다&quot;" loading="lazy">
+<p>여섯 줄 중에 사람들이 제일 많이 빼먹는 게 두 줄이에요.</p>
+<div class="table-wrap"><table><thead><tr><th>줄</th><th>빼먹으면 생기는 일</th></tr></thead><tbody><tr><td>우선</td><td>새 규칙과 옛 규칙이 나란히 서서 AI가 둘 다 지키려다 어정쩡해짐</td></tr><tr><td>만료 후</td><td>기간이 끝난 날 아침, 내 상태와 상관없이 옛 규칙이 되살아남</td></tr></tbody></table></div>
+<p>제 8월 규칙에도 이 줄이 있었어요. &quot;9월 1일 자동 재개 아님 — 상태 확인 후 결정.&quot; 날짜만 적었으면 같은 사고를 3주 미뤄둔 셈이었을 거예요.<br>
+반대로 사람 손이 안 드는 무인 작업(새벽 자동 정리 같은 것)은 멈추지 않고 그대로 뒀습니다. 멈출 건 <strong>나를 부르는 알림</strong>이지 일 자체가 아니었거든요.</p>
+<h2>3. 따라하기 — 클로드 지침 설정 4단계(Claude Code 기준)</h2>
+<ol><li><strong>지우기 전에 한 번 묻습니다.</strong> &quot;이건 틀려서 끄는 건가, 지금만 안 맞는 건가?&quot; 지금만 안 맞는 거면 지우지 않고 얹어요.</li><li><strong>파일로 따로 둡니다.</strong> Claude Code에서 이렇게 시키면 돼요.</li></ol>
+<pre><code>위 한시 규칙을 .claude\rules 폴더에
+&#x27;한시_연말마감_2026-12.md&#x27;로 저장해줘. 기존 CLAUDE.md는 건드리지 마.</code></pre>
+<p>파일 이름에 날짜를 넣어 두면 폴더만 열어도 언제 걷을지 보입니다.</p>
+<ol start="3"><li><strong>실렸는지 확인합니다.</strong> Claude Code를 새로 켜고 <code>/context all</code>을 입력해요. <strong>Memory files</strong> 목록에 방금 만든 파일이 보이면 성공입니다.</li><li><strong>만료일을 달력에 넣고, 그날 직접 열어</strong> 연장·원복·영구화 중 하나를 고릅니다.</li></ol>
+<p>GPT의 Codex CLI는 AGENTS.md, Gemini CLI는 GEMINI.md를 읽어요. rules 폴더는 Claude Code 기능이지만, 지침 파일 <strong>맨 위</strong>에 같은 여섯 줄을 붙여 넣는 방식은 세 도구 모두 똑같이 됩니다.</p>
+<h2>4. 여기서 이렇게 틀립니다 — _old 폴더에 넣은 규칙이 계속 먹힐 때</h2>
+<p><strong>증상:</strong> 위 예시로 치면 이렇습니다. 마감이 끝나 한시 규칙을 걷는데, 지우긴 아까워서 <code>.claude\rules\_old\</code>로 옮겼습니다. 그런데 다음 날에도 AI가 &quot;요청한 일만 할게요&quot;라며 제안을 안 해요.</p>
+<p><strong>원인:</strong> 공식 문서 원문이 &quot;All .md files are discovered recursively&quot;입니다. rules 폴더 안이면 하위 폴더도 전부 읽혀요. <code>_old</code>라는 이름은 사람한테만 보관함이고, AI한테는 그냥 규칙 폴더예요.</p>
+<img src="img/03_.png" alt="폴더 트리 두 개 비교 — 왼쪽(빨강 X) &quot;.claude / rules / 한시_연말마감.md + _old / 한시_추석.md&quot; 에서 _old 안 파일에도 &#x27;읽힘&#x27; 화살표가 빨간 펜으로 이어짐. 오른쪽(초록 체크) &quot;.claude / rules / (현행 규칙만)&quot; 과 그 바깥 &quot;규칙보관 / 한시_추석.md&quot; 에는 &#x27;안 읽힘&#x27; 표시. 캡션 &quot;_old는 사람에게만 보관함&quot;" loading="lazy">
+<p><strong>이렇게 한다:</strong> 걷은 규칙은 <code>.claude</code> 폴더 바깥(예: 작업 폴더의 <code>규칙보관\</code>)으로 옮기고, <code>/context all</code>을 다시 쳐서 목록에서 사라졌는지 봅니다. 옮길 때 파일 맨 아래에 &quot;12-27 원복, 마감 중 제안 중단은 효과 있었음&quot; 같은 결과 한 줄을 붙여 두면 내년에 그대로 꺼내 씁니다.</p>
+<img src="img/04_.png" alt="한시 규칙 한살이 타임라인 — 작성(12-09) → 적용(12-14~12-26, 초록 구간) → 만료일 12-26 에 빨간 동그라미 &quot;자동 복귀 X, 사람이 다시 정함&quot; → 갈림길 3개(연장·원복·영구화) → 원복 시 &quot;.claude 바깥 보관 + 결과 한 줄&quot; 초록 체크" loading="lazy">
+<h2>자주 묻는 것</h2>
+<p><strong>Q. 클로드 지침 설정을 하루 이틀만 바꾸고 싶은데도 파일을 만들어야 하나요?</strong><br>
+아니요. 그 정도면 대화창에서 &quot;오늘은 제안 말고 요청한 것만&quot;이라고 말하는 걸로 충분해요. 몇 주짜리일 때 파일로 갑니다.</p>
+<p><strong>Q. 그냥 기존 규칙 줄을 지우고 나중에 다시 쓰면 안 되나요?</strong><br>
+다시 쓸 수는 있는데 똑같이 쓰긴 어렵습니다. 여러 번 다듬은 문장일수록 그 문장을 만든 사건까지는 돌아오지 않거든요. 틀려서 버리는 규칙이라도 &quot;폐기 — 이유&quot; 한 줄은 남겨 두세요.</p>
+<p>지금 rules 폴더 안에 <code>_old</code>나 <code>backup</code> 같은 하위 폴더가 있다면, 오늘 <code>/context all</code> 한 번만 쳐보세요. 생각보다 많은 옛 규칙이 아직 일하고 있을지도 몰라요.</p>
+<p>다음 편부터는 3부, AI가 내 <strong>파일</strong>을 직접 읽게 만드는 이야기로 넘어갑니다.</p>
+<hr>
+<p>개인 AI 비서의 규칙 구조를 같이 점검해보고 싶으시면 makefield.ai에 남겨 주세요.</p>
+<h2>출처</h2>
+<ul><li>Claude Code 공식 문서 &quot;How Claude remembers your project&quot;(2026-12-09 조회) — &quot;All .md files are discovered recursively&quot;, &quot;Rules without paths frontmatter are loaded at launch with the same priority as .claude/CLAUDE.md&quot;, 확인 방법 /context all → Memory files → <a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">https://code.claude.com/docs/en/memory</a></li><li>경험 근거: 2026년 8월 개인 AI 비서 회복 기간 규칙(&quot;9/1 자동 재개 아님&quot;)과 8월 28일 자동화 점검 기록(일시정지 작업 CRITICAL 오탐 → 예외 추가)</li></ul>
+<p>태그: #클로드지침설정 #클로드지침설정하는법 #claude.md설정방법 #클로드규칙만드는방법 #클로드코드 #ClaudeCode #클로드코드rules #지침파일 #AI규칙관리 #한시규칙 #AI오답노트 #CodexCLI #GeminiCLI #직장인AI활용 #MakeFieldAI</p>
+<p>이 글은 『직장인의 AI 오답 노트』 2-4장을 블로그용으로 다시 쓴 것입니다. 같은 증상의 원인과 점검표 전체는 책에 있어요. 종이책 예스24 <a href="https://www.yes24.com/product/goods/198006547" target="_blank" rel="noopener">https://www.yes24.com/product/goods/198006547</a> · 종이책 알라딘 <a href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=404397482" target="_blank" rel="noopener">https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=404397482</a> · 전자책 예스24 <a href="https://www.yes24.com/product/goods/197975471" target="_blank" rel="noopener">https://www.yes24.com/product/goods/197975471</a></p>
+</article>
+<div class="endcard">
+<span class="stamp">MakeField AI</span>
+<div class="k">S-01 · Field Session</div>
+<div class="t">이 글처럼, 당신의 업무에도 AI가 일할 자리를.</div>
+<div class="s">업무 하나를 가져오면 그 자리에서 같이 만들고 그대로 넘겨드립니다. 소규모 기업 방문 강의도 하니, 부담 없이 언제든 문의 주세요.</div>
+<div class="btns"><a class="btn btn-ink" data-track="blog_session_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카톡으로 방문 강의 문의</a><a class="btn btn-line" href="/#session">Field Session 보기</a><a class="btn btn-line" data-track="blog_session_inquiry" href="mailto:contact@makefield.ai?subject=%5BMakeField%20AI%5D%20%EB%B0%A9%EB%AC%B8%20%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98">메일 문의</a><a class="btn btn-line" href="/blog/">다른 노트 보기</a><a class="btn btn-line" href="https://blog.naver.com/makefield_ai/224509273075" target="_blank" rel="noopener">네이버 블로그에서 보기</a></div>
+</div>
+<div class="pager"><a class="prev" href="/blog/20261208-variable-rename-1896-diff-zero-plc-stopped/"><div class="d">← 이전 노트</div><div class="t">변수명 일괄 변경, 1,896개 바꾸고 diff 0이었는데 PLC가 안 돌았어요</div></a><a class="next" href="/blog/20261209-raspberry-pi-plc-communication-ip/"><div class="d">다음 노트 →</div><div class="t">라즈베리파이 PLC 통신 안 될 때, 범인은 IP 세 군데였어요</div></a></div>
+</main>
+<footer><div class="in"><div>&copy; 2026 MakeField AI &middot; AI가 일할 현장을 만든다</div><div><a href="/">홈</a> &nbsp;&middot;&nbsp; <a href="/blog/">Field Notes</a> &nbsp;&middot;&nbsp; <a href="https://blog.naver.com/makefield_ai" rel="noopener">네이버 블로그</a> &nbsp;&middot;&nbsp; <a href="/book_1st/">독자 부록</a> &nbsp;&middot;&nbsp; <a data-track="footer_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카카오톡 문의</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@makefield.ai">메일</a></div></div></footer>
+<script>(function(){var b=document.getElementById("progress");if(!b)return;function u(){var h=document.documentElement;var m=h.scrollHeight-innerHeight;b.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>
