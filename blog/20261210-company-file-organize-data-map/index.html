@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>회사 파일 정리방법, &quot;그 파일 어디 있어요?&quot;가 매일 나온다면 지도부터 | Field Notes · MakeField AI</title>
+<meta name="description" content="지난 편까지는 AI에게 주는 규칙을 다뤘어요. 이번 편부터 3부, AI가 읽을 내 자료를 모으는 이야기입니다.">
+<link rel="canonical" href="https://makefield.ai/blog/20261210-company-file-organize-data-map/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="회사 파일 정리방법, &quot;그 파일 어디 있어요?&quot;가 매일 나온다면 지도부터 | Field Notes · MakeField AI">
+<meta property="og:description" content="지난 편까지는 AI에게 주는 규칙을 다뤘어요. 이번 편부터 3부, AI가 읽을 내 자료를 모으는 이야기입니다.">
+<meta property="og:url" content="https://makefield.ai/blog/20261210-company-file-organize-data-map/">
+<meta property="og:image" content="https://makefield.ai/blog/20261210-company-file-organize-data-map/img/01_title.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="/assets/mf-analytics.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "회사 파일 정리방법, \"그 파일 어디 있어요?\"가 매일 나온다면 지도부터", "datePublished": "2026-12-10", "inLanguage": "ko", "author": {"@type": "Organization", "name": "MakeField AI"}, "mainEntityOfPage": "https://makefield.ai/blog/20261210-company-file-organize-data-map/"}</script>
+<style>
+:root{--paper:#f2ede3;--paper-2:#e8e1d3;--card:#f9f6f0;--ink:#171512;--ink-2:#4b463f;--muted:#857e73;--red:#d4252b;--line:rgba(23,21,18,.14);--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.pen{font-family:'Nanum Pen Script',cursive;color:var(--red);font-weight:400}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+nav{position:sticky;top:0;z-index:60;background:rgba(242,237,227,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;letter-spacing:-.025em;text-decoration:none;font-size:1.12rem;display:inline-flex;align-items:baseline;gap:.2em;color:var(--ink);line-height:1;padding-bottom:.3em}.logo u{text-decoration:none;position:relative}.logo u::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-.36em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2,6.5 Q48,13 98,2.5 Q48,8.6 2,6.5Z' fill='%23d4252b' stroke='%23d4252b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}.logo b{color:var(--red);font-weight:900;font-size:.6em;letter-spacing:0}
+.nav-links{display:flex;gap:24px;font-size:.88rem;font-weight:700}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+.nav-cta{font-size:.85rem;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.nav-cta:hover{background:var(--ink);color:var(--paper)}
+.zone-id{display:inline-block;font-family:var(--mono);font-weight:700;font-size:.74rem;color:#fff;background:var(--red);border-radius:5px;padding:2px 8px;letter-spacing:.04em}
+.post-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.post-head .in{max-width:760px;margin:0 auto;padding:64px 24px 48px}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:22px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--red)}
+.post-meta{display:flex;gap:12px;align-items:center;font-size:.86rem;color:var(--muted);font-weight:600;margin-bottom:14px}
+.badge{color:var(--red);font-weight:800}
+.post-head h1{font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:900;line-height:1.3;letter-spacing:-.035em}
+.post-head .tested{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-family:var(--mono);font-weight:700;font-size:.72rem;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:3px 10px;letter-spacing:.04em;transform:rotate(-2deg)}
+main{max-width:760px;margin:0 auto;padding:52px 24px 40px}
+article{font-size:1.06rem}
+article h2{font-size:1.45rem;font-weight:900;letter-spacing:-.025em;line-height:1.4;margin:56px 0 18px;padding-top:18px;border-top:2px solid var(--ink);position:relative}
+article h2::before{content:"§";position:absolute;right:0;top:14px;font-family:var(--mono);color:var(--red);font-size:1rem}
+article h3{font-size:1.14rem;font-weight:800;margin:36px 0 12px;padding-left:12px;border-left:3px solid var(--red)}
+article p{margin:0 0 22px;color:var(--ink)}
+article .table-wrap{overflow-x:auto;margin:0 0 26px;-webkit-overflow-scrolling:touch;border:1px solid #c9c1b2;border-radius:10px;background:#fff}
+article table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.6}
+article th{background:var(--ink);color:#fff;font-weight:700;text-align:left;padding:10px 14px}
+article td{padding:10px 14px;border-top:1px solid #e3ddd1;vertical-align:top;color:var(--ink)}
+article tbody tr:nth-child(even) td{background:#faf8f3}
+article table.rowhead td:first-child{background:var(--paper);font-weight:700}
+article ul,article ol{margin:0 0 22px;padding-left:1.4em}
+article li{margin:0 0 8px}
+article li::marker{color:var(--red)}
+article blockquote{margin:0 0 22px;padding:14px 18px;border-left:4px solid var(--red);background:#faf8f3;color:var(--ink-2)}
+article hr{border:0;border-top:1px dashed #c9c1b2;margin:34px 0}
+@media (max-width:640px){article table{font-size:.84rem}article th,article td{padding:8px 10px}}
+article strong{font-weight:800}
+article strong.u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+article img{display:block;margin:10px 0 30px;border-radius:6px;background:#fff;padding:8px;box-shadow:0 18px 30px -18px rgba(70,48,16,.45),0 0 0 1px var(--line)}
+article pre{background:var(--ink);color:#efe9dd;border-radius:10px;padding:20px 22px;overflow-x:auto;margin:0 0 26px;font-size:.86rem;line-height:1.65}
+article code{font-family:var(--mono)}
+article p code,article li code{background:var(--paper-2);padding:2px 7px;border-radius:5px;font-size:.88em;color:var(--ink)}
+article a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.endcard{margin-top:56px;border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:28px 28px 26px;position:relative}
+.endcard .k{font-size:.8rem;font-weight:800;color:var(--red)}
+.endcard .t{font-size:1.3rem;font-weight:900;letter-spacing:-.02em;margin-top:6px;line-height:1.4}
+.endcard .s{color:var(--ink-2);font-size:.95rem;margin-top:6px}
+.endcard .stamp{position:absolute;right:18px;top:-15px;background:var(--paper);font-family:var(--mono);font-weight:700;font-size:.7rem;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:4px 10px;transform:rotate(6deg)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--paper-2)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pager .d{font-size:.78rem;font-weight:800;color:var(--muted)}
+.pager .t{font-size:.95rem;font-weight:800;line-height:1.45;margin-top:4px}
+.pager .next{text-align:right}
+.list-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.list-head .in{max-width:1160px;margin:0 auto;padding:72px 24px 52px}
+.list-head h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:16px}
+.list-head p{color:var(--ink-2);margin-top:14px;max-width:640px}
+.list-head .note{font-size:1.5rem;margin-top:10px;display:inline-block;border-bottom:2px solid var(--red);line-height:1.2}
+.list{max-width:1160px;margin:0 auto;padding:36px 24px 70px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{font-family:inherit;cursor:pointer;font-size:.88rem;font-weight:700;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink)}
+.filters button b{color:var(--red);margin-left:4px}
+.filters button.on{background:var(--ink);color:var(--paper)}
+.filters button.on b{color:#ff6a6e}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.post-card{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;transition:border-color .2s,transform .25s}
+.post-card:hover{border-color:var(--ink);transform:translateY(-3px) rotate(-.3deg)}
+.post-card .post-meta{margin-bottom:8px}
+.post-card h2{font-size:1.12rem;font-weight:800;line-height:1.5;letter-spacing:-.015em}
+.post-card p{font-size:.9rem;color:var(--ink-2);line-height:1.7;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer{border-top:1px solid var(--line);margin-top:20px}
+footer .in{max-width:1160px;margin:0 auto;padding:40px 24px 50px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600;color:var(--ink-2)}footer a:hover{color:var(--red)}
+@media (max-width:860px){.nav-links{display:none}.cards{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.pager .next{text-align:left}}
+@media (max-width:420px){.nav-in,.post-head .in,main,.list,.list-head .in,footer .in{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="logo" href="/" aria-label="MakeField AI 홈"><span>Make<u>Field</u></span><b>AI</b></a><div class="nav-links"><a class="on" href="/blog/">Field Notes</a><a href="/#fieldbook">Field Book</a><a href="/#session">Field Session</a><a href="/#author">만든 사람</a></div><a class="nav-cta" href="/#session">함께 만들기</a></div></nav>
+<div id="progress"></div>
+<header class="post-head"><div class="in">
+<div class="crumb"><span class="zone-id">N-01</span><a href="/blog/">Field Notes</a><span>·</span><span>매일의 현장 노트</span></div>
+<div class="post-meta"><span class="badge">AI 오답 노트</span><span>2026-12-10</span></div>
+<h1>회사 파일 정리방법, &quot;그 파일 어디 있어요?&quot;가 매일 나온다면 지도부터</h1>
+<span class="tested">✓ FIELD-TESTED</span>
+</div></header>
+<main>
+<article>
+<img src="img/01_title.png" alt="01_title.png 타이틀카드 — &quot;회사 파일 정리방법 / &#x27;그 파일 어디 있어요?&#x27;가 매일 나온다면 지도부터&quot;" loading="lazy">
+<p>지난 편까지는 AI에게 주는 <strong>규칙</strong>을 다뤘어요. 이번 편부터 3부, AI가 읽을 <strong>내 자료</strong>를 모으는 이야기입니다.</p>
+<p>&quot;그 파일 어디 있어요?&quot;<br>
+&quot;지난번 단가, 메일로 받으셨죠?&quot;<br>
+&quot;그거 단톡방에 올라왔던 것 같은데..&quot;</p>
+<p>하루에 몇 번씩 듣고, 몇 번씩 묻는 말이죠.<br>
+회사 파일 정리방법을 찾다 보면 대부분 폴더 구조부터 짜라고 해요. 그런데 저는 순서가 하나 빠졌다고 봅니다. <strong>폴더를 짜기 전에, 내 자료가 지금 어디에 사는지 지도부터 한 장 그려야 해요.</strong></p>
+<p><strong>한 줄 요약: 터미널에서 도는 AI(Claude Code·Codex CLI·Gemini CLI)는 내 PC 폴더에 파일로 있는 것만 읽을 수 있어서, 메일함·메신저·종이 수첩·머릿속에만 있는 자료는 AI에게 없는 자료와 같습니다.</strong></p>
+<p>저는 15년 넘게 공장 설비 쪽 일을 해 온 엔지니어예요. 요즘은 일의 꽤 많은 부분을 AI랑 나눠서 하고, 퇴근 후엔 개인 자동화도 직접 굴립니다.</p>
+<h2>1. 흩어진 자료는 AI에게도 없는 자료예요</h2>
+<p>견적서는 공유 폴더에, 지난달 단가표는 누군가의 메일 첨부에, &quot;그걸로 갑시다&quot; 한 줄은 단톡방 어딘가에.<br>
+사람은 기억을 더듬어 찾아가기라도 하는데, AI는 그것도 못 해요. 폴더에 없으면 끝입니다.</p>
+<p>제가 자료를 <strong>내 PC에 파일로</strong> 두는 걸 고집하게 된 일이 하나 있어요.<br>
+매달 돈 내고 쓰던 AI 서비스의 최상위 모델이, 어느 날 해외 사용자에게 막혀 버렸습니다.<br>
+그날 제 일은 멈추지 않았어요. 작업 기록, 500개가 넘는 지식 문서, 판단 규칙이 전부 제 컴퓨터에 파일로 있었으니까요.</p>
+<p>메일함·메신저·웹 서비스는 <strong>빌린 공간</strong>이에요. 조건은 언제든 바뀝니다.<br>
+그래서 모으기 전에, 지금 내 자료가 어디에 얼마나 흩어져 있는지부터 봅니다.</p>
+<h2>2. 이번 편에서 만들 것 — 내 데이터 지도 한 장</h2>
+<p>데이터 지도란 <strong>내 업무 자료가 사는 곳을 한 표에 적은 것</strong>입니다. 칸은 다섯 개면 충분해요.</p>
+<div class="table-wrap"><table><thead><tr><th>사는 곳</th><th>뭐가 있나</th><th>얼마나 자주 찾나</th><th>AI가 읽나</th><th>민감도</th></tr></thead><tbody><tr><td>공유 폴더</td><td>양식, 지난 보고서</td><td>매일</td><td>복사해 오면 읽힘</td><td>중</td></tr><tr><td>다운로드 폴더</td><td>메일 첨부, 같은 파일 여러 벌</td><td>주 2~3회</td><td>읽힘(최신본 모름)</td><td>중</td></tr><tr><td>메일함</td><td>거래처와 합의한 내용</td><td>주 1~2회</td><td>안 읽힘</td><td>상</td></tr><tr><td>메신저</td><td>급한 결정 한 줄</td><td>매일</td><td>안 읽힘</td><td>중</td></tr><tr><td>수첩·회의록</td><td>누가 뭘 하기로 했나</td><td>월 몇 번</td><td>안 읽힘(종이)</td><td>중</td></tr><tr><td>머릿속</td><td>왜 이 양식인지, 이 거래처는 어떻게 대하는지</td><td>매일</td><td>안 읽힘</td><td>하~상</td></tr></tbody></table></div>
+<img src="img/02_data_map.png" alt="02_data_map.png — &quot;내 자료가 사는 곳 6군데&quot; 지도. 왼쪽 열 &#x27;읽힘&#x27;(초록 체크): 공유 폴더·다운로드 폴더. 오른쪽 열 &#x27;안 읽힘&#x27;(잉크): 메일함·메신저·수첩. 맨 아래 가장 큰 칸 &#x27;머릿속 — 매일 쓰는데 아무 데도 없음&#x27;에 빨간 펜 동그라미. 캡션 &quot;가장 자주 쓰는 자료가 가장 안 읽힌다&quot;" loading="lazy">
+<p>표를 보면 &quot;안 읽힘&quot;이 대부분일 거예요. 정상입니다.<br>
+눈여겨볼 건 맨 아랫줄이에요. <strong>제일 자주 쓰는데 어디에도 적혀 있지 않은 자료</strong>가 머릿속에 있습니다.</p>
+<h2>3. 따라하기 — 데이터 지도 그리는 4단계</h2>
+<p><strong>1단계. 지난 일주일을 거꾸로 짚어요.</strong><br>
+머리로 지도를 그리면 절반이 빠져요. 지난주에 실제로 연 자료를 하루 한 줄씩만 적어 보세요.</p>
+<pre><code>월  주간보고 쓰다가 지난주 보고서 열어봄      → 공유 폴더
+화  단가 질문 받고 메일 뒤져 3월 견적 첨부 찾음 → 메일함
+수  단톡방에 올라온 변경사항 다시 찾음         → 메신저
+목  신입이 양식 쓰는 법 물어서 말로 설명함      → 머릿속
+금  회의 때 정한 납기가 기억 안 나 수첩 뒤짐    → 수첩</code></pre>
+<p>이렇게 적으면 저장소가 저절로 튀어나와요.</p>
+<p><strong>2단계. 위 표에 옮기고 칸을 한 단어로 채워요.</strong><br>
+내 PC 폴더에 파일로 있으면 &quot;읽힘&quot;, 메일·메신저 안에만 있거나 종이면 &quot;안 읽힘&quot;. 민감도는 애매하면 &quot;상&quot;으로 둡니다.</p>
+<p><strong>3단계. 머릿속 줄은 따로 풀어 적어요.</strong><br>
+요령은 하나, <strong>남이 나한테 묻는 것</strong>을 적는 거예요.</p>
+<pre><code>[머릿속에만 있는 것 — 지난 한 달 동안 누가 물어본 것]
+- 이 양식 비고란은 언제 채우나
+- 이 거래처는 왜 견적을 두 번에 나눠 보내나
+- 월보고 숫자는 어느 화면에서 가져오나
+- 결재는 누구 다음에 누구한테 올리나</code></pre>
+<p><strong>4단계. 지도를 AI에게 점검받아요.</strong><br>
+작업 폴더를 이렇게 만들고,</p>
+<pre><code>내작업폴더\
+ ├─ 데이터지도.md      ← 1~3단계 결과를 붙여 넣은 파일
+ └─ (다음 편부터 모을 자료들)</code></pre>
+<p>그 폴더에서 Claude Code를 켜고 이렇게 물어요.</p>
+<pre><code>이 폴더의 &quot;데이터지도.md&quot;를 읽어줘. 사무직 한 사람의 업무 자료 지도야.
+1) 빠진 저장소가 있을 것 같으면 질문으로 알려줘 (추측해서 채우지 말고)
+2) &quot;자주 찾는데 AI가 못 읽는&quot; 칸을 골라서 순서대로 나열해줘</code></pre>
+<p>&quot;추측해서 채우지 말고&quot;는 꼭 넣으세요. 안 넣으면 그럴듯한 저장소를 AI가 알아서 지어 넣습니다.<br>
+두 번째 답으로 나온 목록이 다음 편의 재료가 돼요.</p>
+<p>GPT의 Codex CLI, 구글의 Gemini CLI에서도 똑같이 됩니다. 셋 다 켠 폴더의 파일을 직접 읽는 구조라서, 같은 폴더에서 같은 문장을 넣으면 돼요.</p>
+<img src="img/03_week_to_map.png" alt="03_week_to_map.png — 왼쪽 &#x27;지난주 월~금 다섯 줄&#x27; 메모 카드 → 가운데 화살표 → 오른쪽 &#x27;데이터지도.md&#x27; 표 카드 → 아래 화살표 → &#x27;AI 점검: ① 빠진 저장소는 질문으로 ② 자주 찾는데 못 읽는 칸 순서&#x27;. 빨간 펜 메모 &quot;추측 금지 한 줄 필수&quot;" loading="lazy">
+<h2>4. 여기서 이렇게 틀립니다 — 지도에 파일만 있고 사람이 없다</h2>
+<p><strong>증상:</strong> 공유 폴더, 메일함, 다운로드 폴더까지 꼼꼼히 적었는데 &quot;머릿속&quot; 줄이 없어요. 지도가 깔끔해 보여서 다 그린 것 같고요.</p>
+<p><strong>원인:</strong> &quot;파일이 어디 있나&quot;로만 그리면, 가장 많이 쓰는 저장소가 통째로 빠집니다.<br>
+저도 그랬어요. 현장 도면과 설비 기록은 폴더에 다 있었는데, <strong>왜 그렇게 그렸는지</strong>는 제 머릿속에만 있었습니다. 따로 적어 보고 나서야 제 자료의 절반 이상이 어디에도 없다는 걸 알았어요.</p>
+<p><strong>이렇게 한다:</strong> 3단계의 &quot;남이 묻는 것&quot; 목록을 지도에 꼭 붙여 두세요.<br>
+제가 AI에게 작업 기록을 1년 동안 쌓으면서 제일 크게 바뀐 것도 이 부분이에요. 무엇을 했는지만 적던 기록에 &#x27;왜&#x27;를 붙이자, 몇 달 뒤의 저도 AI도 그 기록을 쓸 수 있게 됐거든요. 이유 없이 남긴 기록 때문에 멀쩡한 걸 되돌린 사고도 한 번 겪었고요.</p>
+<img src="img/04_files_vs_people.png" alt="04_files_vs_people.png — 두 지도 비교. 왼쪽 빨간 X &quot;파일만 있는 지도&quot;: 공유 폴더·메일함·다운로드 3칸, 아래 빈자리에 빨간 펜 &quot;가장 많이 쓰는 칸이 빠짐&quot;. 오른쪽 초록 체크 &quot;사람까지 있는 지도&quot;: 같은 3칸 + &#x27;머릿속 — 남이 묻는 것 4줄&#x27; 칸. 캡션 &quot;파일을 어떻게 쓰는지는 사람에게 있다&quot;" loading="lazy">
+<h2>자주 묻는 것</h2>
+<p><strong>Q. 회사 파일 정리방법이라면서 폴더 정리는 언제 하나요?</strong><br>
+지도 다음이에요. 지도 없이 폴더부터 짜면 &quot;안 읽힘&quot; 칸, 특히 머릿속 줄이 그대로 빠진 채 정리가 끝납니다. 파일 이름·폴더 규칙은 3부 뒤쪽에서 따로 다뤄요.</p>
+<p><strong>Q. 보안이 걱정돼서 시작을 못 하겠어요.</strong><br>
+지도를 그리는 것 자체는 아무것도 올리지 않아요. 오히려 민감도 칸이 있어야 어디에 선을 그을지 보입니다. 다만 터미널 AI가 내 파일을 읽으면 그 내용은 업로드 버튼을 안 눌러도 모델 회사 서버로 가서 처리된다는 건 알고 선을 그으세요. 애매하면 &quot;상&quot;으로 두고 원본은 읽히지 않습니다.</p>
+<p>지금 바로 해볼 수 있는 건 1단계 하나예요. 지난주 월요일부터 금요일까지, 연 자료를 한 줄씩만 적어 보세요. 여러분 지도의 머릿속 줄에는 몇 개가 적히던가요?</p>
+<p>다음 편에서는 이 지도에서 <strong>먼저 가져올 자료</strong>를 고릅니다. 전부 모으려는 순간 실패하거든요.</p>
+<hr>
+<p>내 업무 자료 지도를 같이 그려보고 싶으시면 makefield.ai로 연락 주세요.</p>
+<p>태그: #회사파일정리방법 #회사폴더정리방법 #업무자료정리 #데이터지도 #업무노하우정리 #AI업무자료 #클로드코드 #ClaudeCode #CodexCLI #GeminiCLI #AI보안기준 #업무인수인계 #AI오답노트 #직장인AI활용 #MakeFieldAI</p>
+<p>이 글은 『직장인의 AI 오답 노트』 3-1장을 블로그용으로 다시 쓴 것입니다. 같은 증상의 원인과 점검표 전체는 책에 있어요. 종이책 예스24 <a href="https://www.yes24.com/product/goods/198006547" target="_blank" rel="noopener">https://www.yes24.com/product/goods/198006547</a> · 종이책 알라딘 <a href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=404397482" target="_blank" rel="noopener">https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=404397482</a> · 전자책 예스24 <a href="https://www.yes24.com/product/goods/197975471" target="_blank" rel="noopener">https://www.yes24.com/product/goods/197975471</a></p>
+</article>
+<div class="endcard">
+<span class="stamp">MakeField AI</span>
+<div class="k">S-01 · Field Session</div>
+<div class="t">이 글처럼, 당신의 업무에도 AI가 일할 자리를.</div>
+<div class="s">업무 하나를 가져오면 그 자리에서 같이 만들고 그대로 넘겨드립니다. 소규모 기업 방문 강의도 하니, 부담 없이 언제든 문의 주세요.</div>
+<div class="btns"><a class="btn btn-ink" data-track="blog_session_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카톡으로 방문 강의 문의</a><a class="btn btn-line" href="/#session">Field Session 보기</a><a class="btn btn-line" data-track="blog_session_inquiry" href="mailto:contact@makefield.ai?subject=%5BMakeField%20AI%5D%20%EB%B0%A9%EB%AC%B8%20%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98">메일 문의</a><a class="btn btn-line" href="/blog/">다른 노트 보기</a><a class="btn btn-line" href="https://blog.naver.com/makefield_ai/224510580586" target="_blank" rel="noopener">네이버 블로그에서 보기</a></div>
+</div>
+<div class="pager"><a class="prev" href="/blog/20261209-raspberry-pi-plc-communication-ip/"><div class="d">← 이전 노트</div><div class="t">라즈베리파이 PLC 통신 안 될 때, 범인은 IP 세 군데였어요</div></a><a class="next" href="/blog/20261210-log-time-9-hours-off-ai-record-utc/"><div class="d">다음 노트 →</div><div class="t">로그 시간 9시간 차이 날 때, AI 작업 기록 시각의 함정 3가지</div></a></div>
+</main>
+<footer><div class="in"><div>&copy; 2026 MakeField AI &middot; AI가 일할 현장을 만든다</div><div><a href="/">홈</a> &nbsp;&middot;&nbsp; <a href="/blog/">Field Notes</a> &nbsp;&middot;&nbsp; <a href="https://blog.naver.com/makefield_ai" rel="noopener">네이버 블로그</a> &nbsp;&middot;&nbsp; <a href="/book_1st/">독자 부록</a> &nbsp;&middot;&nbsp; <a data-track="footer_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카카오톡 문의</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@makefield.ai">메일</a></div></div></footer>
+<script>(function(){var b=document.getElementById("progress");if(!b)return;function u(){var h=document.documentElement;var m=h.scrollHeight-innerHeight;b.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>
