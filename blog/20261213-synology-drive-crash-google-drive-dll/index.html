@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>시놀로지 드라이브 또 멈춤, 범인은 구글 드라이브 DLL이었어요 | Field Notes · MakeField AI</title>
+<meta name="description" content="열흘 전에 &quot;시놀로지 드라이브 동기화, 64비트 최신판으로 바꿔서 고쳤다&quot;는 글을 썼어요. 그런데 12월 9일 윈도우 이벤트 로그를 열어 보니, 동기화 엔진은 그날 밤 설치 18분 뒤에 또 죽어 있었습니다.">
+<link rel="canonical" href="https://makefield.ai/blog/20261213-synology-drive-crash-google-drive-dll/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="시놀로지 드라이브 또 멈춤, 범인은 구글 드라이브 DLL이었어요 | Field Notes · MakeField AI">
+<meta property="og:description" content="열흘 전에 &quot;시놀로지 드라이브 동기화, 64비트 최신판으로 바꿔서 고쳤다&quot;는 글을 썼어요. 그런데 12월 9일 윈도우 이벤트 로그를 열어 보니, 동기화 엔진은 그날 밤 설치 18분 뒤에 또 죽어 있었습니다.">
+<meta property="og:url" content="https://makefield.ai/blog/20261213-synology-drive-crash-google-drive-dll/">
+<meta property="og:image" content="https://makefield.ai/blog/20261213-synology-drive-crash-google-drive-dll/img/01_title.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="/assets/mf-analytics.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "시놀로지 드라이브 또 멈춤, 범인은 구글 드라이브 DLL이었어요", "datePublished": "2026-12-13", "inLanguage": "ko", "author": {"@type": "Organization", "name": "MakeField AI"}, "mainEntityOfPage": "https://makefield.ai/blog/20261213-synology-drive-crash-google-drive-dll/"}</script>
+<style>
+:root{--paper:#f2ede3;--paper-2:#e8e1d3;--card:#f9f6f0;--ink:#171512;--ink-2:#4b463f;--muted:#857e73;--red:#d4252b;--line:rgba(23,21,18,.14);--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.pen{font-family:'Nanum Pen Script',cursive;color:var(--red);font-weight:400}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+nav{position:sticky;top:0;z-index:60;background:rgba(242,237,227,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;letter-spacing:-.025em;text-decoration:none;font-size:1.12rem;display:inline-flex;align-items:baseline;gap:.2em;color:var(--ink);line-height:1;padding-bottom:.3em}.logo u{text-decoration:none;position:relative}.logo u::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-.36em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2,6.5 Q48,13 98,2.5 Q48,8.6 2,6.5Z' fill='%23d4252b' stroke='%23d4252b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}.logo b{color:var(--red);font-weight:900;font-size:.6em;letter-spacing:0}
+.nav-links{display:flex;gap:24px;font-size:.88rem;font-weight:700}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+.nav-cta{font-size:.85rem;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.nav-cta:hover{background:var(--ink);color:var(--paper)}
+.zone-id{display:inline-block;font-family:var(--mono);font-weight:700;font-size:.74rem;color:#fff;background:var(--red);border-radius:5px;padding:2px 8px;letter-spacing:.04em}
+.post-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.post-head .in{max-width:760px;margin:0 auto;padding:64px 24px 48px}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:22px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--red)}
+.post-meta{display:flex;gap:12px;align-items:center;font-size:.86rem;color:var(--muted);font-weight:600;margin-bottom:14px}
+.badge{color:var(--red);font-weight:800}
+.post-head h1{font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:900;line-height:1.3;letter-spacing:-.035em}
+.post-head .tested{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-family:var(--mono);font-weight:700;font-size:.72rem;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:3px 10px;letter-spacing:.04em;transform:rotate(-2deg)}
+main{max-width:760px;margin:0 auto;padding:52px 24px 40px}
+article{font-size:1.06rem}
+article h2{font-size:1.45rem;font-weight:900;letter-spacing:-.025em;line-height:1.4;margin:56px 0 18px;padding-top:18px;border-top:2px solid var(--ink);position:relative}
+article h2::before{content:"§";position:absolute;right:0;top:14px;font-family:var(--mono);color:var(--red);font-size:1rem}
+article h3{font-size:1.14rem;font-weight:800;margin:36px 0 12px;padding-left:12px;border-left:3px solid var(--red)}
+article p{margin:0 0 22px;color:var(--ink)}
+article .table-wrap{overflow-x:auto;margin:0 0 26px;-webkit-overflow-scrolling:touch;border:1px solid #c9c1b2;border-radius:10px;background:#fff}
+article table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.6}
+article th{background:var(--ink);color:#fff;font-weight:700;text-align:left;padding:10px 14px}
+article td{padding:10px 14px;border-top:1px solid #e3ddd1;vertical-align:top;color:var(--ink)}
+article tbody tr:nth-child(even) td{background:#faf8f3}
+article table.rowhead td:first-child{background:var(--paper);font-weight:700}
+article ul,article ol{margin:0 0 22px;padding-left:1.4em}
+article li{margin:0 0 8px}
+article li::marker{color:var(--red)}
+article blockquote{margin:0 0 22px;padding:14px 18px;border-left:4px solid var(--red);background:#faf8f3;color:var(--ink-2)}
+article hr{border:0;border-top:1px dashed #c9c1b2;margin:34px 0}
+@media (max-width:640px){article table{font-size:.84rem}article th,article td{padding:8px 10px}}
+article strong{font-weight:800}
+article strong.u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+article img{display:block;margin:10px 0 30px;border-radius:6px;background:#fff;padding:8px;box-shadow:0 18px 30px -18px rgba(70,48,16,.45),0 0 0 1px var(--line)}
+article pre{background:var(--ink);color:#efe9dd;border-radius:10px;padding:20px 22px;overflow-x:auto;margin:0 0 26px;font-size:.86rem;line-height:1.65}
+article code{font-family:var(--mono)}
+article p code,article li code{background:var(--paper-2);padding:2px 7px;border-radius:5px;font-size:.88em;color:var(--ink)}
+article a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.endcard{margin-top:56px;border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:28px 28px 26px;position:relative}
+.endcard .k{font-size:.8rem;font-weight:800;color:var(--red)}
+.endcard .t{font-size:1.3rem;font-weight:900;letter-spacing:-.02em;margin-top:6px;line-height:1.4}
+.endcard .s{color:var(--ink-2);font-size:.95rem;margin-top:6px}
+.endcard .stamp{position:absolute;right:18px;top:-15px;background:var(--paper);font-family:var(--mono);font-weight:700;font-size:.7rem;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:4px 10px;transform:rotate(6deg)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--paper-2)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pager .d{font-size:.78rem;font-weight:800;color:var(--muted)}
+.pager .t{font-size:.95rem;font-weight:800;line-height:1.45;margin-top:4px}
+.pager .next{text-align:right}
+.list-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.list-head .in{max-width:1160px;margin:0 auto;padding:72px 24px 52px}
+.list-head h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:16px}
+.list-head p{color:var(--ink-2);margin-top:14px;max-width:640px}
+.list-head .note{font-size:1.5rem;margin-top:10px;display:inline-block;border-bottom:2px solid var(--red);line-height:1.2}
+.list{max-width:1160px;margin:0 auto;padding:36px 24px 70px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{font-family:inherit;cursor:pointer;font-size:.88rem;font-weight:700;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink)}
+.filters button b{color:var(--red);margin-left:4px}
+.filters button.on{background:var(--ink);color:var(--paper)}
+.filters button.on b{color:#ff6a6e}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.post-card{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;transition:border-color .2s,transform .25s}
+.post-card:hover{border-color:var(--ink);transform:translateY(-3px) rotate(-.3deg)}
+.post-card .post-meta{margin-bottom:8px}
+.post-card h2{font-size:1.12rem;font-weight:800;line-height:1.5;letter-spacing:-.015em}
+.post-card p{font-size:.9rem;color:var(--ink-2);line-height:1.7;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer{border-top:1px solid var(--line);margin-top:20px}
+footer .in{max-width:1160px;margin:0 auto;padding:40px 24px 50px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600;color:var(--ink-2)}footer a:hover{color:var(--red)}
+@media (max-width:860px){.nav-links{display:none}.cards{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.pager .next{text-align:left}}
+@media (max-width:420px){.nav-in,.post-head .in,main,.list,.list-head .in,footer .in{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="logo" href="/" aria-label="MakeField AI 홈"><span>Make<u>Field</u></span><b>AI</b></a><div class="nav-links"><a class="on" href="/blog/">Field Notes</a><a href="/#fieldbook">Field Book</a><a href="/#session">Field Session</a><a href="/#author">만든 사람</a></div><a class="nav-cta" href="/#session">함께 만들기</a></div></nav>
+<div id="progress"></div>
+<header class="post-head"><div class="in">
+<div class="crumb"><span class="zone-id">N-01</span><a href="/blog/">Field Notes</a><span>·</span><span>매일의 현장 노트</span></div>
+<div class="post-meta"><span class="badge">막힐 때 해결</span><span>2026-12-13</span></div>
+<h1>시놀로지 드라이브 또 멈춤, 범인은 구글 드라이브 DLL이었어요</h1>
+<span class="tested">✓ FIELD-TESTED</span>
+</div></header>
+<main>
+<article>
+<img src="img/01_title.png" alt="01_title.png 타이틀카드 — &quot;시놀로지 드라이브 또 멈춤, 범인은 구글 드라이브 DLL이었어요 / 고쳤다고 쓴 그날 밤, 18분 뒤에 또 죽어 있었어요&quot;" loading="lazy">
+<p>열흘 전에 &quot;시놀로지 드라이브 동기화, 64비트 최신판으로 바꿔서 고쳤다&quot;는 글을 썼어요.<br>
+그런데 12월 9일 윈도우 이벤트 로그를 열어 보니, 동기화 엔진은 <strong>그날 밤 설치 18분 뒤에 또 죽어 있었습니다.</strong></p>
+<p><strong>결론부터요. 시놀로지 드라이브 멈춤이 고쳐도 재발하면, 시놀로지 로그보다 윈도우 이벤트 뷰어의 &#x27;응용 프로그램&#x27; 로그(이벤트 ID 1000)에서 &#x27;오류 모듈 이름&#x27;을 먼저 보세요.</strong> 제 경우 죽은 건 시놀로지 동기화 엔진(cloud-drive-daemon.exe)이었는데, 오류 모듈은 구글 드라이브 데스크톱이 깔아 둔 <code>drivefsext.dll</code>이었어요.</p>
+<p>설비 제어 프로그램을 15년째 만들어 온 엔지니어예요. 윈도우 PC와 맥북 작업 폴더를 NAS 한 대로 맞춰 쓰고, PC가 이상하면 AI(클로드 코드)한테 로그를 같이 뒤지게 합니다. 이번 글은 <a href="https://blog.naver.com/makefield_ai/224503296388" target="_blank" rel="noopener">지난번 &#x27;동기화 중&#x27; 글</a>의 후속편이에요.</p>
+<h2>1. 다시 켰는데 12분 만에 또 죽었어요</h2>
+<p>12월 9일 저녁, NAS 동기화가 아직도 영 이상했어요.<br>
+AI한테 &quot;NAS 아직 이상한데?&quot; 한 줄을 던졌죠.</p>
+<p>AI가 프로세스 목록부터 봤더니 동기화 엔진(cloud-drive-daemon)이 또 없었습니다.<br>
+19시 45분, 엔진을 다시 띄웠어요.<br>
+19시 57분, 또 죽었습니다.</p>
+<p><strong>재시작만으로는 12분.</strong> 버티질 못했어요.</p>
+<p>시놀로지 자기 로그는 오류 한 줄 없이 중간에 뚝 끊겨 있었어요.</p>
+<h2>2. 이벤트 뷰어 ID 1000에 다른 회사 DLL 이름이 있었어요</h2>
+<p>프로그램이 갑자기 죽으면 윈도우가 따로 적어 두는 곳이 있어요. <strong>이벤트 뷰어 → Windows 로그 → 응용 프로그램</strong>의 이벤트 ID 1000(응용 프로그램 오류)입니다.<br>
+AI가 이걸 열자마자 범인 이름이 나왔어요.</p>
+<pre><code>Faulting module name: drivefsext.dll, version: 134.0.1.0
+Exception code: 0xc0000409
+Faulting module path: C:\Program Files\Google\Drive File Stream\134.0.1.0\drivefsext.dll</code></pre>
+<p>여기서 봐야 할 칸이 두 개예요.</p>
+<ul><li><strong>오류 응용 프로그램 이름(Faulting application name)</strong>: 죽은 프로그램 → 시놀로지 동기화 엔진</li><li><strong>오류 모듈 이름(Faulting module name)</strong>: 실제로 터진 코드 조각 → 구글 드라이브의 DLL</li></ul>
+<p>둘이 다르면, 죽은 프로그램보다 그 안에 들어와 있던 남의 코드를 의심해야 합니다.<br>
+<code>0xc0000409</code>는 마이크로소프트 오류 코드 문서에 &#x27;STATUS_STACK_BUFFER_OVERRUN(스택 버퍼 오버런)&#x27;으로 올라 있는 코드인데, 윈도우가 그 프로세스를 그 자리에서 끊어 버릴 때 찍혀요. 시놀로지 로그에 아무것도 못 남긴 것도 그래서였던 것으로 보여요.</p>
+<img src="img/02_event1000.png" alt="02_ 이벤트 ID 1000 읽는 법 — 왼쪽 카드 &#x27;오류 응용 프로그램&#x27; = 시놀로지 동기화 엔진(잉크, &#x27;죽은 쪽&#x27;), 오른쪽 카드 &#x27;오류 모듈 이름&#x27; = 구글 드라이브 drivefsext.dll(빨강, &#x27;터진 쪽&#x27;), 가운데 화살표 &#x27;안에 들어와 있던 남의 코드&#x27;. 빨간 펜 &#x27;두 칸이 다르면 모듈을 의심&#x27;" loading="lazy">
+<p>같은 모듈로 죽은 기록을 PowerShell로 모아 보니 4번이었어요.</p>
+<pre><code>Get-WinEvent -FilterHashtable @{LogName=&#x27;Application&#x27;; Id=1000} |
+  Where-Object { $_.Message -match &#x27;cloud-drive&#x27; }
+
+# 출력에서 날짜·모듈·코드만 추림
+2026-12-02 23:10  drivefsext.dll  0xc0000409
+2026-12-06 10:10  drivefsext.dll  0xc0000409
+2026-12-09 19:35  drivefsext.dll  0xc0000409
+2026-12-09 19:57  drivefsext.dll  0xc0000409</code></pre>
+<p>첫 줄에서 웃음이 났어요..<br>
+12월 2일 22시 52분, 제가 64비트 최신판을 깔고 &quot;고쳤다&quot;고 정리한 바로 그날 밤이거든요. <strong>18분 뒤에 이미 다시 죽어 있었습니다.</strong> 그때는 엔진이 다시 돈 것만 보고 이벤트 로그까지는 안 열어 봤어요.</p>
+<h2>3. 구글 드라이브 DLL이 왜 시놀로지 안에서 터지나요</h2>
+<p>구글 드라이브 데스크톱을 깔면 탐색기에 이것저것 붙어요. 동기화 상태 아이콘(오버레이), 우클릭 메뉴, 썸네일 같은 것들이요.<br>
+이걸 <strong>셸 확장</strong>이라고 해요. 따로 도는 프로그램이 아니라 <strong>그 기능을 부르는 프로그램 안으로 들어가서</strong> 실행되는 DLL이라, 터지면 죽는 건 구글이 아니라 그걸 불러들인 프로그램이에요.<br>
+시놀로지 엔진이 어떤 경로로 이 DLL을 불러들였는지까지는 확인 못 했어요. 무거운 동기화가 몰릴 때 터졌고, 네트워크는 정상이었습니다.</p>
+<p>그리고 여기서 하나 정정할 게 있어요.<br>
+<strong>모든 크래시가 구글 탓은 아니었습니다.</strong> 이벤트 로그를 거슬러 올라가 보니 11월 17일 첫 크래시는 오류 모듈이 <code>KERNELBASE.dll</code>이었고, 구글 드라이브를 설치한 건 그보다 이틀 뒤인 11월 19일이었어요.</p>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>1차 (지난 글)</th><th>2차 (이번 글)</th></tr></thead><tbody><tr><td>처음 죽은 날</td><td>11월 17일</td><td>12월 2일 23:10</td></tr><tr><td>오류 모듈</td><td>KERNELBASE.dll</td><td>drivefsext.dll (구글 드라이브)</td></tr><tr><td>겉으로 보인 증상</td><td>&#x27;동기화 중&#x27; 표시 15일</td><td>재시작해도 12분 만에 재발</td></tr><tr><td>조치</td><td>32비트 구버전 → 64비트 최신판</td><td>셸 확장 차단 → 구글 드라이브 제거</td></tr></tbody></table></div>
+<p>첫 진단이 맞았다고 원인이 하나라는 보장은 없더라고요. 1차를 고친 뒤 재발했다면, 그건 1차 원인이 아니라 <strong>두 번째 원인</strong>일 수 있어요.</p>
+<img src="img/03_timeline.png" alt="03_ 두 원인 타임라인 — 가로 시간축(잉크): 11-17 빨간 번개 &#x27;1차 크래시 KERNELBASE&#x27; → 11-19 &#x27;구글 드라이브 설치&#x27; → 12-02 22:52 초록 체크 &#x27;64비트 설치&#x27; → 12-02 23:10 빨간 번개 &#x27;18분 뒤 재크래시 drivefsext&#x27; → 12-06·12-09 빨간 번개 2개 → 12-09 21:43 초록 체크 &#x27;구글 드라이브 제거&#x27;. 빨간 펜 &#x27;고친 날 밤에 이미 두 번째 원인&#x27;" loading="lazy">
+<h2>4. 차단 먼저, 제거는 그다음 — 2단계로 끊었어요</h2>
+<p>구글 드라이브를 쓰는 PC라면 지우는 게 답이 아니라서, 한 단계를 먼저 밟았어요.</p>
+<p><strong>1단계, 셸 확장만 차단.</strong><br>
+윈도우에는 특정 셸 확장을 안 불러오게 막는 레지스트리 목록(Shell Extensions\Blocked)이 있어요. 여기에 구글 DLL이 등록한 확장 6개를 넣었습니다. 아이콘 오버레이 4개, 우클릭 메뉴 1개, 썸네일 1개요.</p>
+<pre><code>reg add &quot;HKCU\Software\Microsoft\Windows\CurrentVersion\Shell Extensions\Blocked&quot; /v {확장 CLSID} /t REG_SZ /f</code></pre>
+<p>여기서 한 번 막혔어요. 컴퓨터 전체 영역(HKLM)에 쓰려 했더니 <strong>권한 거부</strong>. AI가 관리자 권한 없이 돌던 창이라, 현재 사용자 영역(HKCU)에만 넣었습니다.<br>
+21시 36분 엔진을 다시 띄우니 이번엔 살아 있었고, 프로세스 안에 그 DLL도 안 올라와 있었어요.</p>
+<p><strong>2단계, 구글 드라이브 제거.</strong><br>
+AI는 아예 지우는 쪽도 제안했어요. 따져 보니 이 PC에선 구글 드라이브를 안 쓰고 있었고요. 그래서 한 줄로 답했습니다. &quot;그래 바로 제거해줘.&quot;<br>
+조용히 제거하는 옵션으로 지웠고 종료 코드는 <code>3010</code>이 나왔어요. 실패가 아니라 &#x27;성공, 재부팅 필요(ERROR_SUCCESS_REBOOT_REQUIRED)&#x27;라는 뜻입니다.</p>
+<img src="img/04_fix_steps.png" alt="04_ 2단계 처방 — 박스 3개 가로 흐름: &#x27;재시작만&#x27;(빨강 X, 12분 만에 재발) → &#x27;셸 확장 6개 차단&#x27;(잉크, 엔진 생존·DLL 미로드, 메모 &#x27;HKLM 권한 거부 → HKCU만&#x27;) → &#x27;구글 드라이브 제거&#x27;(초록 체크, 종료 코드 3010 = 재부팅 필요). 빨간 펜 &#x27;쓰는 프로그램이면 1단계에서 멈춘다&#x27;" loading="lazy">
+<p>고르지 않은 방법도 적어 둘게요.</p>
+<div class="table-wrap"><table><thead><tr><th>대안</th><th>판단</th></tr></thead><tbody><tr><td>엔진 재시작만</td><td>안 고름 — 12분 만에 재발 실측</td></tr><tr><td>큰 작업 폴더를 동기화에서 제외</td><td>안 고름 — NAS에 다 남기기로 결정, 원인도 폴더가 아니라 DLL</td></tr><tr><td>셸 확장 차단</td><td>고름 — 구글 쪽 동기화는 그대로, 탐색기 아이콘·메뉴만 사라짐</td></tr><tr><td>구글 드라이브 제거</td><td>고름 — 안 쓰는 프로그램이라 근본 해결</td></tr></tbody></table></div>
+<p>결과는 이래요. 제거한 12월 9일 밤부터 이 글을 쓰는 12월 13일 0시까지, 이벤트 로그에 같은 크래시는 <strong>0건</strong>이고 엔진은 돌고 있습니다.<br>
+다만 아직 사흘이라 장기 안정이라 말하긴 이르고, 구글 드라이브를 다시 깔면 재발할 수 있다고 봐요.</p>
+<h2>5. 시놀로지 드라이브 멈춤이 또 오면, 이 순서로 봅니다</h2>
+<ol><li>동기화 엔진 프로세스가 떠 있는지 본다 (시놀로지면 cloud-drive-daemon)</li><li>없으면 프로그램 자기 로그보다 <strong>이벤트 뷰어 응용 프로그램 로그, ID 1000</strong>을 먼저 연다</li><li>&#x27;오류 응용 프로그램&#x27;과 &#x27;오류 모듈 이름&#x27;이 다르면 모듈 주인을 의심한다</li><li>크래시 날짜를 최근 설치한 프로그램 날짜와 맞춰 본다 (원인이 둘일 수 있다)</li><li>고친 뒤엔 하루 지나서 이벤트 로그를 한 번 더 연다</li></ol>
+<p>5번이 이번에 배운 순서예요. 지난번엔 고친 직후 &quot;엔진이 다시 돈다&quot; 한 번만 보고 끝냈거든요.</p>
+<p><strong>Q. 시놀로지 드라이브 멈춤인데 구글 드라이브를 안 깔았다면요?</strong><br>
+그래도 2~3번 순서는 같아요. 오류 모듈 이름에 다른 회사 이름(백신, 클라우드 앱, 압축 프로그램 같은 탐색기 확장)이 보이면 그쪽부터 의심하면 됩니다.</p>
+<p><strong>Q. 셸 확장을 차단하면 구글 드라이브 동기화도 멈추나요?</strong><br>
+제 경우엔 아니었어요. 탐색기의 구글 아이콘·메뉴·썸네일만 사라졌고, 넣은 레지스트리 값을 지우면 되돌아옵니다.</p>
+<p>결국 범인은 죽은 프로그램 안에 있었지만, 그 프로그램 것이 아니었어요.<br>
+여러분 PC의 이벤트 ID 1000에는 지금 어떤 모듈 이름이 찍혀 있나요?</p>
+<p>PC에 동기화·클라우드 프로그램이 여러 개 같이 깔려 서로 꼬인 것 같다면, 로그 어디부터 볼지 makefield.ai에서 같이 짚어 드릴게요.</p>
+<h2>출처</h2>
+<ul><li>실측: 2026년 12월 2일~13일 개인 윈도우 PC의 윈도우 이벤트 로그(응용 프로그램, 이벤트 ID 1000)와 시놀로지 드라이브 동기화 엔진 프로세스 확인, 12월 9일 조치 기록. 폴더 이름·파일 수·사용자 경로는 뺐습니다.</li><li>Microsoft Learn, &#x27;System Error Codes (1700-3999)&#x27; — 3010 ERROR_SUCCESS_REBOOT_REQUIRED / [MS-ERREF] &#x27;NTSTATUS Values&#x27; — 0xC0000409 STATUS_STACK_BUFFER_OVERRUN (2026-12-13 기준)</li><li>전편: <a href="https://blog.naver.com/makefield_ai/224503296388" target="_blank" rel="noopener">시놀로지 드라이브 동기화 중 며칠째 안 끝날 때</a></li></ul>
+<p>태그: #시놀로지드라이브멈춤 #시놀로지드라이브 #SynologyDrive #시놀로지동기화안됨 #NAS동기화 #구글드라이브 #구글드라이브데스크톱 #drivefsext #이벤트뷰어 #이벤트ID1000 #응용프로그램오류 #셸확장 #프로그램강제종료 #막힐때해결 #MakeFieldAI</p>
+</article>
+<div class="endcard">
+<span class="stamp">MakeField AI</span>
+<div class="k">S-01 · Field Session</div>
+<div class="t">이 글처럼, 당신의 업무에도 AI가 일할 자리를.</div>
+<div class="s">업무 하나를 가져오면 그 자리에서 같이 만들고 그대로 넘겨드립니다. 소규모 기업 방문 강의도 하니, 부담 없이 언제든 문의 주세요.</div>
+<div class="btns"><a class="btn btn-ink" data-track="blog_session_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카톡으로 방문 강의 문의</a><a class="btn btn-line" href="/#session">Field Session 보기</a><a class="btn btn-line" data-track="blog_session_inquiry" href="mailto:contact@makefield.ai?subject=%5BMakeField%20AI%5D%20%EB%B0%A9%EB%AC%B8%20%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98">메일 문의</a><a class="btn btn-line" href="/blog/">다른 노트 보기</a><a class="btn btn-line" href="https://blog.naver.com/makefield_ai/224513968267" target="_blank" rel="noopener">네이버 블로그에서 보기</a></div>
+</div>
+<div class="pager"><a class="prev" href="/blog/20261210-log-time-9-hours-off-ai-record-utc/"><div class="d">← 이전 노트</div><div class="t">로그 시간 9시간 차이 날 때, AI 작업 기록 시각의 함정 3가지</div></a><span></span></div>
+</main>
+<footer><div class="in"><div>&copy; 2026 MakeField AI &middot; AI가 일할 현장을 만든다</div><div><a href="/">홈</a> &nbsp;&middot;&nbsp; <a href="/blog/">Field Notes</a> &nbsp;&middot;&nbsp; <a href="https://blog.naver.com/makefield_ai" rel="noopener">네이버 블로그</a> &nbsp;&middot;&nbsp; <a href="/book_1st/">독자 부록</a> &nbsp;&middot;&nbsp; <a data-track="footer_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카카오톡 문의</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@makefield.ai">메일</a></div></div></footer>
+<script>(function(){var b=document.getElementById("progress");if(!b)return;function u(){var h=document.documentElement;var m=h.scrollHeight-innerHeight;b.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>
