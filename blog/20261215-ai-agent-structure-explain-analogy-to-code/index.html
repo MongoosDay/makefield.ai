@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 에이전트 구조 쉽게 설명하기, 비유 빼고 코드 한 장으로 다시 짠 이유 | Field Notes · MakeField AI</title>
+<meta name="description" content="제가 AI한테 한 말이에요. AI 에이전트 구조를 쉽게 설명하는 PPT 2~3장을 맡겼는데, 돌아온 자료가 비유로 꽉 차 있었거든요.">
+<link rel="canonical" href="https://makefield.ai/blog/20261215-ai-agent-structure-explain-analogy-to-code/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 에이전트 구조 쉽게 설명하기, 비유 빼고 코드 한 장으로 다시 짠 이유 | Field Notes · MakeField AI">
+<meta property="og:description" content="제가 AI한테 한 말이에요. AI 에이전트 구조를 쉽게 설명하는 PPT 2~3장을 맡겼는데, 돌아온 자료가 비유로 꽉 차 있었거든요.">
+<meta property="og:url" content="https://makefield.ai/blog/20261215-ai-agent-structure-explain-analogy-to-code/">
+<meta property="og:image" content="https://makefield.ai/blog/20261215-ai-agent-structure-explain-analogy-to-code/img/01_title.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="/assets/mf-analytics.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "AI 에이전트 구조 쉽게 설명하기, 비유 빼고 코드 한 장으로 다시 짠 이유", "datePublished": "2026-12-15", "inLanguage": "ko", "author": {"@type": "Organization", "name": "MakeField AI"}, "mainEntityOfPage": "https://makefield.ai/blog/20261215-ai-agent-structure-explain-analogy-to-code/"}</script>
+<style>
+:root{--paper:#f2ede3;--paper-2:#e8e1d3;--card:#f9f6f0;--ink:#171512;--ink-2:#4b463f;--muted:#857e73;--red:#d4252b;--line:rgba(23,21,18,.14);--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.pen{font-family:'Nanum Pen Script',cursive;color:var(--red);font-weight:400}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+nav{position:sticky;top:0;z-index:60;background:rgba(242,237,227,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;letter-spacing:-.025em;text-decoration:none;font-size:1.12rem;display:inline-flex;align-items:baseline;gap:.2em;color:var(--ink);line-height:1;padding-bottom:.3em}.logo u{text-decoration:none;position:relative}.logo u::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-.36em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2,6.5 Q48,13 98,2.5 Q48,8.6 2,6.5Z' fill='%23d4252b' stroke='%23d4252b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}.logo b{color:var(--red);font-weight:900;font-size:.6em;letter-spacing:0}
+.nav-links{display:flex;gap:24px;font-size:.88rem;font-weight:700}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+.nav-cta{font-size:.85rem;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.nav-cta:hover{background:var(--ink);color:var(--paper)}
+.zone-id{display:inline-block;font-family:var(--mono);font-weight:700;font-size:.74rem;color:#fff;background:var(--red);border-radius:5px;padding:2px 8px;letter-spacing:.04em}
+.post-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.post-head .in{max-width:760px;margin:0 auto;padding:64px 24px 48px}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:22px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--red)}
+.post-meta{display:flex;gap:12px;align-items:center;font-size:.86rem;color:var(--muted);font-weight:600;margin-bottom:14px}
+.badge{color:var(--red);font-weight:800}
+.post-head h1{font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:900;line-height:1.3;letter-spacing:-.035em}
+.post-head .tested{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-family:var(--mono);font-weight:700;font-size:.72rem;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:3px 10px;letter-spacing:.04em;transform:rotate(-2deg)}
+main{max-width:760px;margin:0 auto;padding:52px 24px 40px}
+article{font-size:1.06rem}
+article h2{font-size:1.45rem;font-weight:900;letter-spacing:-.025em;line-height:1.4;margin:56px 0 18px;padding-top:18px;border-top:2px solid var(--ink);position:relative}
+article h2::before{content:"§";position:absolute;right:0;top:14px;font-family:var(--mono);color:var(--red);font-size:1rem}
+article h3{font-size:1.14rem;font-weight:800;margin:36px 0 12px;padding-left:12px;border-left:3px solid var(--red)}
+article p{margin:0 0 22px;color:var(--ink)}
+article .table-wrap{overflow-x:auto;margin:0 0 26px;-webkit-overflow-scrolling:touch;border:1px solid #c9c1b2;border-radius:10px;background:#fff}
+article table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.6}
+article th{background:var(--ink);color:#fff;font-weight:700;text-align:left;padding:10px 14px}
+article td{padding:10px 14px;border-top:1px solid #e3ddd1;vertical-align:top;color:var(--ink)}
+article tbody tr:nth-child(even) td{background:#faf8f3}
+article table.rowhead td:first-child{background:var(--paper);font-weight:700}
+article ul,article ol{margin:0 0 22px;padding-left:1.4em}
+article li{margin:0 0 8px}
+article li::marker{color:var(--red)}
+article blockquote{margin:0 0 22px;padding:14px 18px;border-left:4px solid var(--red);background:#faf8f3;color:var(--ink-2)}
+article hr{border:0;border-top:1px dashed #c9c1b2;margin:34px 0}
+@media (max-width:640px){article table{font-size:.84rem}article th,article td{padding:8px 10px}}
+article strong{font-weight:800}
+article strong.u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+article img{display:block;margin:10px 0 30px;border-radius:6px;background:#fff;padding:8px;box-shadow:0 18px 30px -18px rgba(70,48,16,.45),0 0 0 1px var(--line)}
+article pre{background:var(--ink);color:#efe9dd;border-radius:10px;padding:20px 22px;overflow-x:auto;margin:0 0 26px;font-size:.86rem;line-height:1.65}
+article code{font-family:var(--mono)}
+article p code,article li code{background:var(--paper-2);padding:2px 7px;border-radius:5px;font-size:.88em;color:var(--ink)}
+article a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.endcard{margin-top:56px;border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:28px 28px 26px;position:relative}
+.endcard .k{font-size:.8rem;font-weight:800;color:var(--red)}
+.endcard .t{font-size:1.3rem;font-weight:900;letter-spacing:-.02em;margin-top:6px;line-height:1.4}
+.endcard .s{color:var(--ink-2);font-size:.95rem;margin-top:6px}
+.endcard .stamp{position:absolute;right:18px;top:-15px;background:var(--paper);font-family:var(--mono);font-weight:700;font-size:.7rem;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:4px 10px;transform:rotate(6deg)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--paper-2)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pager .d{font-size:.78rem;font-weight:800;color:var(--muted)}
+.pager .t{font-size:.95rem;font-weight:800;line-height:1.45;margin-top:4px}
+.pager .next{text-align:right}
+.list-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.list-head .in{max-width:1160px;margin:0 auto;padding:72px 24px 52px}
+.list-head h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:16px}
+.list-head p{color:var(--ink-2);margin-top:14px;max-width:640px}
+.list-head .note{font-size:1.5rem;margin-top:10px;display:inline-block;border-bottom:2px solid var(--red);line-height:1.2}
+.list{max-width:1160px;margin:0 auto;padding:36px 24px 70px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{font-family:inherit;cursor:pointer;font-size:.88rem;font-weight:700;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink)}
+.filters button b{color:var(--red);margin-left:4px}
+.filters button.on{background:var(--ink);color:var(--paper)}
+.filters button.on b{color:#ff6a6e}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.post-card{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;transition:border-color .2s,transform .25s}
+.post-card:hover{border-color:var(--ink);transform:translateY(-3px) rotate(-.3deg)}
+.post-card .post-meta{margin-bottom:8px}
+.post-card h2{font-size:1.12rem;font-weight:800;line-height:1.5;letter-spacing:-.015em}
+.post-card p{font-size:.9rem;color:var(--ink-2);line-height:1.7;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer{border-top:1px solid var(--line);margin-top:20px}
+footer .in{max-width:1160px;margin:0 auto;padding:40px 24px 50px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600;color:var(--ink-2)}footer a:hover{color:var(--red)}
+@media (max-width:860px){.nav-links{display:none}.cards{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.pager .next{text-align:left}}
+@media (max-width:420px){.nav-in,.post-head .in,main,.list,.list-head .in,footer .in{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="logo" href="/" aria-label="MakeField AI 홈"><span>Make<u>Field</u></span><b>AI</b></a><div class="nav-links"><a class="on" href="/blog/">Field Notes</a><a href="/#fieldbook">Field Book</a><a href="/#session">Field Session</a><a href="/#author">만든 사람</a></div><a class="nav-cta" href="/#session">함께 만들기</a></div></nav>
+<div id="progress"></div>
+<header class="post-head"><div class="in">
+<div class="crumb"><span class="zone-id">N-01</span><a href="/blog/">Field Notes</a><span>·</span><span>매일의 현장 노트</span></div>
+<div class="post-meta"><span class="badge">AI 오답 노트</span><span>2026-12-15</span></div>
+<h1>AI 에이전트 구조 쉽게 설명하기, 비유 빼고 코드 한 장으로 다시 짠 이유</h1>
+<span class="tested">✓ FIELD-TESTED</span>
+</div></header>
+<main>
+<article>
+<img src="img/01_title.png" alt="01_title.png 타이틀카드 — &quot;AI 에이전트 구조 쉽게 설명하기 / &#x27;초딩 수준&#x27; 반려 뒤, 비유 빼고 코드 한 장으로&quot;" loading="lazy">
+<blockquote>&quot;지금 네가 해준 건 초딩 수준 같다&quot;</blockquote>
+<p>제가 AI한테 한 말이에요. AI 에이전트 구조를 쉽게 설명하는 PPT 2~3장을 맡겼는데, 돌아온 자료가 비유로 꽉 차 있었거든요.</p>
+<p><strong>한 줄 요약: 기술을 어느 정도 아는 동료에게 AI 에이전트 구조를 쉽게 설명할 때는, 업무 분야 비유보다 &quot;report.pdf 3쪽 요약해줘&quot; 같은 요청 하나가 하네스·모델·도구 사이를 오가는 순서를 실제 코드로 보여 주는 쪽이 통했습니다.</strong> 그리고 요구가 바뀌었을 땐 장을 덧붙이지 말고 처음부터 다시 짜야 했어요. (2026년 12월 기준)</p>
+<p>설비 쪽에서 15년 일한 엔지니어입니다. 요즘은 같이 일하는 분들한테 &quot;AI가 속에서 어떻게 돌아가냐&quot;를 설명할 일이 생기는데, 이번엔 그 설명 자료를 AI에게 맡겼다가 두 번 꺾였어요.</p>
+<h2>1. AI는 &#x27;쉽게&#x27;를 &#x27;비유 많이&#x27;로 알아들었어요</h2>
+<p>요청은 짧았습니다. 동료가 이해하기 쉽게, 많아 봐야 2~3장 요약.</p>
+<p>AI가 낸 첫 판은 이랬어요.<br>
+계층마다 제 업무 분야 설비에 빗댄 비유가 붙어 있고,<br>
+마지막 장엔 &quot;우리 일에 적용하면 1단계, 2단계…&quot; 표까지 있고..</p>
+<p>틀린 말은 없었어요. 그런데 읽고 나도 <strong>AI가 실제로 무슨 순서로 움직이는지는 하나도 안 남았습니다.</strong> 비유는 &quot;대충 이런 느낌&quot;까지만 데려다주더라고요. 듣는 사람이 기계·전기·코드를 만지는 엔지니어라면 그 느낌은 이미 갖고 있고요.</p>
+<p>그래서 이렇게 반려했어요. 원문 일부입니다.</p>
+<pre><code>내용 별로다.
+… 그냥 있는 그대로 해라
+… 하네스는 pdf 글자를 읽는 파이선 프로그램 뭐 이런식의 구조나 플로어
+지금 네가 해준건 초딩수준같다</code></pre>
+<h2>2. 비유를 빼고 넣은 실물 세 가지</h2>
+<p>두 번째 판에서는 비유를 전부 들어냈어요. 대신 들어간 건 세 가지였습니다.</p>
+<p><strong>① 계층표 — 역할 옆에 실제 기술 이름</strong></p>
+<div class="table-wrap"><table><thead><tr><th>계층</th><th>하는 일</th><th>실제로 쓰는 것</th></tr></thead><tbody><tr><td>① 모델</td><td>입력 글 → 다음 토큰 생성. 실행 기능 없음</td><td>GPT·Claude·Gemini API, Llama·Qwen 같은 오픈 모델</td></tr><tr><td>② 지식·메모리</td><td>모델이 모르는 정보 공급</td><td>RAG(검색해서 붙이기), 벡터DB, 대화 기록</td></tr><tr><td>③ 도구·연결</td><td>모델이 바깥 시스템을 쓰게 하는 접점</td><td>함수 호출, MCP</td></tr><tr><td>④ 하네스</td><td>프롬프트 조립, 모델 반복 호출, 도구 실행, 종료 판단</td><td>Claude Code·Codex CLI 같은 에이전트</td></tr><tr><td>⑤ 앱·통제</td><td>사용자 화면, 실행 전 승인, 로그, 평가</td><td>채팅 화면, 승인 절차, 평가셋</td></tr></tbody></table></div>
+<p><strong>하네스란, 모델을 감싸서 &quot;모델 호출 → 도구 실행 → 결과 붙여 다시 호출&quot;을 반복하고 언제 멈출지 정하는 프로그램</strong>이에요. 모델은 &quot;이 함수 실행해 줘&quot;라는 요청 글만 내놓고, 파일을 실제로 여는 건 하네스 쪽입니다.</p>
+<p><strong>② &#x27;report.pdf 3쪽 요약&#x27;이 지나가는 순서</strong></p>
+<img src="img/02_harness_loop.png" alt="02_harness_loop.png — 세 칸 레인(하네스 / 모델 / 도구 read_pdf). ① 하네스: 요청+도구 목록 조립 → ② 모델: &quot;read_pdf(page=3) 실행해 줘&quot; → ③ 도구: pypdf로 3쪽 글자 추출 → ④ 하네스: 결과를 대화에 붙여 모델 재호출 → ⑤ 모델: 요약문, 멈춤 → ⑥ 하네스: 출력. 빨간 펜 &quot;모델은 요청만 쓴다, 실행은 하네스&quot;" loading="lazy">
+<p>이 순서를 코드로 옮긴 게 자료에 넣은 개념 코드예요. 실제로 돌리는 코드는 아니고, 구조만 남긴 거예요.</p>
+<pre><code># harness.py  (개념 코드)
+tools = [READ_PDF_SCHEMA]   # 이름·설명·입력형식
+msgs = [{&quot;role&quot;: &quot;user&quot;,
+         &quot;content&quot;: &quot;report.pdf 3쪽 요약&quot;}]
+
+while True:                       # 에이전트 루프
+    r = llm.create(msgs, tools)   # (2)(5) 호출
+    msgs.append(r)
+    if r.stop_reason != &quot;tool_use&quot;:
+        break                     # (6) 종료
+    out = read_pdf(**r.tool_input)    # (3) 실행
+    msgs.append(tool_result(out))     # (4) 결과
+
+print(r.text)
+
+def read_pdf(path, page):         # 도구 = 일반 함수
+    pdf = PdfReader(path)          # pypdf
+    return pdf.pages[page-1].extract_text()</code></pre>
+<p><code>while</code> 한 줄이 &quot;에이전트&quot;의 정체라는 게 보이죠. 반복을 끝내는 조건은 모델이 더는 도구를 달라고 하지 않을 때(<code>stop_reason</code>이 <code>tool_use</code>가 아닐 때)예요.</p>
+<p><strong>③ MCP는 이 루프의 &#x27;③ 실행&#x27; 칸만 바꾼다</strong></p>
+<p>MCP(Model Context Protocol)는 도구를 앱 밖 서버로 빼서 표준 규격으로 연결하는 방식이에요. 메시지 순서는 네 단계입니다.</p>
+<pre><code>initialize  →  tools/list  →  tools/call  →  result
+(연결·버전)    (도구 목록)     (read_pdf 실행)  (추출 글자 반환)
+통신: JSON-RPC 2.0 / 전송: stdio(로컬) 또는 HTTP(원격)</code></pre>
+<p>위 코드에서 <code>read_pdf()</code>를 직접 부르던 자리가 &quot;MCP 서버에 실행 요청&quot;으로 바뀔 뿐, 루프와 판단 구조는 그대로예요. 여기까지 넣은 판을 보고 나온 반응이 &quot;많이 좋아졌네, 일단 이거 살려놓고&quot;였습니다.</p>
+<h2>3. 그다음 또 틀렸어요, 덧붙이기로</h2>
+<p>통과한 줄 알았는데 요구가 두 번 더 왔어요. 해외 기업들은 이걸 어떻게 짓는지, 그리고 모델 안쪽의 학문적인 구조.</p>
+<p>AI는 둘 다 <strong>기존 자료 앞뒤에 장을 붙이는 식</strong>으로 처리했어요.<br>
+기업 사례 2쪽 뒤에 붙이고,<br>
+학문 파트 3쪽 맨 앞에 붙이고..<br>
+2~3장짜리 요약이 본문 8쪽이 됐습니다.</p>
+<p>돌아온 말은 &quot;학문적 아키텍쳐는 좀 아쉬운데.. 분량 신경쓰지말고 … 다시 작성&quot;이었어요.</p>
+<p>요약 자료는 그대로 살려 두고, 구조 설명 자료를 <strong>처음부터 따로</strong> 짰습니다. 모델·학습, 추론 과정, 지식·메모리, 도구 연결, 하네스·에이전트, 애플리케이션 이렇게 6개 장으로 나누고, 장마다 출처 논문을 발표자 노트에 달았어요. 전 장을 그림으로 뽑아 눈으로 훑으니 줄바꿈 깨짐·글자 겹침이 8곳 나와서 고쳤고요.</p>
+<img src="img/03_patch_vs_rebuild.png" alt="03_patch_vs_rebuild.png — 위: 빨간 X &quot;덧붙이기&quot; — 요약 3장 앞뒤로 학문 3쪽·사례 2쪽이 덕지덕지 붙어 8쪽, 빨간 펜 &quot;요약도 아니고 해설도 아님&quot;. 아래: 초록 체크 &quot;목적별로 따로&quot; — 요약 자료(그대로 보존) / 구조 해설 자료(6개 장 새로). 캡션 &quot;요구가 바뀌면 구조부터&quot;" loading="lazy">
+<p>솔직히 이 새 자료는 아직 최종 판정을 못 받았어요. 노트에 단 논문 서지도 웹에서 다시 확인하는 일이 남아 있고요. 그래서 이 글의 결론은 &quot;합격&quot;이 아니라 <strong>&quot;두 번 틀린 자리가 어디였나&quot;</strong>입니다.</p>
+<h2>4. 그래서 지금은 이렇게 시킵니다</h2>
+<p>두 번 다 원인은 같았어요. 요청에 <strong>누가 듣는지, 무엇으로 보여 줄지</strong>를 안 적은 거예요. AI는 빈칸을 제일 무난한 쪽으로 채웁니다. &#x27;쉽게&#x27;의 무난한 해석이 비유였고, &#x27;추가해 줘&#x27;의 무난한 해석이 덧붙이기였던 거죠.</p>
+<div class="table-wrap"><table><thead><tr><th>요청에 비어 있던 칸</th><th>AI가 무난하게 채운 것</th><th>지금 적는 말</th></tr></thead><tbody><tr><td>누가 듣나</td><td>아무나 → 비유</td><td>기술 배경 있는 엔지니어</td></tr><tr><td>무엇으로 보여 주나</td><td>업무 분야 비유 + 적용 단계표</td><td>실제 요청 1건이 지나가는 순서와 개념 코드, 적용 얘기는 빼고</td></tr><tr><td>추가 요청은 어디에</td><td>기존 자료 앞뒤에 덧붙이기</td><td>목적이 다르면 새 자료로 따로, 기존 건 손대지 말 것</td></tr></tbody></table></div>
+<img src="img/04_request_fix.png" alt="04_request_fix.png — 왼쪽 빨간 카드 &quot;쉽게 / 추가해 줘&quot; → AI가 채운 빈칸(비유, 덧붙이기). 오른쪽 초록 카드 &quot;듣는 사람 + 보여 줄 실물 + 새로/덧붙여 지정&quot; → 개념 코드·메시지 순서·목적별 자료. 빨간 펜 &quot;빈칸은 무난한 쪽으로 채워진다&quot;" loading="lazy">
+<p>이 교훈은 AI 작업 규칙 파일에도 한 줄로 적어 뒀어요. AI 개념 설명 자료는 업무 비유 없이 실제 코드·메시지 순서로, 업무 연결은 요청할 때만.</p>
+<h2>자주 묻는 것</h2>
+<p><strong>Q. 비유는 아예 쓰면 안 되나요?</strong><br>
+듣는 사람이 기술을 전혀 모르는 자리라면 비유가 입구가 될 수 있어요. 제 경우는 듣는 쪽이 엔지니어였고, 비유가 &quot;무엇을 하는가&quot;를 대신해 버린 게 문제였습니다. 비유를 쓰더라도 바로 다음 장에 실물(코드·순서)이 있어야 했어요.</p>
+<p><strong>Q. 하네스랑 에이전트는 같은 말인가요?</strong><br>
+보통 &quot;에이전트 = 모델 + 하네스&quot;로 봐요. 같은 모델이어도 하네스가 도구를 어떻게 주고 언제 멈추는지에 따라 결과가 크게 달라집니다. 이 차이는 예전에 쓴 <a href="https://blog.naver.com/makefield_ai/224346963927" target="_blank" rel="noopener">같은 AI인데 결과가 다른 이유 글</a>에 경험으로 적어 뒀어요.</p>
+<p>여러분 팀에서 AI 구조를 설명할 때는 비유 쪽인가요, 코드 쪽인가요?</p>
+<hr>
+<p>일하는 분들 대상으로 AI 구조를 실제 코드 흐름으로 풀어 보는 자리가 필요하시면 makefield.ai로 연락 주세요.</p>
+<h2>출처</h2>
+<ul><li>실측: 2026년 12월 9일 설명 자료 작업 기록(요청·반려 원문, 버전별 구성, 개념 코드). 회사·업무 분야·자료 파일 이름은 뺐습니다.</li><li>Model Context Protocol 공식 문서 — 아키텍처(initialize·tools/list·tools/call), 전송 방식(stdio·HTTP), JSON-RPC 2.0 <a href="https://modelcontextprotocol.io/docs/learn/architecture" target="_blank" rel="noopener">https://modelcontextprotocol.io/docs/learn/architecture</a></li><li>Anthropic 문서, Tool use — <code>tool_use</code>·<code>tool_result</code>·<code>stop_reason</code> <a href="https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview" target="_blank" rel="noopener">https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview</a></li><li>pypdf 문서 — <code>PdfReader</code>, <code>extract_text()</code> <a href="https://pypdf.readthedocs.io/" target="_blank" rel="noopener">https://pypdf.readthedocs.io/</a></li></ul>
+<p>태그: #AI에이전트구조쉽게설명 #하네스뜻 #하네스엔지니어링 #MCP쉽게설명 #AI에이전트구조 #AI설명자료만들기 #AI발표자료 #에이전트루프 #tool_use #pypdf #파이썬AI에이전트 #비유vs코드 #클로드코드 #AI오답노트 #MakeFieldAI</p>
+</article>
+<div class="endcard">
+<span class="stamp">MakeField AI</span>
+<div class="k">S-01 · Field Session</div>
+<div class="t">이 글처럼, 당신의 업무에도 AI가 일할 자리를.</div>
+<div class="s">업무 하나를 가져오면 그 자리에서 같이 만들고 그대로 넘겨드립니다. 소규모 기업 방문 강의도 하니, 부담 없이 언제든 문의 주세요.</div>
+<div class="btns"><a class="btn btn-ink" data-track="blog_session_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카톡으로 방문 강의 문의</a><a class="btn btn-line" href="/#session">Field Session 보기</a><a class="btn btn-line" data-track="blog_session_inquiry" href="mailto:contact@makefield.ai?subject=%5BMakeField%20AI%5D%20%EB%B0%A9%EB%AC%B8%20%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98">메일 문의</a><a class="btn btn-line" href="/blog/">다른 노트 보기</a><a class="btn btn-line" href="https://blog.naver.com/makefield_ai/224516361437" target="_blank" rel="noopener">네이버 블로그에서 보기</a></div>
+</div>
+<div class="pager"><a class="prev" href="/blog/20261214-windows-update-active-hours-night-tasks-missed/"><div class="d">← 이전 노트</div><div class="t">윈도우 업데이트 활성 시간, 넓혔더니 새벽 예약 작업이 다 빠졌어요</div></a><span></span></div>
+</main>
+<footer><div class="in"><div>&copy; 2026 MakeField AI &middot; AI가 일할 현장을 만든다</div><div><a href="/">홈</a> &nbsp;&middot;&nbsp; <a href="/blog/">Field Notes</a> &nbsp;&middot;&nbsp; <a href="https://blog.naver.com/makefield_ai" rel="noopener">네이버 블로그</a> &nbsp;&middot;&nbsp; <a href="/book_1st/">독자 부록</a> &nbsp;&middot;&nbsp; <a data-track="footer_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카카오톡 문의</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@makefield.ai">메일</a></div></div></footer>
+<script>(function(){var b=document.getElementById("progress");if(!b)return;function u(){var h=document.documentElement;var m=h.scrollHeight-innerHeight;b.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>
