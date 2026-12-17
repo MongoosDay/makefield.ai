@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>워드 글자 잘림, 원인은 줄 간격과 표 행 높이의 &#x27;고정&#x27; 설정 | Field Notes · MakeField AI</title>
+<meta name="description" content="워드 글자 잘림은 대부분 글꼴 문제가 아니라 높이를 &#x27;고정&#x27;으로 묶어 둔 설정 문제다. 글자 윗부분이 잘리면 단락의 줄 간격, 표 칸 아래쪽 글자가 안 보이면 표의 행 높이를 먼저 확인한다.">
+<link rel="canonical" href="https://makefield.ai/blog/20261218-word-text-clipped-line-spacing-row-height/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="워드 글자 잘림, 원인은 줄 간격과 표 행 높이의 &#x27;고정&#x27; 설정 | Field Notes · MakeField AI">
+<meta property="og:description" content="워드 글자 잘림은 대부분 글꼴 문제가 아니라 높이를 &#x27;고정&#x27;으로 묶어 둔 설정 문제다. 글자 윗부분이 잘리면 단락의 줄 간격, 표 칸 아래쪽 글자가 안 보이면 표의 행 높이를 먼저 확인한다.">
+<meta property="og:url" content="https://makefield.ai/blog/20261218-word-text-clipped-line-spacing-row-height/">
+<meta property="og:image" content="https://makefield.ai/blog/20261218-word-text-clipped-line-spacing-row-height/img/01_title.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="/assets/mf-analytics.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "워드 글자 잘림, 원인은 줄 간격과 표 행 높이의 '고정' 설정", "datePublished": "2026-12-18", "inLanguage": "ko", "author": {"@type": "Organization", "name": "MakeField AI"}, "mainEntityOfPage": "https://makefield.ai/blog/20261218-word-text-clipped-line-spacing-row-height/"}</script>
+<style>
+:root{--paper:#f2ede3;--paper-2:#e8e1d3;--card:#f9f6f0;--ink:#171512;--ink-2:#4b463f;--muted:#857e73;--red:#d4252b;--line:rgba(23,21,18,.14);--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.pen{font-family:'Nanum Pen Script',cursive;color:var(--red);font-weight:400}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+nav{position:sticky;top:0;z-index:60;background:rgba(242,237,227,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;letter-spacing:-.025em;text-decoration:none;font-size:1.12rem;display:inline-flex;align-items:baseline;gap:.2em;color:var(--ink);line-height:1;padding-bottom:.3em}.logo u{text-decoration:none;position:relative}.logo u::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-.36em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2,6.5 Q48,13 98,2.5 Q48,8.6 2,6.5Z' fill='%23d4252b' stroke='%23d4252b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}.logo b{color:var(--red);font-weight:900;font-size:.6em;letter-spacing:0}
+.nav-links{display:flex;gap:24px;font-size:.88rem;font-weight:700}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+.nav-cta{font-size:.85rem;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.nav-cta:hover{background:var(--ink);color:var(--paper)}
+.zone-id{display:inline-block;font-family:var(--mono);font-weight:700;font-size:.74rem;color:#fff;background:var(--red);border-radius:5px;padding:2px 8px;letter-spacing:.04em}
+.post-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.post-head .in{max-width:760px;margin:0 auto;padding:64px 24px 48px}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:22px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--red)}
+.post-meta{display:flex;gap:12px;align-items:center;font-size:.86rem;color:var(--muted);font-weight:600;margin-bottom:14px}
+.badge{color:var(--red);font-weight:800}
+.post-head h1{font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:900;line-height:1.3;letter-spacing:-.035em}
+.post-head .tested{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-family:var(--mono);font-weight:700;font-size:.72rem;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:3px 10px;letter-spacing:.04em;transform:rotate(-2deg)}
+main{max-width:760px;margin:0 auto;padding:52px 24px 40px}
+article{font-size:1.06rem}
+article h2{font-size:1.45rem;font-weight:900;letter-spacing:-.025em;line-height:1.4;margin:56px 0 18px;padding-top:18px;border-top:2px solid var(--ink);position:relative}
+article h2::before{content:"§";position:absolute;right:0;top:14px;font-family:var(--mono);color:var(--red);font-size:1rem}
+article h3{font-size:1.14rem;font-weight:800;margin:36px 0 12px;padding-left:12px;border-left:3px solid var(--red)}
+article p{margin:0 0 22px;color:var(--ink)}
+article .table-wrap{overflow-x:auto;margin:0 0 26px;-webkit-overflow-scrolling:touch;border:1px solid #c9c1b2;border-radius:10px;background:#fff}
+article table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.6}
+article th{background:var(--ink);color:#fff;font-weight:700;text-align:left;padding:10px 14px}
+article td{padding:10px 14px;border-top:1px solid #e3ddd1;vertical-align:top;color:var(--ink)}
+article tbody tr:nth-child(even) td{background:#faf8f3}
+article table.rowhead td:first-child{background:var(--paper);font-weight:700}
+article ul,article ol{margin:0 0 22px;padding-left:1.4em}
+article li{margin:0 0 8px}
+article li::marker{color:var(--red)}
+article blockquote{margin:0 0 22px;padding:14px 18px;border-left:4px solid var(--red);background:#faf8f3;color:var(--ink-2)}
+article hr{border:0;border-top:1px dashed #c9c1b2;margin:34px 0}
+@media (max-width:640px){article table{font-size:.84rem}article th,article td{padding:8px 10px}}
+article strong{font-weight:800}
+article strong.u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+article img{display:block;margin:10px 0 30px;border-radius:6px;background:#fff;padding:8px;box-shadow:0 18px 30px -18px rgba(70,48,16,.45),0 0 0 1px var(--line)}
+article pre{background:var(--ink);color:#efe9dd;border-radius:10px;padding:20px 22px;overflow-x:auto;margin:0 0 26px;font-size:.86rem;line-height:1.65}
+article code{font-family:var(--mono)}
+article p code,article li code{background:var(--paper-2);padding:2px 7px;border-radius:5px;font-size:.88em;color:var(--ink)}
+article a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.endcard{margin-top:56px;border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:28px 28px 26px;position:relative}
+.endcard .k{font-size:.8rem;font-weight:800;color:var(--red)}
+.endcard .t{font-size:1.3rem;font-weight:900;letter-spacing:-.02em;margin-top:6px;line-height:1.4}
+.endcard .s{color:var(--ink-2);font-size:.95rem;margin-top:6px}
+.endcard .stamp{position:absolute;right:18px;top:-15px;background:var(--paper);font-family:var(--mono);font-weight:700;font-size:.7rem;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:4px 10px;transform:rotate(6deg)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--paper-2)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pager .d{font-size:.78rem;font-weight:800;color:var(--muted)}
+.pager .t{font-size:.95rem;font-weight:800;line-height:1.45;margin-top:4px}
+.pager .next{text-align:right}
+.list-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.list-head .in{max-width:1160px;margin:0 auto;padding:72px 24px 52px}
+.list-head h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:16px}
+.list-head p{color:var(--ink-2);margin-top:14px;max-width:640px}
+.list-head .note{font-size:1.5rem;margin-top:10px;display:inline-block;border-bottom:2px solid var(--red);line-height:1.2}
+.list{max-width:1160px;margin:0 auto;padding:36px 24px 70px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{font-family:inherit;cursor:pointer;font-size:.88rem;font-weight:700;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink)}
+.filters button b{color:var(--red);margin-left:4px}
+.filters button.on{background:var(--ink);color:var(--paper)}
+.filters button.on b{color:#ff6a6e}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.post-card{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;transition:border-color .2s,transform .25s}
+.post-card:hover{border-color:var(--ink);transform:translateY(-3px) rotate(-.3deg)}
+.post-card .post-meta{margin-bottom:8px}
+.post-card h2{font-size:1.12rem;font-weight:800;line-height:1.5;letter-spacing:-.015em}
+.post-card p{font-size:.9rem;color:var(--ink-2);line-height:1.7;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer{border-top:1px solid var(--line);margin-top:20px}
+footer .in{max-width:1160px;margin:0 auto;padding:40px 24px 50px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600;color:var(--ink-2)}footer a:hover{color:var(--red)}
+@media (max-width:860px){.nav-links{display:none}.cards{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.pager .next{text-align:left}}
+@media (max-width:420px){.nav-in,.post-head .in,main,.list,.list-head .in,footer .in{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="logo" href="/" aria-label="MakeField AI 홈"><span>Make<u>Field</u></span><b>AI</b></a><div class="nav-links"><a class="on" href="/blog/">Field Notes</a><a href="/#fieldbook">Field Book</a><a href="/#session">Field Session</a><a href="/#author">만든 사람</a></div><a class="nav-cta" href="/#session">함께 만들기</a></div></nav>
+<div id="progress"></div>
+<header class="post-head"><div class="in">
+<div class="crumb"><span class="zone-id">N-01</span><a href="/blog/">Field Notes</a><span>·</span><span>매일의 현장 노트</span></div>
+<div class="post-meta"><span class="badge">막힐 때 해결</span><span>2026-12-18</span></div>
+<h1>워드 글자 잘림, 원인은 줄 간격과 표 행 높이의 &#x27;고정&#x27; 설정</h1>
+<span class="tested">✓ FIELD-TESTED</span>
+</div></header>
+<main>
+<article>
+<img src="img/01_title.png" alt="01_title.png 타이틀카드 — &quot;워드 글자 잘림 / 원인은 줄 간격과 표 행 높이의 &#x27;고정&#x27; 설정&quot;" loading="lazy">
+<p>워드 글자 잘림은 대부분 글꼴 문제가 아니라 <strong>높이를 &#x27;고정&#x27;으로 묶어 둔 설정</strong> 문제다. 글자 윗부분이 잘리면 단락의 줄 간격, 표 칸 아래쪽 글자가 안 보이면 표의 행 높이를 먼저 확인한다.</p>
+<p><strong>핵심 사실: Word에서 줄 간격을 &#x27;고정&#x27;(Exactly)으로 두면 지정한 높이만 쓰고, 표 행 높이를 정확한 값으로 두면 내용을 추가해도 셀이 늘어나지 않는다. 두 경우 모두 &#x27;최소&#x27;(At least) 계열로 바꾸면 내용에 맞춰 높이가 늘어나 잘림이 풀린다.</strong> (2026년 12월 기준, Windows용 Word 공식 문서 확인)</p>
+<p>작성자는 제조 현장에서 자동화·제어 업무를 15년째 하고 있다. 보고서 서식 작업 일부를 AI에게 맡기고, 결과는 사람이 PDF로 검수하는 방식으로 일한다. 아래 사례도 그 과정에서 나왔다.</p>
+<h2>1. 증상: 제목 글자 위쪽이 잘려 나왔다</h2>
+<p>2026년 11월 6일, AI가 python-docx로 만든 워드 문서에서 제목 글자 윗부분이 잘려 보였다. 당시 남긴 말은 이 한 줄이다.</p>
+<pre><code>양식이 좀 이상한데? 글 자체가 위에가 좀 짤려있다?</code></pre>
+<ul><li>제목 글자 크기: 12pt</li><li>해당 단락 줄 간격: &#x27;고정 12pt&#x27;</li><li>오류 메시지: 없음. 문서는 정상으로 열리고 저장도 된다</li></ul>
+<p>이 사건에서는 같은 문서에 문단 앞 네모 점, 표 테두리 누락까지 겹쳤다. 그 두 건의 원인과 해결은 <a href="https://blog.naver.com/makefield_ai/224467769637" target="_blank" rel="noopener">워드 문단 앞 작은 네모 점, 제목 윗부분 잘림</a>에 정리했다. 이 글은 &#x27;글자 잘림&#x27; 하나만 다룬다.</p>
+<h2>2. 원인: 높이가 고정이면 넘치는 부분은 칸 밖으로 나간다</h2>
+<p>Word는 줄 높이와 표 행 높이를 각각 다른 규칙으로 정한다. Microsoft 문서의 정의는 다음과 같다.</p>
+<div class="table-wrap"><table><thead><tr><th>대상</th><th>설정</th><th>공식 정의(요지)</th><th>잘림 위험</th></tr></thead><tbody><tr><td>단락 줄 간격</td><td>고정(Exactly)</td><td>정확히 지정한 만큼의 공간만 사용</td><td>글자 크기가 값과 같거나 크면 윗부분 잘림(이번 사례: 12pt=12pt)</td></tr><tr><td>단락 줄 간격</td><td>최소(At least)</td><td>최소한 지정한 값, 필요하면 늘어남</td><td>없음</td></tr><tr><td>표 행 높이</td><td>고정(Exactly)</td><td>행 높이가 정확한 값</td><td>둘째 줄부터 칸 밖으로 밀려 안 보임</td></tr><tr><td>표 행 높이</td><td>최소한 이상(At least)</td><td>최소 지정값, 내용에 맞춰 늘어남</td><td>없음</td></tr></tbody></table></div>
+<p>이번 사례는 첫 번째 줄에 해당한다. 글자 크기 12pt에 줄 높이도 12pt로 묶였고, 글자 윗부분이 줄 밖으로 밀려 잘렸다. 표 행 높이 경우는 이번 사건에서 직접 겪지 않았고, 위 표는 Microsoft 공식 문서 기준으로 정리했다.</p>
+<img src="img/02_where_clipped_cause.png" alt="어디가 잘렸나로 원인 가르기 — 왼쪽 &#x27;글자 윗부분이 잘림&#x27; 상자 → &#x27;단락 줄 간격 = 고정&#x27; → &#x27;최소 또는 1줄로 변경&#x27;(초록) / 오른쪽 &#x27;표 칸에서 둘째 줄부터 안 보임&#x27; 상자 → &#x27;표 행 높이 = 고정&#x27; → &#x27;최소한 이상으로 변경&#x27;(초록), 아래 손글씨 &quot;공통 원인 = 높이를 &#x27;고정&#x27;으로 묶음&quot;" loading="lazy">
+<h2>3. 해결: 고정을 최소로 바꾸는 3단계</h2>
+<ol><li><strong>단락 줄 간격 변경</strong>: 잘린 단락 선택 → 홈 → 줄 및 단락 간격 → 줄 간격 옵션 → 줄 간격 상자에서 &#x27;고정&#x27; 대신 &#x27;최소&#x27; 또는 &#x27;1줄&#x27; 선택 → 확인</li><li><strong>표 행 높이 변경</strong>: 표 선택 → 마우스 오른쪽 → 표 속성 → 행 탭 → &#x27;높이 지정&#x27; 확인란 선택 → 행 높이 옆 화살표에서 &#x27;최소한 이상&#x27; 선택 → 확인</li><li><strong>코드로 만든 문서</strong>: 생성 스크립트에서 &#x27;고정&#x27; 규칙을 &#x27;최소&#x27;로 교체</li></ol>
+<p>3번은 이번 사례에서 실제로 쓴 코드다(발췌).</p>
+<pre><code>if line:  # &#x27;고정&#x27;이면 글자 윗부분 잘림 → &#x27;최소&#x27;로 적용
+    pf.line_spacing_rule = WD_LINE_SPACING.AT_LEAST
+    pf.line_spacing = Pt(line)</code></pre>
+<p>본문 단락은 &#x27;최소&#x27;, 제목은 줄 간격을 1줄로 돌리고 아래 여백 6pt를 줬다. 표 행 높이를 코드로 넣는 경우에는 python-docx의 <code>WD_ROW_HEIGHT_RULE.AT_LEAST</code>가 같은 역할을 한다(python-docx 공식 문서).</p>
+<img src="img/03_row_height_exact_vs_atleast.png" alt="표 행 높이 고정 vs 최소한 이상 — 왼쪽 &#x27;고정 14pt&#x27; 칸에 &quot;첫 줄&quot;만 보이고 &quot;둘째 줄&quot;이 칸 아래로 잘려 나간 모습(빨강), 오른쪽 &#x27;최소한 이상 14pt&#x27; 칸이 두 줄 높이로 늘어나 둘 다 보이는 모습(초록), 아래 한 줄 &quot;고정 = 칸이 안 늘어남 / 최소한 이상 = 내용만큼 늘어남&quot;" loading="lazy">
+<h3>고려한 다른 방법</h3>
+<ul><li><strong>고정 값을 키우기</strong>(예: 12pt 글자에 고정 14pt): 당장은 풀리지만 글자 크기를 바꾸면 다시 잘린다</li><li><strong>글자 크기 줄이기</strong>: 양식의 글자 크기가 바뀌므로 채택하지 않음</li><li><strong>최소로 변경</strong>: 평소에는 지정값을 유지하고 필요할 때만 늘어난다. 이번 사례에서 채택</li></ul>
+<h2>4. 확인 방법: 워드 글자 잘림은 화면이 아니라 PDF로 본다</h2>
+<p>수정 후에는 PDF로 다시 저장해 잘렸던 위치를 눈으로 확인한다. 이번 사례도 PDF로 다시 뽑아 제목이 온전히 나온 것을 확인하고 종료했다. 화면 표시와 인쇄 결과가 다를 수 있어서다.</p>
+<p>문서가 길면 &#x27;고정&#x27;이 걸린 곳을 코드로 먼저 찾는다. 아래는 이 글을 쓰며 시험 문서로 실행해 본 점검 코드다.</p>
+<pre><code>from docx import Document
+from docx.enum.text import WD_LINE_SPACING
+from docx.enum.table import WD_ROW_HEIGHT_RULE
+
+doc = Document(&quot;검사할문서.docx&quot;)
+for i, p in enumerate(doc.paragraphs):
+    if p.paragraph_format.line_spacing_rule == WD_LINE_SPACING.EXACTLY:
+        print(f&quot;단락 {i}: 줄 간격 고정 {p.paragraph_format.line_spacing.pt}pt | {p.text[:20]}&quot;)
+for ti, table in enumerate(doc.tables):
+    for ri, row in enumerate(table.rows):
+        if row.height_rule == WD_ROW_HEIGHT_RULE.EXACTLY:
+            print(f&quot;표 {ti} 행 {ri}: 행 높이 고정 {row.height.pt}pt&quot;)</code></pre>
+<p>시험 문서(12pt 글자에 고정 12pt 단락 1개, 고정 14pt 행 1개) 출력 결과는 다음과 같다.</p>
+<pre><code>단락 0: 줄 간격 고정 12.0pt | 제목
+표 0 행 0: 행 높이 고정 14.0pt</code></pre>
+<p>한계: 단락에 직접 넣은 설정만 읽는다. 스타일에서 물려받은 값과 표 안 단락은 잡지 않으므로 결과가 0건이어도 PDF 확인은 생략하지 않는다.</p>
+<img src="img/04_check_order.png" alt="글자 잘림 점검 순서 — ① 잘린 위치 확인(윗부분 / 표 칸 아래) → ② 줄 간격·행 높이에서 &#x27;고정&#x27; 찾기(코드 점검 가능) → ③ &#x27;최소&#x27; 계열로 변경 → ④ PDF로 저장해 같은 위치 재확인(초록 체크), 옆 손글씨 &quot;화면만 보고 끝내지 않음&quot;" loading="lazy">
+<h2>5. 같은 증상, 다른 경우</h2>
+<p>글자나 행이 &#x27;잘려 보이는&#x27; 증상이라도 원인이 다른 경우가 있다. 이 블로그에 정리한 사례는 다음과 같다.</p>
+<ul><li><strong>워드 문단 앞 네모 점·표 테두리 누락</strong>: 이 글과 같은 문서에서 나온 나머지 두 증상 → <a href="https://blog.naver.com/makefield_ai/224467769637" target="_blank" rel="noopener">워드 문단 앞 작은 네모 점, 제목 윗부분 잘림</a></li><li><strong>python-pptx 표에서 마지막 행이 안 보임</strong>: 표가 잘린 것이 아니라 아래 도형이 표를 덮은 경우 → <a href="https://blog.naver.com/makefield_ai/224415277543" target="_blank" rel="noopener">python-pptx 표 잘림</a></li><li><strong>마크다운을 PDF로 바꿨더니 깨짐</strong>: 코드블록 폰트·줄바꿈·괘선 폭 문제 → <a href="https://blog.naver.com/makefield_ai/224419709995" target="_blank" rel="noopener">마크다운 PDF 변환 깨짐</a></li></ul>
+<h2>6. 자주 묻는 질문</h2>
+<p><strong>Q. 줄 간격을 1줄로 했는데도 워드 글자 잘림이 남는다.</strong><br>
+A. 해당 단락이 아니라 표 행 높이가 고정일 수 있다. 표 안 글자라면 표 속성 → 행 탭의 행 높이 설정을 확인한다.</p>
+<p><strong>Q. &#x27;최소&#x27;와 &#x27;1줄&#x27;은 어느 쪽이 낫나.</strong><br>
+A. 둘 다 잘림은 풀린다. 양식의 줄 높이를 유지해야 하는 본문은 &#x27;최소&#x27;, 크기가 큰 제목은 &#x27;1줄&#x27;로 나눠 적용했다.</p>
+<p><strong>Q. AI가 만든 문서에서 유독 자주 생기는 이유는 무엇인가.</strong><br>
+A. 이번 사례에서는 양식을 그대로 재현하려고 줄 간격을 &#x27;고정&#x27;으로 넣은 코드가 원인이었다. 생성 결과를 PDF로 한 번 뽑아 보는 단계가 있으면 바로 드러난다.</p>
+<p>다음 글에서는 AI가 만든 문서를 PDF로 검수할 때 실제로 보는 항목 순서를 정리한다.</p>
+<p>문서 자동화를 실무에 붙이는 과정은 makefield.ai에 기록하고 있다.</p>
+<h2>출처</h2>
+<ul><li>Microsoft Learn, WdLineSpacing enumeration (Word) — Exactly/AtLeast 정의 → <a href="https://learn.microsoft.com/en-us/office/vba/api/word.wdlinespacing" target="_blank" rel="noopener">https://learn.microsoft.com/en-us/office/vba/api/word.wdlinespacing</a></li><li>Microsoft Learn, WdRowHeightRule enumeration (Word) — 행 높이 Exactly/AtLeast/Auto 정의 → <a href="https://learn.microsoft.com/en-us/office/vba/api/word.wdrowheightrule" target="_blank" rel="noopener">https://learn.microsoft.com/en-us/office/vba/api/word.wdrowheightrule</a></li><li>Microsoft Learn, TableRowHeight (Open XML, hRule=&quot;exact&quot; 예시) → <a href="https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.tablerowheight" target="_blank" rel="noopener">https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.tablerowheight</a></li><li>Microsoft 지원, Word에서 내용과 함께 확장되도록 표 셀 설정 → <a href="https://support.microsoft.com/ko-kr/word/set-table-cells-to-expand-with-contents-in-word" target="_blank" rel="noopener">https://support.microsoft.com/ko-kr/word/set-table-cells-to-expand-with-contents-in-word</a></li><li>Microsoft 지원, Word에서 줄 및 단락 간격 변경 → <a href="https://support.microsoft.com/ko-kr/word/change-the-line-spacing-in-word" target="_blank" rel="noopener">https://support.microsoft.com/ko-kr/word/change-the-line-spacing-in-word</a></li><li>python-docx 공식 문서, WD_ROW_HEIGHT_RULE → <a href="https://python-docx.readthedocs.io/en/latest/api/enum/WdRowHeightRule.html" target="_blank" rel="noopener">https://python-docx.readthedocs.io/en/latest/api/enum/WdRowHeightRule.html</a></li></ul>
+<p>태그: #워드글자잘림 #워드글자윗부분잘림 #워드줄간격 #줄간격고정 #줄간격최소 #워드표행높이 #표속성 #워드표글자안보임 #워드오류해결 #MSWord #pythondocx #AI문서작성 #보고서양식 #업무자동화 #MakeFieldAI</p>
+</article>
+<div class="endcard">
+<span class="stamp">MakeField AI</span>
+<div class="k">S-01 · Field Session</div>
+<div class="t">이 글처럼, 당신의 업무에도 AI가 일할 자리를.</div>
+<div class="s">업무 하나를 가져오면 그 자리에서 같이 만들고 그대로 넘겨드립니다. 소규모 기업 방문 강의도 하니, 부담 없이 언제든 문의 주세요.</div>
+<div class="btns"><a class="btn btn-ink" data-track="blog_session_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카톡으로 방문 강의 문의</a><a class="btn btn-line" href="/#session">Field Session 보기</a><a class="btn btn-line" data-track="blog_session_inquiry" href="mailto:contact@makefield.ai?subject=%5BMakeField%20AI%5D%20%EB%B0%A9%EB%AC%B8%20%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98">메일 문의</a><a class="btn btn-line" href="/blog/">다른 노트 보기</a><a class="btn btn-line" href="https://blog.naver.com/makefield_ai/224520999530" target="_blank" rel="noopener">네이버 블로그에서 보기</a></div>
+</div>
+<div class="pager"><a class="prev" href="/blog/20261218-sendkeys-wrong-window-focus-check-out-null/"><div class="d">← 이전 노트</div><div class="t">SendKeys가 엉뚱한 창에 입력될 때, 포커스 확인을 Out-Null이 삼켰다</div></a><span></span></div>
+</main>
+<footer><div class="in"><div>&copy; 2026 MakeField AI &middot; AI가 일할 현장을 만든다</div><div><a href="/">홈</a> &nbsp;&middot;&nbsp; <a href="/blog/">Field Notes</a> &nbsp;&middot;&nbsp; <a href="https://blog.naver.com/makefield_ai" rel="noopener">네이버 블로그</a> &nbsp;&middot;&nbsp; <a href="/book_1st/">독자 부록</a> &nbsp;&middot;&nbsp; <a data-track="footer_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카카오톡 문의</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@makefield.ai">메일</a></div></div></footer>
+<script>(function(){var b=document.getElementById("progress");if(!b)return;function u(){var h=document.documentElement;var m=h.scrollHeight-innerHeight;b.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>
