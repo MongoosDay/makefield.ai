@@ -1,12 +1,12 @@
 {
   "agents": 13,
-  "kb_docs": 732,
-  "kb_lines": 252070,
+  "kb_docs": 734,
+  "kb_lines": 252184,
   "categories": 22,
-  "activity_count": 1797,
-  "total_tokens": 45661139198,
-  "inference_count": 217636,
+  "activity_count": 1825,
+  "total_tokens": 46196096082,
+  "inference_count": 220915,
   "career_start": "2011-01-01",
   "start_date": "2026-04-01",
-  "updated": "2026-12-16"
+  "updated": "2026-12-18"
 }
