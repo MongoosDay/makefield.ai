@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>디스코드 알림 채널 변경 후에도 옛 채널로 올 때, 범인은 우회 스크립트 3개 | Field Notes · MakeField AI</title>
+<meta name="description" content="디스코드 알림 채널 변경을 끝냈다고 보고받고 나흘이 지났다. 질문용 채널에는 여전히 자동 알림이 들어오고 있었다. 원인은 알림 공용 함수를 거치지 않고 봇 토큰으로 직접 메시지를 보내던 스크립트 3개였다.">
+<link rel="canonical" href="https://makefield.ai/blog/20261219-discord-alert-channel-change-old-channel-bypass-scripts/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="디스코드 알림 채널 변경 후에도 옛 채널로 올 때, 범인은 우회 스크립트 3개 | Field Notes · MakeField AI">
+<meta property="og:description" content="디스코드 알림 채널 변경을 끝냈다고 보고받고 나흘이 지났다. 질문용 채널에는 여전히 자동 알림이 들어오고 있었다. 원인은 알림 공용 함수를 거치지 않고 봇 토큰으로 직접 메시지를 보내던 스크립트 3개였다.">
+<meta property="og:url" content="https://makefield.ai/blog/20261219-discord-alert-channel-change-old-channel-bypass-scripts/">
+<meta property="og:image" content="https://makefield.ai/blog/20261219-discord-alert-channel-change-old-channel-bypass-scripts/img/01_title.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="/assets/mf-analytics.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "디스코드 알림 채널 변경 후에도 옛 채널로 올 때, 범인은 우회 스크립트 3개", "datePublished": "2026-12-19", "inLanguage": "ko", "author": {"@type": "Organization", "name": "MakeField AI"}, "mainEntityOfPage": "https://makefield.ai/blog/20261219-discord-alert-channel-change-old-channel-bypass-scripts/"}</script>
+<style>
+:root{--paper:#f2ede3;--paper-2:#e8e1d3;--card:#f9f6f0;--ink:#171512;--ink-2:#4b463f;--muted:#857e73;--red:#d4252b;--line:rgba(23,21,18,.14);--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.pen{font-family:'Nanum Pen Script',cursive;color:var(--red);font-weight:400}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+nav{position:sticky;top:0;z-index:60;background:rgba(242,237,227,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;letter-spacing:-.025em;text-decoration:none;font-size:1.12rem;display:inline-flex;align-items:baseline;gap:.2em;color:var(--ink);line-height:1;padding-bottom:.3em}.logo u{text-decoration:none;position:relative}.logo u::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-.36em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2,6.5 Q48,13 98,2.5 Q48,8.6 2,6.5Z' fill='%23d4252b' stroke='%23d4252b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}.logo b{color:var(--red);font-weight:900;font-size:.6em;letter-spacing:0}
+.nav-links{display:flex;gap:24px;font-size:.88rem;font-weight:700}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+.nav-cta{font-size:.85rem;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.nav-cta:hover{background:var(--ink);color:var(--paper)}
+.zone-id{display:inline-block;font-family:var(--mono);font-weight:700;font-size:.74rem;color:#fff;background:var(--red);border-radius:5px;padding:2px 8px;letter-spacing:.04em}
+.post-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.post-head .in{max-width:760px;margin:0 auto;padding:64px 24px 48px}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:22px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--red)}
+.post-meta{display:flex;gap:12px;align-items:center;font-size:.86rem;color:var(--muted);font-weight:600;margin-bottom:14px}
+.badge{color:var(--red);font-weight:800}
+.post-head h1{font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:900;line-height:1.3;letter-spacing:-.035em}
+.post-head .tested{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-family:var(--mono);font-weight:700;font-size:.72rem;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:3px 10px;letter-spacing:.04em;transform:rotate(-2deg)}
+main{max-width:760px;margin:0 auto;padding:52px 24px 40px}
+article{font-size:1.06rem}
+article h2{font-size:1.45rem;font-weight:900;letter-spacing:-.025em;line-height:1.4;margin:56px 0 18px;padding-top:18px;border-top:2px solid var(--ink);position:relative}
+article h2::before{content:"§";position:absolute;right:0;top:14px;font-family:var(--mono);color:var(--red);font-size:1rem}
+article h3{font-size:1.14rem;font-weight:800;margin:36px 0 12px;padding-left:12px;border-left:3px solid var(--red)}
+article p{margin:0 0 22px;color:var(--ink)}
+article .table-wrap{overflow-x:auto;margin:0 0 26px;-webkit-overflow-scrolling:touch;border:1px solid #c9c1b2;border-radius:10px;background:#fff}
+article table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.6}
+article th{background:var(--ink);color:#fff;font-weight:700;text-align:left;padding:10px 14px}
+article td{padding:10px 14px;border-top:1px solid #e3ddd1;vertical-align:top;color:var(--ink)}
+article tbody tr:nth-child(even) td{background:#faf8f3}
+article table.rowhead td:first-child{background:var(--paper);font-weight:700}
+article ul,article ol{margin:0 0 22px;padding-left:1.4em}
+article li{margin:0 0 8px}
+article li::marker{color:var(--red)}
+article blockquote{margin:0 0 22px;padding:14px 18px;border-left:4px solid var(--red);background:#faf8f3;color:var(--ink-2)}
+article hr{border:0;border-top:1px dashed #c9c1b2;margin:34px 0}
+@media (max-width:640px){article table{font-size:.84rem}article th,article td{padding:8px 10px}}
+article strong{font-weight:800}
+article strong.u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+article img{display:block;margin:10px 0 30px;border-radius:6px;background:#fff;padding:8px;box-shadow:0 18px 30px -18px rgba(70,48,16,.45),0 0 0 1px var(--line)}
+article pre{background:var(--ink);color:#efe9dd;border-radius:10px;padding:20px 22px;overflow-x:auto;margin:0 0 26px;font-size:.86rem;line-height:1.65}
+article code{font-family:var(--mono)}
+article p code,article li code{background:var(--paper-2);padding:2px 7px;border-radius:5px;font-size:.88em;color:var(--ink)}
+article a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.endcard{margin-top:56px;border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:28px 28px 26px;position:relative}
+.endcard .k{font-size:.8rem;font-weight:800;color:var(--red)}
+.endcard .t{font-size:1.3rem;font-weight:900;letter-spacing:-.02em;margin-top:6px;line-height:1.4}
+.endcard .s{color:var(--ink-2);font-size:.95rem;margin-top:6px}
+.endcard .stamp{position:absolute;right:18px;top:-15px;background:var(--paper);font-family:var(--mono);font-weight:700;font-size:.7rem;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:4px 10px;transform:rotate(6deg)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--paper-2)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pager .d{font-size:.78rem;font-weight:800;color:var(--muted)}
+.pager .t{font-size:.95rem;font-weight:800;line-height:1.45;margin-top:4px}
+.pager .next{text-align:right}
+.list-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.list-head .in{max-width:1160px;margin:0 auto;padding:72px 24px 52px}
+.list-head h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:16px}
+.list-head p{color:var(--ink-2);margin-top:14px;max-width:640px}
+.list-head .note{font-size:1.5rem;margin-top:10px;display:inline-block;border-bottom:2px solid var(--red);line-height:1.2}
+.list{max-width:1160px;margin:0 auto;padding:36px 24px 70px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{font-family:inherit;cursor:pointer;font-size:.88rem;font-weight:700;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink)}
+.filters button b{color:var(--red);margin-left:4px}
+.filters button.on{background:var(--ink);color:var(--paper)}
+.filters button.on b{color:#ff6a6e}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.post-card{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;transition:border-color .2s,transform .25s}
+.post-card:hover{border-color:var(--ink);transform:translateY(-3px) rotate(-.3deg)}
+.post-card .post-meta{margin-bottom:8px}
+.post-card h2{font-size:1.12rem;font-weight:800;line-height:1.5;letter-spacing:-.015em}
+.post-card p{font-size:.9rem;color:var(--ink-2);line-height:1.7;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer{border-top:1px solid var(--line);margin-top:20px}
+footer .in{max-width:1160px;margin:0 auto;padding:40px 24px 50px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600;color:var(--ink-2)}footer a:hover{color:var(--red)}
+@media (max-width:860px){.nav-links{display:none}.cards{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.pager .next{text-align:left}}
+@media (max-width:420px){.nav-in,.post-head .in,main,.list,.list-head .in,footer .in{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="logo" href="/" aria-label="MakeField AI 홈"><span>Make<u>Field</u></span><b>AI</b></a><div class="nav-links"><a class="on" href="/blog/">Field Notes</a><a href="/#fieldbook">Field Book</a><a href="/#session">Field Session</a><a href="/#author">만든 사람</a></div><a class="nav-cta" href="/#session">함께 만들기</a></div></nav>
+<div id="progress"></div>
+<header class="post-head"><div class="in">
+<div class="crumb"><span class="zone-id">N-01</span><a href="/blog/">Field Notes</a><span>·</span><span>매일의 현장 노트</span></div>
+<div class="post-meta"><span class="badge">막힐 때 해결</span><span>2026-12-19</span></div>
+<h1>디스코드 알림 채널 변경 후에도 옛 채널로 올 때, 범인은 우회 스크립트 3개</h1>
+<span class="tested">✓ FIELD-TESTED</span>
+</div></header>
+<main>
+<article>
+<img src="img/01_title.png" alt="01_title.png 타이틀카드 — &quot;디스코드 알림 채널 변경 후에도 옛 채널로 올 때 / 공용 함수만 고치면 우회하는 스크립트가 남는다&quot;" loading="lazy">
+<p>디스코드 알림 채널 변경을 끝냈다고 보고받고 나흘이 지났다. 질문용 채널에는 여전히 자동 알림이 들어오고 있었다.<br>
+원인은 알림 공용 함수를 거치지 않고 봇 토큰으로 직접 메시지를 보내던 스크립트 3개였다.</p>
+<p>요약은 세 줄이다.</p>
+<ul><li>알림 경로를 옮길 때 공용 함수만 고치면, 그 함수를 우회해 직접 보내는 코드는 옛 경로로 계속 나간다</li><li>완료 기준은 &quot;함수를 바꿨다&quot;가 아니라 <strong>&quot;옛 채널로 들어오는 자동 발신이 0건&quot;</strong>이어야 한다</li><li>확인은 채널 이름이 아니라 채널 고유 ID 기준으로 한다(2026년 12월, 디스코드 웹훅·봇 API 환경)</li></ul>
+<h2>1. 12월 13일, 알림 채널 분리는 &quot;완료&quot;로 끝났다</h2>
+<p>배경은 이 블로그의 전편(디스코드 웹훅을 걸었더니 공개 채널이었던 건)과 같다. 봇에게 질문하고 답을 받는 채널 하나에 예약 자동화가 보내는 &quot;실패·완료·건너뜀&quot; 알림이 섞여 읽기 어려웠다. 그래서 AI(터미널에서 도는 코딩 AI)에게 자동 알림만 공지 채널로 빼라고 지시했다.</p>
+<p>설비 제어·데이터 업무를 15년 해 왔고, 개인 PC의 예약 자동화 알림은 전부 디스코드로 받는다. 알림이 어디로 가는지가 곧 아침 점검 동선이다.</p>
+<p>AI가 한 작업은 다음과 같았다.</p>
+<ul><li>공용 알림 함수를 &quot;웹훅 우선, 실패 시 기존 봇 경로&quot;로 변경</li><li>이 함수를 호출하던 자동화 5개가 코드 수정 없이 공지 채널로 전환</li><li>작업 기록에 한 줄 추가: &quot;봇 토큰 직결 스크립트 1개는 계속 옛 채널로 감(미변경)&quot;</li></ul>
+<p>마지막 줄이 문제의 씨앗이었다. 예외를 알고 기록까지 했지만 고치는 일정은 잡지 않았다. 그리고 실제 예외는 1개가 아니었다.</p>
+<h2>2. 12월 17일, 옛 채널로 계속 오던 알림의 출처</h2>
+<p>나흘 뒤 지적이 나왔다. &quot;질문하면 답하는 봇 채널에 아직도 다른 알림이 계속 온다.&quot;</p>
+<p>AI가 실측한 결과, 공용 함수를 거치지 않고 봇 토큰과 채널 번호를 각자 들고 직접 API를 부르는 스크립트가 <strong>3개</strong>였다. 이 3개가 여러 예약 작업에 연결돼 매일 옛 채널로 알림을 보내고 있었다.</p>
+<img src="img/02_bypass_routes.png" alt="02_bypass_routes.png — 왼쪽 위 &#x27;공용 알림 함수&#x27; 박스로 들어가는 자동화 5개 화살표, 함수에서 &#x27;공지 채널&#x27;로 초록 체크. 아래쪽 &#x27;직접 보내는 스크립트 3개&#x27; 박스는 함수를 건너뛰고 &#x27;질문 채널(옛 채널)&#x27;로 빨간 화살표, 빨간 펜 &quot;함수를 안 거친다&quot;. 캡션 &quot;함수를 바꾼 범위 ≠ 알림이 나가는 범위&quot;" loading="lazy">
+<p>구조로 보면 당연한 결과다. 공용 함수 변경은 공용 함수를 부르는 코드에만 적용된다. 직접 보내는 코드는 자기 안에 옛 주소를 들고 있으므로 아무 영향을 받지 않는다. 12월 13일의 &quot;완료&quot;는 함수 기준 완료였고, 채널 기준 완료가 아니었다.</p>
+<h2>3. 스크립트마다 고치지 않고 공용 함수에 분기를 넣었다</h2>
+<p>선택지는 셋이었다.</p>
+<div class="table-wrap"><table><thead><tr><th>선택지</th><th>장점</th><th>채택하지 않은 이유</th></tr></thead><tbody><tr><td>스크립트 3개 안의 채널 번호만 교체</td><td>수정량 최소</td><td>직접 보내는 경로가 그대로 남아 다음 이전 때 같은 누락 반복</td></tr><tr><td>주제 알림용 봇 앱을 새로 생성</td><td>발신자가 확실히 분리됨</td><td>토큰 발급·서버 초대·상시 실행 프로세스가 추가로 필요</td></tr><tr><td>공용 함수에 목적지 분기 추가 후 3개를 함수 호출로 교체</td><td>경로가 한 곳으로 모임</td><td>3개 파일 수정 필요(백업 후 진행)</td></tr></tbody></table></div>
+<p>세 번째를 택했다. 주제별 알림은 봇 앱 대신 웹훅을 별도 발신자로 쓰는 방식으로 정리했다. 웹훅은 이름과 아이콘이 따로 표시되고 발신만 하면 되므로 알림 용도로는 충분했다. 기존 봇에는 채널·웹훅을 만드는 권한도 없었다.</p>
+<p>공용 함수 쪽 변경은 목적지 표만 늘리는 형태다(실물에서 키 이름만 일반화).</p>
+<pre><code>HOOK_KEY = {&quot;notice&quot;: [&quot;WEBHOOK_NOTICE&quot;],
+            &quot;future&quot;: [&quot;WEBHOOK_TOPIC&quot;, &quot;WEBHOOK_NOTICE&quot;]}   # 주제 → 없으면 공지
+
+def post(msg, to=&quot;notice&quot;):      # 기존 호출 post(msg)는 그대로 공지로 감
+    return post_handle(msg, to) is not None</code></pre>
+<p>핵심은 기본값이다. <code>to</code>의 기본값을 기존 동작(공지)으로 두어, 공용 함수를 이미 쓰던 호출자 7개는 한 줄도 고치지 않았다. 주제 웹훅이 등록되지 않았거나 실패하면 공지 웹훅, 그다음 봇 경로로 넘어가는 순서도 함께 넣었다.</p>
+<img src="img/03_fallback_order.png" alt="03_fallback_order.png — 가로 3칸: &#x27;주제 웹훅&#x27; → &#x27;공지 웹훅&#x27; → &#x27;봇 경로(예비)&#x27;. 각 칸 사이 화살표 위에 &quot;없거나 실패하면&quot;. 첫 칸 위에 잉크 글씨 to=&quot;future&quot;, 둘째 칸 위에 to=&quot;notice&quot; 기본값. 빨간 펜 한 줄 &quot;기본값 = 기존 동작&quot;" loading="lazy">
+<p>수정 전 파일 3개는 백업 폴더에 날짜를 붙여 보관했다. 시험 결과는 다음과 같다.</p>
+<ul><li>공지 웹훅 전송·메시지 수정: 정상</li><li>주제 웹훅 미등록 상태에서 주제 발신 → 공지로 폴백: 정상</li><li>수정한 스크립트 3개 문법 검사(<code>py_compile</code>): 통과</li><li>실제 발송 시험: 2개 정상, 1개는 실제 게시물이 섞일 수 있어 생략</li></ul>
+<h2>4. 완료 판정은 옛 채널의 유입량으로 했다</h2>
+<p>이번에는 &quot;고쳤다&quot;로 닫지 않았다. 다음 예약 실행이 지난 아침에 사후 점검을 걸었다.</p>
+<pre><code>[사후 점검 1차] 2026-12-18 06:23
+- 예약 작업 2개 LastTaskResult = 0, 로그에 디스코드 전송 실패 없음
+- 주제 채널 게시 수 11 → 12
+- 옛 채널: 마지막 메시지 = 사람 대화(12-17 13:26 UTC) → 이후 자동 발신 0건</code></pre>
+<p>점검 중 하나 더 걸렸다. 질문 채널의 <strong>이름이 밤사이 바뀌어 있었다.</strong> 채널 고유 ID는 같았다. 이름으로 채널을 찾는 점검이었다면 &quot;채널 없음&quot;으로 오판했을 것이다. 옛 경로 확인은 ID 기준이어야 한다.</p>
+<img src="img/04_done_criteria.png" alt="04_done_criteria.png — 위 줄 BEFORE(빨강): &#x27;함수 수정&#x27; → &#x27;시험 전송 sent&#x27; → &#x27;완료&#x27; (빨간 펜 &quot;나흘 뒤 재발&quot;). 아래 줄 AFTER(잉크): &#x27;함수 수정&#x27; → &#x27;다음 예약 실행&#x27; → &#x27;옛 채널 ID 유입 0건&#x27; → 초록 체크 &#x27;완료&#x27;. 캡션 &quot;완료 기준을 코드에서 채널로&quot;" loading="lazy">
+<p>남은 한계도 그대로 적는다. 저녁 회차 작업까지 보는 2차 점검은 세션이 닫히면서 예약이 사라졌고, 결과 기록이 없다. 확인된 범위는 아침 회차까지다. 옛 채널에 남은 자동 메시지 삭제는 되돌릴 수 없는 작업이라 사람 판단으로 남겼다.</p>
+<h2>5. 디스코드 알림 채널 변경 때 쓰는 점검표</h2>
+<ul><li>[ ] 공용 함수 호출 개수와 별개로, 토큰·웹훅 주소·채널 번호를 직접 쓰는 코드를 따로 검색했다</li><li>[ ] 이전 작업 기록에 &quot;미변경 예외&quot;가 있으면 같은 작업 안에서 처리하거나 날짜를 박았다</li><li>[ ] 새 목적지 인자의 기본값이 기존 동작과 같다</li><li>[ ] 완료 판정 = 다음 예약 실행 후 옛 채널(ID 기준) 자동 유입 0건</li><li>[ ] 실제 발송을 생략한 경로는 생략 사실을 기록했다</li></ul>
+<p>직접 보내는 코드를 찾는 검색은 아래와 같은 형태다(재구성 예시, 키 이름은 환경에 맞게 바꾼다).</p>
+<pre><code>rg -n &quot;discord.com/api|Bot \{|DISCORD_TOKEN&quot; --glob &quot;*.py&quot;</code></pre>
+<p><strong>Q. 공용 함수를 만들어 두면 이런 누락이 안 생기지 않나</strong><br>
+함수가 있어도 사용이 강제되지 않으면 직접 호출하는 코드가 남는다. 이번에도 공용 함수는 이미 있었고, 3개 스크립트는 그 함수를 쓰지 않았다. 함수의 존재가 아니라 직접 호출 0건을 확인해야 한다.</p>
+<p><strong>Q. 시험 전송이 성공했는데 왜 사후 점검이 필요한가</strong><br>
+시험 전송은 고친 경로가 동작한다는 증거일 뿐, 고치지 않은 경로가 없다는 증거가 아니다. 이번 재발도 시험 전송이 모두 성공한 뒤에 나왔다.</p>
+<p><strong>Q. 기록에 예외를 적어 두면 충분한가</strong><br>
+충분하지 않았다. 12월 13일 기록에는 예외 1개가 적혀 있었고, 나흘 동안 아무도 처리하지 않았으며, 실제 개수는 3개였다. 예외 메모는 처리 일정이 붙어야 작업이 된다.</p>
+<p>알림을 옮기는 일은 코드 몇 줄이지만, 완료를 증명하는 일은 옛 경로를 지켜보는 시간이 필요했다. 이번 건의 결론은 &quot;바꾼 곳&quot;이 아니라 &quot;안 바뀐 곳&quot;을 세는 순서다.</p>
+<hr>
+<p>자동화를 고친 뒤 실제로 고쳐졌는지 확인하는 절차는 makefield.ai에 사례 단위로 정리돼 있다.</p>
+<h2>출처</h2>
+<ul><li>실측: 2026년 12월 13일·17일 알림 채널 분리 작업 기록, 12월 18일 아침 사후 점검 기록, 공용 알림 함수 실물 코드. 채널·봇·스크립트·예약 작업 이름, 웹훅 주소, 채널 ID는 뺐다.</li><li>저녁 회차를 포함한 2차 사후 점검은 기록이 없다(미확인).</li><li>Discord Developer Docs, &#x27;Webhook&#x27; — 웹훅은 봇 사용자·인증 없이 채널에 메시지를 올리는 방법 <a href="https://discord.com/developers/docs/resources/webhook" target="_blank" rel="noopener">https://discord.com/developers/docs/resources/webhook</a></li></ul>
+<p>태그: #디스코드알림채널변경 #디스코드알림 #디스코드웹훅 #디스코드봇토큰 #알림채널분리 #알림경로이전 #공용함수 #파이썬알림 #예약자동화 #작업스케줄러 #사후점검 #리팩터링누락 #개인자동화 #클로드코드 #MakeFieldAI</p>
+</article>
+<div class="endcard">
+<span class="stamp">MakeField AI</span>
+<div class="k">S-01 · Field Session</div>
+<div class="t">이 글처럼, 당신의 업무에도 AI가 일할 자리를.</div>
+<div class="s">업무 하나를 가져오면 그 자리에서 같이 만들고 그대로 넘겨드립니다. 소규모 기업 방문 강의도 하니, 부담 없이 언제든 문의 주세요.</div>
+<div class="btns"><a class="btn btn-ink" data-track="blog_session_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카톡으로 방문 강의 문의</a><a class="btn btn-line" href="/#session">Field Session 보기</a><a class="btn btn-line" data-track="blog_session_inquiry" href="mailto:contact@makefield.ai?subject=%5BMakeField%20AI%5D%20%EB%B0%A9%EB%AC%B8%20%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98">메일 문의</a><a class="btn btn-line" href="/blog/">다른 노트 보기</a><a class="btn btn-line" href="https://blog.naver.com/makefield_ai/224522241857" target="_blank" rel="noopener">네이버 블로그에서 보기</a></div>
+</div>
+<div class="pager"><a class="prev" href="/blog/20261218-word-text-clipped-line-spacing-row-height/"><div class="d">← 이전 노트</div><div class="t">워드 글자 잘림, 원인은 줄 간격과 표 행 높이의 &#x27;고정&#x27; 설정</div></a><span></span></div>
+</main>
+<footer><div class="in"><div>&copy; 2026 MakeField AI &middot; AI가 일할 현장을 만든다</div><div><a href="/">홈</a> &nbsp;&middot;&nbsp; <a href="/blog/">Field Notes</a> &nbsp;&middot;&nbsp; <a href="https://blog.naver.com/makefield_ai" rel="noopener">네이버 블로그</a> &nbsp;&middot;&nbsp; <a href="/book_1st/">독자 부록</a> &nbsp;&middot;&nbsp; <a data-track="footer_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카카오톡 문의</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@makefield.ai">메일</a></div></div></footer>
+<script>(function(){var b=document.getElementById("progress");if(!b)return;function u(){var h=document.documentElement;var m=h.scrollHeight-innerHeight;b.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>
