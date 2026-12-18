@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Playwright 요소 여러 개일 때, first()가 고른 삭제 버튼은 남의 것이었다 | Field Notes · MakeField AI</title>
+<meta name="description" content="Playwright 요소 여러 개가 같은 글자로 잡힐 때 first()로 하나를 고르면, 그 하나가 내가 지우려던 항목의 버튼이라는 보장이 없다. 2026년 12월 13일 밤, 웹 관리 화면에서 중복 등록된 항목 1건을 지우려다 이 구조를 실제로 확인했다.">
+<link rel="canonical" href="https://makefield.ai/blog/20261218-playwright-multiple-elements-first-wrong-delete-button/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Playwright 요소 여러 개일 때, first()가 고른 삭제 버튼은 남의 것이었다 | Field Notes · MakeField AI">
+<meta property="og:description" content="Playwright 요소 여러 개가 같은 글자로 잡힐 때 first()로 하나를 고르면, 그 하나가 내가 지우려던 항목의 버튼이라는 보장이 없다. 2026년 12월 13일 밤, 웹 관리 화면에서 중복 등록된 항목 1건을 지우려다 이 구조를 실제로 확인했다.">
+<meta property="og:url" content="https://makefield.ai/blog/20261218-playwright-multiple-elements-first-wrong-delete-button/">
+<meta property="og:image" content="https://makefield.ai/blog/20261218-playwright-multiple-elements-first-wrong-delete-button/img/01_title.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="/assets/mf-analytics.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Playwright 요소 여러 개일 때, first()가 고른 삭제 버튼은 남의 것이었다", "datePublished": "2026-12-18", "inLanguage": "ko", "author": {"@type": "Organization", "name": "MakeField AI"}, "mainEntityOfPage": "https://makefield.ai/blog/20261218-playwright-multiple-elements-first-wrong-delete-button/"}</script>
+<style>
+:root{--paper:#f2ede3;--paper-2:#e8e1d3;--card:#f9f6f0;--ink:#171512;--ink-2:#4b463f;--muted:#857e73;--red:#d4252b;--line:rgba(23,21,18,.14);--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.pen{font-family:'Nanum Pen Script',cursive;color:var(--red);font-weight:400}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+nav{position:sticky;top:0;z-index:60;background:rgba(242,237,227,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;letter-spacing:-.025em;text-decoration:none;font-size:1.12rem;display:inline-flex;align-items:baseline;gap:.2em;color:var(--ink);line-height:1;padding-bottom:.3em}.logo u{text-decoration:none;position:relative}.logo u::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-.36em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2,6.5 Q48,13 98,2.5 Q48,8.6 2,6.5Z' fill='%23d4252b' stroke='%23d4252b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}.logo b{color:var(--red);font-weight:900;font-size:.6em;letter-spacing:0}
+.nav-links{display:flex;gap:24px;font-size:.88rem;font-weight:700}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+.nav-cta{font-size:.85rem;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.nav-cta:hover{background:var(--ink);color:var(--paper)}
+.zone-id{display:inline-block;font-family:var(--mono);font-weight:700;font-size:.74rem;color:#fff;background:var(--red);border-radius:5px;padding:2px 8px;letter-spacing:.04em}
+.post-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.post-head .in{max-width:760px;margin:0 auto;padding:64px 24px 48px}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:22px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--red)}
+.post-meta{display:flex;gap:12px;align-items:center;font-size:.86rem;color:var(--muted);font-weight:600;margin-bottom:14px}
+.badge{color:var(--red);font-weight:800}
+.post-head h1{font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:900;line-height:1.3;letter-spacing:-.035em}
+.post-head .tested{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-family:var(--mono);font-weight:700;font-size:.72rem;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:3px 10px;letter-spacing:.04em;transform:rotate(-2deg)}
+main{max-width:760px;margin:0 auto;padding:52px 24px 40px}
+article{font-size:1.06rem}
+article h2{font-size:1.45rem;font-weight:900;letter-spacing:-.025em;line-height:1.4;margin:56px 0 18px;padding-top:18px;border-top:2px solid var(--ink);position:relative}
+article h2::before{content:"§";position:absolute;right:0;top:14px;font-family:var(--mono);color:var(--red);font-size:1rem}
+article h3{font-size:1.14rem;font-weight:800;margin:36px 0 12px;padding-left:12px;border-left:3px solid var(--red)}
+article p{margin:0 0 22px;color:var(--ink)}
+article .table-wrap{overflow-x:auto;margin:0 0 26px;-webkit-overflow-scrolling:touch;border:1px solid #c9c1b2;border-radius:10px;background:#fff}
+article table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.6}
+article th{background:var(--ink);color:#fff;font-weight:700;text-align:left;padding:10px 14px}
+article td{padding:10px 14px;border-top:1px solid #e3ddd1;vertical-align:top;color:var(--ink)}
+article tbody tr:nth-child(even) td{background:#faf8f3}
+article table.rowhead td:first-child{background:var(--paper);font-weight:700}
+article ul,article ol{margin:0 0 22px;padding-left:1.4em}
+article li{margin:0 0 8px}
+article li::marker{color:var(--red)}
+article blockquote{margin:0 0 22px;padding:14px 18px;border-left:4px solid var(--red);background:#faf8f3;color:var(--ink-2)}
+article hr{border:0;border-top:1px dashed #c9c1b2;margin:34px 0}
+@media (max-width:640px){article table{font-size:.84rem}article th,article td{padding:8px 10px}}
+article strong{font-weight:800}
+article strong.u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+article img{display:block;margin:10px 0 30px;border-radius:6px;background:#fff;padding:8px;box-shadow:0 18px 30px -18px rgba(70,48,16,.45),0 0 0 1px var(--line)}
+article pre{background:var(--ink);color:#efe9dd;border-radius:10px;padding:20px 22px;overflow-x:auto;margin:0 0 26px;font-size:.86rem;line-height:1.65}
+article code{font-family:var(--mono)}
+article p code,article li code{background:var(--paper-2);padding:2px 7px;border-radius:5px;font-size:.88em;color:var(--ink)}
+article a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.endcard{margin-top:56px;border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:28px 28px 26px;position:relative}
+.endcard .k{font-size:.8rem;font-weight:800;color:var(--red)}
+.endcard .t{font-size:1.3rem;font-weight:900;letter-spacing:-.02em;margin-top:6px;line-height:1.4}
+.endcard .s{color:var(--ink-2);font-size:.95rem;margin-top:6px}
+.endcard .stamp{position:absolute;right:18px;top:-15px;background:var(--paper);font-family:var(--mono);font-weight:700;font-size:.7rem;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:4px 10px;transform:rotate(6deg)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--paper-2)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pager .d{font-size:.78rem;font-weight:800;color:var(--muted)}
+.pager .t{font-size:.95rem;font-weight:800;line-height:1.45;margin-top:4px}
+.pager .next{text-align:right}
+.list-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.list-head .in{max-width:1160px;margin:0 auto;padding:72px 24px 52px}
+.list-head h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:16px}
+.list-head p{color:var(--ink-2);margin-top:14px;max-width:640px}
+.list-head .note{font-size:1.5rem;margin-top:10px;display:inline-block;border-bottom:2px solid var(--red);line-height:1.2}
+.list{max-width:1160px;margin:0 auto;padding:36px 24px 70px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{font-family:inherit;cursor:pointer;font-size:.88rem;font-weight:700;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink)}
+.filters button b{color:var(--red);margin-left:4px}
+.filters button.on{background:var(--ink);color:var(--paper)}
+.filters button.on b{color:#ff6a6e}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.post-card{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;transition:border-color .2s,transform .25s}
+.post-card:hover{border-color:var(--ink);transform:translateY(-3px) rotate(-.3deg)}
+.post-card .post-meta{margin-bottom:8px}
+.post-card h2{font-size:1.12rem;font-weight:800;line-height:1.5;letter-spacing:-.015em}
+.post-card p{font-size:.9rem;color:var(--ink-2);line-height:1.7;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer{border-top:1px solid var(--line);margin-top:20px}
+footer .in{max-width:1160px;margin:0 auto;padding:40px 24px 50px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600;color:var(--ink-2)}footer a:hover{color:var(--red)}
+@media (max-width:860px){.nav-links{display:none}.cards{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.pager .next{text-align:left}}
+@media (max-width:420px){.nav-in,.post-head .in,main,.list,.list-head .in,footer .in{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="logo" href="/" aria-label="MakeField AI 홈"><span>Make<u>Field</u></span><b>AI</b></a><div class="nav-links"><a class="on" href="/blog/">Field Notes</a><a href="/#fieldbook">Field Book</a><a href="/#session">Field Session</a><a href="/#author">만든 사람</a></div><a class="nav-cta" href="/#session">함께 만들기</a></div></nav>
+<div id="progress"></div>
+<header class="post-head"><div class="in">
+<div class="crumb"><span class="zone-id">N-01</span><a href="/blog/">Field Notes</a><span>·</span><span>매일의 현장 노트</span></div>
+<div class="post-meta"><span class="badge">자동화 만들기</span><span>2026-12-18</span></div>
+<h1>Playwright 요소 여러 개일 때, first()가 고른 삭제 버튼은 남의 것이었다</h1>
+<span class="tested">✓ FIELD-TESTED</span>
+</div></header>
+<main>
+<article>
+<img src="img/01_title.png" alt="01_title.png 타이틀카드 — &quot;Playwright 요소 여러 개일 때 / first()가 고른 삭제 버튼은 남의 것이었다&quot;" loading="lazy">
+<p>Playwright 요소 여러 개가 같은 글자로 잡힐 때 <code>first()</code>로 하나를 고르면, 그 하나가 내가 지우려던 항목의 버튼이라는 보장이 없다.<br>
+2026년 12월 13일 밤, 웹 관리 화면에서 중복 등록된 항목 1건을 지우려다 이 구조를 실제로 확인했다.</p>
+<p><strong>핵심 사실: Playwright 로케이터는 원래 &#x27;엄격&#x27;해서 요소가 2개 이상 잡히면 클릭 단계에서 오류를 낸다. <code>first()</code>는 그 안전장치를 끄는 함수다. 삭제처럼 되돌릴 수 없는 동작에는 <code>first()</code> 대신 대상 번호가 들어간 선택자로 정확히 1개만 잡히게 해야 한다.</strong> (2026년 12월 기준, playwright-core + 크롬 환경, Playwright 공식 문서 &#x27;Locators — Strictness&#x27;)</p>
+<p>이번에 실제 피해를 막은 것은 5개월 전 같이 만들어 둔 <code>--probe</code>(클릭 없이 후보만 출력) 옵션 하나였다.</p>
+<h2>1. 5개월 전에 만든 삭제 스크립트의 구조</h2>
+<p>현장에서 15년간 제어·데이터 업무를 해 왔고, 요즘은 브라우저 반복 작업 상당 부분을 AI가 Playwright 스크립트로 처리하고 사람이 결과를 검수한다. 이 삭제 스크립트도 2026년 7월 17일에 AI가 만든 것이다.</p>
+<p>구조는 단순했다.</p>
+<ul><li>항목 페이지를 연다</li><li>글자가 정확히 &#x27;삭제&#x27;인 <code>a, button, span</code> 요소를 모두 찾는다</li><li>그중 첫 번째(<code>first()</code>)를 누른다</li><li>확인 창에서 &#x27;삭제&#x27; 또는 &#x27;확인&#x27; 중 마지막(<code>last()</code>)을 누른다</li></ul>
+<pre><code>// 옛 스크립트 핵심 2줄 (원문 구조 그대로, 나머지 생략)
+const delCand = frame.locator(&#x27;a, button, span&#x27;).filter({ hasText: /^삭제$/ });
+await delCand.first().click();</code></pre>
+<p>만들 때 파괴적 작업이라는 점은 인지하고 있었다. 그래서 <code>--probe</code>를 주면 후보 목록만 출력하고 아무것도 누르지 않게 해 두었다.</p>
+<h2>2. 점검 모드를 먼저 돌렸더니 &#x27;삭제&#x27;가 7개였다</h2>
+<p>12월 13일 22시 33분경, AI는 실제 삭제 전에 점검 모드부터 실행했다. 출력은 다음과 같다(클래스명은 일반명으로 바꿨다).</p>
+<pre><code>TITLE: (지우려던 항목 제목)
+삭제후보 수: 7
+  [0] &lt;A  상단메뉴_숨은요소&gt;        &quot;삭제&quot;
+  [1] &lt;SPAN 화면낭독용_숨김글자&gt;     &quot;삭제&quot;
+  [2] &lt;A  다른항목1_고정해제버튼&gt;    &quot;삭제&quot;
+  [3] &lt;SPAN 화면낭독용_숨김글자&gt;     &quot;삭제&quot;
+  [4] &lt;A  다른항목2_고정해제버튼&gt;    &quot;삭제&quot;
+  [5] &lt;SPAN 화면낭독용_숨김글자&gt;     &quot;삭제&quot;
+  [6] &lt;A  목록_일괄삭제_확인버튼&gt;    &quot;삭제&quot;
+PROBE 모드 — 아무것도 클릭 안 함</code></pre>
+<ul><li><code>first()</code>가 고를 [0]은 상단 메뉴의 숨은 요소였다</li><li>[2]·[4]는 <strong>다른 두 항목</strong>의 고정 해제 버튼이었다</li><li>7개 중 지우려던 항목 전용 버튼으로 확인된 것은 없었다</li></ul>
+<p>그대로 실행했다면 스크립트는 [0]을 누르려 했다. 그 결과가 단순 실패였을지 다른 동작이었을지는 확인하지 않았다(미확인). 확실한 것은 스크립트가 &#x27;내 항목의 삭제&#x27;를 누를 경로가 없었다는 점이다.</p>
+<img src="img/02_probe_seven.png" alt="점검 모드 출력 7줄을 세로 목록으로 — [0] 상단 메뉴 숨은 요소에 빨간 테두리와 &#x27;first()가 고르는 곳&#x27; 손글씨, [2]·[4] 다른 항목 버튼에 빨간 메모 &#x27;남의 버튼&#x27;, 목록 오른쪽에 잉크 점선 박스 &#x27;지우려던 항목의 버튼 = 없음&#x27;" loading="lazy">
+<h2>3. 두 번째 빗나감: 1개만 잡혔는데도 틀린 버튼이었다</h2>
+<p>AI는 글자 대신 클래스명으로 [6] 버튼을 지정하는 임시 스크립트를 만들었다. 안전장치도 두 개 넣었다.</p>
+<ul><li>버튼이 정확히 1개 잡히는지 확인</li><li>페이지 제목이 지우려던 항목 제목과 같은지 확인</li></ul>
+<p>둘 다 통과했다. 그러나 일반 클릭은 진행되지 않았다. Playwright 로그에는 같은 줄이 수십 번 반복됐다.</p>
+<pre><code>58 × waiting for element to be visible, enabled and stable
+     - element is not visible
+   - retrying click action</code></pre>
+<p>AI는 요소의 <code>click()</code>을 자바스크립트로 직접 호출하도록 한 줄을 바꿨다. 결과는 이 대화상자였다.</p>
+<pre><code>btn count 1
+TITLE (지우려던 항목 제목)
+DIALOG: 글을 선택하세요.</code></pre>
+<p>누른 것은 목록 화면의 <strong>일괄 삭제</strong> 확인 버튼이었다. 선택된 항목이 없어서 아무것도 지워지지 않았을 뿐이다. 체크된 항목이 있는 화면이었다면 결과는 달랐을 수 있다.</p>
+<p>이 장면에서 확인된 것은 두 가지다.</p>
+<ol><li>&#x27;1개만 잡힘&#x27;은 &#x27;내 항목의 버튼&#x27;이라는 뜻이 아니다. 클래스명에 대상 번호가 없으면 같은 화면의 다른 기능 버튼이 1개로 잡힌다.</li><li>숨은 요소를 자바스크립트로 누르면 Playwright의 클릭 전 점검(보이는지·활성인지 등, 공식 문서 &#x27;Actionability&#x27;)을 전부 건너뛴다. 클릭이 안 되는 것 자체가 경고였다.</li></ol>
+<h2>4. 전환점: &#x27;무엇을 누르나&#x27;에서 &#x27;누구의 버튼인가&#x27;로</h2>
+<p>AI는 목록형 페이지 대신 <strong>단일 항목 보기 페이지</strong>를 열고, 화면의 버튼 구조를 다시 탐색했다. 그 페이지의 삭제 버튼은 클래스 안에 대상 항목 번호가 들어 있었다. 선택자를 그 번호 기준으로 바꿨다.</p>
+<pre><code>// 재구성 예시 — 실제 클래스명은 일반명으로 바꿈
+const btn = page.locator(`a.delete-item[class*=&quot;param(${ITEM_ID}|&quot;]`);
+if (!title.includes(EXPECTED_TITLE) || await btn.count() !== 1) {
+  console.log(&#x27;ABORT&#x27;); process.exit(1);
+}
+await btn.click();</code></pre>
+<p>결과는 다음과 같았다.</p>
+<ul><li>번호 지정 선택자로 잡힌 버튼: 1개</li><li>클릭 후 해당 항목 주소 재접속: 삭제된 항목이라는 안내 표시</li><li>원본 항목: 공개 상태 그대로 유지 확인</li></ul>
+<img src="img/03_three_tries.png" alt="세 번의 시도 비교 — ① 글자 &#x27;삭제&#x27; + first() → 7개 중 첫 번째(빨간 X), ② 클래스명 1개 + JS 강제 클릭 → 일괄 삭제 대화상자(빨간 X), ③ 대상 번호 선택자 + 개수 1 확인 + 제목 확인 → 해당 항목만 삭제(초록 체크)" loading="lazy">
+<p>세 방식을 표로 정리하면 이렇다.</p>
+<div class="table-wrap"><table><thead><tr><th>방식</th><th>잡힌 개수</th><th>누른 것</th><th>판정</th></tr></thead><tbody><tr><td>글자 &#x27;삭제&#x27; + <code>first()</code></td><td>7</td><td>상단 메뉴 숨은 요소(누르기 전 차단)</td><td>위험</td></tr><tr><td>클래스명 + JS 강제 클릭</td><td>1</td><td>목록 일괄 삭제 확인 버튼</td><td>근접 사고</td></tr><tr><td>대상 번호 선택자 + 개수·제목 확인</td><td>1</td><td>지우려던 항목 삭제 버튼</td><td>성공</td></tr></tbody></table></div>
+<h2>5. 고친 스크립트와 남은 한계</h2>
+<p>옛 스크립트는 <code>_old</code> 폴더에 원본을 보존하고, 단일 항목 보기 페이지 + 번호 지정 버튼만 누르도록 수정했다. 다만 수정본은 문법 검사만 통과했고, 실제 항목으로 다시 돌려 확인하지는 않았다. AI가 완료 보고에서 이 점을 직접 밝혔다. 따라서 &#x27;이제 안전하다&#x27;고 단정하지 않는다.</p>
+<p>이번 건으로 삭제 자동화에 넣는 기준을 다음과 같이 정했다.</p>
+<ul><li>선택자는 글자·순서가 아니라 대상 번호(ID)로 잡는다</li><li><code>first()</code>·<code>last()</code>·<code>nth()</code>는 삭제 경로에서 쓰지 않는다</li><li>개수가 정확히 1이 아니면 중단한다</li><li>숨은 요소를 자바스크립트나 <code>force</code> 옵션으로 누르지 않는다</li><li>실행 전 후보를 출력만 하는 점검 모드를 반드시 둔다</li></ul>
+<img src="img/04_check_flow.png" alt="삭제 자동화 3중 확인 흐름 — 점검 모드로 후보 출력 → 대상 번호 선택자로 1개 확인 → 제목 일치 확인 → 클릭, 각 단계 아래 빨간 갈래 &#x27;아니면 중단&#x27;" loading="lazy">
+<h2>6. 자주 나오는 질문</h2>
+<p><strong>Q. Playwright 요소 여러 개가 잡혀 오류가 날 때 first()를 쓰면 되나</strong><br>
+조회·읽기라면 무방하다. 클릭·삭제처럼 상태를 바꾸는 동작이라면 오류는 선택자가 모호하다는 신호다. 공식 문서도 <code>first()</code>·<code>nth()</code> 같은 위치 지정보다 고유하게 식별되는 로케이터를 권한다.</p>
+<p><strong>Q. 숨은 버튼이라 클릭이 안 될 때는 어떻게 하나</strong><br>
+그 버튼이 정말 대상인지 먼저 의심한다. 이번 건에서 숨은 버튼은 전부 다른 기능이었다. 화면에 보이는 경로(단일 항목 보기 페이지)로 바꾸자 제대로 된 버튼이 나왔다.</p>
+<p><strong>Q. 점검 모드는 어떤 정보를 출력해야 하나</strong><br>
+후보 개수, 각 후보의 태그·클래스·글자, 그리고 대상 확인용 제목이다. 이번에는 이 7줄로 위험을 바로 판단했다.</p>
+<p>다음 기록에서는 수정한 삭제 스크립트를 실제 항목으로 다시 돌린 결과를 정리한다.</p>
+<hr>
+<p>브라우저 자동화를 실무에 붙이며 생긴 사고와 그것을 막은 확인 절차는 makefield.ai에 정리하고 있다.</p>
+<h2>출처</h2>
+<ul><li>실측: 2026년 12월 13일 작업 기록과 세션 원문(점검 모드 출력 7줄, 임시 스크립트 출력과 대화상자 원문, 수정 후 삭제·원본 확인 결과), 옛 스크립트 원문(2026년 7월 17일 작성). 작업 대상 서비스·계정·항목 번호·실제 클래스명은 뺐다.</li><li>수정본 재실행 검증 기록은 없다. 옛 방식 그대로 실행했을 때의 결과는 미확인이다.</li><li>Playwright 공식 문서: Locators — Strictness / Actionability checks (playwright.dev/docs/locators, playwright.dev/docs/actionability)</li></ul>
+<p>태그: #Playwright #Playwright요소여러개 #Playwrightfirst #플레이라이트 #웹자동화 #삭제자동화 #선택자 #CSS선택자 #strictmode #드라이런 #점검모드 #숨은버튼클릭 #브라우저자동화 #AI자동화사고 #MakeFieldAI</p>
+</article>
+<div class="endcard">
+<span class="stamp">MakeField AI</span>
+<div class="k">S-01 · Field Session</div>
+<div class="t">이 글처럼, 당신의 업무에도 AI가 일할 자리를.</div>
+<div class="s">업무 하나를 가져오면 그 자리에서 같이 만들고 그대로 넘겨드립니다. 소규모 기업 방문 강의도 하니, 부담 없이 언제든 문의 주세요.</div>
+<div class="btns"><a class="btn btn-ink" data-track="blog_session_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카톡으로 방문 강의 문의</a><a class="btn btn-line" href="/#session">Field Session 보기</a><a class="btn btn-line" data-track="blog_session_inquiry" href="mailto:contact@makefield.ai?subject=%5BMakeField%20AI%5D%20%EB%B0%A9%EB%AC%B8%20%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98">메일 문의</a><a class="btn btn-line" href="/blog/">다른 노트 보기</a><a class="btn btn-line" href="https://blog.naver.com/makefield_ai/224522204152" target="_blank" rel="noopener">네이버 블로그에서 보기</a></div>
+</div>
+<div class="pager"><a class="prev" href="/blog/20261218-eu-industrial-accelerator-act-made-in-europe/"><div class="d">← 이전 노트</div><div class="t">산업가속화법(IAA)이란? &#x27;메이드 인 유럽&#x27; 기준에서 한국 자동차 부품은 되고 배터리·완성차는 빠지는 이유</div></a><a class="next" href="/blog/20261218-sendkeys-wrong-window-focus-check-out-null/"><div class="d">다음 노트 →</div><div class="t">SendKeys가 엉뚱한 창에 입력될 때, 포커스 확인을 Out-Null이 삼켰다</div></a></div>
+</main>
+<footer><div class="in"><div>&copy; 2026 MakeField AI &middot; AI가 일할 현장을 만든다</div><div><a href="/">홈</a> &nbsp;&middot;&nbsp; <a href="/blog/">Field Notes</a> &nbsp;&middot;&nbsp; <a href="https://blog.naver.com/makefield_ai" rel="noopener">네이버 블로그</a> &nbsp;&middot;&nbsp; <a href="/book_1st/">독자 부록</a> &nbsp;&middot;&nbsp; <a data-track="footer_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카카오톡 문의</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@makefield.ai">메일</a></div></div></footer>
+<script>(function(){var b=document.getElementById("progress");if(!b)return;function u(){var h=document.documentElement;var m=h.scrollHeight-innerHeight;b.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>
