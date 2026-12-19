@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>클로드 한글파일 인식 안 될 때, hwp는 사본으로 바꾸고 열어서 확인한다 | Field Notes · MakeField AI</title>
+<meta name="description" content="지난 편에서 AI에게 줄 자료 20개에 v 번호 파일명을 붙였다. 이번 편은 그 20개 중 AI가 못 읽는 형식만 골라 읽히는 사본으로 바꾼다.">
+<link rel="canonical" href="https://makefield.ai/blog/20261220-claude-hwp-file-not-recognized/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="클로드 한글파일 인식 안 될 때, hwp는 사본으로 바꾸고 열어서 확인한다 | Field Notes · MakeField AI">
+<meta property="og:description" content="지난 편에서 AI에게 줄 자료 20개에 v 번호 파일명을 붙였다. 이번 편은 그 20개 중 AI가 못 읽는 형식만 골라 읽히는 사본으로 바꾼다.">
+<meta property="og:url" content="https://makefield.ai/blog/20261220-claude-hwp-file-not-recognized/">
+<meta property="og:image" content="https://makefield.ai/blog/20261220-claude-hwp-file-not-recognized/img/01_.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="/assets/mf-analytics.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "클로드 한글파일 인식 안 될 때, hwp는 사본으로 바꾸고 열어서 확인한다", "datePublished": "2026-12-20", "inLanguage": "ko", "author": {"@type": "Organization", "name": "MakeField AI"}, "mainEntityOfPage": "https://makefield.ai/blog/20261220-claude-hwp-file-not-recognized/"}</script>
+<style>
+:root{--paper:#f2ede3;--paper-2:#e8e1d3;--card:#f9f6f0;--ink:#171512;--ink-2:#4b463f;--muted:#857e73;--red:#d4252b;--line:rgba(23,21,18,.14);--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.pen{font-family:'Nanum Pen Script',cursive;color:var(--red);font-weight:400}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+nav{position:sticky;top:0;z-index:60;background:rgba(242,237,227,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;letter-spacing:-.025em;text-decoration:none;font-size:1.12rem;display:inline-flex;align-items:baseline;gap:.2em;color:var(--ink);line-height:1;padding-bottom:.3em}.logo u{text-decoration:none;position:relative}.logo u::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-.36em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2,6.5 Q48,13 98,2.5 Q48,8.6 2,6.5Z' fill='%23d4252b' stroke='%23d4252b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}.logo b{color:var(--red);font-weight:900;font-size:.6em;letter-spacing:0}
+.nav-links{display:flex;gap:24px;font-size:.88rem;font-weight:700}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+.nav-cta{font-size:.85rem;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.nav-cta:hover{background:var(--ink);color:var(--paper)}
+.zone-id{display:inline-block;font-family:var(--mono);font-weight:700;font-size:.74rem;color:#fff;background:var(--red);border-radius:5px;padding:2px 8px;letter-spacing:.04em}
+.post-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.post-head .in{max-width:760px;margin:0 auto;padding:64px 24px 48px}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:22px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--red)}
+.post-meta{display:flex;gap:12px;align-items:center;font-size:.86rem;color:var(--muted);font-weight:600;margin-bottom:14px}
+.badge{color:var(--red);font-weight:800}
+.post-head h1{font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:900;line-height:1.3;letter-spacing:-.035em}
+.post-head .tested{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-family:var(--mono);font-weight:700;font-size:.72rem;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:3px 10px;letter-spacing:.04em;transform:rotate(-2deg)}
+main{max-width:760px;margin:0 auto;padding:52px 24px 40px}
+article{font-size:1.06rem}
+article h2{font-size:1.45rem;font-weight:900;letter-spacing:-.025em;line-height:1.4;margin:56px 0 18px;padding-top:18px;border-top:2px solid var(--ink);position:relative}
+article h2::before{content:"§";position:absolute;right:0;top:14px;font-family:var(--mono);color:var(--red);font-size:1rem}
+article h3{font-size:1.14rem;font-weight:800;margin:36px 0 12px;padding-left:12px;border-left:3px solid var(--red)}
+article p{margin:0 0 22px;color:var(--ink)}
+article .table-wrap{overflow-x:auto;margin:0 0 26px;-webkit-overflow-scrolling:touch;border:1px solid #c9c1b2;border-radius:10px;background:#fff}
+article table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.6}
+article th{background:var(--ink);color:#fff;font-weight:700;text-align:left;padding:10px 14px}
+article td{padding:10px 14px;border-top:1px solid #e3ddd1;vertical-align:top;color:var(--ink)}
+article tbody tr:nth-child(even) td{background:#faf8f3}
+article table.rowhead td:first-child{background:var(--paper);font-weight:700}
+article ul,article ol{margin:0 0 22px;padding-left:1.4em}
+article li{margin:0 0 8px}
+article li::marker{color:var(--red)}
+article blockquote{margin:0 0 22px;padding:14px 18px;border-left:4px solid var(--red);background:#faf8f3;color:var(--ink-2)}
+article hr{border:0;border-top:1px dashed #c9c1b2;margin:34px 0}
+@media (max-width:640px){article table{font-size:.84rem}article th,article td{padding:8px 10px}}
+article strong{font-weight:800}
+article strong.u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+article img{display:block;margin:10px 0 30px;border-radius:6px;background:#fff;padding:8px;box-shadow:0 18px 30px -18px rgba(70,48,16,.45),0 0 0 1px var(--line)}
+article pre{background:var(--ink);color:#efe9dd;border-radius:10px;padding:20px 22px;overflow-x:auto;margin:0 0 26px;font-size:.86rem;line-height:1.65}
+article code{font-family:var(--mono)}
+article p code,article li code{background:var(--paper-2);padding:2px 7px;border-radius:5px;font-size:.88em;color:var(--ink)}
+article a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.endcard{margin-top:56px;border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:28px 28px 26px;position:relative}
+.endcard .k{font-size:.8rem;font-weight:800;color:var(--red)}
+.endcard .t{font-size:1.3rem;font-weight:900;letter-spacing:-.02em;margin-top:6px;line-height:1.4}
+.endcard .s{color:var(--ink-2);font-size:.95rem;margin-top:6px}
+.endcard .stamp{position:absolute;right:18px;top:-15px;background:var(--paper);font-family:var(--mono);font-weight:700;font-size:.7rem;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:4px 10px;transform:rotate(6deg)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--paper-2)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pager .d{font-size:.78rem;font-weight:800;color:var(--muted)}
+.pager .t{font-size:.95rem;font-weight:800;line-height:1.45;margin-top:4px}
+.pager .next{text-align:right}
+.list-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.list-head .in{max-width:1160px;margin:0 auto;padding:72px 24px 52px}
+.list-head h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:16px}
+.list-head p{color:var(--ink-2);margin-top:14px;max-width:640px}
+.list-head .note{font-size:1.5rem;margin-top:10px;display:inline-block;border-bottom:2px solid var(--red);line-height:1.2}
+.list{max-width:1160px;margin:0 auto;padding:36px 24px 70px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{font-family:inherit;cursor:pointer;font-size:.88rem;font-weight:700;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink)}
+.filters button b{color:var(--red);margin-left:4px}
+.filters button.on{background:var(--ink);color:var(--paper)}
+.filters button.on b{color:#ff6a6e}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.post-card{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;transition:border-color .2s,transform .25s}
+.post-card:hover{border-color:var(--ink);transform:translateY(-3px) rotate(-.3deg)}
+.post-card .post-meta{margin-bottom:8px}
+.post-card h2{font-size:1.12rem;font-weight:800;line-height:1.5;letter-spacing:-.015em}
+.post-card p{font-size:.9rem;color:var(--ink-2);line-height:1.7;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer{border-top:1px solid var(--line);margin-top:20px}
+footer .in{max-width:1160px;margin:0 auto;padding:40px 24px 50px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600;color:var(--ink-2)}footer a:hover{color:var(--red)}
+@media (max-width:860px){.nav-links{display:none}.cards{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.pager .next{text-align:left}}
+@media (max-width:420px){.nav-in,.post-head .in,main,.list,.list-head .in,footer .in{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="logo" href="/" aria-label="MakeField AI 홈"><span>Make<u>Field</u></span><b>AI</b></a><div class="nav-links"><a class="on" href="/blog/">Field Notes</a><a href="/#fieldbook">Field Book</a><a href="/#session">Field Session</a><a href="/#author">만든 사람</a></div><a class="nav-cta" href="/#session">함께 만들기</a></div></nav>
+<div id="progress"></div>
+<header class="post-head"><div class="in">
+<div class="crumb"><span class="zone-id">N-01</span><a href="/blog/">Field Notes</a><span>·</span><span>매일의 현장 노트</span></div>
+<div class="post-meta"><span class="badge">AI 오답 노트</span><span>2026-12-20</span></div>
+<h1>클로드 한글파일 인식 안 될 때, hwp는 사본으로 바꾸고 열어서 확인한다</h1>
+<span class="tested">✓ FIELD-TESTED</span>
+</div></header>
+<main>
+<article>
+<img src="img/01_.png" alt="01_.png 타이틀카드 — &quot;클로드 한글파일 인식 안 될 때 / 원본은 두고, 사본을 만들고, 열어서 본다&quot;" loading="lazy">
+<p>지난 편에서 AI에게 줄 자료 20개에 <code>_v</code> 번호 파일명을 붙였다. 이번 편은 그 20개 중 AI가 못 읽는 형식만 골라 읽히는 사본으로 바꾼다.</p>
+<p>자료 폴더를 통째로 넘기고 &quot;읽고 정리해줘&quot;라고 지시하면 결과는 대개 형식별로 갈린다. 아래는 그 전형을 보여주는 예시다.</p>
+<pre><code>- 출장정산_v2.xlsx      : 읽음
+- 업무규정_v3.hwp       : 내용을 읽을 수 없음
+- 계약서_스캔.pdf       : 글자가 아니라 이미지로 되어 있음
+- 회의_화이트보드.jpg   : 이미지로 확인 (일부 글씨 판독 불확실)</code></pre>
+<p><strong>핵심: 클로드 한글파일 인식이 안 되면 원본 hwp는 그대로 두고 한글 프로그램에서 hwpx·docx·PDF 중 하나로 사본을 만든 뒤, 그 사본을 직접 열어 표·문단·잘림·숫자 네 가지를 확인해야 한다.</strong></p>
+<p>필자는 제조 현장 엔지니어로 15년을 일했고, 개인 PC에 쌓인 기록 수백 개를 AI가 읽는 형태로 관리한다. 이 편의 실패 사례도 그 관리 과정에서 나왔다.</p>
+<h2>1. 클로드가 한글파일을 인식 못 하는 이유</h2>
+<p>원인은 파일 형식이다. 파일 속이 글자인지, 글자 모양의 그림이거나 전용 형식인지가 갈림길이다.</p>
+<ul><li><strong>hwp</strong>: 한컴 전용 형식이라 AI가 그대로 읽기 어렵다</li><li><strong>hwpx</strong>: 국가 표준을 따르는 개방형 형식이고 속이 글자 파일(XML)이라 프로그램이 내용을 뽑기 쉽다(2026년 9월 기준 한컴 공식 자료)</li><li><strong>스캔 PDF·사진</strong>: 글자가 아니라 글자 모양의 그림이다. PDF에서 본문 단어를 Ctrl+F로 찾아 안 잡히면 그림으로 판정한다</li></ul>
+<p>Claude Code는 2026년 9월 기준 글자가 있는 PDF와 사진을 직접 읽는다(PDF는 한 번에 20쪽까지). 따라서 전부 바꿀 필요는 없다. 손댈 대상은 &quot;못 읽음&quot; 판정을 받은 파일뿐이다.</p>
+<div class="table-wrap"><table><thead><tr><th>형식</th><th>판정</th><th>조치</th></tr></thead><tbody><tr><td>워드·파워포인트·글자 있는 PDF</td><td>대체로 읽음</td><td>그대로 둔다</td></tr><tr><td>엑셀</td><td>대체로 읽음</td><td>그대로 둔다</td></tr><tr><td>한글(hwp)</td><td>읽기 어려움</td><td>목적에 맞는 형식으로 사본</td></tr><tr><td>스캔 PDF·사진</td><td>그림으로 읽음</td><td>그대로 두고 숫자만 원본 대조</td></tr></tbody></table></div>
+<img src="img/02_.png" alt="02_.png — 자료 폴더 → AI 판독표 → 세 갈래: &quot;읽음 = 그대로&quot;(초록), &quot;hwp = 사본 만들기&quot;(잉크), &quot;스캔·사진 = 숫자만 대조&quot;(빨강)" loading="lazy">
+<p>그림의 요지는 한 줄이다. 형식 정리는 전체 작업이 아니라 판독표의 &quot;못 읽음&quot; 줄만 처리하는 작업이다.</p>
+<h2>2. 1단계 — AI에게 &quot;못 읽음&quot; 목록부터 받는다</h2>
+<p>파일을 하나씩 열어볼 필요는 없다. 아래 지시문 하나로 손볼 목록이 나온다.</p>
+<pre><code>이 폴더의 파일을 전부 확인해서 표로 정리해줘.
+칸: 파일 이름 / 읽었나(읽음·일부·못 읽음) / 못 읽었다면 이유
+읽지 못한 파일을 읽은 척 요약하지 마.</code></pre>
+<p>마지막 줄이 핵심이다. 이 줄이 없으면 AI가 파일 이름만 보고 내용을 짐작해 요약하는 경우가 생긴다. 지어낸 요약은 그럴듯해서 사람 눈에 걸러지지 않는다.</p>
+<p>이 지시문은 Claude Code 기준으로 설명했지만 GPT 계열 Codex CLI, Gemini CLI에서도 같은 문장 그대로 쓴다. 도구마다, 버전마다 읽는 형식의 범위가 다르므로 어느 도구든 이 판독표로 먼저 확인하는 방식이 가장 확실하다.</p>
+<h2>3. 2단계 — hwp는 한글 프로그램에서 사본으로 저장한다</h2>
+<p>hwp 파일은 한글에서 열어 &#x27;다른 이름으로 저장&#x27;으로 사본을 만든다. 형식은 그 문서를 앞으로 어떻게 쓸지로 고른다.</p>
+<div class="table-wrap"><table><thead><tr><th>앞으로의 용도</th><th>사본 형식</th></tr></thead><tbody><tr><td>한글에서 계속 고친다</td><td>hwpx</td></tr><tr><td>워드로도 열어야 한다</td><td>docx</td></tr><tr><td>모양 그대로 보관하고 읽기만 한다</td><td>PDF</td></tr></tbody></table></div>
+<p>사본 이름은 원본 이름을 그대로 살리고 확장자만 바꾼다. <code>업무규정_v3.hwp</code>의 사본은 <code>업무규정_v3.pdf</code>다. 그래야 사본에서 원본을 이름 하나로 찾는다. 한글이 없는 PC라면 한글이 설치된 PC에서 사본을 만드는 방법이 가장 확실하다.</p>
+<img src="img/03_.png" alt="03_.png — 원본 &quot;업무규정_v3.hwp&quot;(잉크, 그대로 보관) 옆에 사본 &quot;업무규정_v3.pdf&quot;(초록) 생성. 아래에 빨간 X 경로: &quot;원본 위에 덮어쓰기 / 변환 후 원본 삭제&quot;" loading="lazy">
+<p>스캔본은 바꾸지 않고 읽는 방식을 바꾼다. AI는 그림 속 글자도 읽지만 가끔 3을 8로, 1을 7로 읽고, 틀린 값도 같은 확신으로 적는다.</p>
+<pre><code>이 스캔 파일에서 표를 뽑아줘.
+판독이 불확실한 칸은 값 옆에 (?)를 붙여줘.
+금액·날짜·수량 칸은 따로 모아서 한 번 더 보여줘.</code></pre>
+<p>사람이 확인할 칸은 (?)가 붙은 칸과 금액·날짜·수량 칸뿐이다. 엑셀은 원본 그대로 둔다. CSV로 저장하면 열려 있는 시트 하나와 화면에 보이는 값만 남는다(2026년 9월 기준 마이크로소프트 공식 안내). CSV가 필요하면 시트 이름을 붙인 사본으로만 만든다.</p>
+<h2>4. 여기서 이렇게 틀린다 — &quot;변환 완료&quot;를 끝으로 믿는다</h2>
+<p>변환 프로그램의 &quot;완료&quot; 표시는 파일이 생겼다는 것까지만 보증한다. 안의 표가 온전한지는 보증하지 않는다.</p>
+<p>필자는 개인 텍스트 문서 500여 개를 태블릿에서 펜으로 읽으려고 PDF 변환기를 만든 적이 있다. 사흘 동안 문제 세 건을 잡았고, 세 번 모두 프로그램은 에러 없이 정상 종료했다. 세 건 전부 PDF를 직접 열어 눈으로 본 뒤에 발견했다. 경위는 <a href="https://blog.naver.com/makefield_ai/224419709995" target="_blank" rel="noopener">마크다운 PDF 변환 깨짐 글</a>에 적었다.</p>
+<p>그중 첫 번째가 &quot;표가 계단처럼 흩어지는&quot; 증상이었다. 공백으로 줄을 맞춘 표가 글자마다 폭이 다른 글꼴로 바뀌면서 줄마다 밀렸다. 한글 pdf 변환 깨짐도 같은 경로로 생긴다. 한컴 도움말에도 한글에서 PDF로 저장할 때 일부 글꼴이 대체 글꼴로 바뀔 수 있다고 나온다(2026년 9월 기준).</p>
+<img src="img/04_.png" alt="04_.png — 틀린 판정(빨강): &quot;변환 완료&quot; 표시 → 끝. 바꾼 판정(초록): 사본 열기 → 표 칸 / 문단 / 오른쪽 잘림 / 숫자 3개 대조 → 통과" loading="lazy">
+<p>바꾼 순서는 변환 직후 30초 확인이다.</p>
+<ol><li><strong>표의 칸</strong>: 세로줄이 어긋나거나 칸이 합쳐지지 않았는가</li><li><strong>문단</strong>: 한 문장이 줄마다 끊겨 여러 문단으로 쪼개지지 않았는가</li><li><strong>오른쪽 잘림</strong>: 넓은 표가 쪽 밖으로 넘어가지 않았는가</li><li><strong>숫자 세 개</strong>: 원본과 사본에서 아무 숫자 세 개를 골라 같은가</li></ol>
+<p>공백이나 탭으로 줄을 맞춘 문서는 1번을 반드시 본다. 근본 해결은 원본에서 그 부분을 진짜 표로 바꿔 두는 것이다. 클로드 한글파일 인식 문제는 사본을 만든 시점이 아니라 이 네 칸을 통과한 시점에 끝난다.</p>
+<h2>5. 자주 나오는 질문</h2>
+<p><strong>Q. 사본을 만들었으면 원본 hwp는 지워도 되나</strong><br>
+지우지 않는다. 변환은 늘 무언가를 조금씩 잃는다. 원본이 없으면 무엇을 잃었는지 영영 대조할 수 없다.</p>
+<p><strong>Q. 클로드 hwpx 읽는법이 따로 있나</strong><br>
+따로 외울 방법보다 1단계 판독표가 먼저다. hwpx는 속이 글자 파일이라 hwp보다 내용을 뽑기 쉬운 형식이지만, 실제로 읽었는지는 지금 쓰는 도구의 판독표로 확인한다.</p>
+<p><strong>Q. 메일과 메신저 대화는 어떻게 넣나</strong><br>
+20개에 들어간 것만 꺼낸다. 첨부는 파일로, 합의 내용은 텍스트 파일로 저장하고 첫 줄에 날짜와 보낸 사람을 적는다.</p>
+<p>다음 편은 지금까지의 세 단계, 즉 자료 고르기·파일명·형식 정리를 주말 3시간 안에 실제로 끝내는 범위를 다룬다.</p>
+<hr>
+<p>문서 형식이 뒤섞인 자료를 AI가 읽는 구조로 정리한 사례는 makefield.ai에 모으고 있다.</p>
+<p>태그: #클로드한글파일인식 #클로드hwpx읽는법 #한글pdf변환깨짐 #한글파일ai #hwp변환 #hwpx #스캔본pdf #pdf변환확인 #원본보존 #자료정리 #클로드코드 #ClaudeCode #CodexCLI #AI오답노트 #MakeFieldAI</p>
+<p>이 글은 『직장인의 AI 오답 노트』 3-4장을 블로그용으로 다시 쓴 것입니다. 같은 증상의 원인과 점검표 전체는 책에 있어요. 종이책 예스24 <a href="https://www.yes24.com/product/goods/198006547" target="_blank" rel="noopener">https://www.yes24.com/product/goods/198006547</a> · 종이책 알라딘 <a href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=404397482" target="_blank" rel="noopener">https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=404397482</a> · 전자책 예스24 <a href="https://www.yes24.com/product/goods/197975471" target="_blank" rel="noopener">https://www.yes24.com/product/goods/197975471</a></p>
+</article>
+<div class="endcard">
+<span class="stamp">MakeField AI</span>
+<div class="k">S-01 · Field Session</div>
+<div class="t">이 글처럼, 당신의 업무에도 AI가 일할 자리를.</div>
+<div class="s">업무 하나를 가져오면 그 자리에서 같이 만들고 그대로 넘겨드립니다. 소규모 기업 방문 강의도 하니, 부담 없이 언제든 문의 주세요.</div>
+<div class="btns"><a class="btn btn-ink" data-track="blog_session_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카톡으로 방문 강의 문의</a><a class="btn btn-line" href="/#session">Field Session 보기</a><a class="btn btn-line" data-track="blog_session_inquiry" href="mailto:contact@makefield.ai?subject=%5BMakeField%20AI%5D%20%EB%B0%A9%EB%AC%B8%20%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98">메일 문의</a><a class="btn btn-line" href="/blog/">다른 노트 보기</a><a class="btn btn-line" href="https://blog.naver.com/makefield_ai/224523402720" target="_blank" rel="noopener">네이버 블로그에서 보기</a></div>
+</div>
+<div class="pager"><a class="prev" href="/blog/20261219-two-pc-folder-sync-one-way-inbox-drawer/"><div class="d">← 이전 노트</div><div class="t">두 PC 폴더 동기화 충돌, 양방향을 끊고 한 방향+수신 서랍으로 바꾼 이유</div></a><span></span></div>
+</main>
+<footer><div class="in"><div>&copy; 2026 MakeField AI &middot; AI가 일할 현장을 만든다</div><div><a href="/">홈</a> &nbsp;&middot;&nbsp; <a href="/blog/">Field Notes</a> &nbsp;&middot;&nbsp; <a href="https://blog.naver.com/makefield_ai" rel="noopener">네이버 블로그</a> &nbsp;&middot;&nbsp; <a href="/book_1st/">독자 부록</a> &nbsp;&middot;&nbsp; <a data-track="footer_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카카오톡 문의</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@makefield.ai">메일</a></div></div></footer>
+<script>(function(){var b=document.getElementById("progress");if(!b)return;function u(){var h=document.documentElement;var m=h.scrollHeight-innerHeight;b.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>
