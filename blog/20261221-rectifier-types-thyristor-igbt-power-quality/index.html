@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>정류기 종류, 사이리스터는 싸고 효율이 높지만 대가는 전력망이 치른다 | Field Notes · MakeField AI</title>
+<meta name="description" content="수전해 설비의 정류기는 전력망의 교류를 스택이 쓰는 대전류 직류로 바꾼다. 산업용 수전해에 쓰는 정류기 종류는 크게 세 가지다. 24펄스 사이리스터 정류기, IGBT 정류기, 24펄스 다이오드 정류기+다상 초퍼. 이 셋을 같은 5 MW 조건에 세워 놓고 효율·전력품질·투자비를 ">
+<link rel="canonical" href="https://makefield.ai/blog/20261221-rectifier-types-thyristor-igbt-power-quality/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="정류기 종류, 사이리스터는 싸고 효율이 높지만 대가는 전력망이 치른다 | Field Notes · MakeField AI">
+<meta property="og:description" content="수전해 설비의 정류기는 전력망의 교류를 스택이 쓰는 대전류 직류로 바꾼다. 산업용 수전해에 쓰는 정류기 종류는 크게 세 가지다. 24펄스 사이리스터 정류기, IGBT 정류기, 24펄스 다이오드 정류기+다상 초퍼. 이 셋을 같은 5 MW 조건에 세워 놓고 효율·전력품질·투자비를 ">
+<meta property="og:url" content="https://makefield.ai/blog/20261221-rectifier-types-thyristor-igbt-power-quality/">
+<meta property="og:image" content="https://makefield.ai/blog/20261221-rectifier-types-thyristor-igbt-power-quality/img/00_title.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="/assets/mf-analytics.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "정류기 종류, 사이리스터는 싸고 효율이 높지만 대가는 전력망이 치른다", "datePublished": "2026-12-21", "inLanguage": "ko", "author": {"@type": "Organization", "name": "MakeField AI"}, "mainEntityOfPage": "https://makefield.ai/blog/20261221-rectifier-types-thyristor-igbt-power-quality/"}</script>
+<style>
+:root{--paper:#f2ede3;--paper-2:#e8e1d3;--card:#f9f6f0;--ink:#171512;--ink-2:#4b463f;--muted:#857e73;--red:#d4252b;--line:rgba(23,21,18,.14);--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.pen{font-family:'Nanum Pen Script',cursive;color:var(--red);font-weight:400}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+nav{position:sticky;top:0;z-index:60;background:rgba(242,237,227,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;letter-spacing:-.025em;text-decoration:none;font-size:1.12rem;display:inline-flex;align-items:baseline;gap:.2em;color:var(--ink);line-height:1;padding-bottom:.3em}.logo u{text-decoration:none;position:relative}.logo u::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-.36em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2,6.5 Q48,13 98,2.5 Q48,8.6 2,6.5Z' fill='%23d4252b' stroke='%23d4252b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}.logo b{color:var(--red);font-weight:900;font-size:.6em;letter-spacing:0}
+.nav-links{display:flex;gap:24px;font-size:.88rem;font-weight:700}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+.nav-cta{font-size:.85rem;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.nav-cta:hover{background:var(--ink);color:var(--paper)}
+.zone-id{display:inline-block;font-family:var(--mono);font-weight:700;font-size:.74rem;color:#fff;background:var(--red);border-radius:5px;padding:2px 8px;letter-spacing:.04em}
+.post-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.post-head .in{max-width:760px;margin:0 auto;padding:64px 24px 48px}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:22px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--red)}
+.post-meta{display:flex;gap:12px;align-items:center;font-size:.86rem;color:var(--muted);font-weight:600;margin-bottom:14px}
+.badge{color:var(--red);font-weight:800}
+.post-head h1{font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:900;line-height:1.3;letter-spacing:-.035em}
+.post-head .tested{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-family:var(--mono);font-weight:700;font-size:.72rem;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:3px 10px;letter-spacing:.04em;transform:rotate(-2deg)}
+main{max-width:760px;margin:0 auto;padding:52px 24px 40px}
+article{font-size:1.06rem}
+article h2{font-size:1.45rem;font-weight:900;letter-spacing:-.025em;line-height:1.4;margin:56px 0 18px;padding-top:18px;border-top:2px solid var(--ink);position:relative}
+article h2::before{content:"§";position:absolute;right:0;top:14px;font-family:var(--mono);color:var(--red);font-size:1rem}
+article h3{font-size:1.14rem;font-weight:800;margin:36px 0 12px;padding-left:12px;border-left:3px solid var(--red)}
+article p{margin:0 0 22px;color:var(--ink)}
+article .table-wrap{overflow-x:auto;margin:0 0 26px;-webkit-overflow-scrolling:touch;border:1px solid #c9c1b2;border-radius:10px;background:#fff}
+article table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.6}
+article th{background:var(--ink);color:#fff;font-weight:700;text-align:left;padding:10px 14px}
+article td{padding:10px 14px;border-top:1px solid #e3ddd1;vertical-align:top;color:var(--ink)}
+article tbody tr:nth-child(even) td{background:#faf8f3}
+article table.rowhead td:first-child{background:var(--paper);font-weight:700}
+article ul,article ol{margin:0 0 22px;padding-left:1.4em}
+article li{margin:0 0 8px}
+article li::marker{color:var(--red)}
+article blockquote{margin:0 0 22px;padding:14px 18px;border-left:4px solid var(--red);background:#faf8f3;color:var(--ink-2)}
+article hr{border:0;border-top:1px dashed #c9c1b2;margin:34px 0}
+@media (max-width:640px){article table{font-size:.84rem}article th,article td{padding:8px 10px}}
+article strong{font-weight:800}
+article strong.u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+article img{display:block;margin:10px 0 30px;border-radius:6px;background:#fff;padding:8px;box-shadow:0 18px 30px -18px rgba(70,48,16,.45),0 0 0 1px var(--line)}
+article pre{background:var(--ink);color:#efe9dd;border-radius:10px;padding:20px 22px;overflow-x:auto;margin:0 0 26px;font-size:.86rem;line-height:1.65}
+article code{font-family:var(--mono)}
+article p code,article li code{background:var(--paper-2);padding:2px 7px;border-radius:5px;font-size:.88em;color:var(--ink)}
+article a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.endcard{margin-top:56px;border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:28px 28px 26px;position:relative}
+.endcard .k{font-size:.8rem;font-weight:800;color:var(--red)}
+.endcard .t{font-size:1.3rem;font-weight:900;letter-spacing:-.02em;margin-top:6px;line-height:1.4}
+.endcard .s{color:var(--ink-2);font-size:.95rem;margin-top:6px}
+.endcard .stamp{position:absolute;right:18px;top:-15px;background:var(--paper);font-family:var(--mono);font-weight:700;font-size:.7rem;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:4px 10px;transform:rotate(6deg)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--paper-2)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pager .d{font-size:.78rem;font-weight:800;color:var(--muted)}
+.pager .t{font-size:.95rem;font-weight:800;line-height:1.45;margin-top:4px}
+.pager .next{text-align:right}
+.list-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.list-head .in{max-width:1160px;margin:0 auto;padding:72px 24px 52px}
+.list-head h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:16px}
+.list-head p{color:var(--ink-2);margin-top:14px;max-width:640px}
+.list-head .note{font-size:1.5rem;margin-top:10px;display:inline-block;border-bottom:2px solid var(--red);line-height:1.2}
+.list{max-width:1160px;margin:0 auto;padding:36px 24px 70px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{font-family:inherit;cursor:pointer;font-size:.88rem;font-weight:700;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink)}
+.filters button b{color:var(--red);margin-left:4px}
+.filters button.on{background:var(--ink);color:var(--paper)}
+.filters button.on b{color:#ff6a6e}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.post-card{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;transition:border-color .2s,transform .25s}
+.post-card:hover{border-color:var(--ink);transform:translateY(-3px) rotate(-.3deg)}
+.post-card .post-meta{margin-bottom:8px}
+.post-card h2{font-size:1.12rem;font-weight:800;line-height:1.5;letter-spacing:-.015em}
+.post-card p{font-size:.9rem;color:var(--ink-2);line-height:1.7;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer{border-top:1px solid var(--line);margin-top:20px}
+footer .in{max-width:1160px;margin:0 auto;padding:40px 24px 50px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600;color:var(--ink-2)}footer a:hover{color:var(--red)}
+@media (max-width:860px){.nav-links{display:none}.cards{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.pager .next{text-align:left}}
+@media (max-width:420px){.nav-in,.post-head .in,main,.list,.list-head .in,footer .in{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="logo" href="/" aria-label="MakeField AI 홈"><span>Make<u>Field</u></span><b>AI</b></a><div class="nav-links"><a class="on" href="/blog/">Field Notes</a><a href="/#fieldbook">Field Book</a><a href="/#session">Field Session</a><a href="/#author">만든 사람</a></div><a class="nav-cta" href="/#session">함께 만들기</a></div></nav>
+<div id="progress"></div>
+<header class="post-head"><div class="in">
+<div class="crumb"><span class="zone-id">N-01</span><a href="/blog/">Field Notes</a><span>·</span><span>매일의 현장 노트</span></div>
+<div class="post-meta"><span class="badge">현장 AI 실험실</span><span>2026-12-21</span></div>
+<h1>정류기 종류, 사이리스터는 싸고 효율이 높지만 대가는 전력망이 치른다</h1>
+<span class="tested">✓ FIELD-TESTED</span>
+</div></header>
+<main>
+<article>
+<img src="img/00_title.png" alt="타이틀카드 — 00_title.png" loading="lazy">
+<p>수전해 설비의 정류기는 전력망의 교류를 스택이 쓰는 대전류 직류로 바꾼다. 산업용 수전해에 쓰는 정류기 종류는 크게 세 가지다. 24펄스 사이리스터 정류기, IGBT 정류기, 24펄스 다이오드 정류기+다상 초퍼. 이 셋을 같은 5 MW 조건에 세워 놓고 효율·전력품질·투자비를 비교하고, 실제 프로젝트 측정값까지 실은 논문을 읽었다.</p>
+<p><strong>핵심: 5 MW 수전해 정류기 비교에서 사이리스터 정류기는 변압기 포함 효율 97.5%, 투자비 약 135만 위안으로 IGBT 정류기(96.0%, 약 200만 위안)보다 효율과 비용 모두 앞서 시장 주류를 유지한다. 대가는 역률과 고조파이며, 논문은 24펄스 이상 다펄스 구성으로 이를 막아 현장에서 역률 0.95 이상, 12펄스 1대 정격 운전 전류 THD 8% 미만을 확인했다고 보고했다</strong> [Gao 2025, 초록·2.1절·Table 1·3.3절].</p>
+<p>&#x27;논문 읽는 AI&#x27; 21편이다. 지난 편(EP20)은 정류기 방식 4가지의 지도를 그렸고, 이번 편은 그 지도에서 사이리스터 칸을 숫자로 확대한다. 읽은 논문은 Yan Gao, Xiongzheng Wang, Xin Meng이 2024년 12월 학술지 Energies(18권, 48)에 낸 비교 연구이며, CC BY 4.0으로 공개돼 있다 [Gao 2025, 1쪽]. 해설 기준 시점은 2026년 12월이다.</p>
+<h2>1. 무엇을 풀려 했나, 어떻게 비교했나</h2>
+<p><strong>저자들이 짚은 공백은 &#x27;규모&#x27;다. 기존 정류기 연구는 실험실 소형 전해조나 시뮬레이션에 머물렀고, 메가와트급 실제 프로젝트의 장기 운전·측정 데이터가 부족했다</strong> [Gao 2025, 1장].</p>
+<ul><li>서론에 인용된 선행 실험: 1 Nm³/h 알칼라인 전해조에서 트랜지스터 전원이 사이리스터 전원보다 스택 에너지 소비를 최대 495 Wh/Nm³ 줄였다(효율 10% 차이). 다만 실험실 규모다 [Gao 2025, 1장]</li><li>3 MW·20 MW 비교 연구도 있으나 비용 분석이나 MATLAB/Simulink 시뮬레이션 중심이다 [Gao 2025, 1장]</li><li>중국 산업 현장에서는 5 MW 알칼라인 전해조가 특히 흔하다 [Gao 2025, 1장]. 그래서 비교 기준을 5 MW로 잡았다</li></ul>
+<p><strong>비교 대상은 산업용 수전해 정류기 종류 세 가지이고, 기준은 효율·전력망 쪽 전력품질·역률·투자비 네 가지다. 여기에 실제 프로젝트 3곳의 사례와 측정값을 붙였다</strong> [Gao 2025, 초록·2장·3장].</p>
+<img src="img/01_three_types.png" alt="산업용 수전해 정류기 종류 3가지의 구성 블록과 회로 단수 — 01_three_types.png" loading="lazy">
+<div class="table-wrap"><table><thead><tr><th>정류기 종류</th><th>구성</th><th>전류 조절 수단</th><th>회로 단수</th><th>출처</th></tr></thead><tbody><tr><td>24펄스 사이리스터</td><td>탭절환·위상천이 겸용 정류 변압기 + 12펄스 정류기 2개(각각 6펄스 2개)</td><td>변압기 탭 + 사이리스터 점호각</td><td>1단</td><td>[Gao 2025, 2.1.1절·Fig.1]</td></tr><tr><td>IGBT 정류기</td><td>35/0.38 kV 변압기 + IGBT 정류 브리지 + 적층 인터리브드 벅 컨버터(SIBC)</td><td>초퍼 IGBT 듀티비</td><td>2단(둘 다 IGBT)</td><td>[Gao 2025, 2.1.1절·Fig.2]</td></tr><tr><td>24펄스 다이오드+다상 초퍼</td><td>위상천이 변압기 + 24펄스 다이오드 정류기 + SIBC</td><td>초퍼 IGBT 듀티비</td><td>2단(다이오드+IGBT)</td><td>[Gao 2025, 2.1.1절·Fig.3]</td></tr></tbody></table></div>
+<p>용어 보충(해설자): 사이리스터는 &#x27;켜는 시점(점호각)&#x27;만 정할 수 있는 전력 반도체이고, IGBT는 고속으로 켜고 끄기를 반복할 수 있는 전력 반도체다. 펄스 수가 많을수록 교류 쪽 전류 찌그러짐(고조파)이 줄어든다는 점은 논문 2.1.2절이 다룬다.</p>
+<h2>2. 효율과 투자비: 같은 5 MW에서 사이리스터가 앞선다</h2>
+<p><strong>사이리스터 정류기는 1단 회로이고, 도통 전압 강하가 작고, 역회복 손실이 제한적이며, 고주파 스위칭 손실이 없다. 그래서 정류 효율이 98.5±0.5% 이상이고, 변압기 손실을 넣어도 97.5% 이상이다</strong> [Gao 2025, 2.1.1절].</p>
+<ul><li><strong>IGBT 정류기</strong>: 공개 자료상 대용량 IGBT 컨버터 1단 최고 효율이 약 98.5%(단당 손실 1.5%)이고, 이를 2단 직렬로 겹치면 최대 96.5±0.5%에 그친다는 계산이다 [Gao 2025, 2.1.1절]</li><li><strong>다이오드+다상 초퍼</strong>: 앞단이 다이오드라 IGBT 정류기보다 효율이 높고 사이리스터보다 낮다. 숫자는 제시하지 않았다 [Gao 2025, 2.1.1절]</li><li><strong>냉각</strong>: 수냉은 공랭 부피의 약 1/3이지만 더 비싸다. 선택은 예산과 설치 공간에 달렸다 [Gao 2025, 2.1.3절]</li></ul>
+<img src="img/02_5mw_compare.png" alt="5 MW 동일 조건 효율·총투자비 막대 비교 — 02_5mw_compare.png" loading="lazy">
+<div class="table-wrap"><table><thead><tr><th>항목(5 MW, 1000 Nm³/h급)</th><th>사이리스터</th><th>다이오드+초퍼</th><th>IGBT</th><th>출처</th></tr></thead><tbody><tr><td>총투자비(변압기 포함)</td><td>약 135만 위안</td><td>약 160만 위안</td><td>약 200만 위안</td><td>[Gao 2025, 2.2절]</td></tr><tr><td>정류 효율(변압기 포함)</td><td>97.5%</td><td>중간(숫자 없음)</td><td>96.0%</td><td>[Gao 2025, Table 1]</td></tr><tr><td>교류 입력 전력</td><td>5,128.21 kW</td><td>—</td><td>5,208.33 kW</td><td>[Gao 2025, Table 1]</td></tr><tr><td>연간 전기요금(연 4000시간, 0.4위안/kWh)</td><td>약 820.5만 위안</td><td>—</td><td>약 833.3만 위안</td><td>[Gao 2025, Table 1]</td></tr></tbody></table></div>
+<p>본문의 시산은 별도 가정이다. 효율 차 1.5%, 연 5000시간, 0.4위안/kWh로 정류기 64대를 돌리면 연 2,560만 kWh, 전기요금 1,024만 위안을 아낀다고 적었다 [Gao 2025, 2.2절]. 저자들은 부품 수와 종류가 적어 고장률이 낮고 거의 무보수에 가까우며 예비품 비용도 작다고 평가했다 [Gao 2025, 2.2절]. 결론부는 사이리스터가 비용·효율·기술 성숙도·제품 물량 덕분에 시장 점유율을 지배한다고 정리했다 [Gao 2025, 4장].</p>
+<h2>3. 대가는 역률·고조파, 해법은 펄스 수다</h2>
+<p><strong>일반 6펄스 사이리스터 정류기는 역률이 낮고 교류 전류 고조파가 나쁘다. 논문은 이 대가를 다펄스 기술로 막는다. 24펄스면 IEEE-519 같은 고조파 기준을 맞추고, 여러 대를 서로 위상을 틀어 48펄스·96펄스로 묶으면 고조파가 더 크게 준다</strong> [Gao 2025, 2.1.2절].</p>
+<img src="img/03_pulse_tradeoff.png" alt="6펄스→24펄스→48·96펄스로 가며 역률·고조파가 개선되는 흐름과 IGBT 다수 운전의 약점 — 03_pulse_tradeoff.png" loading="lazy">
+<ul><li><strong>역률</strong>: 현장 측정상 24펄스 사이리스터 정류기의 역률은 0.95 이상이고, 펄스 수가 늘수록 높아진다. 관련 기준은 0.9만 요구하므로 역률 1을 쫓는 것은 실익이 없다는 것이 저자 입장이다 [Gao 2025, 2.1.2절]</li><li><strong>IGBT 정류기</strong>: 고조파가 적고 역률 1로 운전할 수 있다는 것이 주 장점이다. 단 여러 대가 같은 모선에 물리면 고조파가 서로 상쇄되지 않고, 교류 모선의 전압 고조파가 쌓인다 [Gao 2025, 2.1.2절]</li><li><strong>다이오드+다상 초퍼</strong>: 앞단이 다이오드라 위상동기루프(PLL)가 필요 없다. 주파수가 흔들려도 PLL 때문에 불안정해질 일이 없어 재생에너지 수소에 적합하다고 봤다 [Gao 2025, 2.1.1절]</li></ul>
+<p><strong>현장 측정값은 동계올림픽 장자커우 경기 지역에 그린수소를 공급한 2만 kW 풍력 수전해 프로젝트에서 나왔다. 이 프로젝트는 12펄스 사이리스터 정류기 4대로 48펄스를 구성했고, 12펄스 1대 정격 운전 시 전류 THD는 상별 6.06~6.35%였다</strong> [Gao 2025, 3.3절·Table 3].</p>
+<img src="img/04_field_thd.png" alt="장자커우 프로젝트 운전 조건별 상별 전류 THD 막대와 8% 기준선 — 04_field_thd.png" loading="lazy">
+<div class="table-wrap"><table><thead><tr><th>운전 조건</th><th>A상</th><th>B상</th><th>C상</th><th>출처</th></tr></thead><tbody><tr><td>12펄스 1대 정격 — 전류 THD</td><td>6.199</td><td>6.349</td><td>6.063</td><td>[Gao 2025, Table 3]</td></tr><tr><td>12펄스 1대 정격 — 전압 THD</td><td>1.345</td><td>1.362</td><td>1.4</td><td>[Gao 2025, Table 3]</td></tr><tr><td>4대 불평형①(60%·60%·100%·정지) — 전류 THD</td><td>5.346%</td><td>5.304%</td><td>5.197%</td><td>[Gao 2025, Table 4]</td></tr><tr><td>4대 불평형②(60%·60%·80%·100%) — 전류 THD</td><td>3.043%</td><td>3.020%</td><td>2.944%</td><td>[Gao 2025, Table 4]</td></tr></tbody></table></div>
+<p>Table 3에는 단위가 적혀 있지 않다. 본문이 &quot;THD 8% 미만&quot;이라고 서술하므로 %로 읽었다 [Gao 2025, 3.3절]. 4대가 모두 돌 때(조건②)의 전류 THD는 약 3%로, 1대가 멈춘 조건①(약 5.2~5.3%)보다 낮다 [Gao 2025, Table 4].</p>
+<p>나머지 두 사례에는 전력품질 수치가 없다. 랴오닝 톄링 오프그리드 풍력 수소 프로젝트(풍력 25 MW, 용량 20%·1시간 저장장치, 2024년 4월 20일 상업운전)는 3상 인터리브드 벅 정류기 3대(정격 360 V, 15,620 A)를 썼고, 닝샤 태양광 수소 프로젝트(태양광 20만 kW, 수소 2만 m³/h)는 사진과 운전 화면만 실렸다 [Gao 2025, 3.1절·3.2절·Table 2].</p>
+<h2>4. 한계: 저부하 효율은 남은 숙제, 비교는 대칭이 아니다</h2>
+<p><strong>저자들이 꼽은 남은 숙제는 두 가지다. 재생에너지 출력 변동에 정류기를 맞추는 것, 그리고 전해조를 저출력으로 돌릴 때 효율이 떨어지는 문제다</strong> [Gao 2025, 4장]. 후속 연구로는 하이브리드 정류기, 저출력 효율을 높이는 펄스 전원, 전류형 PWM 정류기를 제시했다 [Gao 2025, 4장].</p>
+<p>읽을 때 주의할 점은 다섯 가지다.</p>
+<ol><li><strong>실측은 사이리스터만</strong>: 전력품질 측정값은 장자커우 프로젝트(사이리스터)뿐이다. IGBT·다이오드+초퍼의 전력품질은 실측 비교가 아니다 [Gao 2025, 3장]</li><li><strong>IGBT 효율은 추정</strong>: 96.5±0.5%는 측정값이 아니라 &#x27;공개 자료의 1단 효율&#x27;을 2단으로 겹친 계산이다 [Gao 2025, 2.1.1절]. 투자비 출처는 온라인 기사(참고문헌 29)다 [Gao 2025, 2.2절]</li><li><strong>비교 범위는 정류기 자체 효율</strong>: 서론에서 인용한 &#x27;전원 방식에 따라 스택 효율이 10% 달라진&#x27; 실험 같은 스택 쪽 영향은 5 MW 비교표에 들어가지 않았다 [Gao 2025, 1장·2.2절]</li><li><strong>장기 분석은 틀만</strong>: 수명주기 비용, 와이블·아레니우스 신뢰성 모델, 유지보수 시나리오를 &#x27;분석 틀&#x27;로 제안했을 뿐 계산 결과는 없다 [Gao 2025, 2.3절]</li><li><strong>이해관계 명시</strong>: 제1저자는 화뎬중공업 소속이라고 이해상충 항목에 적혀 있고, 사례 사진·데이터는 Green Power사가 제공했다고 감사의 글에 적혀 있다 [Gao 2025, 이해상충·감사의 글]</li></ol>
+<h2>5. AI로 읽은 방법: 본문 숫자를 표의 원재료로 다시 계산했다</h2>
+<p>이번 논문은 11쪽이다. AI에게 PDF 텍스트를 뽑게 하고, 쪽 표시 11개가 다 들어왔는지부터 확인했다. EP20에서 쓴 &#x27;근거 종류 구분&#x27; 지시에 이번에는 <strong>재계산</strong> 단계를 붙였다. 비교 논문의 결론은 결국 숫자 몇 개이고, 그 숫자를 표의 원재료(효율·전력·시간·단가)로 다시 계산하면 어긋남이 드러난다.</p>
+<p>추출본의 Table 1은 이렇게 나왔다.</p>
+<pre><code>Total investment (CNY million)
+1.35
+2.00
+DC output power (W)
+5000
+5000
+...
+Annual working hours (h)
+4000
+4000
+Annual electricity consumption (kWh)
+2,051,2821
+20,833,333</code></pre>
+<img src="img/05_ai_recompute.png" alt="본문 결론 숫자 → 표 원재료 → 재계산으로 찾은 어긋남 4곳 — 05_ai_recompute.png" loading="lazy">
+<div class="table-wrap"><table><thead><tr><th>확인 항목</th><th>본문 문장</th><th>표·재계산</th><th>처리</th></tr></thead><tbody><tr><td>투자비 차이</td><td>&quot;약 35~40% 낮다&quot;</td><td>135÷200 → 32.5% 낮음</td><td>이 글은 금액(135만·200만 위안)만 옮김</td></tr><tr><td>연간 운전시간</td><td>5000시간</td><td>Table 1은 4000시간</td><td>두 가정을 따로 표기</td></tr><tr><td>64대 절감 전력</td><td>2,560만 kWh</td><td>대당 80.12 kW × 5000 h × 64 = 약 2,564만 kWh(4000 h면 약 2,051만)</td><td>본문 시산은 5000 h 기준으로 확인</td></tr><tr><td>표 칸 자릿수·단위</td><td>—</td><td>&quot;2,051,2821&quot;, 전력 단위 W</td><td>5,128.21 kW × 4000 h = 20,512,821 kWh로 맞아 kW로 읽음</td></tr></tbody></table></div>
+<p>헛다리가 날 자리는 요약 단계다. 본문 문장만 요약시키면 &quot;35~40% 저렴, 64대로 1,024만 위안 절감&quot;이 그대로 결론이 된다. 그래서 2절 표는 Table 1 값(4000 h)으로 채우고, 본문 시산(5000 h)은 문단을 따로 둬 가정이 섞이지 않게 했다. Table 3의 단위 미기재처럼 재계산으로도 못 메우는 칸은 본문 서술을 근거로 읽었다고 밝혔다.</p>
+<p>자기 분야의 비교 논문에 그대로 붙여 쓸 수 있는 지시문이다.</p>
+<pre><code>1) 본문 문장에 나온 결론 숫자(%, 절감액, 대수)를 전부 뽑아.
+2) 각 숫자를 표의 원재료(효율·전력·시간·단가)로 다시 계산해서 식과 함께 보여 줘.
+3) 본문과 표의 가정(시간·단가·대수)이 다르면 둘 다 적고, 어느 쪽 계산인지 표시해.
+4) 표 칸의 자릿수·단위가 이상하면, 재계산으로 맞는 값만 식과 함께 적고
+   안 맞으면 &#x27;원본 확인 필요&#x27;로 남겨.
+5) 각 숫자가 측정값·추정값·인용값 중 무엇인지 표시해.</code></pre>
+<h2>자주 묻는 질문</h2>
+<p><strong>Q. 수전해용 정류기 종류에는 무엇이 있나</strong><br>
+이 논문 기준 산업용은 24펄스 사이리스터 정류기, IGBT 정류기, 24펄스 다이오드 정류기+다상 초퍼 세 가지다. 사이리스터는 1단, 나머지 둘은 2단 회로다 [Gao 2025, 2장].</p>
+<p><strong>Q. 사이리스터 정류기가 IGBT 정류기보다 효율이 높은 이유는</strong><br>
+사이리스터는 1단 회로이고 도통 전압 강하가 작으며 고주파 스위칭 손실이 없다. IGBT 정류기는 IGBT 2단이 직렬이라 단마다 손실이 쌓인다. 5 MW 비교표에서 변압기 포함 효율은 97.5% 대 96.0%다 [Gao 2025, 2.1.1절·Table 1].</p>
+<p><strong>Q. IGBT 정류기는 전력품질이 좋은데 왜 덜 쓰이나</strong><br>
+역률 1 운전과 낮은 고조파는 장점이지만, 투자비가 높고 효율·부피에서 불리하며 수전해 운전 이력이 짧다는 것이 논문의 평가다. 저자들은 IGBT 기술 발전에 따라 비용·성능이 개선될 여지가 있다고 봤다 [Gao 2025, 4장].</p>
+<hr>
+<p><strong>판단</strong></p>
+<p>이 논문이 보여 준 사이리스터의 장점과 대가는 한 문장으로 정리된다. 효율 1.5%p와 투자비 약 32.5%(표 금액 기준)를 얻는 대신 역률·고조파 부담을 지고, 그 부담은 펄스 수를 늘려 기준 이내로 관리한다. 다만 실측 근거는 사이리스터 쪽에만 있어 &#x27;전력품질은 IGBT가 우위&#x27;라는 비교 자체는 이 논문에서 측정으로 확인되지 않았다.</p>
+<p>다음 편(EP22)은 정류기가 내보내는 직류에 섞인 잔물결, 즉 리플이 PEM 스택 열화를 어떻게 바꾸는지를 3000시간 실험 논문으로 읽는다.</p>
+<hr>
+<p>비교 논문의 숫자를 표로 재계산하는 지시문과 해설 기록은 makefield.ai에서 이어진다.</p>
+<p>원문: <a href="https://doi.org/10.3390/en18010048" target="_blank" rel="noopener">https://doi.org/10.3390/en18010048</a> (CC BY 4.0)</p>
+<p>태그: #정류기종류 #IGBT정류기 #사이리스터정류기 #사이리스터 #24펄스정류기 #다이오드정류기 #수전해정류기 #정류기효율 #역률 #고조파 #전류THD #그린수소 #전력품질 #AI로논문읽기 #MakeFieldAI</p>
+</article>
+<div class="endcard">
+<span class="stamp">MakeField AI</span>
+<div class="k">S-01 · Field Session</div>
+<div class="t">이 글처럼, 당신의 업무에도 AI가 일할 자리를.</div>
+<div class="s">업무 하나를 가져오면 그 자리에서 같이 만들고 그대로 넘겨드립니다. 소규모 기업 방문 강의도 하니, 부담 없이 언제든 문의 주세요.</div>
+<div class="btns"><a class="btn btn-ink" data-track="blog_session_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카톡으로 방문 강의 문의</a><a class="btn btn-line" href="/#session">Field Session 보기</a><a class="btn btn-line" data-track="blog_session_inquiry" href="mailto:contact@makefield.ai?subject=%5BMakeField%20AI%5D%20%EB%B0%A9%EB%AC%B8%20%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98">메일 문의</a><a class="btn btn-line" href="/blog/">다른 노트 보기</a><a class="btn btn-line" href="https://blog.naver.com/makefield_ai/224524458778" target="_blank" rel="noopener">네이버 블로그에서 보기</a></div>
+</div>
+<div class="pager"><a class="prev" href="/blog/20261221-claude-study-method-ai-textbook-accurate-unreadable/"><div class="d">← 이전 노트</div><div class="t">클로드 공부 방법, AI가 쓴 교재 53편은 정확했는데 읽히지 않았다</div></a><span></span></div>
+</main>
+<footer><div class="in"><div>&copy; 2026 MakeField AI &middot; AI가 일할 현장을 만든다</div><div><a href="/">홈</a> &nbsp;&middot;&nbsp; <a href="/blog/">Field Notes</a> &nbsp;&middot;&nbsp; <a href="https://blog.naver.com/makefield_ai" rel="noopener">네이버 블로그</a> &nbsp;&middot;&nbsp; <a href="/book_1st/">독자 부록</a> &nbsp;&middot;&nbsp; <a data-track="footer_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카카오톡 문의</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@makefield.ai">메일</a></div></div></footer>
+<script>(function(){var b=document.getElementById("progress");if(!b)return;function u(){var h=document.documentElement;var m=h.scrollHeight-innerHeight;b.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>
