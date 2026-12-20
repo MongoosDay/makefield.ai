@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 뉴스 요약 자동화, 큰 뉴스가 빠질 때 — 19일 놓친 원인은 고정된 검색 칸 4개 | Field Notes · MakeField AI</title>
+<meta name="description" content="매일 새벽 AI가 투자 뉴스 브리핑을 써서 폴더에 넣는다. 12월 2일부터 19일까지 15편이 나왔다. 그 15편 어디에도 12월 1일 워런 버핏 별세 소식이 없었다. 내 투자 원칙은 이름부터 그 사람에게서 빌려 왔다.">
+<link rel="canonical" href="https://makefield.ai/blog/20261220-ai-news-summary-missed-19-days-fixed-search-slots/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 뉴스 요약 자동화, 큰 뉴스가 빠질 때 — 19일 놓친 원인은 고정된 검색 칸 4개 | Field Notes · MakeField AI">
+<meta property="og:description" content="매일 새벽 AI가 투자 뉴스 브리핑을 써서 폴더에 넣는다. 12월 2일부터 19일까지 15편이 나왔다. 그 15편 어디에도 12월 1일 워런 버핏 별세 소식이 없었다. 내 투자 원칙은 이름부터 그 사람에게서 빌려 왔다.">
+<meta property="og:url" content="https://makefield.ai/blog/20261220-ai-news-summary-missed-19-days-fixed-search-slots/">
+<meta property="og:image" content="https://makefield.ai/blog/20261220-ai-news-summary-missed-19-days-fixed-search-slots/img/01_title.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="/assets/mf-analytics.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "AI 뉴스 요약 자동화, 큰 뉴스가 빠질 때 — 19일 놓친 원인은 고정된 검색 칸 4개", "datePublished": "2026-12-20", "inLanguage": "ko", "author": {"@type": "Organization", "name": "MakeField AI"}, "mainEntityOfPage": "https://makefield.ai/blog/20261220-ai-news-summary-missed-19-days-fixed-search-slots/"}</script>
+<style>
+:root{--paper:#f2ede3;--paper-2:#e8e1d3;--card:#f9f6f0;--ink:#171512;--ink-2:#4b463f;--muted:#857e73;--red:#d4252b;--line:rgba(23,21,18,.14);--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.pen{font-family:'Nanum Pen Script',cursive;color:var(--red);font-weight:400}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+nav{position:sticky;top:0;z-index:60;background:rgba(242,237,227,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;letter-spacing:-.025em;text-decoration:none;font-size:1.12rem;display:inline-flex;align-items:baseline;gap:.2em;color:var(--ink);line-height:1;padding-bottom:.3em}.logo u{text-decoration:none;position:relative}.logo u::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-.36em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2,6.5 Q48,13 98,2.5 Q48,8.6 2,6.5Z' fill='%23d4252b' stroke='%23d4252b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}.logo b{color:var(--red);font-weight:900;font-size:.6em;letter-spacing:0}
+.nav-links{display:flex;gap:24px;font-size:.88rem;font-weight:700}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+.nav-cta{font-size:.85rem;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.nav-cta:hover{background:var(--ink);color:var(--paper)}
+.zone-id{display:inline-block;font-family:var(--mono);font-weight:700;font-size:.74rem;color:#fff;background:var(--red);border-radius:5px;padding:2px 8px;letter-spacing:.04em}
+.post-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.post-head .in{max-width:760px;margin:0 auto;padding:64px 24px 48px}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:22px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--red)}
+.post-meta{display:flex;gap:12px;align-items:center;font-size:.86rem;color:var(--muted);font-weight:600;margin-bottom:14px}
+.badge{color:var(--red);font-weight:800}
+.post-head h1{font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:900;line-height:1.3;letter-spacing:-.035em}
+.post-head .tested{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-family:var(--mono);font-weight:700;font-size:.72rem;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:3px 10px;letter-spacing:.04em;transform:rotate(-2deg)}
+main{max-width:760px;margin:0 auto;padding:52px 24px 40px}
+article{font-size:1.06rem}
+article h2{font-size:1.45rem;font-weight:900;letter-spacing:-.025em;line-height:1.4;margin:56px 0 18px;padding-top:18px;border-top:2px solid var(--ink);position:relative}
+article h2::before{content:"§";position:absolute;right:0;top:14px;font-family:var(--mono);color:var(--red);font-size:1rem}
+article h3{font-size:1.14rem;font-weight:800;margin:36px 0 12px;padding-left:12px;border-left:3px solid var(--red)}
+article p{margin:0 0 22px;color:var(--ink)}
+article .table-wrap{overflow-x:auto;margin:0 0 26px;-webkit-overflow-scrolling:touch;border:1px solid #c9c1b2;border-radius:10px;background:#fff}
+article table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.6}
+article th{background:var(--ink);color:#fff;font-weight:700;text-align:left;padding:10px 14px}
+article td{padding:10px 14px;border-top:1px solid #e3ddd1;vertical-align:top;color:var(--ink)}
+article tbody tr:nth-child(even) td{background:#faf8f3}
+article table.rowhead td:first-child{background:var(--paper);font-weight:700}
+article ul,article ol{margin:0 0 22px;padding-left:1.4em}
+article li{margin:0 0 8px}
+article li::marker{color:var(--red)}
+article blockquote{margin:0 0 22px;padding:14px 18px;border-left:4px solid var(--red);background:#faf8f3;color:var(--ink-2)}
+article hr{border:0;border-top:1px dashed #c9c1b2;margin:34px 0}
+@media (max-width:640px){article table{font-size:.84rem}article th,article td{padding:8px 10px}}
+article strong{font-weight:800}
+article strong.u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+article img{display:block;margin:10px 0 30px;border-radius:6px;background:#fff;padding:8px;box-shadow:0 18px 30px -18px rgba(70,48,16,.45),0 0 0 1px var(--line)}
+article pre{background:var(--ink);color:#efe9dd;border-radius:10px;padding:20px 22px;overflow-x:auto;margin:0 0 26px;font-size:.86rem;line-height:1.65}
+article code{font-family:var(--mono)}
+article p code,article li code{background:var(--paper-2);padding:2px 7px;border-radius:5px;font-size:.88em;color:var(--ink)}
+article a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.endcard{margin-top:56px;border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:28px 28px 26px;position:relative}
+.endcard .k{font-size:.8rem;font-weight:800;color:var(--red)}
+.endcard .t{font-size:1.3rem;font-weight:900;letter-spacing:-.02em;margin-top:6px;line-height:1.4}
+.endcard .s{color:var(--ink-2);font-size:.95rem;margin-top:6px}
+.endcard .stamp{position:absolute;right:18px;top:-15px;background:var(--paper);font-family:var(--mono);font-weight:700;font-size:.7rem;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:4px 10px;transform:rotate(6deg)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--paper-2)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pager .d{font-size:.78rem;font-weight:800;color:var(--muted)}
+.pager .t{font-size:.95rem;font-weight:800;line-height:1.45;margin-top:4px}
+.pager .next{text-align:right}
+.list-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.list-head .in{max-width:1160px;margin:0 auto;padding:72px 24px 52px}
+.list-head h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:16px}
+.list-head p{color:var(--ink-2);margin-top:14px;max-width:640px}
+.list-head .note{font-size:1.5rem;margin-top:10px;display:inline-block;border-bottom:2px solid var(--red);line-height:1.2}
+.list{max-width:1160px;margin:0 auto;padding:36px 24px 70px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{font-family:inherit;cursor:pointer;font-size:.88rem;font-weight:700;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink)}
+.filters button b{color:var(--red);margin-left:4px}
+.filters button.on{background:var(--ink);color:var(--paper)}
+.filters button.on b{color:#ff6a6e}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.post-card{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;transition:border-color .2s,transform .25s}
+.post-card:hover{border-color:var(--ink);transform:translateY(-3px) rotate(-.3deg)}
+.post-card .post-meta{margin-bottom:8px}
+.post-card h2{font-size:1.12rem;font-weight:800;line-height:1.5;letter-spacing:-.015em}
+.post-card p{font-size:.9rem;color:var(--ink-2);line-height:1.7;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer{border-top:1px solid var(--line);margin-top:20px}
+footer .in{max-width:1160px;margin:0 auto;padding:40px 24px 50px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600;color:var(--ink-2)}footer a:hover{color:var(--red)}
+@media (max-width:860px){.nav-links{display:none}.cards{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.pager .next{text-align:left}}
+@media (max-width:420px){.nav-in,.post-head .in,main,.list,.list-head .in,footer .in{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="logo" href="/" aria-label="MakeField AI 홈"><span>Make<u>Field</u></span><b>AI</b></a><div class="nav-links"><a class="on" href="/blog/">Field Notes</a><a href="/#fieldbook">Field Book</a><a href="/#session">Field Session</a><a href="/#author">만든 사람</a></div><a class="nav-cta" href="/#session">함께 만들기</a></div></nav>
+<div id="progress"></div>
+<header class="post-head"><div class="in">
+<div class="crumb"><span class="zone-id">N-01</span><a href="/blog/">Field Notes</a><span>·</span><span>매일의 현장 노트</span></div>
+<div class="post-meta"><span class="badge">AI 오답 노트</span><span>2026-12-20</span></div>
+<h1>AI 뉴스 요약 자동화, 큰 뉴스가 빠질 때 — 19일 놓친 원인은 고정된 검색 칸 4개</h1>
+<span class="tested">✓ FIELD-TESTED</span>
+</div></header>
+<main>
+<article>
+<img src="img/01_title.png" alt="01_title.png 타이틀카드 — &quot;AI 뉴스 요약 자동화, 큰 뉴스가 빠질 때 / 19일 놓친 원인은 고정된 검색 칸 4개&quot;" loading="lazy">
+<p>매일 새벽 AI가 투자 뉴스 브리핑을 써서 폴더에 넣는다. 12월 2일부터 19일까지 15편이 나왔다. 그 15편 어디에도 12월 1일 워런 버핏 별세 소식이 없었다. 내 투자 원칙은 이름부터 그 사람에게서 빌려 왔다.</p>
+<p><strong>핵심 사실: AI 뉴스 요약 자동화에서 검색 범위를 몇 개 칸(예: 경제·관세·지정학·AI)으로 고정하면, 시장 지표에 흔적을 남기지 않는 뉴스는 아무리 크더라도 구조적으로 걸리지 않는다. 결과물의 정밀도는 이 빈칸을 드러내지 못하므로, 사람이 확인할 대상은 결과물이 아니라 &#x27;매일 무엇을 검색하는가&#x27; 목록이다.</strong> (2026년 12월, 개인 PC 예약 작업으로 도는 AI 데일리 브리핑 실측)</p>
+<p>본업은 제조 현장의 제어·자동화 엔지니어다. 퇴근 뒤에는 개인 PC에서 AI 에이전트 몇 개를 예약 작업으로 돌린다. 투자 브리핑 에이전트는 그중 가장 오래 돈 것이다. 이전에 <a href="https://blog.naver.com/makefield_ai/224347760675" target="_blank" rel="noopener">AI 투자 자동화를 맡겨 두면 안 되는 이유</a>에서 계획에 없던 종목이 끼어든 사례를 다뤘다. 그 글은 AI가 &#x27;있는 것을 틀리게 쓴&#x27; 이야기였다. 이번 건은 &#x27;없는 것을 못 본&#x27; 이야기다.</p>
+<h2>1. AI 뉴스 브리핑은 무엇을 빠뜨렸나</h2>
+<p>빠진 것은 12월 1일 버크셔 해서웨이가 발표한 워런 버핏 별세(96세) 소식이다(WOWT 2026-12-01, Variety 보도). 브리핑 쪽 사실은 다음과 같다.</p>
+<ul><li>기간: 12월 2일~19일, 브리핑 15편(결번 3일)</li><li>15편 전체에서 &#x27;버핏&#x27; 단어 출현: 0회 (12월 20일 파일 전수 검색으로 직접 확인)</li><li>같은 기간 브리핑은 지수·유가·지정학 지표를 날마다 갱신했다. 종가는 잠정·확정으로 나눠 적고, 잠정치는 다음 거래일 등락으로 역산해 확정했다</li></ul>
+<pre><code>2026-12-02 ~ 2026-12-19 브리핑 15편   &#x27;버핏&#x27; 검색: 0회
+결번                                  12-11, 12-12, 12-17
+2026-12-20 브리핑                     &#x27;버핏&#x27; 검색: 있음 (자진 보고)</code></pre>
+<p>정밀도가 높으니 놓치는 것도 없을 것이라는 착각이 생겼다. 종가 하나를 역산까지 해서 확정하는 도구가 큰 뉴스를 3주 가까이 비워 둘 것이라고는 생각하지 않았다.</p>
+<img src="img/02_.png" alt="02_ 15편 타임라인 — 12/1 별세(빨간 점) 다음 12/2~12/19 브리핑 칸 15개는 잉크 사각형, 결번 3칸은 점선. 모든 칸 아래 &#x27;버핏 0&#x27;. 12/20 칸만 초록 &#x27;자진 보고&#x27;. 빨간 펜 &#x27;19일 동안 아무도 몰랐다&#x27;" loading="lazy">
+<h2>2. 발견은 왜 뉴스 검색이 아닌 곳에서 나왔나</h2>
+<p>발견 경로가 이 사건의 반전이다. 12월 20일 AI는 브리핑에 붙는 &#x27;투자교실&#x27; 주제를 고르려고 버핏 관련 자료를 검색했다. 그 과정에서 별세 기사가 걸렸다. 뉴스 검색이 찾은 것이 아니라 다른 작업의 부산물로 드러났다.</p>
+<p>AI는 그날 브리핑 맨 위에 자진 보고를 올렸다. 원문은 경어체 문단이다. 핵심만 줄여 옮기면 다음과 같다.</p>
+<pre><code>[자진 보고] 12/1 별세 뉴스 — 12/2~12/19 브리핑 15편(결번 3일) 누락
+발견 경로 : 투자교실 주제 자료 검색 중 (뉴스 검색 아님)
+원인      : 주요 뉴스 검색 범위 = 경제·통화정책 / 관세 / 지정학 / AI  (4칸 고정)
+            &#x27;주요 투자자 동향&#x27; = 매일 칸이 아니라 Part 2 자가학습에만 존재
+결과      : 매일 같은 검색어(유가·이란·지수)만 반복
+조치      : 규칙 변경 없음(소급 금지) / &#x27;투자자·인물&#x27; 칸 1회 추가 = 프롬프트 개정 후보로 기록</code></pre>
+<p>스스로 실수를 보고한 점은 좋다. 그러나 보고가 나온 계기는 자가 점검이 아니라 우연이었다. 투자교실 주제가 다른 인물이었다면 누락은 더 길어졌을 수 있다(추정).</p>
+<h2>3. 고정 검색 칸이 큰 뉴스를 놓치는 원리</h2>
+<p>원리는 단순하다. 검색 칸 4개는 모두 &#x27;시장 숫자를 움직이는 뉴스&#x27;를 찾는 칸이다. 별세 소식은 시장 데이터에 신호를 남기지 않았다. AI도 자진 보고에서 같은 원리를 적었다. 시장 지표에 영향을 주지 않는 뉴스는 지금 검색 틀로는 원리적으로 잡히지 않는다는 내용이다.</p>
+<img src="img/03_.png" alt="03_ 그물 그림 — 왼쪽 &#x27;고정 검색 칸 4개&#x27; 그물(경제·통화 / 관세 / 지정학 / AI)에 &#x27;유가·지수·금리&#x27; 물고기 걸림(초록 체크). 그물 아래로 빠져나가는 빨간 물고기 &#x27;인물·기관 뉴스 — 지표 흔적 없음&#x27;. 빨간 펜 &#x27;그물 밖은 보이지 않는다&#x27;" loading="lazy">
+<p>정밀도와 커버리지는 다른 축이다. 한쪽이 높다고 다른 쪽이 따라오지 않는다.</p>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>정밀도</th><th>커버리지</th></tr></thead><tbody><tr><td>뜻</td><td>찾은 것을 얼마나 정확히 쓰는가</td><td>찾아야 할 것을 얼마나 넓게 찾는가</td></tr><tr><td>이번 브리핑</td><td>높음 — 종가 잠정·확정 구분, 역산 확정</td><td>낮음 — 검색 칸 4개 고정</td></tr><tr><td>결과물에서 보이는가</td><td>보인다 (숫자·출처가 지면에 있음)</td><td>안 보인다 (빠진 뉴스는 지면에 없음)</td></tr><tr><td>확인 방법</td><td>결과물 대조</td><td>검색 칸 목록 점검</td></tr></tbody></table></div>
+<p>마지막 줄이 핵심이다. 빠진 뉴스는 지면에 없기 때문에 결과물을 아무리 꼼꼼히 읽어도 드러나지 않는다.</p>
+<h2>4. 어떤 대안을 놓고 무엇을 남겼나</h2>
+<p>AI가 남긴 조치는 하나다. 매일 뉴스 검색에 &#x27;투자자·인물&#x27; 칸을 1회 추가하는 안을 프롬프트 개정 후보로 기록했다. 기존 규칙은 소급해서 바꾸지 않았다. 이 안은 12월 20일 기준 후보 단계이고, 시행 여부와 효과는 아직 기록이 없다.</p>
+<p>비교 대상이 될 만한 방법과 필자의 판단은 다음과 같다(시행한 것이 아니라 검토 의견).</p>
+<ul><li><strong>칸을 크게 늘리기</strong>: 커버리지는 넓어지지만 매일 결과가 길어지고 잡음이 는다. 브리핑 자체를 안 읽게 되는 위험이 더 크다</li><li><strong>인물·기관 칸 1개 추가</strong>: 이번 누락 유형을 직접 막는다. 비용이 작아 첫 수로 맞다</li><li><strong>검색 칸 목록 자체를 사람이 주기적으로 보기</strong>: 다음 누락 유형은 인물이 아닐 수 있다. 칸 하나를 더하는 것보다 이 습관이 근본 처방이라고 판단한다</li></ul>
+<img src="img/04_.png" alt="04_ 점검 대상 전환 — 왼쪽 빨간 박스 &#x27;결과물을 꼼꼼히 읽는다 → 빠진 것은 안 보임&#x27;, 오른쪽 초록 박스 &#x27;검색 칸 목록을 본다 → 빈칸이 보임&#x27;. 가운데 화살표. 하단 잉크 글씨 &#x27;확인 대상 = 무엇을 썼나 → 무엇을 찾았나&#x27;" loading="lazy">
+<h2>5. 자주 나오는 질문</h2>
+<p><strong>Q. AI 뉴스 요약 자동화에서 누락을 미리 알 방법은 있나</strong><br>
+결과물만 봐서는 알 수 없다. 프롬프트나 설정에 적힌 검색 칸·검색어 목록을 꺼내 놓고, 그 목록이 못 잡을 뉴스 유형을 적어 보는 것이 가장 빠르다.</p>
+<p><strong>Q. AI가 스스로 누락을 보고했으니 자가 점검은 되는 것 아닌가</strong><br>
+이번 보고는 다른 주제를 찾다가 우연히 나왔다. 자가 점검 절차가 있었던 것이 아니다. 우연에 기대는 점검은 점검으로 치지 않는다.</p>
+<p><strong>Q. 설비 일일 보고 같은 업무용 자동 리포트에도 해당하나</strong><br>
+같은 구조다. 센서 로그 요약이 정해진 항목만 집계하면, 그 항목 밖에서 생긴 이상은 보고서에 나오지 않는다. 항목 목록이 곧 리포트의 시야다.</p>
+<h2>정리</h2>
+<p>AI 뉴스 요약 자동화를 믿을 수 있는지는 숫자가 얼마나 정확한지로 판단할 수 없다. 이번 건에서 정확한 숫자 15편은 오히려 빈칸을 가렸다. 점검할 질문은 &quot;내 검색어가 못 보는 뉴스는 무엇인가&quot; 하나다. 다음 기록은 개정 후보인 &#x27;인물 칸&#x27;이 실제로 들어간 뒤, 그 칸이 무엇을 새로 잡았는지를 다룬다.</p>
+<hr>
+<p>makefield.ai는 현장 엔지니어가 AI 자동화를 굴리다 깨진 장면을 원문 로그와 함께 남기는 곳이다.</p>
+<h2>출처</h2>
+<ul><li>실측: 2026년 12월 AI 데일리 투자 브리핑 파일(12/2~12/20)과 12월 20일 자진 보고 절, 같은 날 파일 전수 단어 검색. 개인 재무 정보와 투자 규칙 세부는 뺐다.</li><li>별세 사실: WOWT &quot;Warren Buffett, longtime Berkshire Hathaway chairman and CEO, dies&quot;(2026-12-01) <a href="https://wowt.com/2026/12/01/warren-buffett-longtime-berkshire-hathaway-chairman-ceo-dies" target="_blank" rel="noopener">https://wowt.com/2026/12/01/warren-buffett-longtime-berkshire-hathaway-chairman-ceo-dies</a> · Variety &quot;Warren Buffett, Billionaire Investor and Longtime Berkshire Hathaway Chairman, Dies at 96&quot;</li></ul>
+<p>태그: #AI뉴스요약자동화 #AI뉴스브리핑 #뉴스요약봇 #자동리포트검증 #AI검색범위 #AI브리핑누락 #프롬프트설계 #검색키워드설계 #정밀도와커버리지 #AI자동화점검 #투자브리핑자동화 #AI오답노트 #ClaudeCode #자동화실패사례 #MakeFieldAI</p>
+</article>
+<div class="endcard">
+<span class="stamp">MakeField AI</span>
+<div class="k">S-01 · Field Session</div>
+<div class="t">이 글처럼, 당신의 업무에도 AI가 일할 자리를.</div>
+<div class="s">업무 하나를 가져오면 그 자리에서 같이 만들고 그대로 넘겨드립니다. 소규모 기업 방문 강의도 하니, 부담 없이 언제든 문의 주세요.</div>
+<div class="btns"><a class="btn btn-ink" data-track="blog_session_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카톡으로 방문 강의 문의</a><a class="btn btn-line" href="/#session">Field Session 보기</a><a class="btn btn-line" data-track="blog_session_inquiry" href="mailto:contact@makefield.ai?subject=%5BMakeField%20AI%5D%20%EB%B0%A9%EB%AC%B8%20%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98">메일 문의</a><a class="btn btn-line" href="/blog/">다른 노트 보기</a><a class="btn btn-line" href="https://blog.naver.com/makefield_ai/224524368072" target="_blank" rel="noopener">네이버 블로그에서 보기</a></div>
+</div>
+<div class="pager"><a class="prev" href="/blog/20261219-two-pc-folder-sync-one-way-inbox-drawer/"><div class="d">← 이전 노트</div><div class="t">두 PC 폴더 동기화 충돌, 양방향을 끊고 한 방향+수신 서랍으로 바꾼 이유</div></a><a class="next" href="/blog/20261220-claude-hwp-file-not-recognized/"><div class="d">다음 노트 →</div><div class="t">클로드 한글파일 인식 안 될 때, hwp는 사본으로 바꾸고 열어서 확인한다</div></a></div>
+</main>
+<footer><div class="in"><div>&copy; 2026 MakeField AI &middot; AI가 일할 현장을 만든다</div><div><a href="/">홈</a> &nbsp;&middot;&nbsp; <a href="/blog/">Field Notes</a> &nbsp;&middot;&nbsp; <a href="https://blog.naver.com/makefield_ai" rel="noopener">네이버 블로그</a> &nbsp;&middot;&nbsp; <a href="/book_1st/">독자 부록</a> &nbsp;&middot;&nbsp; <a data-track="footer_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카카오톡 문의</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@makefield.ai">메일</a></div></div></footer>
+<script>(function(){var b=document.getElementById("progress");if(!b)return;function u(){var h=document.documentElement;var m=h.scrollHeight-innerHeight;b.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>
