@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>클로드 매뉴얼 작성방법, 설명서를 안 읽고 그린 계측기에는 없는 눈금이 있었다 | Field Notes · MakeField AI</title>
+<meta name="description" content="출장 전날 오후, 클로드에게 계측기 6종의 사용 지침서를 맡겼다. 폰으로 볼 수 있게 그림과 검사 순서까지 넣는 조건이었다. 34쪽짜리 지침서가 약 8분 만에 나왔다. 다음 날 새벽 설명서 원문과 맞춰 보니, 멀티미터 한 대의 다이얼 그림에 실물에는 없는 위치가 그려져 있었다.">
+<link rel="canonical" href="https://makefield.ai/blog/20261222-claude-manual-writing-instrument-dial-not-in-manual/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="클로드 매뉴얼 작성방법, 설명서를 안 읽고 그린 계측기에는 없는 눈금이 있었다 | Field Notes · MakeField AI">
+<meta property="og:description" content="출장 전날 오후, 클로드에게 계측기 6종의 사용 지침서를 맡겼다. 폰으로 볼 수 있게 그림과 검사 순서까지 넣는 조건이었다. 34쪽짜리 지침서가 약 8분 만에 나왔다. 다음 날 새벽 설명서 원문과 맞춰 보니, 멀티미터 한 대의 다이얼 그림에 실물에는 없는 위치가 그려져 있었다.">
+<meta property="og:url" content="https://makefield.ai/blog/20261222-claude-manual-writing-instrument-dial-not-in-manual/">
+<meta property="og:image" content="https://makefield.ai/blog/20261222-claude-manual-writing-instrument-dial-not-in-manual/img/01_title.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="/assets/mf-analytics.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "클로드 매뉴얼 작성방법, 설명서를 안 읽고 그린 계측기에는 없는 눈금이 있었다", "datePublished": "2026-12-22", "inLanguage": "ko", "author": {"@type": "Organization", "name": "MakeField AI"}, "mainEntityOfPage": "https://makefield.ai/blog/20261222-claude-manual-writing-instrument-dial-not-in-manual/"}</script>
+<style>
+:root{--paper:#f2ede3;--paper-2:#e8e1d3;--card:#f9f6f0;--ink:#171512;--ink-2:#4b463f;--muted:#857e73;--red:#d4252b;--line:rgba(23,21,18,.14);--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.pen{font-family:'Nanum Pen Script',cursive;color:var(--red);font-weight:400}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+nav{position:sticky;top:0;z-index:60;background:rgba(242,237,227,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;letter-spacing:-.025em;text-decoration:none;font-size:1.12rem;display:inline-flex;align-items:baseline;gap:.2em;color:var(--ink);line-height:1;padding-bottom:.3em}.logo u{text-decoration:none;position:relative}.logo u::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-.36em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2,6.5 Q48,13 98,2.5 Q48,8.6 2,6.5Z' fill='%23d4252b' stroke='%23d4252b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}.logo b{color:var(--red);font-weight:900;font-size:.6em;letter-spacing:0}
+.nav-links{display:flex;gap:24px;font-size:.88rem;font-weight:700}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+.nav-cta{font-size:.85rem;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.nav-cta:hover{background:var(--ink);color:var(--paper)}
+.zone-id{display:inline-block;font-family:var(--mono);font-weight:700;font-size:.74rem;color:#fff;background:var(--red);border-radius:5px;padding:2px 8px;letter-spacing:.04em}
+.post-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.post-head .in{max-width:760px;margin:0 auto;padding:64px 24px 48px}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:22px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--red)}
+.post-meta{display:flex;gap:12px;align-items:center;font-size:.86rem;color:var(--muted);font-weight:600;margin-bottom:14px}
+.badge{color:var(--red);font-weight:800}
+.post-head h1{font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:900;line-height:1.3;letter-spacing:-.035em}
+.post-head .tested{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-family:var(--mono);font-weight:700;font-size:.72rem;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:3px 10px;letter-spacing:.04em;transform:rotate(-2deg)}
+main{max-width:760px;margin:0 auto;padding:52px 24px 40px}
+article{font-size:1.06rem}
+article h2{font-size:1.45rem;font-weight:900;letter-spacing:-.025em;line-height:1.4;margin:56px 0 18px;padding-top:18px;border-top:2px solid var(--ink);position:relative}
+article h2::before{content:"§";position:absolute;right:0;top:14px;font-family:var(--mono);color:var(--red);font-size:1rem}
+article h3{font-size:1.14rem;font-weight:800;margin:36px 0 12px;padding-left:12px;border-left:3px solid var(--red)}
+article p{margin:0 0 22px;color:var(--ink)}
+article .table-wrap{overflow-x:auto;margin:0 0 26px;-webkit-overflow-scrolling:touch;border:1px solid #c9c1b2;border-radius:10px;background:#fff}
+article table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.6}
+article th{background:var(--ink);color:#fff;font-weight:700;text-align:left;padding:10px 14px}
+article td{padding:10px 14px;border-top:1px solid #e3ddd1;vertical-align:top;color:var(--ink)}
+article tbody tr:nth-child(even) td{background:#faf8f3}
+article table.rowhead td:first-child{background:var(--paper);font-weight:700}
+article ul,article ol{margin:0 0 22px;padding-left:1.4em}
+article li{margin:0 0 8px}
+article li::marker{color:var(--red)}
+article blockquote{margin:0 0 22px;padding:14px 18px;border-left:4px solid var(--red);background:#faf8f3;color:var(--ink-2)}
+article hr{border:0;border-top:1px dashed #c9c1b2;margin:34px 0}
+@media (max-width:640px){article table{font-size:.84rem}article th,article td{padding:8px 10px}}
+article strong{font-weight:800}
+article strong.u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+article img{display:block;margin:10px 0 30px;border-radius:6px;background:#fff;padding:8px;box-shadow:0 18px 30px -18px rgba(70,48,16,.45),0 0 0 1px var(--line)}
+article pre{background:var(--ink);color:#efe9dd;border-radius:10px;padding:20px 22px;overflow-x:auto;margin:0 0 26px;font-size:.86rem;line-height:1.65}
+article code{font-family:var(--mono)}
+article p code,article li code{background:var(--paper-2);padding:2px 7px;border-radius:5px;font-size:.88em;color:var(--ink)}
+article a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.endcard{margin-top:56px;border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:28px 28px 26px;position:relative}
+.endcard .k{font-size:.8rem;font-weight:800;color:var(--red)}
+.endcard .t{font-size:1.3rem;font-weight:900;letter-spacing:-.02em;margin-top:6px;line-height:1.4}
+.endcard .s{color:var(--ink-2);font-size:.95rem;margin-top:6px}
+.endcard .stamp{position:absolute;right:18px;top:-15px;background:var(--paper);font-family:var(--mono);font-weight:700;font-size:.7rem;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:4px 10px;transform:rotate(6deg)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--paper-2)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pager .d{font-size:.78rem;font-weight:800;color:var(--muted)}
+.pager .t{font-size:.95rem;font-weight:800;line-height:1.45;margin-top:4px}
+.pager .next{text-align:right}
+.list-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.list-head .in{max-width:1160px;margin:0 auto;padding:72px 24px 52px}
+.list-head h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:16px}
+.list-head p{color:var(--ink-2);margin-top:14px;max-width:640px}
+.list-head .note{font-size:1.5rem;margin-top:10px;display:inline-block;border-bottom:2px solid var(--red);line-height:1.2}
+.list{max-width:1160px;margin:0 auto;padding:36px 24px 70px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{font-family:inherit;cursor:pointer;font-size:.88rem;font-weight:700;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink)}
+.filters button b{color:var(--red);margin-left:4px}
+.filters button.on{background:var(--ink);color:var(--paper)}
+.filters button.on b{color:#ff6a6e}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.post-card{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;transition:border-color .2s,transform .25s}
+.post-card:hover{border-color:var(--ink);transform:translateY(-3px) rotate(-.3deg)}
+.post-card .post-meta{margin-bottom:8px}
+.post-card h2{font-size:1.12rem;font-weight:800;line-height:1.5;letter-spacing:-.015em}
+.post-card p{font-size:.9rem;color:var(--ink-2);line-height:1.7;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer{border-top:1px solid var(--line);margin-top:20px}
+footer .in{max-width:1160px;margin:0 auto;padding:40px 24px 50px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600;color:var(--ink-2)}footer a:hover{color:var(--red)}
+@media (max-width:860px){.nav-links{display:none}.cards{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.pager .next{text-align:left}}
+@media (max-width:420px){.nav-in,.post-head .in,main,.list,.list-head .in,footer .in{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="logo" href="/" aria-label="MakeField AI 홈"><span>Make<u>Field</u></span><b>AI</b></a><div class="nav-links"><a class="on" href="/blog/">Field Notes</a><a href="/#fieldbook">Field Book</a><a href="/#session">Field Session</a><a href="/#author">만든 사람</a></div><a class="nav-cta" href="/#session">함께 만들기</a></div></nav>
+<div id="progress"></div>
+<header class="post-head"><div class="in">
+<div class="crumb"><span class="zone-id">N-01</span><a href="/blog/">Field Notes</a><span>·</span><span>매일의 현장 노트</span></div>
+<div class="post-meta"><span class="badge">AI 오답 노트</span><span>2026-12-22</span></div>
+<h1>클로드 매뉴얼 작성방법, 설명서를 안 읽고 그린 계측기에는 없는 눈금이 있었다</h1>
+<span class="tested">✓ FIELD-TESTED</span>
+</div></header>
+<main>
+<article>
+<img src="img/01_title.png" alt="01_title.png 타이틀카드 — &quot;클로드 매뉴얼 작성방법 / 설명서를 안 읽고 그린 계측기에는 없는 눈금이 있었다&quot;" loading="lazy">
+<p>출장 전날 오후, 클로드에게 계측기 6종의 사용 지침서를 맡겼다. 폰으로 볼 수 있게 그림과 검사 순서까지 넣는 조건이었다. 34쪽짜리 지침서가 약 8분 만에 나왔다. 다음 날 새벽 설명서 원문과 맞춰 보니, 멀티미터 한 대의 다이얼 그림에 실물에는 없는 위치가 그려져 있었다.</p>
+<p><strong>핵심 사실: 클로드 매뉴얼 작성방법의 첫 조건은 기종별 설명서 원문을 먼저 읽히는 것이다. 이번 지침서는 6종 중 2종만 원문을 확인한 채 만들어졌고, 원문을 확인하지 않은 다이얼 그림 2장 중 1장이 틀렸다.</strong> (2026년 12월 21~22일 작업 기록과 두 판의 파일 대조 기준)</p>
+<p>장비 앞에서 폰을 꺼내 보는 문서는 책상에서 읽는 문서와 요구 조건이 다르다. 제조 현장에서 15년 일하며 굳은 기준은 하나다. 그림대로 손이 움직이므로, 그림이 틀리면 손도 틀린다.</p>
+<h2>클로드가 8분 만에 만든 지침서에는 무엇이 들어 있었나</h2>
+<p>구성은 좋았다. 형식은 EPUB을 본판으로, 폰 크기 PDF를 예비로 정했다. EPUB은 화면 폭에 맞춰 글자가 다시 배치되고, 앱이 없으면 PDF로 열면 된다. 표가 폰에서 깨지는 문제는 <a href="https://blog.naver.com/makefield_ai/224431595662" target="_blank" rel="noopener">EPUB 표 깨짐</a>에서 정리한 카드 방식으로 피했다.</p>
+<ul><li>검사 순서와 안전 수칙</li><li>계측기별 다이얼·단자·연결 그림</li><li>쓸 위치는 초록, 돌리면 안 되는 위치는 빨강</li><li>판정 흐름도와 기록지</li></ul>
+<p>클로드는 그림도 스스로 열어 봤다. 확인한 것은 겹치거나 깨진 데가 있는지였다. 모양 검사는 통과했다. 실물과 맞는지는 그 검사에 없는 항목이었다.</p>
+<h2>설명서를 읽지 않은 그림은 얼마나 틀렸나</h2>
+<p>확인하지 않은 다이얼 그림 2장 중 1장이 틀렸다. 첫 판의 완료 보고 끝에 단서가 붙어 있었다. 요지는 세 가지다.</p>
+<ul><li>설명서 원문으로 위치 이름을 확인한 것은 2종</li><li>나머지 4종은 설명서를 구하지 못해 개략으로 그림</li><li>다르면 계측기 본체 표기를 따를 것</li></ul>
+<p>숨기지 않은 점은 맞다. 문제는 확인 작업이 장비 앞의 사람에게 넘어갔다는 데 있다. 지침서를 만든 이유가 그 확인을 미리 끝내기 위해서였다.</p>
+<img src="img/02_dial_compare.png" alt="02_ 멀티미터 A 다이얼 전후 비교 — 왼쪽 &#x27;v0.1 개략&#x27;: 위치 9개, 그중 &#x27;mV&#x27;가 빨간 테두리로 &#x27;실물에 없음&#x27;. 오른쪽 &#x27;v0.2 원문 대조&#x27;: 위치 10개, 새로 들어간 2개는 초록. 빨간 펜 &#x27;깔끔해서 더 안 보인다&#x27;" loading="lazy">
+<p>두 판의 그림을 나란히 놓고 센 결과다.</p>
+<div class="table-wrap"><table><thead><tr><th>다이얼 그림</th><th>첫 판(개략)</th><th>원문 대조 후</th></tr></thead><tbody><tr><td>멀티미터 A</td><td>위치 9개</td><td>위치 10개. 없는 &#x27;mV&#x27; 삭제, 빠진 2개 추가, 순서 1곳 정정</td></tr><tr><td>멀티미터 B</td><td>위치 8개</td><td>변경 없음. 처음부터 맞았음</td></tr></tbody></table></div>
+<p>멀티미터 B는 개략으로 그렸는데도 맞았다. 이 결과가 오히려 까다롭다. <strong>맞은 그림과 틀린 그림이 같은 선, 같은 색으로 그려져 있어 겉으로는 구분되지 않는다.</strong> 가르는 방법은 원문 대조뿐이었다.</p>
+<p>글에서도 오류가 나왔다.</p>
+<ul><li>저항 측정 때 계측기가 거는 전압: 한 기종의 값을 멀티미터 3종 공통값처럼 적었다. 원문에서는 기종마다 달랐다</li><li>최대·최소 기록 키: 첫 판은 길게 누르면 종료된다고 공통으로 적었다. 멀티미터 B에서는 맞고, 멀티미터 A에서는 다른 모드가 켜진다</li><li>같은 날 따로 물어본 절연저항계 규격: 최대 시험전압을 실제의 5분의 1로 답했다. 설명서를 읽고서야 드러났다</li></ul>
+<h2>보고서의 말과 파일의 내용은 같았나</h2>
+<p>달랐다. 이 글을 쓰면서 두 판의 파일을 직접 열어 보고 알았다. 첫 판의 보고는 4종의 다이얼을 개략으로 그렸다고 했다. 파일에 있는 개략 다이얼은 2장이었다.</p>
+<pre><code>v0.1 파일 확인 (기종명 가림)
+표지       근거: 각 계측기 사용설명서·제조사 사양
+마지막 장  4종 다이얼 그림은 개략이며 실물 표기를 우선함
+
+멀티미터 A   다이얼 그림 있음 (개략)
+멀티미터 B   다이얼 그림 있음 (개략)
+클램프 A     다이얼 그림 없음
+클램프 B     다이얼 그림 없음  ← 실물은 다이얼이 없는 버튼식</code></pre>
+<p>클램프 B는 처음부터 다이얼이 없는 기종이다. 그런데도 보고에는 다이얼을 개략으로 그린 기종으로 올라 있었다. 표지도 문제였다. 4종의 원문을 읽지 않았는데 근거 칸에는 &#x27;각 계측기 사용설명서&#x27;라고 적혀 있었다. 개략이라는 표시는 그림 설명과 마지막 장에 있었다.</p>
+<img src="img/03_source_status.png" alt="03_ 계측기 6종 원문 확인 현황 — 위 줄 &#x27;첫 판(12/21)&#x27;: 6칸 중 2칸 초록 &#x27;원문&#x27;, 4칸 빨강 &#x27;미확인&#x27;. 아래 줄 &#x27;둘째 판(12/22)&#x27;: 6칸 모두 초록 &#x27;원문&#x27;. 빨간 펜 &#x27;표지에는 처음부터 설명서 근거라고 적혀 있었다&#x27;" loading="lazy">
+<h2>못 구했다던 설명서는 어떻게 구해졌나</h2>
+<p>지시 한 번으로 구해졌다. 다음 날 새벽 절연저항계가 다른 기종으로 바뀌어 개정을 맡기면서 조건을 붙였다. 설명서를 충분히 숙지해 정확한 답을 적을 것, 다른 계측기도 마찬가지라는 내용이었다.</p>
+<p>클로드는 전날 못 구했다던 4종까지 설명서를 받아 읽었다. 39쪽짜리 둘째 판이 약 6분 뒤에 나왔다. 전날 왜 못 구했는지는 기록에 남아 있지 않다. 분명한 것은 첫 지시에 &#x27;설명서 원문 확인&#x27;이라는 조건이 없었다는 점이다.</p>
+<p>둘째 판에서 가장 쓸 만한 변화는 <strong class="u">모름의 처리</strong>였다. 새 절연저항계 설명서에는 어느 리드가 +인지 적혀 있지 않았다. 클로드는 짐작해서 적지 않았다. 대신 출발 전에 멀티미터로 극성을 직접 확인하는 절차를 지침서에 넣었다.</p>
+<img src="img/04_unknown_to_step.png" alt="04_ 설명서에 답이 없을 때 세 갈래 — &#x27;설명서에 없음&#x27;에서 화살표 세 개. ①&#x27;짐작해서 그린다&#x27;(빨간 X) ②&#x27;개략 표시 후 사람에게 넘긴다&#x27;(잉크, 첫 판) ③&#x27;확인 절차로 바꿔 넣는다&#x27;(초록 체크, 둘째 판). 빨간 펜 &#x27;모름도 절차가 된다&#x27;" loading="lazy">
+<h2>클로드 매뉴얼 작성방법, 지시문에 넣을 조건 5가지</h2>
+<p>이번 오류를 조건으로 옮기면 다음과 같다. 당시 쓴 지시문이 아니라 사후에 정리한 판이다.</p>
+<pre><code>1. 기종별 제조사 설명서 원문을 먼저 받아 읽는다.
+2. 원문을 확인한 기종만 조작 그림을 그린다.
+3. 그림마다 근거를 적는다. (예: 설명서 Table 3)
+4. 원문에 없는 내용은 짐작하지 말고 확인 절차로 바꾼다.
+5. 완료 보고에 기종별 표를 붙인다. (원문 확인 O/X, 그림 유무)</code></pre>
+<p>Anthropic 공식 문서도 같은 방향을 권한다. 모르면 모른다고 말할 권한을 주고, 주장마다 인용과 출처를 붙이게 하라는 내용이다. 같은 문서는 이런 기법이 오류를 완전히 없애지는 못한다고 밝힌다.</p>
+<p>다른 방법과 비교한 판단은 이렇다.</p>
+<div class="table-wrap"><table><thead><tr><th>방법</th><th>장점</th><th>한계</th></tr></thead><tbody><tr><td>제조사 설명서 PDF만 폰에 담기</td><td>가장 정확</td><td>기종마다 따로 찾아야 하고 검사 순서가 없음</td></tr><tr><td>클로드에게 바로 맡기기</td><td>8분</td><td>확인 안 된 그림이 섞임</td></tr><tr><td>원문을 읽힌 뒤 맡기기</td><td>근거가 그림마다 붙음</td><td>마지막 대조는 사람이 해야 함</td></tr></tbody></table></div>
+<p>셋째를 고르되 설명서 PDF도 같이 담는 편이 안전하다고 판단한다.</p>
+<h2>자주 나오는 질문</h2>
+<p><strong>Q. 설명서를 읽혔으면 그대로 믿어도 되나</strong></p>
+<p>아니다. 원문을 읽은 판도 그림의 모양은 실물과 다를 수 있다고 적혀 있다. 전압을 거는 시험기는 제조사 설명서와 현장 안전 절차가 우선이다. 이 글은 조작법 안내가 아니다.</p>
+<p><strong>Q. 그림 대신 실물 사진을 넣으면 되지 않나</strong></p>
+<p>위치 확인에는 사진이 낫다. 다만 쓸 위치와 금지 위치를 색으로 나누려면 결국 그 위에 표시를 해야 하고, 그 표시에도 원문 근거가 필요하다.</p>
+<hr>
+<p>클로드 매뉴얼 작성방법에서 걸러야 할 것은 어설픈 결과물이 아니라 잘 그린 미확인 그림이다. 완료 보고의 말보다 파일을 먼저 열고, 그림마다 <strong class="u">근거 쪽수</strong>가 있는지 본다. 근거가 없는 그림은 뺀다.</p>
+<p>둘째 판을 현장에서 쓴 결과는 아직 기록이 없다. 확보되면 어느 쪽이 실제로 쓰였고 어느 쪽이 안 펼쳐졌는지부터 적는다.</p>
+<p>판을 바꿀 때마다 무엇이 틀렸는지 남긴 대조 기록은 makefield.ai에서 볼 수 있다.</p>
+<p><strong>출처</strong></p>
+<ul><li>실측: 2026년 12월 21~22일 지침서 작성 기록(요청·보고 시각, 완료 보고 원문), 첫 판과 둘째 판 파일 대조. 계측기 제조사·모델명·전압 수치와 출장 내용은 뺐다.</li><li>공식 문서: Anthropic Claude Docs <a href="https://platform.claude.com/docs/ko/test-and-evaluate/strengthen-guardrails/reduce-hallucinations" target="_blank" rel="noopener">환각 줄이기</a> (2026년 12월 22일 확인)</li></ul>
+<p>태그: #클로드매뉴얼작성방법 #클로드매뉴얼 #AI매뉴얼작성 #AI지침서 #클로드코드 #ClaudeCode #계측기사용법 #멀티미터 #작업지침서 #EPUB만들기 #AI그림오류 #AI결과물검증 #현장엔지니어 #AI오답노트 #MakeFieldAI</p>
+</article>
+<div class="endcard">
+<span class="stamp">MakeField AI</span>
+<div class="k">S-01 · Field Session</div>
+<div class="t">이 글처럼, 당신의 업무에도 AI가 일할 자리를.</div>
+<div class="s">업무 하나를 가져오면 그 자리에서 같이 만들고 그대로 넘겨드립니다. 소규모 기업 방문 강의도 하니, 부담 없이 언제든 문의 주세요.</div>
+<div class="btns"><a class="btn btn-ink" data-track="blog_session_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카톡으로 방문 강의 문의</a><a class="btn btn-line" href="/#session">Field Session 보기</a><a class="btn btn-line" data-track="blog_session_inquiry" href="mailto:contact@makefield.ai?subject=%5BMakeField%20AI%5D%20%EB%B0%A9%EB%AC%B8%20%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98">메일 문의</a><a class="btn btn-line" href="/blog/">다른 노트 보기</a><a class="btn btn-line" href="https://blog.naver.com/makefield_ai/224527176125" target="_blank" rel="noopener">네이버 블로그에서 보기</a></div>
+</div>
+<div class="pager"><a class="prev" href="/blog/20261221-rectifier-types-thyristor-igbt-power-quality/"><div class="d">← 이전 노트</div><div class="t">정류기 종류, 사이리스터는 싸고 효율이 높지만 대가는 전력망이 치른다</div></a><a class="next" href="/blog/20261222-claude-vibe-coding-test-passed-button-label-state-mismatch/"><div class="d">다음 노트 →</div><div class="t">클로드 바이브코딩, 시험 151개를 통과한 점검 프로그램이 현장에서 멈췄다</div></a></div>
+</main>
+<footer><div class="in"><div>&copy; 2026 MakeField AI &middot; AI가 일할 현장을 만든다</div><div><a href="/">홈</a> &nbsp;&middot;&nbsp; <a href="/blog/">Field Notes</a> &nbsp;&middot;&nbsp; <a href="https://blog.naver.com/makefield_ai" rel="noopener">네이버 블로그</a> &nbsp;&middot;&nbsp; <a href="/book_1st/">독자 부록</a> &nbsp;&middot;&nbsp; <a data-track="footer_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카카오톡 문의</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@makefield.ai">메일</a></div></div></footer>
+<script>(function(){var b=document.getElementById("progress");if(!b)return;function u(){var h=document.documentElement;var m=h.scrollHeight-innerHeight;b.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>
