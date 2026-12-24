@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>유럽 CE 인증, 수출설비 해킹방지 인증서는 따로 없고 자체 선언이 기본이다 | Field Notes · MakeField AI</title>
+<meta name="description" content="한 줄 결론: 유럽 수출설비에 공통으로 요구되는 &#x27;해킹방지 인증서&#x27;는 없다. 해킹 방지는 유럽 CE 인증 안의 요건이며, 기계류 규정 부속서 I 목록에 없는 기계는 제조사가 스스로 평가하고 선언한다(EU 규정 2023/1230 제25조 4항).">
+<link rel="canonical" href="https://makefield.ai/blog/20261225-eu-export-equipment-cybersecurity-certification/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="유럽 CE 인증, 수출설비 해킹방지 인증서는 따로 없고 자체 선언이 기본이다 | Field Notes · MakeField AI">
+<meta property="og:description" content="한 줄 결론: 유럽 수출설비에 공통으로 요구되는 &#x27;해킹방지 인증서&#x27;는 없다. 해킹 방지는 유럽 CE 인증 안의 요건이며, 기계류 규정 부속서 I 목록에 없는 기계는 제조사가 스스로 평가하고 선언한다(EU 규정 2023/1230 제25조 4항).">
+<meta property="og:url" content="https://makefield.ai/blog/20261225-eu-export-equipment-cybersecurity-certification/">
+<meta property="og:image" content="https://makefield.ai/blog/20261225-eu-export-equipment-cybersecurity-certification/img/01_title.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="/assets/mf-analytics.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "유럽 CE 인증, 수출설비 해킹방지 인증서는 따로 없고 자체 선언이 기본이다", "datePublished": "2026-12-25", "inLanguage": "ko", "author": {"@type": "Organization", "name": "MakeField AI"}, "mainEntityOfPage": "https://makefield.ai/blog/20261225-eu-export-equipment-cybersecurity-certification/"}</script>
+<style>
+:root{--paper:#f2ede3;--paper-2:#e8e1d3;--card:#f9f6f0;--ink:#171512;--ink-2:#4b463f;--muted:#857e73;--red:#d4252b;--line:rgba(23,21,18,.14);--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.pen{font-family:'Nanum Pen Script',cursive;color:var(--red);font-weight:400}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+nav{position:sticky;top:0;z-index:60;background:rgba(242,237,227,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;letter-spacing:-.025em;text-decoration:none;font-size:1.12rem;display:inline-flex;align-items:baseline;gap:.2em;color:var(--ink);line-height:1;padding-bottom:.3em}.logo u{text-decoration:none;position:relative}.logo u::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-.36em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2,6.5 Q48,13 98,2.5 Q48,8.6 2,6.5Z' fill='%23d4252b' stroke='%23d4252b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}.logo b{color:var(--red);font-weight:900;font-size:.6em;letter-spacing:0}
+.nav-links{display:flex;gap:24px;font-size:.88rem;font-weight:700}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+.nav-cta{font-size:.85rem;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.nav-cta:hover{background:var(--ink);color:var(--paper)}
+.zone-id{display:inline-block;font-family:var(--mono);font-weight:700;font-size:.74rem;color:#fff;background:var(--red);border-radius:5px;padding:2px 8px;letter-spacing:.04em}
+.post-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.post-head .in{max-width:760px;margin:0 auto;padding:64px 24px 48px}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:22px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--red)}
+.post-meta{display:flex;gap:12px;align-items:center;font-size:.86rem;color:var(--muted);font-weight:600;margin-bottom:14px}
+.badge{color:var(--red);font-weight:800}
+.post-head h1{font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:900;line-height:1.3;letter-spacing:-.035em}
+.post-head .tested{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-family:var(--mono);font-weight:700;font-size:.72rem;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:3px 10px;letter-spacing:.04em;transform:rotate(-2deg)}
+main{max-width:760px;margin:0 auto;padding:52px 24px 40px}
+article{font-size:1.06rem}
+article h2{font-size:1.45rem;font-weight:900;letter-spacing:-.025em;line-height:1.4;margin:56px 0 18px;padding-top:18px;border-top:2px solid var(--ink);position:relative}
+article h2::before{content:"§";position:absolute;right:0;top:14px;font-family:var(--mono);color:var(--red);font-size:1rem}
+article h3{font-size:1.14rem;font-weight:800;margin:36px 0 12px;padding-left:12px;border-left:3px solid var(--red)}
+article p{margin:0 0 22px;color:var(--ink)}
+article .table-wrap{overflow-x:auto;margin:0 0 26px;-webkit-overflow-scrolling:touch;border:1px solid #c9c1b2;border-radius:10px;background:#fff}
+article table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.6}
+article th{background:var(--ink);color:#fff;font-weight:700;text-align:left;padding:10px 14px}
+article td{padding:10px 14px;border-top:1px solid #e3ddd1;vertical-align:top;color:var(--ink)}
+article tbody tr:nth-child(even) td{background:#faf8f3}
+article table.rowhead td:first-child{background:var(--paper);font-weight:700}
+article ul,article ol{margin:0 0 22px;padding-left:1.4em}
+article li{margin:0 0 8px}
+article li::marker{color:var(--red)}
+article blockquote{margin:0 0 22px;padding:14px 18px;border-left:4px solid var(--red);background:#faf8f3;color:var(--ink-2)}
+article hr{border:0;border-top:1px dashed #c9c1b2;margin:34px 0}
+@media (max-width:640px){article table{font-size:.84rem}article th,article td{padding:8px 10px}}
+article strong{font-weight:800}
+article strong.u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+article img{display:block;margin:10px 0 30px;border-radius:6px;background:#fff;padding:8px;box-shadow:0 18px 30px -18px rgba(70,48,16,.45),0 0 0 1px var(--line)}
+article pre{background:var(--ink);color:#efe9dd;border-radius:10px;padding:20px 22px;overflow-x:auto;margin:0 0 26px;font-size:.86rem;line-height:1.65}
+article code{font-family:var(--mono)}
+article p code,article li code{background:var(--paper-2);padding:2px 7px;border-radius:5px;font-size:.88em;color:var(--ink)}
+article a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.endcard{margin-top:56px;border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:28px 28px 26px;position:relative}
+.endcard .k{font-size:.8rem;font-weight:800;color:var(--red)}
+.endcard .t{font-size:1.3rem;font-weight:900;letter-spacing:-.02em;margin-top:6px;line-height:1.4}
+.endcard .s{color:var(--ink-2);font-size:.95rem;margin-top:6px}
+.endcard .stamp{position:absolute;right:18px;top:-15px;background:var(--paper);font-family:var(--mono);font-weight:700;font-size:.7rem;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:4px 10px;transform:rotate(6deg)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--paper-2)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pager .d{font-size:.78rem;font-weight:800;color:var(--muted)}
+.pager .t{font-size:.95rem;font-weight:800;line-height:1.45;margin-top:4px}
+.pager .next{text-align:right}
+.list-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.list-head .in{max-width:1160px;margin:0 auto;padding:72px 24px 52px}
+.list-head h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:16px}
+.list-head p{color:var(--ink-2);margin-top:14px;max-width:640px}
+.list-head .note{font-size:1.5rem;margin-top:10px;display:inline-block;border-bottom:2px solid var(--red);line-height:1.2}
+.list{max-width:1160px;margin:0 auto;padding:36px 24px 70px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{font-family:inherit;cursor:pointer;font-size:.88rem;font-weight:700;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink)}
+.filters button b{color:var(--red);margin-left:4px}
+.filters button.on{background:var(--ink);color:var(--paper)}
+.filters button.on b{color:#ff6a6e}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.post-card{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;transition:border-color .2s,transform .25s}
+.post-card:hover{border-color:var(--ink);transform:translateY(-3px) rotate(-.3deg)}
+.post-card .post-meta{margin-bottom:8px}
+.post-card h2{font-size:1.12rem;font-weight:800;line-height:1.5;letter-spacing:-.015em}
+.post-card p{font-size:.9rem;color:var(--ink-2);line-height:1.7;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer{border-top:1px solid var(--line);margin-top:20px}
+footer .in{max-width:1160px;margin:0 auto;padding:40px 24px 50px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600;color:var(--ink-2)}footer a:hover{color:var(--red)}
+@media (max-width:860px){.nav-links{display:none}.cards{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.pager .next{text-align:left}}
+@media (max-width:420px){.nav-in,.post-head .in,main,.list,.list-head .in,footer .in{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="logo" href="/" aria-label="MakeField AI 홈"><span>Make<u>Field</u></span><b>AI</b></a><div class="nav-links"><a class="on" href="/blog/">Field Notes</a><a href="/#fieldbook">Field Book</a><a href="/#session">Field Session</a><a href="/#author">만든 사람</a></div><a class="nav-cta" href="/#session">함께 만들기</a></div></nav>
+<div id="progress"></div>
+<header class="post-head"><div class="in">
+<div class="crumb"><span class="zone-id">N-01</span><a href="/blog/">Field Notes</a><span>·</span><span>매일의 현장 노트</span></div>
+<div class="post-meta"><span class="badge">Next Field</span><span>2026-12-25</span></div>
+<h1>유럽 CE 인증, 수출설비 해킹방지 인증서는 따로 없고 자체 선언이 기본이다</h1>
+<span class="tested">✓ FIELD-TESTED</span>
+</div></header>
+<main>
+<article>
+<img src="img/01_title.png" alt="01_title.png 타이틀카드 — &quot;유럽 CE 인증 / 수출설비 해킹방지 인증서는 따로 없다&quot;" loading="lazy">
+<p><strong>한 줄 결론: 유럽 수출설비에 공통으로 요구되는 &#x27;해킹방지 인증서&#x27;는 없다. 해킹 방지는 유럽 CE 인증 안의 요건이며, 기계류 규정 부속서 I 목록에 없는 기계는 제조사가 스스로 평가하고 선언한다(EU 규정 2023/1230 제25조 4항).</strong></p>
+<p>EU로 기계나 설비를 내보내면서 바이어에게 보안 인증을 요구받은 제조사 담당자를 위한 정리다. 어떤 법이 걸리고, 무엇을 서류로 내야 하는지를 2026년 12월 25일 확인한 법령 원문 기준으로 적었다.</p>
+<h2>1. 증상: 검색하면 법과 인증 이름만 여섯 개 나온다</h2>
+<p>&#x27;해킹방지 인증&#x27;을 찾으면 성격이 다른 이름이 한꺼번에 나온다. 법, 표준, 민간 인증이 섞여 있어 혼란이 생긴다.</p>
+<div class="table-wrap"><table><thead><tr><th>이름</th><th>정체</th><th>의무 여부</th></tr></thead><tbody><tr><td>기계류 규정 2023/1230</td><td>기계 안전 법</td><td>기계라면 의무, 2027년 1월 20일부터</td></tr><tr><td>사이버복원력법(CRA)</td><td>디지털 제품 보안 법</td><td>해당 제품이면 의무, 2027년 12월 11일부터</td></tr><tr><td>무선기기 지침의 보안 요건</td><td>인터넷에 연결되는 무선기기 법</td><td>해당 기기는 2025년 8월 1일부터 의무</td></tr><tr><td>EN 50742, EN 18031</td><td>법을 지키는 방법을 적은 표준</td><td>의무는 아님, 적합 입증에 유리</td></tr><tr><td>IEC 62443 인증</td><td>산업제어 보안 표준에 따른 민간 인증</td><td>위 법들의 필수 서류는 아님, 바이어가 계약으로 요구 가능</td></tr></tbody></table></div>
+<img src="img/02_.png" alt="02_ 여섯 이름의 자리 — 왼쪽 &#x27;법(의무)&#x27; 칸에 기계류 규정·CRA·무선기기 지침, 가운데 &#x27;표준(방법)&#x27; 칸에 EN 50742·EN 18031, 오른쪽 &#x27;민간 인증(계약)&#x27; 칸에 IEC 62443. 아래 초록 칸 &#x27;CE 표시 + EU 적합성 선언서&#x27;로 법 칸에서 화살표. 손글씨 &#x27;인증서 한 장으로 끝나지 않는다&#x27;" loading="lazy">
+<h2>2. 원인: CE는 발급받는 증서가 아니라 제조사의 선언이다</h2>
+<p><strong>CE 표시는 제조사가 관련 법을 모두 지켰다고 책임지고 선언하는 제도다.</strong></p>
+<p>기계류 규정은 제품에 따라 절차를 셋으로 나눈다(제25조).</p>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>해당 예</th><th>절차</th></tr></thead><tbody><tr><td>부속서 I 목록에 없음</td><td>목록 밖의 기계</td><td>자체 평가(모듈 A)</td></tr><tr><td>부속서 I 파트 B</td><td>수동 투입 금속 프레스, 안전 기능용 로직 유닛</td><td>전용 조화표준으로 관련 요건을 모두 충족하면 자체 평가 가능, 아니면 외부 기관</td></tr><tr><td>부속서 I 파트 A</td><td>스스로 학습해 동작이 바뀌는 AI 안전 부품</td><td>외부 기관(인증기관) 필수</td></tr></tbody></table></div>
+<blockquote>💡 모듈 A — 제조사가 기술문서를 만들고 &quot;요건을 지켰다&quot;고 단독 책임으로 선언하는 절차.</blockquote>
+<blockquote>💡 조화표준 — 관보에 실리면, 그 표준을 지킨 만큼 법을 지킨 것으로 추정해 주는 유럽 표준.</blockquote>
+<img src="img/03_.png" alt="03_ 외부 기관이 필요한지 가르는 순서 — 질문 1 &#x27;부속서 I 파트 A인가&#x27; 예면 빨간 칸 &#x27;외부 기관 필수&#x27;. 질문 2 &#x27;파트 B인가&#x27; 예면 &#x27;전용 조화표준으로 모두 충족했나&#x27;로 이어져 아니오면 빨간 칸, 예면 초록 칸. 둘 다 아니면 초록 칸 &#x27;자체 평가 후 선언&#x27;" loading="lazy">
+<p>자료끼리도 자주 어긋난다. 10월 6일 AI와 함께 산업용 제어기(PLC)의 CRA 등급을 조사할 때, 일부 해설은 더 엄격한 &#x27;중요 등급&#x27;으로 적었다. 최종 법의 목록에는 그 이름이 없었다. 해설 일부의 번호는 2022년 초안과 일치해, 초안 기준 글이 남은 것으로 추정한다.</p>
+<p>이번에도 하나 걸렸다. 기계류 규정의 최초 공포본에는 적용일이 2027년 1월 14일로 적혀 있다. 집행위원회의 현행 안내는 <strong>1월 20일</strong>이다. 제어 도면을 볼 때 개정 번호부터 확인하는 15년 습관이 법령에도 그대로 필요했다.</p>
+<h2>3. 해결: 수출설비 보안 서류를 준비하는 5단계</h2>
+<p><strong>바이어가 말한 &#x27;인증&#x27;이 법적 의무인지 계약 조건인지부터 가른다.</strong></p>
+<ol><li><strong>요구 문구를 되묻는다.</strong> 아래 예시처럼 법과 표준 번호를 받아 낸다.</li><li><strong>걸리는 법을 고른다.</strong> 기계인가, 기기나 네트워크에 연결되는가, 인터넷에 연결되는 무선 기능이 있는가를 본다.</li><li><strong>절차를 정한다.</strong> 2절의 표로 자체 평가인지 외부 기관인지 판정한다.</li><li><strong>보안 요건을 서류로 푼다.</strong> 기계류 규정 부속서 III 1.1.9는 안전 관련 소프트웨어와 데이터를 식별해 보호하고, 개입 흔적을 남기라고 요구한다.</li><li><strong>기술문서와 EU 적합성 선언서를 만든다.</strong> 둘 다 출시 후 최소 10년 보관 대상이다(제10조 3항).</li></ol>
+<pre><code>[바이어에게 되묻는 문의 예시]
+Please specify the cybersecurity requirement:
+1) Legal basis: Regulation (EU) 2023/1230, (EU) 2024/2847, or RED?
+2) Standard and edition: EN 50742, EN 18031, or IEC 62443 (which part)?
+3) Evidence: EU declaration of conformity, test report,
+   or third-party certificate?</code></pre>
+<p>자체 평가와 IEC 62443 인증은 다음과 같이 비교된다.</p>
+<div class="table-wrap"><table><thead><tr><th>선택</th><th>맞는 경우</th><th>걸리는 점</th></tr></thead><tbody><tr><td>자체 평가 + EN 50742</td><td>외부 기관이 의무가 아닌 기계</td><td>위험평가와 근거 문서를 직접 책임짐</td></tr><tr><td>IEC 62443 인증 추가</td><td>바이어가 계약서에 명시</td><td>인증서가 있어도 CE 절차는 남음</td></tr></tbody></table></div>
+<p>4단계의 방법을 적은 표준이 <strong>EN 50742:2026</strong>이다. 10월의 이전 글에서는 최종 승인 단계였으나 그 뒤 발행됐다(CEN-CENELEC, 2026-12-11). 집행위원회가 공개한 예비 목록에도 83번으로 들어 있고, 관보 게재 예정일은 2026년 12월 31일이다. 게재 전까지는 적합 추정의 근거로 쓸 수 없으므로 관보부터 확인한다.</p>
+<h2>4. 확인 방법: 선언서와 기술문서에서 볼 네 가지</h2>
+<ul><li>[ ] 적용한 법 번호가 빠짐없이 적혀 있는가</li><li>[ ] 조화표준은 번호와 관보 게재일까지 있는가(부속서 V)</li><li>[ ] 1.1.9 요건마다 대응 설정과 근거 문서가 연결되는가</li><li>[ ] 설치된 안전 관련 소프트웨어를 언제든 확인할 수 있는가</li></ul>
+<p>부속서 I 해당 여부가 애매하면 외부 인증기관에 서면으로 문의한다.</p>
+<h2>5. 같은 증상, 다른 경우</h2>
+<p><strong>연결 방식과 출시 시점에 따라 걸리는 법이 더 늘어난다.</strong></p>
+<ul><li><strong>와이파이나 LTE로 인터넷에 연결되는 설비</strong>: 무선기기 보안 요건을 따로 검토한다. 이 요건은 2027년 12월 11일 폐지되고 CRA로 넘어간다(위임규정 2026/339).</li><li><strong>2027년 12월 11일 이후 출시하는 연결형 설비</strong>: 기계류 규정과 CRA를 둘 다 지켜야 한다(CRA 전문). 등급과 벌금은 <a href="https://blog.naver.com/makefield_ai/224438490145" target="_blank" rel="noopener">EU 사이버복원력법 정리</a>에 있다.</li><li><strong>기계류 규정의 보안 조항이 궁금한 경우</strong>: 1.1.9는 연결된 기기나 원격 접속이 위험한 상황을 만들지 않게 하라는 요건이다. 포트 차단과 접근 통제 같은 대책은 <a href="https://blog.naver.com/makefield_ai/224439704070" target="_blank" rel="noopener">EU 기계류 규정 사이버보안 글</a>에서 다뤘다.</li><li><strong>이미 가동 중인 제어기의 해킹이 걱정인 경우</strong>: 인증보다 접속 경로 점검이 먼저다. <a href="https://blog.naver.com/makefield_ai/224440911808" target="_blank" rel="noopener">정수장 PLC 해킹 사례</a>를 참고한다.</li></ul>
+<img src="img/04_.png" alt="04_ 출시 시점별로 걸리는 법 — 가로 막대 3줄. 무선기기 보안 요건 2025-08-01~2027-12-10, 기계류 규정 2027-01-20부터, CRA 전면 적용 2027-12-11부터. 세로 빨간 선 &#x27;2026-12-25 현재&#x27;. 손글씨 &#x27;무선 요건은 CRA로 넘어간다&#x27;" loading="lazy">
+<h2>6. 자주 묻는 질문</h2>
+<p><strong>Q. IEC 62443 인증서가 있으면 CE 보안 요건이 끝나나</strong><br>
+끝나지 않는다. 기계류 규정이 적합 추정을 인정하는 보안 인증은 관보에 실린 EU 사이버보안 인증 제도다(제20조 9항). 민간 IEC 62443 인증서는 이 문구에 들지 않는 것으로 판단한다. 다만 기술문서의 근거 자료로는 활용할 수 있다.</p>
+<p><strong>Q. CRA는 외부 인증기관 시험이 필수인가</strong><br>
+기본 등급 제품은 아니다. 집행위원회는 어떤 기술 규격을 썼든 자체 평가를 허용한다고 안내한다. 중요·핵심 등급은 절차가 달라지므로 등급부터 확인한다.</p>
+<p><strong>Q. 이미 EU에 출시한 설비도 새로 맞춰야 하나</strong><br>
+기존 지침에 맞춰 출시한 기계는 계속 유통할 수 있다(기계류 규정 제52조). CRA도 2027년 12월 11일 전 출시 제품은 이후 상당한 변경이 있을 때만 요건 대상이다. 다만 취약점과 사고 보고 의무는 기존 제품에도 적용된다(CRA 제69조).</p>
+<hr>
+<p>다음 확인 시점은 12월 31일이다. 관보에 EN 50742가 예정대로 실리는지 보고, 달라진 점이 있으면 이 글을 고친다. 법 적용의 최종 판정은 제품 사양에 따라 달라지므로 인증기관이나 법률 전문가의 확인이 필요하다.</p>
+<p>규제와 현장 기술을 원문으로 대조한 기록은 makefield.ai에 모은다.</p>
+<h2>출처</h2>
+<p><strong>[1] EU 규정 2023/1230(기계류 규정)</strong> — 제10·20·25·52·54조, 부속서 I·III(1.1.9)·V·VI<br>
+→ <a href="https://eur-lex.europa.eu/eli/reg/2023/1230/oj" target="_blank" rel="noopener">https://eur-lex.europa.eu/eli/reg/2023/1230/oj</a></p>
+<p><strong>[2] EU 집행위원회 기계류 안내</strong> — 적용일 2027년 1월 20일<br>
+→ <a href="https://single-market-economy.ec.europa.eu/sectors/mechanical-engineering/machinery_en" target="_blank" rel="noopener">https://single-market-economy.ec.europa.eu/sectors/mechanical-engineering/machinery_en</a></p>
+<p><strong>[3] EU 집행위원회 기계류 조화표준</strong> — 예비 목록 83번 EN 50742:2026, 관보 게재 예정일<br>
+→ <a href="https://single-market-economy.ec.europa.eu/single-market/goods/european-standards/harmonised-standards/machinery-mr_en" target="_blank" rel="noopener">https://single-market-economy.ec.europa.eu/single-market/goods/european-standards/harmonised-standards/machinery-mr_en</a></p>
+<p><strong>[4] CEN-CENELEC(2026-12-11)</strong> — EN 50742:2026 소개<br>
+→ <a href="https://www.cencenelec.eu/news-events/news/2026/en-in-the-spotlight/2026-12-11-en-50742-2026/" target="_blank" rel="noopener">https://www.cencenelec.eu/news-events/news/2026/en-in-the-spotlight/2026-12-11-en-50742-2026/</a></p>
+<p><strong>[5] EU 규정 2024/2847(사이버복원력법)</strong> — 제2·32·69·71조, 기계류 규정과의 관계(전문)<br>
+→ <a href="https://eur-lex.europa.eu/eli/reg/2024/2847/oj" target="_blank" rel="noopener">https://eur-lex.europa.eu/eli/reg/2024/2847/oj</a></p>
+<p><strong>[6] EU 집행위원회 CRA 적합성 평가</strong> — 기본 등급 자체 평가<br>
+→ <a href="https://digital-strategy.ec.europa.eu/en/policies/cra-conformity-assessment" target="_blank" rel="noopener">https://digital-strategy.ec.europa.eu/en/policies/cra-conformity-assessment</a></p>
+<p><strong>[7] 위임규정 2022/30</strong> — 인터넷 연결 무선기기의 보안 요건<br>
+→ <a href="https://eur-lex.europa.eu/eli/reg_del/2022/30/oj" target="_blank" rel="noopener">https://eur-lex.europa.eu/eli/reg_del/2022/30/oj</a></p>
+<p><strong>[8] 위임규정 2026/339</strong> — 2022/30의 2027년 12월 11일 폐지<br>
+→ <a href="https://eur-lex.europa.eu/eli/reg_del/2026/339/oj" target="_blank" rel="noopener">https://eur-lex.europa.eu/eli/reg_del/2026/339/oj</a></p>
+<p><strong>[9] 이행결정 2025/138</strong> — EN 18031 관보 인용과 비밀번호 관련 제한<br>
+→ <a href="https://eur-lex.europa.eu/eli/dec_impl/2025/138/oj" target="_blank" rel="noopener">https://eur-lex.europa.eu/eli/dec_impl/2025/138/oj</a></p>
+<p>태그: #유럽CE인증 #CE인증 #유럽수출인증 #수출설비인증 #해킹방지인증 #기계류규정 #EN50742 #IEC62443 #사이버복원력법 #CRA #EN18031 #산업보안 #적합성선언 #NextField #MakeFieldAI</p>
+</article>
+<div class="endcard">
+<span class="stamp">MakeField AI</span>
+<div class="k">S-01 · Field Session</div>
+<div class="t">이 글처럼, 당신의 업무에도 AI가 일할 자리를.</div>
+<div class="s">업무 하나를 가져오면 그 자리에서 같이 만들고 그대로 넘겨드립니다. 소규모 기업 방문 강의도 하니, 부담 없이 언제든 문의 주세요.</div>
+<div class="btns"><a class="btn btn-ink" data-track="blog_session_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카톡으로 방문 강의 문의</a><a class="btn btn-line" href="/#session">Field Session 보기</a><a class="btn btn-line" data-track="blog_session_inquiry" href="mailto:contact@makefield.ai?subject=%5BMakeField%20AI%5D%20%EB%B0%A9%EB%AC%B8%20%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98">메일 문의</a><a class="btn btn-line" href="/blog/">다른 노트 보기</a><a class="btn btn-line" href="https://blog.naver.com/makefield_ai/224529999073" target="_blank" rel="noopener">네이버 블로그에서 보기</a></div>
+</div>
+<div class="pager"><a class="prev" href="/blog/20261223-kmong-sales-count-seller-total-monthly-average/"><div class="d">← 이전 노트</div><div class="t">크몽 수익 평균, 판매 3,167건이 그 상품 판매가 아니었다</div></a><a class="next" href="/blog/20261225-ipad-keyboard-not-connecting-light-on-no-input/"><div class="d">다음 노트 →</div><div class="t">아이패드 키보드 연결 안됨, 불이 들어와도 입력이 안 되면 위치부터 맞춘다</div></a></div>
+</main>
+<footer><div class="in"><div>&copy; 2026 MakeField AI &middot; AI가 일할 현장을 만든다</div><div><a href="/">홈</a> &nbsp;&middot;&nbsp; <a href="/blog/">Field Notes</a> &nbsp;&middot;&nbsp; <a href="https://blog.naver.com/makefield_ai" rel="noopener">네이버 블로그</a> &nbsp;&middot;&nbsp; <a href="/book_1st/">독자 부록</a> &nbsp;&middot;&nbsp; <a data-track="footer_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카카오톡 문의</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@makefield.ai">메일</a></div></div></footer>
+<script>(function(){var b=document.getElementById("progress");if(!b)return;function u(){var h=document.documentElement;var m=h.scrollHeight-innerHeight;b.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>
