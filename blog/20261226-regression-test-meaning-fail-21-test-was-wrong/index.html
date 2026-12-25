@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>회귀 테스트 뜻, FAIL 21건 중 19건은 시험이 틀린 경우였다 | Field Notes · MakeField AI</title>
+<meta name="description" content="12월 4일 오전, AI가 짠 제어 프로그램의 새 버전을 책상 위 시험용 제어기에 올렸다. 자동 시험 결과는 FAIL 21건이었다. 하나씩 분류하니 19건은 시험 쪽이 틀렸고, 1건은 시험을 시작할 조건이 갖춰지지 않은 경우였다. 프로그램 결함 후보는 1건이었다.">
+<link rel="canonical" href="https://makefield.ai/blog/20261226-regression-test-meaning-fail-21-test-was-wrong/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="회귀 테스트 뜻, FAIL 21건 중 19건은 시험이 틀린 경우였다 | Field Notes · MakeField AI">
+<meta property="og:description" content="12월 4일 오전, AI가 짠 제어 프로그램의 새 버전을 책상 위 시험용 제어기에 올렸다. 자동 시험 결과는 FAIL 21건이었다. 하나씩 분류하니 19건은 시험 쪽이 틀렸고, 1건은 시험을 시작할 조건이 갖춰지지 않은 경우였다. 프로그램 결함 후보는 1건이었다.">
+<meta property="og:url" content="https://makefield.ai/blog/20261226-regression-test-meaning-fail-21-test-was-wrong/">
+<meta property="og:image" content="https://makefield.ai/blog/20261226-regression-test-meaning-fail-21-test-was-wrong/img/01_title.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="/assets/mf-analytics.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "회귀 테스트 뜻, FAIL 21건 중 19건은 시험이 틀린 경우였다", "datePublished": "2026-12-26", "inLanguage": "ko", "author": {"@type": "Organization", "name": "MakeField AI"}, "mainEntityOfPage": "https://makefield.ai/blog/20261226-regression-test-meaning-fail-21-test-was-wrong/"}</script>
+<style>
+:root{--paper:#f2ede3;--paper-2:#e8e1d3;--card:#f9f6f0;--ink:#171512;--ink-2:#4b463f;--muted:#857e73;--red:#d4252b;--line:rgba(23,21,18,.14);--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.pen{font-family:'Nanum Pen Script',cursive;color:var(--red);font-weight:400}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+nav{position:sticky;top:0;z-index:60;background:rgba(242,237,227,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;letter-spacing:-.025em;text-decoration:none;font-size:1.12rem;display:inline-flex;align-items:baseline;gap:.2em;color:var(--ink);line-height:1;padding-bottom:.3em}.logo u{text-decoration:none;position:relative}.logo u::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-.36em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2,6.5 Q48,13 98,2.5 Q48,8.6 2,6.5Z' fill='%23d4252b' stroke='%23d4252b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}.logo b{color:var(--red);font-weight:900;font-size:.6em;letter-spacing:0}
+.nav-links{display:flex;gap:24px;font-size:.88rem;font-weight:700}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+.nav-cta{font-size:.85rem;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.nav-cta:hover{background:var(--ink);color:var(--paper)}
+.zone-id{display:inline-block;font-family:var(--mono);font-weight:700;font-size:.74rem;color:#fff;background:var(--red);border-radius:5px;padding:2px 8px;letter-spacing:.04em}
+.post-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.post-head .in{max-width:760px;margin:0 auto;padding:64px 24px 48px}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:22px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--red)}
+.post-meta{display:flex;gap:12px;align-items:center;font-size:.86rem;color:var(--muted);font-weight:600;margin-bottom:14px}
+.badge{color:var(--red);font-weight:800}
+.post-head h1{font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:900;line-height:1.3;letter-spacing:-.035em}
+.post-head .tested{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-family:var(--mono);font-weight:700;font-size:.72rem;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:3px 10px;letter-spacing:.04em;transform:rotate(-2deg)}
+main{max-width:760px;margin:0 auto;padding:52px 24px 40px}
+article{font-size:1.06rem}
+article h2{font-size:1.45rem;font-weight:900;letter-spacing:-.025em;line-height:1.4;margin:56px 0 18px;padding-top:18px;border-top:2px solid var(--ink);position:relative}
+article h2::before{content:"§";position:absolute;right:0;top:14px;font-family:var(--mono);color:var(--red);font-size:1rem}
+article h3{font-size:1.14rem;font-weight:800;margin:36px 0 12px;padding-left:12px;border-left:3px solid var(--red)}
+article p{margin:0 0 22px;color:var(--ink)}
+article .table-wrap{overflow-x:auto;margin:0 0 26px;-webkit-overflow-scrolling:touch;border:1px solid #c9c1b2;border-radius:10px;background:#fff}
+article table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.6}
+article th{background:var(--ink);color:#fff;font-weight:700;text-align:left;padding:10px 14px}
+article td{padding:10px 14px;border-top:1px solid #e3ddd1;vertical-align:top;color:var(--ink)}
+article tbody tr:nth-child(even) td{background:#faf8f3}
+article table.rowhead td:first-child{background:var(--paper);font-weight:700}
+article ul,article ol{margin:0 0 22px;padding-left:1.4em}
+article li{margin:0 0 8px}
+article li::marker{color:var(--red)}
+article blockquote{margin:0 0 22px;padding:14px 18px;border-left:4px solid var(--red);background:#faf8f3;color:var(--ink-2)}
+article hr{border:0;border-top:1px dashed #c9c1b2;margin:34px 0}
+@media (max-width:640px){article table{font-size:.84rem}article th,article td{padding:8px 10px}}
+article strong{font-weight:800}
+article strong.u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+article img{display:block;margin:10px 0 30px;border-radius:6px;background:#fff;padding:8px;box-shadow:0 18px 30px -18px rgba(70,48,16,.45),0 0 0 1px var(--line)}
+article pre{background:var(--ink);color:#efe9dd;border-radius:10px;padding:20px 22px;overflow-x:auto;margin:0 0 26px;font-size:.86rem;line-height:1.65}
+article code{font-family:var(--mono)}
+article p code,article li code{background:var(--paper-2);padding:2px 7px;border-radius:5px;font-size:.88em;color:var(--ink)}
+article a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.endcard{margin-top:56px;border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:28px 28px 26px;position:relative}
+.endcard .k{font-size:.8rem;font-weight:800;color:var(--red)}
+.endcard .t{font-size:1.3rem;font-weight:900;letter-spacing:-.02em;margin-top:6px;line-height:1.4}
+.endcard .s{color:var(--ink-2);font-size:.95rem;margin-top:6px}
+.endcard .stamp{position:absolute;right:18px;top:-15px;background:var(--paper);font-family:var(--mono);font-weight:700;font-size:.7rem;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:4px 10px;transform:rotate(6deg)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--paper-2)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pager .d{font-size:.78rem;font-weight:800;color:var(--muted)}
+.pager .t{font-size:.95rem;font-weight:800;line-height:1.45;margin-top:4px}
+.pager .next{text-align:right}
+.list-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.list-head .in{max-width:1160px;margin:0 auto;padding:72px 24px 52px}
+.list-head h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:16px}
+.list-head p{color:var(--ink-2);margin-top:14px;max-width:640px}
+.list-head .note{font-size:1.5rem;margin-top:10px;display:inline-block;border-bottom:2px solid var(--red);line-height:1.2}
+.list{max-width:1160px;margin:0 auto;padding:36px 24px 70px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{font-family:inherit;cursor:pointer;font-size:.88rem;font-weight:700;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink)}
+.filters button b{color:var(--red);margin-left:4px}
+.filters button.on{background:var(--ink);color:var(--paper)}
+.filters button.on b{color:#ff6a6e}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.post-card{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;transition:border-color .2s,transform .25s}
+.post-card:hover{border-color:var(--ink);transform:translateY(-3px) rotate(-.3deg)}
+.post-card .post-meta{margin-bottom:8px}
+.post-card h2{font-size:1.12rem;font-weight:800;line-height:1.5;letter-spacing:-.015em}
+.post-card p{font-size:.9rem;color:var(--ink-2);line-height:1.7;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer{border-top:1px solid var(--line);margin-top:20px}
+footer .in{max-width:1160px;margin:0 auto;padding:40px 24px 50px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600;color:var(--ink-2)}footer a:hover{color:var(--red)}
+@media (max-width:860px){.nav-links{display:none}.cards{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.pager .next{text-align:left}}
+@media (max-width:420px){.nav-in,.post-head .in,main,.list,.list-head .in,footer .in{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="logo" href="/" aria-label="MakeField AI 홈"><span>Make<u>Field</u></span><b>AI</b></a><div class="nav-links"><a class="on" href="/blog/">Field Notes</a><a href="/#fieldbook">Field Book</a><a href="/#session">Field Session</a><a href="/#author">만든 사람</a></div><a class="nav-cta" href="/#session">함께 만들기</a></div></nav>
+<div id="progress"></div>
+<header class="post-head"><div class="in">
+<div class="crumb"><span class="zone-id">N-01</span><a href="/blog/">Field Notes</a><span>·</span><span>매일의 현장 노트</span></div>
+<div class="post-meta"><span class="badge">자동화 만들기</span><span>2026-12-26</span></div>
+<h1>회귀 테스트 뜻, FAIL 21건 중 19건은 시험이 틀린 경우였다</h1>
+<span class="tested">✓ FIELD-TESTED</span>
+</div></header>
+<main>
+<article>
+<img src="img/01_title.png" alt="01_title.png 타이틀카드 — &quot;회귀 테스트 뜻 / FAIL 21건 중 19건은 시험이 틀린 경우였다&quot;" loading="lazy">
+<p>12월 4일 오전, AI가 짠 제어 프로그램의 새 버전을 책상 위 시험용 제어기에 올렸다. 자동 시험 결과는 FAIL 21건이었다. 하나씩 분류하니 19건은 시험 쪽이 틀렸고, 1건은 시험을 시작할 조건이 갖춰지지 않은 경우였다. 프로그램 결함 후보는 1건이었다.</p>
+<p><strong>회귀 테스트 뜻은 &#x27;고친 뒤에, 고치지 않은 기능까지 그대로 동작하는지 다시 확인하는 시험&#x27;이다. 다만 FAIL은 프로그램이 틀렸다는 확정이 아니다. 프로그램, 시험, 시험 조건 중 하나가 어긋났다는 신호다.</strong> (2026년 12월 3~4일 시험 기록 기준)</p>
+<p>대상은 회귀 테스트라는 말을 처음 접했거나, AI가 만든 시험에서 FAIL이 쏟아져 어디부터 볼지 막힌 사람이다.</p>
+<h2>1. 회귀 테스트는 재시험과 무엇이 다른가</h2>
+<p>재시험은 고친 곳을 보고, 회귀 테스트는 고치지 않은 곳을 본다. 국제 소프트웨어 시험 자격 기구 ISTQB의 용어집은 회귀 테스트를 &quot;변경되지 않은 영역에 결함이 새로 들어갔거나 드러났는지 찾는 시험&quot;으로 정의한다(원문은 영어, 직접 번역).</p>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>보는 곳</th><th>묻는 것</th></tr></thead><tbody><tr><td>재시험(확인 테스트)</td><td>고친 기능</td><td>그 결함이 사라졌는가</td></tr><tr><td>회귀 테스트</td><td>고치지 않은 기능</td><td>멀쩡하던 것이 망가지지 않았는가</td></tr></tbody></table></div>
+<p>리그레션 테스트(regression test)도 같은 말이다. 잘되던 기능이 후퇴(regression)했는지를 본다.</p>
+<p>이번 시험은 파이썬 스크립트가 제어기에 명령을 보내고, 돌아온 값으로 합격 여부를 정한다. 프로그램과 시험 스크립트 모두 AI가 작성했다. 15년차 제조 현장 엔지니어인 내 몫은 요구사항과 최종 판단이었다.</p>
+<h2>2. 통신을 깨끗하게 했더니 왜 FAIL이 늘었나</h2>
+<p>시험이 값을 너무 일찍 읽었기 때문이다. 하루 전인 12월 3일의 일이다. 공용 망을 떼고 제어기와 시험 단말을 직접 연결하자 이전 FAIL 3건이 사라졌다. 대신 다른 곳에서 9건이 새로 나왔다.</p>
+<pre><code>12-03 직결 조건, 시험 8종
+PASS 251 / FAIL 9</code></pre>
+<p>9건 중 2건은 구조가 같았다. 제어기는 명령을 받으면 &quot;처리했다&quot;는 응답부터 보낸다. 화면에 보이는 값은 그보다 늦게 바뀐다. 계산으로는 약 0.35초, 순서대로 나눠 보내는 값은 약 0.65초 뒤였다. 직결로 왕복이 4ms대까지 짧아지자, 시험은 응답을 받은 즉시 아직 바뀌지 않은 값을 읽었다.</p>
+<p>전에는 느린 통신이 이 틈을 가려 준 것으로 추정한다. <strong>환경이 나빠서 통과하던 시험이었던 셈이다.</strong> 두 항목 모두 0.4초를 기다렸다 읽으니 바뀐 값이 보였다.</p>
+<p>나머지 7건은 앞 시험의 동작이 끝나기 전에 다음 시험이 시작된 4건, 앞 시험이 바꾼 설정을 물려받은 1건, 당시 원인을 분석 중이던 2건이었다.</p>
+<img src="img/02_read_too_early.png" alt="02_ 너무 일찍 읽은 시험 — 가로 시간축. &#x27;명령&#x27; → &#x27;응답 도착&#x27; → &#x27;값 갱신 (약 0.35~0.65초 뒤)&#x27;. 위 줄 &#x27;빠른 통신: 응답 직후 읽음 → 옛 값 → FAIL&#x27; 빨강, 아래 줄 &#x27;느린 통신: 늦게 읽음 → 새 값 → PASS&#x27; 잉크. 빨간 펜 &#x27;느려서 통과했다&#x27;" loading="lazy">
+<h2>3. FAIL 21건은 어떻게 갈렸나</h2>
+<p>다음 날 새 버전에서 나온 21건은 원인을 셋으로 나눴다.</p>
+<div class="table-wrap"><table><thead><tr><th>분류</th><th>건수</th><th>내용</th></tr></thead><tbody><tr><td>시험이 틀림</td><td>19</td><td>기대값이 옛 기준이거나 시험 설계가 잘못됨</td></tr><tr><td>시작 조건 미충족</td><td>1</td><td>켜져 있어야 할 옵션이 꺼진 채 시작</td></tr><tr><td>프로그램 결함 후보</td><td>1</td><td>특정 기능을 끄면 통신이 수 분간 끊김</td></tr></tbody></table></div>
+<p>19건 중 11건은 잘못된 가정 하나에서 줄줄이 나왔다. 시험은 운전을 시작하면 첫 단계에 머물 것으로 보았다. 그런데 모의 입력에서는 첫 단계의 종료 조건이 처음부터 충족돼 있었다. 프로그램은 설계대로 둘째 단계로 넘어갔고, 뒤 항목이 연달아 어긋났다.</p>
+<p>고장 난 환경을 정답으로 적어 둔 시험도 있었다. 이전 버전에서는 통신 통로 하나가 동작하지 않아 &quot;통신 두절로 취소&quot;가 기대값이었다. 새 버전에서 통로가 살아나 정상 완료가 나오자, 시험은 그것을 FAIL로 찍었다.</p>
+<img src="img/03_fail_21.png" alt="03_ FAIL 21건의 분류 — 칸 21개를 한 줄 7개씩 3줄로 배치. 19칸 잉크 &#x27;시험이 틀림&#x27;, 1칸 회색 &#x27;시작 조건&#x27;, 1칸 빨강 &#x27;결함 후보&#x27;. 오른쪽에 건수 범례. 빨간 펜 &#x27;이 한 칸을 찾으려고 분류한다&#x27;" loading="lazy">
+<h2>4. 어제 시험 탓이던 항목이 오늘은 진짜 결함이었다</h2>
+<p>결함 후보 1건은 전날에도 FAIL이었던 항목이다. 12월 3일의 원인은 값을 일찍 읽은 시험이었다. 시험을 고쳐 통과시켰는데 다음 날 다시 FAIL이 됐다.</p>
+<p>이번에는 원인이 달랐다. 진단용으로 넣은 기능 하나를 끄자 제어기가 통신에 답하지 않았다. 두 번 시험해 두 번 재현됐고, 둘째 때는 약 12분간 이어졌다. 그동안에도 제어 프로그램은 돌고 있었고, 통신 접속만 되지 않았다.</p>
+<p>조치는 그 기능을 꺼도 30초쯤 뒤 자동으로 다시 켜지게 하는 것이었다. 같은 날 다시 시험해 통과를 확인했다.</p>
+<p>구글은 2016년 글에서 PASS가 FAIL로 바뀐 경우의 약 84%에 결과가 오락가락하는 시험이 관여했다고 밝혔다. 시험 탓으로 넘긴 FAIL이 나중에 진짜 결함으로 드러나기도 한다고 적었다. <strong>같은 항목이 다시 실패하면 어제의 분류를 재사용하지 않는다.</strong></p>
+<h2>5. 시험은 어떻게 고쳤나</h2>
+<p>한 번 읽고 판정하던 부분을, 제한 시간 안에서 반복 확인하도록 바꿨다. 아래는 구조만 옮긴 재구성 코드다.</p>
+<pre><code>import time
+
+def wait_until(read, expected, limit=1.95, gap=0.05):
+    end = time.monotonic() + limit
+    while True:
+        value = read()
+        if time.monotonic() &gt; end:      # 늦게 온 정답은 합격이 아니다
+            return &quot;FAIL&quot;, value
+        if value == expected:
+            return &quot;PASS&quot;, value
+        time.sleep(gap)</code></pre>
+<p>0.65초 뒤에 값이 바뀌는 가짜 장치로 이 코드를 돌리면, 한 번 읽는 방식은 FAIL, 반복 확인은 PASS가 나온다. 끝내 바뀌지 않는 값은 그대로 FAIL이다.</p>
+<p>고정 대기는 택하지 않았다. 명령마다 2초씩 쉬면 간단하지만 정상일 때도 매번 2초를 쓴다. 반복 확인은 값이 바뀌면 바로 넘어간다.</p>
+<p>여기에 두 가지를 더했다.</p>
+<ol><li><strong>시작 상태 복구</strong>: 시험마다 설정을 기준값으로 되돌리고, 필요한 옵션은 시험이 직접 켠 뒤 끝나면 원래대로 돌린다.</li><li><strong>판정 네 가지</strong>: PASS와 FAIL 외에 BLOCK(판정 불가)과 INFO(참고 기록)를 둔다. 시작 조건이 안 맞으면 FAIL이 아니라 BLOCK이다.</li></ol>
+<img src="img/04_verdict_flow.png" alt="04_ 판정 순서 — &#x27;시작 조건이 맞는가&#x27; 아니오 → BLOCK(잉크). 예 → &#x27;제한 시간 안에 기대값이 나왔는가&#x27; 예 → PASS(초록), 아니오 → FAIL(빨강) → &#x27;프로그램·시험·조건 중 무엇인지 분류&#x27;. 빨간 펜 &#x27;BLOCK은 합격이 아니다&#x27;" loading="lazy">
+<p>시험 도구 자체의 결함도 있었다. 다른 AI에게 검토를 맡기자, FAIL이 있어도 실행기가 정상 종료 코드 0을 돌려준다는 지적이 나왔다. 이 코드만 보는 자동화라면 실패를 성공으로 읽는다.</p>
+<h2>6. FAIL 0이 된 뒤에 확인한 것</h2>
+<p>같은 날 오후와 저녁, 전체 시험을 다시 돌렸다.</p>
+<pre><code>13:45~14:23  PASS 359 / FAIL 0 / BLOCK 1
+19:32~20:11  PASS 359 / FAIL 0 / BLOCK 2</code></pre>
+<p>오전의 21건이 시험만 고쳐서 사라진 것은 아니다. 그 사이 프로그램도 새 버전으로 바뀌었다.</p>
+<p>저녁에는 BLOCK이 하나 늘었다. 어떤 장치가 너무 일찍 켜지지 않는지 보는 항목이었다. 검토하던 AI가 결함이 있어도 PASS가 나오는 반례를 냈다. 통신으로 읽는 간격으로는 켜진 순간을 증명할 수 없었다. 그래서 PASS를 거두고 BLOCK으로 내렸다. <strong>숫자는 나빠졌지만 결과표는 더 정확해졌다.</strong></p>
+<p>AI에게 FAIL 처리를 맡길 때 쓸 지시문이다. 사후에 정리한 문구다.</p>
+<pre><code>FAIL을 고치기 전에 전부 분류할 것: 프로그램 / 시험 / 시작 조건.
+분류마다 근거(로그, 코드 위치)를 적을 것.
+통과시키려고 기대값을 느슨하게 바꾸지 말 것.
+판정할 수 없는 항목은 PASS가 아니라 BLOCK으로 적을 것.</code></pre>
+<h2>자주 나오는 질문</h2>
+<p><strong>Q. 회귀 테스트는 언제 하나</strong></p>
+<p>프로그램을 고친 뒤, 배포하기 전에 한다. 설정이나 실행 환경이 바뀐 때도 대상이다.</p>
+<p><strong>Q. FAIL이 나오면 AI에게 바로 고치라고 해도 되나</strong></p>
+<p>분류가 먼저다. 시험이 틀렸는데 프로그램을 고치면 멀쩡한 동작이 망가진다.</p>
+<p><strong>Q. 전부 PASS면 안심해도 되나</strong></p>
+<p>시험이 본 범위까지만 그렇다. 시험 151개를 통과하고도 화면 표시가 틀렸던 사례는 <a href="https://blog.naver.com/makefield_ai/224525803708" target="_blank" rel="noopener">클로드 바이브코딩 글</a>에 있다.</p>
+<hr>
+<p>FAIL 개수는 프로그램의 성적표가 아니라 분류할 목록의 길이다. 21건을 한꺼번에 시험 탓으로 돌렸다면, 통신이 끊기는 1건은 그 안에 묻혔을 것이다.</p>
+<p>AI가 만든 프로그램을 시험대에 올린 과정은 makefield.ai에도 남긴다.</p>
+<p><strong>출처</strong></p>
+<ul><li>실측: 2026년 12월 3~4일 책상 시험의 결과표와 FAIL 분류 기록. 설비·제조사·모델·신호 이름은 뺐다. 갱신 지연 0.35초와 0.65초는 실측이 아닌 계산값이다.</li><li>용어 정의: ISTQB Glossary <a href="https://glossary.istqb.org/en_US/term/regression-testing" target="_blank" rel="noopener">regression testing</a> (버전 3, 2026년 12월 26일 확인)</li><li>통계: Google Testing Blog <a href="https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html" target="_blank" rel="noopener">Flaky Tests at Google and How We Mitigate Them</a> (2016년 5월)</li></ul>
+<p>태그: #회귀테스트뜻 #회귀테스트 #리그레션테스트 #리그레션테스트뜻 #RegressionTest #확인테스트 #테스트자동화 #테스트케이스 #FlakyTest #자동화시험 #AI코딩 #AI코드검증 #파이썬자동화 #현장엔지니어 #MakeFieldAI</p>
+</article>
+<div class="endcard">
+<span class="stamp">MakeField AI</span>
+<div class="k">S-01 · Field Session</div>
+<div class="t">이 글처럼, 당신의 업무에도 AI가 일할 자리를.</div>
+<div class="s">업무 하나를 가져오면 그 자리에서 같이 만들고 그대로 넘겨드립니다. 소규모 기업 방문 강의도 하니, 부담 없이 언제든 문의 주세요.</div>
+<div class="btns"><a class="btn btn-ink" data-track="blog_session_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카톡으로 방문 강의 문의</a><a class="btn btn-line" href="/#session">Field Session 보기</a><a class="btn btn-line" data-track="blog_session_inquiry" href="mailto:contact@makefield.ai?subject=%5BMakeField%20AI%5D%20%EB%B0%A9%EB%AC%B8%20%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98">메일 문의</a><a class="btn btn-line" href="/blog/">다른 노트 보기</a><a class="btn btn-line" href="https://blog.naver.com/makefield_ai/224530932773" target="_blank" rel="noopener">네이버 블로그에서 보기</a></div>
+</div>
+<div class="pager"><a class="prev" href="/blog/20261225-ping-test-zero-loss-not-root-cause/"><div class="d">← 이전 노트</div><div class="t">ping 테스트 보는법, 손실 0%가 두 번 나왔지만 주원인은 둘 다 아니었다</div></a><span></span></div>
+</main>
+<footer><div class="in"><div>&copy; 2026 MakeField AI &middot; AI가 일할 현장을 만든다</div><div><a href="/">홈</a> &nbsp;&middot;&nbsp; <a href="/blog/">Field Notes</a> &nbsp;&middot;&nbsp; <a href="https://blog.naver.com/makefield_ai" rel="noopener">네이버 블로그</a> &nbsp;&middot;&nbsp; <a href="/book_1st/">독자 부록</a> &nbsp;&middot;&nbsp; <a data-track="footer_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카카오톡 문의</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@makefield.ai">메일</a></div></div></footer>
+<script>(function(){var b=document.getElementById("progress");if(!b)return;function u(){var h=document.documentElement;var m=h.scrollHeight-innerHeight;b.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>
