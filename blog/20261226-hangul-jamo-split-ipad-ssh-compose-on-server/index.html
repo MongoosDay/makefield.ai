@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>한글 자음 모음 분리 현상, 아이패드 SSH 앱을 바꾸지 않고 서버에서 합쳤다 | Field Notes · MakeField AI</title>
+<meta name="description" content="12월 25일 저녁, 아이패드에서 집 PC의 AI 코딩 도구에 SSH로 접속했을 때의 기록이다. 외장 키보드로 한글을 치면 PC에는 ㅎㅏㄴㄱㅡㄹ이 도착했다.">
+<link rel="canonical" href="https://makefield.ai/blog/20261226-hangul-jamo-split-ipad-ssh-compose-on-server/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="한글 자음 모음 분리 현상, 아이패드 SSH 앱을 바꾸지 않고 서버에서 합쳤다 | Field Notes · MakeField AI">
+<meta property="og:description" content="12월 25일 저녁, 아이패드에서 집 PC의 AI 코딩 도구에 SSH로 접속했을 때의 기록이다. 외장 키보드로 한글을 치면 PC에는 ㅎㅏㄴㄱㅡㄹ이 도착했다.">
+<meta property="og:url" content="https://makefield.ai/blog/20261226-hangul-jamo-split-ipad-ssh-compose-on-server/">
+<meta property="og:image" content="https://makefield.ai/blog/20261226-hangul-jamo-split-ipad-ssh-compose-on-server/img/01_title.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="/assets/mf-analytics.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "한글 자음 모음 분리 현상, 아이패드 SSH 앱을 바꾸지 않고 서버에서 합쳤다", "datePublished": "2026-12-27", "inLanguage": "ko", "author": {"@type": "Organization", "name": "MakeField AI"}, "mainEntityOfPage": "https://makefield.ai/blog/20261226-hangul-jamo-split-ipad-ssh-compose-on-server/"}</script>
+<style>
+:root{--paper:#f2ede3;--paper-2:#e8e1d3;--card:#f9f6f0;--ink:#171512;--ink-2:#4b463f;--muted:#857e73;--red:#d4252b;--line:rgba(23,21,18,.14);--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.pen{font-family:'Nanum Pen Script',cursive;color:var(--red);font-weight:400}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+nav{position:sticky;top:0;z-index:60;background:rgba(242,237,227,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;letter-spacing:-.025em;text-decoration:none;font-size:1.12rem;display:inline-flex;align-items:baseline;gap:.2em;color:var(--ink);line-height:1;padding-bottom:.3em}.logo u{text-decoration:none;position:relative}.logo u::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-.36em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2,6.5 Q48,13 98,2.5 Q48,8.6 2,6.5Z' fill='%23d4252b' stroke='%23d4252b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}.logo b{color:var(--red);font-weight:900;font-size:.6em;letter-spacing:0}
+.nav-links{display:flex;gap:24px;font-size:.88rem;font-weight:700}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+.nav-cta{font-size:.85rem;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.nav-cta:hover{background:var(--ink);color:var(--paper)}
+.zone-id{display:inline-block;font-family:var(--mono);font-weight:700;font-size:.74rem;color:#fff;background:var(--red);border-radius:5px;padding:2px 8px;letter-spacing:.04em}
+.post-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.post-head .in{max-width:760px;margin:0 auto;padding:64px 24px 48px}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:22px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--red)}
+.post-meta{display:flex;gap:12px;align-items:center;font-size:.86rem;color:var(--muted);font-weight:600;margin-bottom:14px}
+.badge{color:var(--red);font-weight:800}
+.post-head h1{font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:900;line-height:1.3;letter-spacing:-.035em}
+.post-head .tested{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-family:var(--mono);font-weight:700;font-size:.72rem;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:3px 10px;letter-spacing:.04em;transform:rotate(-2deg)}
+main{max-width:760px;margin:0 auto;padding:52px 24px 40px}
+article{font-size:1.06rem}
+article h2{font-size:1.45rem;font-weight:900;letter-spacing:-.025em;line-height:1.4;margin:56px 0 18px;padding-top:18px;border-top:2px solid var(--ink);position:relative}
+article h2::before{content:"§";position:absolute;right:0;top:14px;font-family:var(--mono);color:var(--red);font-size:1rem}
+article h3{font-size:1.14rem;font-weight:800;margin:36px 0 12px;padding-left:12px;border-left:3px solid var(--red)}
+article p{margin:0 0 22px;color:var(--ink)}
+article .table-wrap{overflow-x:auto;margin:0 0 26px;-webkit-overflow-scrolling:touch;border:1px solid #c9c1b2;border-radius:10px;background:#fff}
+article table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.6}
+article th{background:var(--ink);color:#fff;font-weight:700;text-align:left;padding:10px 14px}
+article td{padding:10px 14px;border-top:1px solid #e3ddd1;vertical-align:top;color:var(--ink)}
+article tbody tr:nth-child(even) td{background:#faf8f3}
+article table.rowhead td:first-child{background:var(--paper);font-weight:700}
+article ul,article ol{margin:0 0 22px;padding-left:1.4em}
+article li{margin:0 0 8px}
+article li::marker{color:var(--red)}
+article blockquote{margin:0 0 22px;padding:14px 18px;border-left:4px solid var(--red);background:#faf8f3;color:var(--ink-2)}
+article hr{border:0;border-top:1px dashed #c9c1b2;margin:34px 0}
+@media (max-width:640px){article table{font-size:.84rem}article th,article td{padding:8px 10px}}
+article strong{font-weight:800}
+article strong.u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+article img{display:block;margin:10px 0 30px;border-radius:6px;background:#fff;padding:8px;box-shadow:0 18px 30px -18px rgba(70,48,16,.45),0 0 0 1px var(--line)}
+article pre{background:var(--ink);color:#efe9dd;border-radius:10px;padding:20px 22px;overflow-x:auto;margin:0 0 26px;font-size:.86rem;line-height:1.65}
+article code{font-family:var(--mono)}
+article p code,article li code{background:var(--paper-2);padding:2px 7px;border-radius:5px;font-size:.88em;color:var(--ink)}
+article a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.endcard{margin-top:56px;border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:28px 28px 26px;position:relative}
+.endcard .k{font-size:.8rem;font-weight:800;color:var(--red)}
+.endcard .t{font-size:1.3rem;font-weight:900;letter-spacing:-.02em;margin-top:6px;line-height:1.4}
+.endcard .s{color:var(--ink-2);font-size:.95rem;margin-top:6px}
+.endcard .stamp{position:absolute;right:18px;top:-15px;background:var(--paper);font-family:var(--mono);font-weight:700;font-size:.7rem;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:4px 10px;transform:rotate(6deg)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--paper-2)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pager .d{font-size:.78rem;font-weight:800;color:var(--muted)}
+.pager .t{font-size:.95rem;font-weight:800;line-height:1.45;margin-top:4px}
+.pager .next{text-align:right}
+.list-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.list-head .in{max-width:1160px;margin:0 auto;padding:72px 24px 52px}
+.list-head h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:16px}
+.list-head p{color:var(--ink-2);margin-top:14px;max-width:640px}
+.list-head .note{font-size:1.5rem;margin-top:10px;display:inline-block;border-bottom:2px solid var(--red);line-height:1.2}
+.list{max-width:1160px;margin:0 auto;padding:36px 24px 70px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{font-family:inherit;cursor:pointer;font-size:.88rem;font-weight:700;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink)}
+.filters button b{color:var(--red);margin-left:4px}
+.filters button.on{background:var(--ink);color:var(--paper)}
+.filters button.on b{color:#ff6a6e}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.post-card{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;transition:border-color .2s,transform .25s}
+.post-card:hover{border-color:var(--ink);transform:translateY(-3px) rotate(-.3deg)}
+.post-card .post-meta{margin-bottom:8px}
+.post-card h2{font-size:1.12rem;font-weight:800;line-height:1.5;letter-spacing:-.015em}
+.post-card p{font-size:.9rem;color:var(--ink-2);line-height:1.7;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer{border-top:1px solid var(--line);margin-top:20px}
+footer .in{max-width:1160px;margin:0 auto;padding:40px 24px 50px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600;color:var(--ink-2)}footer a:hover{color:var(--red)}
+@media (max-width:860px){.nav-links{display:none}.cards{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.pager .next{text-align:left}}
+@media (max-width:420px){.nav-in,.post-head .in,main,.list,.list-head .in,footer .in{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="logo" href="/" aria-label="MakeField AI 홈"><span>Make<u>Field</u></span><b>AI</b></a><div class="nav-links"><a class="on" href="/blog/">Field Notes</a><a href="/#fieldbook">Field Book</a><a href="/#session">Field Session</a><a href="/#author">만든 사람</a></div><a class="nav-cta" href="/#session">함께 만들기</a></div></nav>
+<div id="progress"></div>
+<header class="post-head"><div class="in">
+<div class="crumb"><span class="zone-id">N-01</span><a href="/blog/">Field Notes</a><span>·</span><span>매일의 현장 노트</span></div>
+<div class="post-meta"><span class="badge">막힐 때 해결</span><span>2026-12-27</span></div>
+<h1>한글 자음 모음 분리 현상, 아이패드 SSH 앱을 바꾸지 않고 서버에서 합쳤다</h1>
+<span class="tested">✓ FIELD-TESTED</span>
+</div></header>
+<main>
+<article>
+<img src="img/01_title.png" alt="01_title.png 타이틀카드 — &quot;한글 자음 모음 분리 현상 / 아이패드 SSH 앱을 바꾸지 않고 서버에서 합쳤다&quot;" loading="lazy">
+<pre><code>18:01  외장 키보드로 친 한글이 낱자로 나옴
+18:02  AI: 한글 입력을 지원한다는 다른 SSH 앱을 권함
+18:03  나: 쓰던 앱에서는 안 되나
+18:07  진단 파일은 0바이트, 프롬프트에는 ㅎ ㅏ ㄴ ㄱ ㅡ ㄹ
+18:11  합쳐진 한글로 입력됨</code></pre>
+<p>12월 25일 저녁, 아이패드에서 집 PC의 AI 코딩 도구에 SSH로 접속했을 때의 기록이다. 외장 키보드로 <code>한글</code>을 치면 PC에는 <code>ㅎㅏㄴㄱㅡㄹ</code>이 도착했다.</p>
+<p><strong>SSH에서 생기는 한글 자음 모음 분리 현상은 서버의 UTF-8 설정이 정상이어도 나타난다. 접속 앱이 한글을 조합하지 않고 낱자를 차례로 보내면, 앱을 바꾸거나 받는 쪽에서 합쳐야 한다.</strong></p>
+<p>이번에는 받는 쪽에서 합쳤다. 아이패드에 외장 키보드를 붙여 터미널을 쓰는 사람, 낱자로 풀린 글자를 다시 붙여야 하는 사람을 위한 기록이다. 문서 프로그램에서 타자를 치다가 생기는 분리는 겪은 사례가 아니어서 다루지 않는다.</p>
+<h2>1. 한글 자음 모음 분리 현상은 어디서 생기나</h2>
+<p>이번에는 보내는 앱이었다. PC와 터미널의 문자 설정은 UTF-8로 정상이었고, AI 도구는 받은 글자를 그대로 표시했을 뿐이다. 접속 앱(Termius)이 <code>ㅎ</code>, <code>ㅏ</code>, <code>ㄴ</code>을 따로 보내고 있었다.</p>
+<p>겉모습이 같아도 낱자의 종류는 두 가지다. 어느 쪽인지에 따라 고치는 방법이 달라진다.</p>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>조합용 자모</th><th>호환 자모</th></tr></thead><tbody><tr><td><code>ㅎ</code>의 코드</td><td>U+1112</td><td>U+314E</td></tr><tr><td>성격</td><td>이어 붙여 글자를 만드는 낱자</td><td>낱자 하나를 그대로 표시</td></tr><tr><td>NFC 정규화</td><td><code>한글</code>로 합쳐짐</td><td>합쳐지지 않음</td></tr><tr><td>조치</td><td>정규화 한 줄</td><td>조합 계산이 필요</td></tr></tbody></table></div>
+<p>NFC는 풀린 글자를 완성형으로 묶는 유니코드 정규화 방식이다. 파이썬에서 두 종류를 각각 넣어 확인했다.</p>
+<pre><code>import unicodedata
+
+# 조합용 자모: 한글 2글자로 합쳐진다
+unicodedata.normalize(&quot;NFC&quot;, &quot;\u1112\u1161\u11ab\u1100\u1173\u11af&quot;)
+
+# 호환 자모: ㅎㅏㄴㄱㅡㄹ 6글자 그대로 남는다
+unicodedata.normalize(&quot;NFC&quot;, &quot;ㅎㅏㄴㄱㅡㄹ&quot;)</code></pre>
+<img src="img/02_jamo_types.png" alt="02_ 낱자의 두 종류 — 위 줄 &#x27;조합용 자모 U+1112…&#x27; → NFC 정규화 → &#x27;한글&#x27; 초록 체크. 아래 줄 &#x27;호환 자모 U+314E…&#x27; → NFC 정규화 → &#x27;ㅎㅏㄴㄱㅡㄹ 그대로&#x27; 빨강. 빨간 펜 &#x27;정규화만으로는 안 붙는다&#x27;" loading="lazy">
+<h2>2. 앱 교체 대신 서버에서 합치기로 한 이유</h2>
+<p>AI의 첫 제안은 앱 교체였다. 세 번 연속으로 같은 앱을 권했다. 외장 키보드 한글을 지원한다는 개발사 설명이 근거였고, 실제로 되는지는 AI도 확인하지 못한 상태였다.</p>
+<p>쓰던 앱에서는 안 되느냐고 다시 묻자 다른 길이 나왔다. 낱자가 빠짐없이 순서대로 오기만 하면 PC에서 합칠 수 있다는 것이다.</p>
+<div class="table-wrap"><table><thead><tr><th>방법</th><th>장점</th><th>고르지 않은 이유</th></tr></thead><tbody><tr><td>메모 앱에 쓰고 붙여넣기</td><td>바로 가능</td><td>대화할 때마다 앱을 오가야 함</td></tr><tr><td>다른 SSH 앱</td><td>성공하면 가장 단순</td><td>실제 동작 미확인</td></tr><tr><td>PC 화면 원격 접속</td><td>PC가 한글을 조합</td><td>SSH보다 무겁고 원하는 방식이 아님</td></tr><tr><td><strong>서버에서 합치기</strong></td><td>앱과 습관을 그대로 유지</td><td>채택</td></tr></tbody></table></div>
+<p>제어 일을 15년 하면서 신호 규격이 다른 장치 사이에는 변환기를 두는 방식에 익숙하다. 이번 해결도 같은 구조다.</p>
+<p>확인 과정은 매끄럽지 않았다. AI가 만든 15초짜리 입력 기록 명령은 <strong class="u">0바이트</strong> 파일을 남겼다. 명령에 결함이 있어 입력을 읽지 못했다. 대신 기록이 끝난 뒤 프롬프트에 <code>ㅎ ㅏ ㄴ ㄱ ㅡ ㄹ</code>이 차례로 나타났다. 진단 도구는 실패했지만 필요한 사실은 그 화면에서 확인됐다. 다만 낱자의 코드 값은 기록하지 못해, 합성기는 두 종류를 모두 받도록 만들었다.</p>
+<h2>3. 풀린 한글을 다시 합치는 파이썬 코드</h2>
+<p>이미 저장된 글자라면 아래 코드로 합칠 수 있다. 실시간 합성기의 계산 부분을 글 단위로 다시 짠 것이다. 호환 자모용이므로 조합용 자모는 앞의 NFC 한 줄로 처리한다.</p>
+<pre><code>import re
+
+L = &quot;ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ&quot;
+V = &quot;ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ&quot;
+T = &quot;ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ&quot;
+VV = dict(zip(&quot;ㅗㅏ ㅗㅐ ㅗㅣ ㅜㅓ ㅜㅔ ㅜㅣ ㅡㅣ&quot;.split(), &quot;ㅘㅙㅚㅝㅞㅟㅢ&quot;))
+TT = dict(zip(&quot;ㄱㅅ ㄴㅈ ㄴㅎ ㄹㄱ ㄹㅁ ㄹㅂ ㄹㅅ ㄹㅌ ㄹㅍ ㄹㅎ ㅂㅅ&quot;.split(), &quot;ㄳㄵㄶㄺㄻㄼㄽㄾㄿㅀㅄ&quot;))
+
+# 초성 + 중성 + 받침(바로 뒤에 모음이 오면 받침이 아니다)
+P = re.compile(f&quot;([{L}])({&#x27;|&#x27;.join(VV)}|[{V}])(?:({&#x27;|&#x27;.join(TT)}|[{T}])(?![{V}]))?&quot;)
+
+def join_jamo(text):
+    def one(m):
+        l, v, t = m.groups()
+        v, t = VV.get(v, v), TT.get(t, t)
+        return chr(0xAC00 + (L.index(l) * 21 + V.index(v)) * 28 + (T.index(t) + 1 if t else 0))
+    return P.sub(one, text)
+
+print(join_jamo(&quot;ㅎㅏㄴㄱㅡㄹ&quot;))   # 한글
+print(join_jamo(&quot;ㅎㅏㄴㅏ&quot;))       # 하나</code></pre>
+<p>까다로운 곳은 받침이다. <code>ㅎㅏㄴ</code>까지는 <code>한</code>이지만 뒤에 <code>ㅏ</code>가 오면 <code>하나</code>가 된다. 완성형 11,172자 전부와 무작위 6글자 조합 2만 개를 낱자로 풀었다가 합쳤고, 틀린 것은 0개였다.</p>
+<h2>4. 실시간 입력에서는 왜 느려지나</h2>
+<p>타자를 치는 중에는 다음 글자를 미리 볼 수 없기 때문이다. <code>ㅎ</code>이 왔을 때 뒤에 모음이 올지는 기다려 봐야 안다.</p>
+<p>SSH와 tmux(접속이 끊겨도 화면을 유지하는 프로그램) 사이에 파이썬 중계 프로그램을 끼웠다. 동작 규칙은 네 가지다.</p>
+<ol><li>낱자가 오면 잠깐 붙잡고 다음 낱자를 기다린다.</li><li>기다리는 시간이 지나면 지금까지 합친 글자를 내보낸다.</li><li>이어지는 낱자가 오면 백스페이스로 지우고 다시 합쳐 보낸다.</li><li>완성된 글자, 붙여넣기, 제어키는 건드리지 않는다.</li></ol>
+<img src="img/03_relay_position.png" alt="03_ 중계 위치 — 가로 흐름 &#x27;아이패드 앱(낱자 전송)&#x27; → &#x27;합성기&#x27; → &#x27;tmux&#x27; → &#x27;AI 도구(한글 수신)&#x27;. 합성기 상자만 초록 테두리, 앱에서 나가는 화살표 아래 &#x27;ㅎ ㅏ ㄴ ㄱ ㅡ ㄹ&#x27; 빨강, 합성기 뒤 화살표 아래 &#x27;한글&#x27; 초록. 빨간 펜 &#x27;앱도 AI 도구도 그대로&#x27;" loading="lazy">
+<p>한글은 바로 됐지만 느렸다. 처음에는 네트워크 탓으로 봤다. 재 보니 아니었다.</p>
+<div class="table-wrap"><table><thead><tr><th>구간</th><th>측정값</th></tr></thead><tbody><tr><td>아이패드와 PC 사이 네트워크</td><td>6~8ms</td></tr><tr><td>AI 도구 입력창 표시(완성된 한글)</td><td>약 4ms</td></tr><tr><td>합성기를 거친 받침</td><td>약 34ms</td></tr><tr><td>첫 낱자를 붙잡는 시간</td><td>처음 최대 350ms, 조정 뒤 최대 80ms</td></tr></tbody></table></div>
+<p>받침의 34ms 가운데 30ms는 지우기와 다시 쓰기가 겹치지 않게 일부러 넣은 간격이다. <strong>잰 구간 가운데 가장 긴 것은 네트워크가 아니라 직접 넣은 대기 시간이었다.</strong> 0.35초를 0.08초로 줄이고 다시 접속한 뒤에도 조금 느렸지만, 쓸 만하다고 보고 그 값으로 확정했다.</p>
+<p>더 줄이면 빨라지는 대신 <code>ㅎ</code>, <code>하</code>, <code>한</code>이 차례로 보이는 깜빡임이 늘어난다. <strong class="u">0.08초</strong>는 이 조합에서 고른 타협점이지 표준값이 아니다.</p>
+<img src="img/04_delay_by_section.png" alt="04_ 구간별 지연 — 가로 막대 5개. &#x27;붙잡기(처음) 최대 350ms&#x27; 빨강, &#x27;붙잡기(조정 뒤) 최대 80ms&#x27; 초록, &#x27;합성기 거친 받침 약 34ms&#x27; 잉크, &#x27;네트워크 6~8ms&#x27; 잉크, &#x27;AI 도구 입력창 약 4ms&#x27; 잉크. 빨간 펜 &#x27;범인은 네트워크가 아니었다&#x27;" loading="lazy">
+<h2>5. 같은 증상일 때 확인 순서</h2>
+<ol><li><strong>일반 셸에서 쳐 본다.</strong> 여기서도 풀리면 AI 도구나 편집기의 문제가 아니다.</li><li><strong>완성된 한글을 붙여넣어 본다.</strong> 정상으로 나오면 서버의 문자 설정은 의심 순위에서 내린다.</li><li><strong>낱자가 순서대로 다 오는지 본다.</strong> 빠지거나 뒤섞이면 서버에서 복구하기 어렵다. 앱 교체가 맞다.</li><li><strong>저장된 글자라면 NFC부터 적용한다.</strong> 그대로 남으면 3절의 코드를 쓴다.</li></ol>
+<p>중계 프로그램은 비밀번호를 포함한 모든 입력이 지나가는 자리다. 입력 내용을 저장하지 않게 했고, 해당 아이패드의 접속에만 적용했다. 중계가 실패하면 기존 방식으로 접속되도록 예비 경로도 남겼다.</p>
+<h2>6. 자주 나오는 질문</h2>
+<p><strong>Q. 터미널 글꼴을 바꾸면 해결되나</strong></p>
+<p>이 증상은 해결되지 않는다. 글꼴은 도착한 글자를 그리는 역할만 한다. 도착한 것이 낱자 6개면 글꼴이 바뀌어도 낱자 6개다.</p>
+<p><strong>Q. 다른 SSH 앱도 같은 증상이 있나</strong></p>
+<p>미확인이다. 시험한 것은 앱 하나와 외장 키보드 하나의 조합이다. 화면 키보드와 다른 앱은 시험하지 않았으므로 우열을 말할 수 없다.</p>
+<hr>
+<p>앱을 바꾸라는 첫 제안을 따랐다면 앱마다 한글을 시험하는 일부터 했을 것이다. 중간에서 고칠 수 있는지 먼저 물은 덕에 10분 만에 끝났다. 접속이 자주 끊기는 문제는 원인이 다르며, <a href="https://blog.naver.com/makefield_ai/224451766827" target="_blank" rel="noopener">윈도우 SSH 끊김 글</a>에 따로 정리했다.</p>
+<p>아이패드와 PC를 이어 AI를 쓰는 구성은 makefield.ai에서 이어서 다룬다.</p>
+<p><strong>출처</strong></p>
+<ul><li>실측: 2026년 12월 25일 접속·지연 기록, 12월 26일 합성 코드 재시험(파이썬 3.12). 앱이 화면에 글자를 그리는 시간은 재지 못해 표에서 뺐다.</li><li>공식 문서: Unicode <a href="https://www.unicode.org/faq/korean.html" target="_blank" rel="noopener">Korean FAQ</a> (낱자의 종류와 완성형 11,172자, 2026년 12월 26일 확인)</li></ul>
+<p>태그: #한글자음모음분리현상 #한글자음모음분리 #한글자모분리 #아이패드한글입력 #아이패드터미널 #아이패드SSH #아이패드외장키보드 #Termius #SSH한글 #tmux #유니코드정규화 #NFC #파이썬한글 #현장엔지니어 #MakeFieldAI</p>
+</article>
+<div class="endcard">
+<span class="stamp">MakeField AI</span>
+<div class="k">S-01 · Field Session</div>
+<div class="t">이 글처럼, 당신의 업무에도 AI가 일할 자리를.</div>
+<div class="s">업무 하나를 가져오면 그 자리에서 같이 만들고 그대로 넘겨드립니다. 소규모 기업 방문 강의도 하니, 부담 없이 언제든 문의 주세요.</div>
+<div class="btns"><a class="btn btn-ink" data-track="blog_session_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카톡으로 방문 강의 문의</a><a class="btn btn-line" href="/#session">Field Session 보기</a><a class="btn btn-line" data-track="blog_session_inquiry" href="mailto:contact@makefield.ai?subject=%5BMakeField%20AI%5D%20%EB%B0%A9%EB%AC%B8%20%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98">메일 문의</a><a class="btn btn-line" href="/blog/">다른 노트 보기</a><a class="btn btn-line" href="https://blog.naver.com/makefield_ai/224532072446" target="_blank" rel="noopener">네이버 블로그에서 보기</a></div>
+</div>
+<div class="pager"><a class="prev" href="/blog/20261226-semiconductor-mfc-mass-flow-controller-shortage/"><div class="d">← 이전 노트</div><div class="t">반도체 MFC 뜻, 장비값 2% 부품의 납기가 넉 달에서 1년으로 늘었다</div></a><a class="next" href="/blog/20261227-llm-performance-comparison-grader-rejected-correct-code/"><div class="d">다음 노트 →</div><div class="t">LLM 성능 비교, 38%가 54%가 된 이유는 모델이 아니라 채점기였다</div></a></div>
+</main>
+<footer><div class="in"><div>&copy; 2026 MakeField AI &middot; AI가 일할 현장을 만든다</div><div><a href="/">홈</a> &nbsp;&middot;&nbsp; <a href="/blog/">Field Notes</a> &nbsp;&middot;&nbsp; <a href="https://blog.naver.com/makefield_ai" rel="noopener">네이버 블로그</a> &nbsp;&middot;&nbsp; <a href="/book_1st/">독자 부록</a> &nbsp;&middot;&nbsp; <a data-track="footer_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카카오톡 문의</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@makefield.ai">메일</a></div></div></footer>
+<script>(function(){var b=document.getElementById("progress");if(!b)return;function u(){var h=document.documentElement;var m=h.scrollHeight-innerHeight;b.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>
