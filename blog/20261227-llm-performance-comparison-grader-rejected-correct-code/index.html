@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LLM 성능 비교, 38%가 54%가 된 이유는 모델이 아니라 채점기였다 | Field Notes · MakeField AI</title>
+<meta name="description" content="로컬 AI 모델 네 개에 밤새 코딩 시험을 치르게 했다. 첫 모델의 중간 점수는 26건 중 10건, 38%였다. 몇 분 뒤 같은 답안이 14건, 54%가 됐다. 모델도 답안도 그대로였고, 바뀐 것은 채점기였다.">
+<link rel="canonical" href="https://makefield.ai/blog/20261227-llm-performance-comparison-grader-rejected-correct-code/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LLM 성능 비교, 38%가 54%가 된 이유는 모델이 아니라 채점기였다 | Field Notes · MakeField AI">
+<meta property="og:description" content="로컬 AI 모델 네 개에 밤새 코딩 시험을 치르게 했다. 첫 모델의 중간 점수는 26건 중 10건, 38%였다. 몇 분 뒤 같은 답안이 14건, 54%가 됐다. 모델도 답안도 그대로였고, 바뀐 것은 채점기였다.">
+<meta property="og:url" content="https://makefield.ai/blog/20261227-llm-performance-comparison-grader-rejected-correct-code/">
+<meta property="og:image" content="https://makefield.ai/blog/20261227-llm-performance-comparison-grader-rejected-correct-code/img/01_title.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="/assets/mf-analytics.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "LLM 성능 비교, 38%가 54%가 된 이유는 모델이 아니라 채점기였다", "datePublished": "2026-12-27", "inLanguage": "ko", "author": {"@type": "Organization", "name": "MakeField AI"}, "mainEntityOfPage": "https://makefield.ai/blog/20261227-llm-performance-comparison-grader-rejected-correct-code/"}</script>
+<style>
+:root{--paper:#f2ede3;--paper-2:#e8e1d3;--card:#f9f6f0;--ink:#171512;--ink-2:#4b463f;--muted:#857e73;--red:#d4252b;--line:rgba(23,21,18,.14);--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.pen{font-family:'Nanum Pen Script',cursive;color:var(--red);font-weight:400}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+nav{position:sticky;top:0;z-index:60;background:rgba(242,237,227,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;letter-spacing:-.025em;text-decoration:none;font-size:1.12rem;display:inline-flex;align-items:baseline;gap:.2em;color:var(--ink);line-height:1;padding-bottom:.3em}.logo u{text-decoration:none;position:relative}.logo u::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-.36em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2,6.5 Q48,13 98,2.5 Q48,8.6 2,6.5Z' fill='%23d4252b' stroke='%23d4252b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}.logo b{color:var(--red);font-weight:900;font-size:.6em;letter-spacing:0}
+.nav-links{display:flex;gap:24px;font-size:.88rem;font-weight:700}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+.nav-cta{font-size:.85rem;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.nav-cta:hover{background:var(--ink);color:var(--paper)}
+.zone-id{display:inline-block;font-family:var(--mono);font-weight:700;font-size:.74rem;color:#fff;background:var(--red);border-radius:5px;padding:2px 8px;letter-spacing:.04em}
+.post-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.post-head .in{max-width:760px;margin:0 auto;padding:64px 24px 48px}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:22px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--red)}
+.post-meta{display:flex;gap:12px;align-items:center;font-size:.86rem;color:var(--muted);font-weight:600;margin-bottom:14px}
+.badge{color:var(--red);font-weight:800}
+.post-head h1{font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:900;line-height:1.3;letter-spacing:-.035em}
+.post-head .tested{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-family:var(--mono);font-weight:700;font-size:.72rem;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:3px 10px;letter-spacing:.04em;transform:rotate(-2deg)}
+main{max-width:760px;margin:0 auto;padding:52px 24px 40px}
+article{font-size:1.06rem}
+article h2{font-size:1.45rem;font-weight:900;letter-spacing:-.025em;line-height:1.4;margin:56px 0 18px;padding-top:18px;border-top:2px solid var(--ink);position:relative}
+article h2::before{content:"§";position:absolute;right:0;top:14px;font-family:var(--mono);color:var(--red);font-size:1rem}
+article h3{font-size:1.14rem;font-weight:800;margin:36px 0 12px;padding-left:12px;border-left:3px solid var(--red)}
+article p{margin:0 0 22px;color:var(--ink)}
+article .table-wrap{overflow-x:auto;margin:0 0 26px;-webkit-overflow-scrolling:touch;border:1px solid #c9c1b2;border-radius:10px;background:#fff}
+article table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.6}
+article th{background:var(--ink);color:#fff;font-weight:700;text-align:left;padding:10px 14px}
+article td{padding:10px 14px;border-top:1px solid #e3ddd1;vertical-align:top;color:var(--ink)}
+article tbody tr:nth-child(even) td{background:#faf8f3}
+article table.rowhead td:first-child{background:var(--paper);font-weight:700}
+article ul,article ol{margin:0 0 22px;padding-left:1.4em}
+article li{margin:0 0 8px}
+article li::marker{color:var(--red)}
+article blockquote{margin:0 0 22px;padding:14px 18px;border-left:4px solid var(--red);background:#faf8f3;color:var(--ink-2)}
+article hr{border:0;border-top:1px dashed #c9c1b2;margin:34px 0}
+@media (max-width:640px){article table{font-size:.84rem}article th,article td{padding:8px 10px}}
+article strong{font-weight:800}
+article strong.u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+article img{display:block;margin:10px 0 30px;border-radius:6px;background:#fff;padding:8px;box-shadow:0 18px 30px -18px rgba(70,48,16,.45),0 0 0 1px var(--line)}
+article pre{background:var(--ink);color:#efe9dd;border-radius:10px;padding:20px 22px;overflow-x:auto;margin:0 0 26px;font-size:.86rem;line-height:1.65}
+article code{font-family:var(--mono)}
+article p code,article li code{background:var(--paper-2);padding:2px 7px;border-radius:5px;font-size:.88em;color:var(--ink)}
+article a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.endcard{margin-top:56px;border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:28px 28px 26px;position:relative}
+.endcard .k{font-size:.8rem;font-weight:800;color:var(--red)}
+.endcard .t{font-size:1.3rem;font-weight:900;letter-spacing:-.02em;margin-top:6px;line-height:1.4}
+.endcard .s{color:var(--ink-2);font-size:.95rem;margin-top:6px}
+.endcard .stamp{position:absolute;right:18px;top:-15px;background:var(--paper);font-family:var(--mono);font-weight:700;font-size:.7rem;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:4px 10px;transform:rotate(6deg)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--paper-2)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pager .d{font-size:.78rem;font-weight:800;color:var(--muted)}
+.pager .t{font-size:.95rem;font-weight:800;line-height:1.45;margin-top:4px}
+.pager .next{text-align:right}
+.list-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.list-head .in{max-width:1160px;margin:0 auto;padding:72px 24px 52px}
+.list-head h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:16px}
+.list-head p{color:var(--ink-2);margin-top:14px;max-width:640px}
+.list-head .note{font-size:1.5rem;margin-top:10px;display:inline-block;border-bottom:2px solid var(--red);line-height:1.2}
+.list{max-width:1160px;margin:0 auto;padding:36px 24px 70px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{font-family:inherit;cursor:pointer;font-size:.88rem;font-weight:700;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink)}
+.filters button b{color:var(--red);margin-left:4px}
+.filters button.on{background:var(--ink);color:var(--paper)}
+.filters button.on b{color:#ff6a6e}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.post-card{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;transition:border-color .2s,transform .25s}
+.post-card:hover{border-color:var(--ink);transform:translateY(-3px) rotate(-.3deg)}
+.post-card .post-meta{margin-bottom:8px}
+.post-card h2{font-size:1.12rem;font-weight:800;line-height:1.5;letter-spacing:-.015em}
+.post-card p{font-size:.9rem;color:var(--ink-2);line-height:1.7;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer{border-top:1px solid var(--line);margin-top:20px}
+footer .in{max-width:1160px;margin:0 auto;padding:40px 24px 50px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600;color:var(--ink-2)}footer a:hover{color:var(--red)}
+@media (max-width:860px){.nav-links{display:none}.cards{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.pager .next{text-align:left}}
+@media (max-width:420px){.nav-in,.post-head .in,main,.list,.list-head .in,footer .in{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="logo" href="/" aria-label="MakeField AI 홈"><span>Make<u>Field</u></span><b>AI</b></a><div class="nav-links"><a class="on" href="/blog/">Field Notes</a><a href="/#fieldbook">Field Book</a><a href="/#session">Field Session</a><a href="/#author">만든 사람</a></div><a class="nav-cta" href="/#session">함께 만들기</a></div></nav>
+<div id="progress"></div>
+<header class="post-head"><div class="in">
+<div class="crumb"><span class="zone-id">N-01</span><a href="/blog/">Field Notes</a><span>·</span><span>매일의 현장 노트</span></div>
+<div class="post-meta"><span class="badge">AI 오답 노트</span><span>2026-12-27</span></div>
+<h1>LLM 성능 비교, 38%가 54%가 된 이유는 모델이 아니라 채점기였다</h1>
+<span class="tested">✓ FIELD-TESTED</span>
+</div></header>
+<main>
+<article>
+<img src="img/01_title.png" alt="01_title.png 타이틀카드 — &quot;LLM 성능 비교 / 38%가 54%가 된 이유는 채점기였다&quot;" loading="lazy">
+<p>로컬 AI 모델 네 개에 밤새 코딩 시험을 치르게 했다. 첫 모델의 중간 점수는 26건 중 10건, 38%였다. 몇 분 뒤 같은 답안이 14건, 54%가 됐다. 모델도 답안도 그대로였고, 바뀐 것은 채점기였다.</p>
+<p><strong>직접 만든 문항으로 LLM 성능 비교를 할 때는 점수표보다 오답 원문을 먼저 읽어야 한다. 모범답이 전부 통과한 채점기도, 표기가 다른 정답은 떨어뜨릴 수 있다.</strong> (2026년 12월 25~26일 시험 기준)</p>
+<p>공개 순위표 대신 자기 업무 문항으로 모델을 고르려는 사람을 위한 기록이다. 본업은 15년째 제조 현장의 자동화다. 이번 시험의 문항 제작, 실행, 채점은 AI에게 맡겼고, 나는 다음 날 아침 결과를 확인하기로 했다.</p>
+<h2>1. 시험은 어떻게 만들었나</h2>
+<p>코딩 14문항이다. PLC(공장 설비 제어기) 4개, 펌웨어 C 4개, 웹 2개, SQL 1개, 여러 파일을 고치는 작업 3개로 구성했다.</p>
+<p>채점은 글을 읽고 점수를 주는 방식이 아니다. 모델이 짠 코드를 격리된 환경에서 컴파일하고 실행해, 요구한 동작이 나오면 통과시킨다. 다른 AI에게 채점을 맡기는 방법보다 만들기는 번거롭지만, 같은 답에는 같은 점수가 나온다.</p>
+<p>채점기부터 시험했다. 문항마다 모범답은 통과하고, 일부러 틀리게 고친 답은 탈락해야 한다. 14문항 모두 맞았다. 그래서 채점기는 믿어도 된다고 판단했다.</p>
+<h2>2. 무엇이 이상했나</h2>
+<p>PLC 문항이 하나도 통과하지 못했다. 두 번씩 푼 8건이 모두 탈락했고, 사유도 전부 문법 오류였다.</p>
+<pre><code>PLC1  FAIL  error: syntax error
+PLC2  FAIL  error: syntax error
+PLC3  FAIL  error: syntax error
+PLC4  FAIL  error: syntax error
+Parsing failed because of too many consecutive syntax errors.</code></pre>
+<p>모델이 PLC 언어를 모른다고 결론 내기 쉬운 화면이다. 그런데 답안 원문을 열어 보니 변수마다 이런 설명이 붙어 있었다.</p>
+<pre><code>Raw  : INT;   // Raw input value
+Hold : BOOL;  // Hold last good value flag</code></pre>
+<p>시험에 쓴 컴파일러는 <code>//</code> 주석을 읽지 못했다. 모범답에는 이런 주석이 없었다. <strong>채점기 자가검증 14/14는 &#x27;모범답처럼 쓴 답&#x27;에만 유효한 결과였다.</strong></p>
+<img src="img/02_reference_vs_model.png" alt="02_ 모범답은 통과하고 모델 답은 막혔다 — 위 줄 &#x27;모범답(주석 없음)&#x27; → &#x27;컴파일러&#x27; → &#x27;실행 시험&#x27; → 초록 체크. 아래 줄 &#x27;모델 답(// 주석)&#x27; → &#x27;컴파일러&#x27; 빨강 X, &#x27;실행 시험&#x27;에는 도달 못 함. 빨간 펜 &#x27;동작은 확인도 못 했다&#x27;" loading="lazy">
+<h2>3. 고친 뒤 8건은 어떻게 갈렸나</h2>
+<p>PLC 답안은 컴파일하기 전에 주석을 지우는 등 표기만 정리하고, 동작을 보는 기준은 그대로 뒀다. 저장해 둔 답안을 다시 채점하자 PLC 8건은 이렇게 나뉘었다.</p>
+<div class="table-wrap"><table><thead><tr><th>재채점 결과</th><th>건수</th><th>뜻</th></tr></thead><tbody><tr><td>통과</td><td>3</td><td>맞는 코드를 떨어뜨리고 있었다</td></tr><tr><td>동작이 틀림</td><td>2</td><td>문법 오류에 가려 있던 진짜 오답</td></tr><tr><td>여전히 컴파일 실패</td><td>3</td><td>2건은 표준에 없는 형 변환, 1건은 뒤에 표기 차이로 밝혀짐</td></tr></tbody></table></div>
+<p>나머지 1건은 통신 인코딩 문항에서 늘었다. 끝부분 처리가 두 가지로 가능한데 하나만 정답으로 인정하고 있었다. 이렇게 10건이 14건이 됐다.</p>
+<p>여기서 볼 것은 오른 점수만이 아니다. 채점기를 고치자 숨어 있던 오답 2건도 드러났다. 고치기 전 점수는 낮은 점수가 아니라 <strong class="u">측정 실패</strong>였다.</p>
+<img src="img/03_regrade_26.png" alt="03_ 같은 답안 26건의 재채점 — 위 줄 &#x27;고치기 전 10/26 (38%)&#x27; 칸 26개 중 10칸 초록, 아래 줄 &#x27;고친 뒤 14/26 (54%)&#x27; 14칸 초록. 늘어난 4칸 표시(PLC 3, 통신 1). 빨간 펜 &#x27;답안은 한 글자도 안 바뀌었다&#x27;" loading="lazy">
+<h2>4. 채점기는 한 번에 고쳐졌나</h2>
+<p>아니다. 밤새 비슷한 오채점이 계속 나왔다.</p>
+<div class="table-wrap"><table><thead><tr><th>모델이 낸 답</th><th>채점기의 판정</th><th>처리</th></tr></thead><tbody><tr><td><code>1440.0</code></td><td>기대값 <code>1440</code>과 다름</td><td>같은 값으로 인정</td></tr><tr><td>눈에 안 보이는 특수 공백</td><td>문구 불일치</td><td>일반 공백으로 통일</td></tr><tr><td>블록 끝에 붙은 <code>;</code></td><td>문법 오류</td><td>표기 차이로 인정</td></tr><tr><td>답을 &#x27;생각&#x27; 칸에 적음</td><td>빈 답</td><td>정상 종료면 답으로 인정</td></tr></tbody></table></div>
+<p>세미콜론 하나로 Glimmer 1.5의 1회차 점수가 10/14에서 11/14로 바뀌었다. 생각 칸 문제는 Laguna S 2.1에서 나왔다. 실행 설정도 제조사 권장과 달라, 설정을 맞추고 1회차를 처음부터 다시 돌렸다.</p>
+<p>반대 방향도 확인했다. 남은 오답을 열어 보니 Glimmer 1.5의 3건은 헤더 파일 누락과 특정 길이의 데이터 처리 오류로, 실제 오답이었다. 점수가 오르는 쪽만 고치면 채점기는 후해지기만 한다.</p>
+<p>원칙은 두 가지로 정리됐다.</p>
+<ol><li><strong>표기 차이만 인정한다.</strong> 동작 판정은 건드리지 않는다.</li><li><strong>고친 기준은 모든 모델에 똑같이 적용한다.</strong> 한 모델의 답만 다시 채점하면 비교가 깨진다.</li></ol>
+<h2>5. 그래서 LLM 성능 비교 결과는</h2>
+<p>코딩에서는 Mistral 5 Nano가 가장 높았다. 단, 회차 수가 다르므로 나란히 놓고 순위를 확정할 수 있는 표는 아니다.</p>
+<div class="table-wrap"><table><thead><tr><th>모델</th><th>코딩 정답</th><th>회차</th></tr></thead><tbody><tr><td>Mistral 5 Nano</td><td>39/42 (93%)</td><td>3회</td></tr><tr><td>Glimmer 1.5</td><td>11/14 (79%)</td><td>1회</td></tr><tr><td>gpt-oss-120b (보통)</td><td>24/41 (59%)</td><td>3회, 서버 오류로 1건 빔</td></tr><tr><td>gpt-oss-120b (깊이 생각)</td><td>8/14 (57%)</td><td>1회</td></tr><tr><td>Laguna S 2.1</td><td>7/14 (50%)</td><td>1회</td></tr></tbody></table></div>
+<p>문항 14개는 직접 만든 것이고, 모델마다 압축 방식과 실행 설정도 다르다. 이 장비, 이 문항에서의 결과로만 읽어야 한다.</p>
+<p>판단도 한 번 뒤집혔다. 별도로 낸 업무 분야 문항에서 두 모델이 그때까지 푼 것을 모두 맞히자, AI는 &quot;모델 교체보다 구조가 핵심일 가능성&quot;이라고 적었다. 두 시간 뒤 스스로 정정했다. 문항이 쉬운 편이라 근거가 부족하다는 이유였다. <strong>둘 다 만점인 시험은 두 모델이 같다는 증거가 아니라, 차이를 재지 못한 시험일 수 있다.</strong></p>
+<h2>6. 내 채점기는 어떻게 점검하나</h2>
+<p>모범답과 틀린 답 사이에 &#x27;표기만 다른 정답&#x27;을 하나 더 넣는다. 아래는 구조만 옮긴 예시로, 파이썬에서 실행해 세 줄 모두 OK를 확인했다.</p>
+<pre><code>import re
+
+def norm(text):
+    text = re.sub(r&quot;[\u00a0\u2009\u202f]&quot;, &quot; &quot;, text)           # 특수 공백
+    text = re.sub(r&quot;(?&lt;=\d)\.0+(?=$|\|)&quot;, &quot;&quot;, text, flags=re.M)  # 1440.0 -&gt; 1440
+    return text.strip()
+
+def grade(answer, expected):
+    return norm(answer) == norm(expected)
+
+expected = &quot;P1|1440&quot;
+cases = {
+    &quot;모범답&quot;:          (&quot;P1|1440&quot;,   True),
+    &quot;표기만 다른 정답&quot;: (&quot;P1|1440.0&quot;, True),
+    &quot;값이 다른 오답&quot;:   (&quot;P1|1440.5&quot;, False),
+}
+for name, (answer, should_pass) in cases.items():
+    ok = grade(answer, expected) == should_pass
+    print(&quot;OK  &quot; if ok else &quot;문제&quot;, name)</code></pre>
+<p><code>norm</code>을 빼고 문자열을 그대로 비교하면 둘째 줄이 탈락한다. 이번 밤에 반복된 오채점과 같은 유형이다.</p>
+<p>모델 답이 나온 뒤에는 다음 순서로 본다.</p>
+<ul><li>[ ] 같은 유형의 문항이 통째로 탈락했는가. 그렇다면 채점기부터 의심한다</li><li>[ ] 탈락한 답의 원문을 유형별로 하나 이상 열었는가</li><li>[ ] 답안 원문을 저장했는가. 저장해야 모델을 다시 돌리지 않고 재채점한다</li><li>[ ] 고친 뒤 틀린 답이 여전히 탈락하는가</li><li>[ ] 모든 모델을 같은 기준으로 다시 채점했는가</li></ul>
+<img src="img/04_check_before_score.png" alt="04_ 오답을 점수로 확정하기 전 — &#x27;탈락한 답&#x27; → &#x27;원문을 연다&#x27; → 갈림: &#x27;표기만 다름&#x27; → &#x27;채점기 수정, 전 모델 재채점&#x27; 초록 / &#x27;동작이 틀림&#x27; → &#x27;오답 확정&#x27; 빨강. 빨간 펜 &#x27;점수는 이 다음에 적는다&#x27;" loading="lazy">
+<h2>자주 나오는 질문</h2>
+<p><strong>Q. 공개 LLM 벤치마크는 이런 문제가 없나</strong></p>
+<p>있다. OpenAI는 2024년 코딩 벤치마크 SWE-bench를 점검하며, 시험이 지나치게 구체적이어서 맞는 풀이를 탈락시킬 수 있다고 밝혔다. 반대 사례도 있다. HumanEval의 시험을 80배로 늘린 연구에서는 기존 시험이 놓친 오답이 드러나 통과율이 최대 19.3~28.9% 낮아졌고, 모델 순위가 바뀐 경우도 나왔다.</p>
+<p><strong>Q. 한 번만 돌려도 되나</strong></p>
+<p>후보를 거르는 용도라면 가능하다. 최종 선택에는 부족하다. 이번에도 1회차에 맞힌 문항을 2회차에 틀리는 일이 있었다.</p>
+<hr>
+<p>38%를 그대로 받아 적었다면 &#x27;이 모델은 PLC 코드를 못 짠다&#x27;는 잘못된 결론이 남았을 것이다. 시험이 엉뚱한 것을 재고 있던 다른 사례는 <a href="https://blog.naver.com/makefield_ai/224493844479" target="_blank" rel="noopener">로컬 LLM 회귀시험 글</a>에 있다.</p>
+<p>모델을 직접 돌려 비교한 기록은 makefield.ai에 이어서 정리한다.</p>
+<p><strong>출처</strong></p>
+<ul><li>실측: 2026년 12월 25~26일 업무용 GPU 서버의 시험 출력과 채점 기록. 오류 메시지는 문항 이름과 줄 번호를 줄여 옮겼다.</li><li>OpenAI, <a href="https://openai.com/index/introducing-swe-bench-verified/" target="_blank" rel="noopener">Introducing SWE-bench Verified</a> (2026년 12월 27일 확인)</li><li>Liu 외, <a href="https://arxiv.org/abs/2305.01210" target="_blank" rel="noopener">Is Your Code Generated by ChatGPT Really Correct?</a> (arXiv 2305.01210)</li></ul>
+<p>태그: #LLM성능비교 #LLM벤치마크 #로컬LLM #로컬LLM코딩 #코딩AI비교 #LLM평가 #오픈모델 #gptoss #Mistral #AI코딩 #채점기 #자동채점 #현장엔지니어 #AI오답노트 #MakeFieldAI</p>
+</article>
+<div class="endcard">
+<span class="stamp">MakeField AI</span>
+<div class="k">S-01 · Field Session</div>
+<div class="t">이 글처럼, 당신의 업무에도 AI가 일할 자리를.</div>
+<div class="s">업무 하나를 가져오면 그 자리에서 같이 만들고 그대로 넘겨드립니다. 소규모 기업 방문 강의도 하니, 부담 없이 언제든 문의 주세요.</div>
+<div class="btns"><a class="btn btn-ink" data-track="blog_session_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카톡으로 방문 강의 문의</a><a class="btn btn-line" href="/#session">Field Session 보기</a><a class="btn btn-line" data-track="blog_session_inquiry" href="mailto:contact@makefield.ai?subject=%5BMakeField%20AI%5D%20%EB%B0%A9%EB%AC%B8%20%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98">메일 문의</a><a class="btn btn-line" href="/blog/">다른 노트 보기</a><a class="btn btn-line" href="https://blog.naver.com/makefield_ai/224531978238" target="_blank" rel="noopener">네이버 블로그에서 보기</a></div>
+</div>
+<div class="pager"><a class="prev" href="/blog/20261226-semiconductor-mfc-mass-flow-controller-shortage/"><div class="d">← 이전 노트</div><div class="t">반도체 MFC 뜻, 장비값 2% 부품의 납기가 넉 달에서 1년으로 늘었다</div></a><span></span></div>
+</main>
+<footer><div class="in"><div>&copy; 2026 MakeField AI &middot; AI가 일할 현장을 만든다</div><div><a href="/">홈</a> &nbsp;&middot;&nbsp; <a href="/blog/">Field Notes</a> &nbsp;&middot;&nbsp; <a href="https://blog.naver.com/makefield_ai" rel="noopener">네이버 블로그</a> &nbsp;&middot;&nbsp; <a href="/book_1st/">독자 부록</a> &nbsp;&middot;&nbsp; <a data-track="footer_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카카오톡 문의</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@makefield.ai">메일</a></div></div></footer>
+<script>(function(){var b=document.getElementById("progress");if(!b)return;function u(){var h=document.documentElement;var m=h.scrollHeight-innerHeight;b.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>
