@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>vLLM, llama.cpp에서 갈아타니 초당 42토큰이 58~61토큰이 됐다 (DGX Spark 구축기 #2) | Field Notes · MakeField AI</title>
+<meta name="description" content="같은 DGX Spark에서 같은 모델(Mistral 5 Nano)을 llama.cpp에서 vLLM으로 옮기자 1인 생성 속도가 초당 42.3토큰에서 58.3~60.7토큰으로 38~44% 올랐다(2026년 12월 26일 측정). 42.3은 8건 1회 묶음이고, 58.3과 60.7">
+<link rel="canonical" href="https://makefield.ai/blog/20261228-vllm-llama-cpp-dgx-spark-engine-swap/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="vLLM, llama.cpp에서 갈아타니 초당 42토큰이 58~61토큰이 됐다 (DGX Spark 구축기 #2) | Field Notes · MakeField AI">
+<meta property="og:description" content="같은 DGX Spark에서 같은 모델(Mistral 5 Nano)을 llama.cpp에서 vLLM으로 옮기자 1인 생성 속도가 초당 42.3토큰에서 58.3~60.7토큰으로 38~44% 올랐다(2026년 12월 26일 측정). 42.3은 8건 1회 묶음이고, 58.3과 60.7">
+<meta property="og:url" content="https://makefield.ai/blog/20261228-vllm-llama-cpp-dgx-spark-engine-swap/">
+<meta property="og:image" content="https://makefield.ai/blog/20261228-vllm-llama-cpp-dgx-spark-engine-swap/img/01_title.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="/assets/mf-analytics.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "vLLM, llama.cpp에서 갈아타니 초당 42토큰이 58~61토큰이 됐다 (DGX Spark 구축기 #2)", "datePublished": "2026-12-28", "inLanguage": "ko", "author": {"@type": "Organization", "name": "MakeField AI"}, "mainEntityOfPage": "https://makefield.ai/blog/20261228-vllm-llama-cpp-dgx-spark-engine-swap/"}</script>
+<style>
+:root{--paper:#f2ede3;--paper-2:#e8e1d3;--card:#f9f6f0;--ink:#171512;--ink-2:#4b463f;--muted:#857e73;--red:#d4252b;--line:rgba(23,21,18,.14);--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.pen{font-family:'Nanum Pen Script',cursive;color:var(--red);font-weight:400}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+nav{position:sticky;top:0;z-index:60;background:rgba(242,237,227,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;letter-spacing:-.025em;text-decoration:none;font-size:1.12rem;display:inline-flex;align-items:baseline;gap:.2em;color:var(--ink);line-height:1;padding-bottom:.3em}.logo u{text-decoration:none;position:relative}.logo u::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-.36em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2,6.5 Q48,13 98,2.5 Q48,8.6 2,6.5Z' fill='%23d4252b' stroke='%23d4252b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}.logo b{color:var(--red);font-weight:900;font-size:.6em;letter-spacing:0}
+.nav-links{display:flex;gap:24px;font-size:.88rem;font-weight:700}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+.nav-cta{font-size:.85rem;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.nav-cta:hover{background:var(--ink);color:var(--paper)}
+.zone-id{display:inline-block;font-family:var(--mono);font-weight:700;font-size:.74rem;color:#fff;background:var(--red);border-radius:5px;padding:2px 8px;letter-spacing:.04em}
+.post-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.post-head .in{max-width:760px;margin:0 auto;padding:64px 24px 48px}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:22px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--red)}
+.post-meta{display:flex;gap:12px;align-items:center;font-size:.86rem;color:var(--muted);font-weight:600;margin-bottom:14px}
+.badge{color:var(--red);font-weight:800}
+.post-head h1{font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:900;line-height:1.3;letter-spacing:-.035em}
+.post-head .tested{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-family:var(--mono);font-weight:700;font-size:.72rem;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:3px 10px;letter-spacing:.04em;transform:rotate(-2deg)}
+main{max-width:760px;margin:0 auto;padding:52px 24px 40px}
+article{font-size:1.06rem}
+article h2{font-size:1.45rem;font-weight:900;letter-spacing:-.025em;line-height:1.4;margin:56px 0 18px;padding-top:18px;border-top:2px solid var(--ink);position:relative}
+article h2::before{content:"§";position:absolute;right:0;top:14px;font-family:var(--mono);color:var(--red);font-size:1rem}
+article h3{font-size:1.14rem;font-weight:800;margin:36px 0 12px;padding-left:12px;border-left:3px solid var(--red)}
+article p{margin:0 0 22px;color:var(--ink)}
+article .table-wrap{overflow-x:auto;margin:0 0 26px;-webkit-overflow-scrolling:touch;border:1px solid #c9c1b2;border-radius:10px;background:#fff}
+article table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.6}
+article th{background:var(--ink);color:#fff;font-weight:700;text-align:left;padding:10px 14px}
+article td{padding:10px 14px;border-top:1px solid #e3ddd1;vertical-align:top;color:var(--ink)}
+article tbody tr:nth-child(even) td{background:#faf8f3}
+article table.rowhead td:first-child{background:var(--paper);font-weight:700}
+article ul,article ol{margin:0 0 22px;padding-left:1.4em}
+article li{margin:0 0 8px}
+article li::marker{color:var(--red)}
+article blockquote{margin:0 0 22px;padding:14px 18px;border-left:4px solid var(--red);background:#faf8f3;color:var(--ink-2)}
+article hr{border:0;border-top:1px dashed #c9c1b2;margin:34px 0}
+@media (max-width:640px){article table{font-size:.84rem}article th,article td{padding:8px 10px}}
+article strong{font-weight:800}
+article strong.u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+article img{display:block;margin:10px 0 30px;border-radius:6px;background:#fff;padding:8px;box-shadow:0 18px 30px -18px rgba(70,48,16,.45),0 0 0 1px var(--line)}
+article pre{background:var(--ink);color:#efe9dd;border-radius:10px;padding:20px 22px;overflow-x:auto;margin:0 0 26px;font-size:.86rem;line-height:1.65}
+article code{font-family:var(--mono)}
+article p code,article li code{background:var(--paper-2);padding:2px 7px;border-radius:5px;font-size:.88em;color:var(--ink)}
+article a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.endcard{margin-top:56px;border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:28px 28px 26px;position:relative}
+.endcard .k{font-size:.8rem;font-weight:800;color:var(--red)}
+.endcard .t{font-size:1.3rem;font-weight:900;letter-spacing:-.02em;margin-top:6px;line-height:1.4}
+.endcard .s{color:var(--ink-2);font-size:.95rem;margin-top:6px}
+.endcard .stamp{position:absolute;right:18px;top:-15px;background:var(--paper);font-family:var(--mono);font-weight:700;font-size:.7rem;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:4px 10px;transform:rotate(6deg)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--paper-2)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pager .d{font-size:.78rem;font-weight:800;color:var(--muted)}
+.pager .t{font-size:.95rem;font-weight:800;line-height:1.45;margin-top:4px}
+.pager .next{text-align:right}
+.list-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.list-head .in{max-width:1160px;margin:0 auto;padding:72px 24px 52px}
+.list-head h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:16px}
+.list-head p{color:var(--ink-2);margin-top:14px;max-width:640px}
+.list-head .note{font-size:1.5rem;margin-top:10px;display:inline-block;border-bottom:2px solid var(--red);line-height:1.2}
+.list{max-width:1160px;margin:0 auto;padding:36px 24px 70px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{font-family:inherit;cursor:pointer;font-size:.88rem;font-weight:700;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink)}
+.filters button b{color:var(--red);margin-left:4px}
+.filters button.on{background:var(--ink);color:var(--paper)}
+.filters button.on b{color:#ff6a6e}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.post-card{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;transition:border-color .2s,transform .25s}
+.post-card:hover{border-color:var(--ink);transform:translateY(-3px) rotate(-.3deg)}
+.post-card .post-meta{margin-bottom:8px}
+.post-card h2{font-size:1.12rem;font-weight:800;line-height:1.5;letter-spacing:-.015em}
+.post-card p{font-size:.9rem;color:var(--ink-2);line-height:1.7;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer{border-top:1px solid var(--line);margin-top:20px}
+footer .in{max-width:1160px;margin:0 auto;padding:40px 24px 50px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600;color:var(--ink-2)}footer a:hover{color:var(--red)}
+@media (max-width:860px){.nav-links{display:none}.cards{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.pager .next{text-align:left}}
+@media (max-width:420px){.nav-in,.post-head .in,main,.list,.list-head .in,footer .in{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="logo" href="/" aria-label="MakeField AI 홈"><span>Make<u>Field</u></span><b>AI</b></a><div class="nav-links"><a class="on" href="/blog/">Field Notes</a><a href="/#fieldbook">Field Book</a><a href="/#session">Field Session</a><a href="/#author">만든 사람</a></div><a class="nav-cta" href="/#session">함께 만들기</a></div></nav>
+<div id="progress"></div>
+<header class="post-head"><div class="in">
+<div class="crumb"><span class="zone-id">N-01</span><a href="/blog/">Field Notes</a><span>·</span><span>매일의 현장 노트</span></div>
+<div class="post-meta"><span class="badge">로컬 AI 실험실</span><span>2026-12-28</span></div>
+<h1>vLLM, llama.cpp에서 갈아타니 초당 42토큰이 58~61토큰이 됐다 (DGX Spark 구축기 #2)</h1>
+<span class="tested">✓ FIELD-TESTED</span>
+</div></header>
+<main>
+<article>
+<img src="img/01_title.png" alt="01_title.png 타이틀카드 — &quot;vLLM으로 갈아타니 42토큰이 58~61토큰이 됐다&quot;" loading="lazy">
+<p><strong>같은 DGX Spark에서 같은 모델(Mistral 5 Nano)을 llama.cpp에서 vLLM으로 옮기자 1인 생성 속도가 초당 42.3토큰에서 58.3~60.7토큰으로 38~44% 올랐다(2026년 12월 26일 측정).</strong> 42.3은 8건 1회 묶음이고, 58.3과 60.7은 같은 vLLM 설정을 8건씩 두 번 잰 값이다. 그 전에 llama.cpp 설정 8가지를 먼저 돌려 봤지만 가장 빠른 설정도 기존보다 6% 빠른 데 그쳤다. 다만 엔진과 함께 양자화 방식과 예측 길이(3개→2개)도 바뀌었으므로 이 차이를 엔진만의 효과로 읽으면 안 된다. 예측 길이가 3개로 같은 비교는 42.3→54.5토큰, 29%다(vLLM 메모리 비율 0.60).</p>
+<p><a href="https://blog.naver.com/makefield_ai/224485408176" target="_blank" rel="noopener">1편</a>은 컨텍스트 창과 자동 압축이 무너지는 과정이었다. 이번 편은 속도다. 설정으로 안 되던 구간, 엔진을 바꾸며 깨진 것, 바꾼 뒤에도 느려진 문항까지 적는다.</p>
+<h2>1. 환경과 측정 방법</h2>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>llama.cpp</th><th>vLLM</th></tr></thead><tbody><tr><td>엔진</td><td>공식 저장소 소스 빌드 <code>5090ef2</code> (2026-12-25 빌드)</td><td>Mistral 포크 <code>16916ca</code> + 커뮤니티 레시피 <code>340d87d</code></td></tr><tr><td>실행 환경</td><td>호스트에서 직접</td><td><code>vllm-omni</code> nightly 컨테이너, torch 2.14.0+cu132</td></tr><tr><td>가중치</td><td>GGUF UD-Q4_K_XL</td><td>공식 체크포인트 63.3GB, 적재할 때 일부를 INT4로 변환(E32)</td></tr><tr><td>예측용 가중치</td><td>MTP Q8_0 GGUF</td><td>체크포인트에 든 MTP 층</td></tr></tbody></table></div>
+<p>장비는 DGX Spark 1대(GB10, 통합메모리 128GB), 드라이버 580.178.04다. 모델은 총 95B 중 약 7B만 활성화되는 MoE다. 다른 모델 2개(이미지용 26B, 임베딩)가 함께 떠 있는 상태에서 쟀다.</p>
+<ul><li>두 엔진 비교는 스트리밍으로 받아 <strong>첫 글자부터 마지막 글자까지의 벽시계 시간</strong>으로 계산했다. 엔진이 스스로 보고하는 값은 계산 방식이 서로 달라 비교에 쓰지 않았다.</li><li>1명 측정의 입력은 도구 호출이 섞인, 길이가 다른 대화 4개를 시드 2개로 보낸 8건이다. 실제 계산 대화를 중간까지 재생한 것으로, 재생한 계산 수는 각각 2·6·9·7회다(평균 입력 약 1.2만 토큰, 입력 합계 96,810토큰, 출력 상한 1,200, temperature 1.0, 추론 강도 high). 8건을 한 묶음으로 쟀고, vLLM 예측 2 구성만 두 묶음, 나머지는 한 묶음이다.</li><li>2명 측정은 같은 대화 4개를 시드 하나로 2개씩 동시에 보낸 것으로, 측정마다 4건 1묶음이다(입력 합계 48,405토큰). llama.cpp는 1회, vLLM은 예측 3 구성 1회, 예측 2 구성 2회(적용 전후)다. 합계 속도는 생성 토큰을 첫 글자 대기까지 포함한 전체 경과 시간으로 나눈 값이다.</li><li>엔진 비교에서는 캐시를 끄지 않았다. 같은 대화를 시드만 바꿔 다시 보냈으므로 첫 글자 시간에는 앞부분 캐시가 듣는 경우가 섞여 있다(추정). 2명 측정은 1명 측정 8건이 끝난 직후 같은 대화 4개로 이어서 쟀다.</li></ul>
+<p>llama.cpp는 아래 플래그로 띄웠다. 경로와 주소·키 옵션은 줄였다. 설정 시험에서 바꾼 값은 주석에 적었다. 블록은 2절 설정 시험의 명령이다. 4절에서 42.3을 잰 기존 서비스에는 추론 강도 high를 기본값으로 주는 <code>--chat-template-kwargs &#x27;{&quot;reasoning_effort&quot;:&quot;high&quot;}&#x27;</code>가 하나 더 있다. 두 속도 시험 모두 요청마다 high를 직접 지정했으므로 추론 강도 조건은 같다.</p>
+<pre><code>llama-server --model NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_XL-00001-of-00002.gguf \
+  --mmproj mmproj-F16.gguf --jinja --n-gpu-layers 99 --flash-attn on --metrics \
+  --ctx-size 262144 --parallel 2 --cache-ram 2048 \
+  --temp 1.0 --top-p 1.0 --min-p 0.005 \
+  --chat-template-file mistral_template.jinja \
+  --spec-type draft-mtp --gpu-layers-draft 999 \
+  --model-draft mtp-NemoChonk-Nano-95B-A7B-Preview-Q8_0.gguf
+# 예측 길이: --spec-draft-n-max 1 | 2 | 5 (붙이지 않은 것이 기존 설정)
+# 최소 확률: --spec-draft-n-max 5 --spec-draft-p-min 0.5
+# ubatch:   --batch-size 2048 --ubatch-size 2048
+# n-gram:   --spec-type draft-mtp,ngram-map-k
+# 예측 끔:  --spec-type, --gpu-layers-draft, --model-draft를 모두 뺌</code></pre>
+<h2>2. 시험한 8가지 설정 안에서는 6%가 최대였다</h2>
+<p>먼저 어디가 느린지부터 봤다. 엔진을 바꾸기 전 llama.cpp 서버를 진단하며 적어 둔 누적값은 생성 21,350초, 입력 처리 2,497초였다. 둘을 합친 시간의 약 90%가 생성이다. 다만 작업 기록에 두 숫자만 남아 있어 집계 기간과 어떤 작업이 섞였는지는 확인하지 못했다. 이 비율을 보고 투기적 디코딩의 예측 길이를 중심으로 8가지를 돌렸다.</p>
+<p>이 설정 시험은 1절의 엔진 비교와 재는 방법이 다르다. 같은 대화 4개를 시드 2개로 8건 보낸 것은 같지만, 스트리밍 없이 받았고 앞부분 캐시를 껐으며(<code>cache_prompt: false</code>) 시드 값도 다르다. 설정당 1회 묶음이다. 아래는 llama.cpp가 보고한 값이라 뒤의 벽시계 값과 직접 비교하면 안 된다.</p>
+<div class="table-wrap"><table><thead><tr><th>설정</th><th>생성 tok/s</th><th>예측 채택률</th></tr></thead><tbody><tr><td>예측 끔</td><td>35.2</td><td>-</td></tr><tr><td>예측 1개</td><td>44.4</td><td>74%</td></tr><tr><td><strong>예측 2개</strong></td><td><strong>47.2</strong></td><td>62%</td></tr><tr><td>예측 3개 (기존)</td><td>44.6</td><td>50%</td></tr><tr><td>예측 3개 + ubatch 2048</td><td>43.7</td><td>49%</td></tr><tr><td>예측 3개 + n-gram 병행</td><td>43.1</td><td>43%</td></tr><tr><td>예측 5개</td><td>35.1</td><td>31%</td></tr><tr><td>예측 5개 + 최소 확률 0.5</td><td>39.8</td><td>52%</td></tr></tbody></table></div>
+<img src="img/02_chart.png" alt="02_chart.png 예측 길이별 생성 속도 — 2개에서 정점, 5개는 끈 것과 같다" loading="lazy">
+<ul><li>예측을 길게 잡을수록 채택률이 74%에서 31%까지 떨어졌다. 5개의 속도는 35.1로 예측을 끈 35.2와 같았다. 버리는 계산이 이득을 상쇄한 것으로 본다(추정, 버린 계산의 비용은 재지 않았다).</li><li>ubatch를 2048로 키우면 입력 처리는 초당 1,050토큰에서 1,295토큰으로 23% 빨라졌다. 생성은 빨라지지 않았다. 위 누적값에서 입력 처리는 전체의 약 10%이므로, 이 비율을 그대로 적용하면 전체 시간은 약 2% 줄어드는 데 그친다(계산값, 전체 시간은 재지 않았다).</li><li>2개와 3개의 차이 6%는 1회 측정이라 오차 범위일 수 있다.</li><li>예측 2개와 ubatch 2048을 함께 쓰는 조합은 재지 않았다.</li></ul>
+<p>설정에서 멈추지 않고 가능성이 있어 보이니 더 조사해 방법을 찾아보기로 했다. 이 결정이 엔진 교체로 이어졌다.</p>
+<h2>3. 왜 vLLM이 그냥은 안 도는가</h2>
+<p>Mistral 포크는 Hopper(sm_90)와 데이터센터용 Blackwell(sm_100/103)만 지원하고, 그중 Blackwell용 MoE 커널이 <code>tcgen05</code> 명령을 쓴다. GB10은 sm_121이고 이 명령이 없다. 커뮤니티 레시피는 GB10을 Hopper 경로로 돌리고 INT4·MXFP4 커널로 바꿔 끼운다.</p>
+<p>레시피가 줄이려는 것은 토큰 하나를 만들 때 읽는 양이다. 제작자의 추정으로 vLLM 원본 구성은 토큰당 8.21GB, E32 구성은 3.87GB를 읽는다. 둘 다 vLLM 쪽 값이다. 갈아타기 전 llama.cpp GGUF 구성이 읽는 양은 재지 않았고, vLLM 원본 구성도 직접 돌리지 않았다.</p>
+<p>이 장비의 메모리 대역폭은 사양상 273GB/s다. 예측을 끈 경우의 상한을 계산하면 E32는 273÷3.87로 초당 약 70토큰이다(계산값). 투기적 디코딩을 켜면 한 번 읽어 여러 토큰을 확정할 수 있으므로 이 값이 그대로 천장이 되지는 않는다. 제작자 측정도 예측을 끄면 52.3으로 이 계산값 아래에 있고, 예측 3개를 켜면 71.5로 올라간다. 계산에 쓴 3.87GB는 제작자의 추정치다.</p>
+<p>그래서 이 글의 비교는 &#x27;엔진 대 엔진&#x27;이 아니라 <strong>&#x27;엔진 + 양자화 + 예측 길이&#x27; 묶음 대 묶음</strong>이다.</p>
+<p>기동은 아래처럼 했다. 설치 경로(<code>NEMO_HOME</code>)와 가중치 경로(<code>MODEL_DIR</code>) 지정은 줄였다.</p>
+<pre><code>export VARIANT=E32        # 대역폭을 많이 쓰는 층만 INT4
+export MTP_TOKENS=2       # 예측 길이
+export GMU=0.54           # vLLM이 가져갈 메모리 비율
+export MAXLEN=262144 MAXSEQS=4 MAXBATCHED=8192
+export PORT=8001
+./scripts/start.sh --host 127.0.0.1</code></pre>
+<p><code>--host 127.0.0.1</code>은 빼면 안 된다. 이 레시피의 기본값은 <code>0.0.0.0</code>이고 인증이 없다.</p>
+<p>메모리 비율도 그대로 쓸 수 없었다. 레시피 기본값은 0.75인데 다른 모델과 같이 띄우려면 줄여야 한다. 기동 직후 여유 메모리는 0.60(예측 3)에서 20.7GB, 0.54(예측 2)에서 29.8GB였다. 속도를 잰 뒤에는 각각 약 16GB와 25.1GB로 줄었다. 0.54로 줄여도 KV 공간은 다음과 같이 잡혔다(줄 앞 접두어 생략).</p>
+<pre><code>Available KV cache memory: 7.61 GiB
+GPU KV cache size: 983,040 tokens, Maximum concurrency for 262,144 tokens per request: 3.75x</code></pre>
+<p>7.61GiB로 98만 토큰이 들어가는 것은 이 모델의 캐시 구조 때문이다. 토큰별 캐시를 두는 것은 sparse-MQA 층 8개(+MTP 층 1개)와 그 인덱서뿐이고, KV head 1개에 <code>fp8_ds_mla</code> 형식으로 저장한다. GDP 층 32개는 입력 길이와 관계없이 요청당 고정 크기의 상태만 둔다(이상 레시피 문서 기준). 일반 트랜스포머에 같은 계산을 적용하면 틀린다.</p>
+<h2>4. 결과</h2>
+<div class="table-wrap"><table><thead><tr><th>측정</th><th>llama.cpp (예측 3)</th><th>vLLM 예측 3, 메모리 0.60</th><th>vLLM 예측 2, 메모리 0.54</th><th>적용 후</th></tr></thead><tbody><tr><td>1명 생성 tok/s (8건)</td><td>42.3</td><td>54.5</td><td>58.3</td><td><strong>60.7</strong></td></tr><tr><td>2명 합계 tok/s (4건)</td><td>50.7</td><td>64.9</td><td>66.3</td><td><strong>66.7</strong></td></tr><tr><td>1명 첫 글자까지(초, 8건 평균)</td><td>4.48</td><td>3.10</td><td>2.76</td><td><strong>2.21</strong></td></tr><tr><td>2명 첫 글자까지(초, 4건 평균)</td><td><strong>0.37</strong></td><td>1.12</td><td>0.92</td><td>0.93</td></tr><tr><td>1명 실제 생성 토큰(8건 합계)</td><td>5,740</td><td>5,873</td><td>5,313</td><td>6,176</td></tr><tr><td>2명 실제 생성 토큰(4건 합계)</td><td>2,699</td><td>2,247</td><td>2,266</td><td>2,647</td></tr></tbody></table></div>
+<p>입력은 네 측정이 모두 같다(1명 합계 96,810토큰, 2명 합계 48,405토큰). 생성 토큰 수는 측정마다 다르다. 2명 합계 속도는 첫 글자 대기까지 나눗셈에 들어가므로 출력 길이의 영향도 받는다.</p>
+<p>첫 글자 시간은 1명에서는 vLLM이 짧고 2명 동시에서는 llama.cpp가 짧다. 다만 앞부분 캐시가 섞인 값이라 엔진의 입력 처리 성능 비교로 읽으면 안 된다. 1명 측정의 평균 입력 약 12,100토큰을 2절에서 잰 llama.cpp 입력 속도(초당 약 1,050토큰)로 모두 처리하면 약 11.5초가 걸려야 하는데(계산값), 실제로는 4.48초가 나왔다.</p>
+<img src="img/03_chart.png" alt="03_chart.png 1명 생성 속도 비교 — 42.3에서 58.3~60.7로" loading="lazy">
+<ul><li>&#x27;적용 후&#x27;는 설정이 &#x27;vLLM 예측 2, 메모리 0.54&#x27; 열과 같고, 앞에 형식 변환기를 둔 실제 주소로 다시 잰 값이다. 58.3과 60.7의 차이는 같은 설정을 두 번 잰 흔들림으로 본다(추정).</li><li>&#x27;vLLM 예측 3&#x27; 열과 &#x27;vLLM 예측 2&#x27; 열은 예측 길이와 메모리 비율이 함께 다르다. 어느 쪽 효과인지는 이 자료로 가를 수 없다.</li><li>제작자가 공개한 값은 1명 71.5tok/s다. temperature 0, 예측 3, 메모리 0.75, 추론 강도 low, 출력 상한 600으로 프롬프트 24개를 돌린 중앙값이다. 이쪽은 temperature 1.0, 강도 high로 길이가 다른 대화 4개(평균 입력 약 1.2만 토큰)를 시드 2개씩 8건 돌려 합계 토큰을 합계 시간으로 나눈 값이다. 조건이 다르므로 재현 실패도 성공도 아니다.</li></ul>
+<p>속도만 빠르고 답이 나빠지면 의미가 없다. 정답을 아는 데이터 분석 질문 12개를 두 엔진에 강도별로 한 번씩 풀렸다. vLLM은 위 표의 &#x27;vLLM 예측 2, 메모리 0.54&#x27; 열 구성이다. 두 엔진 모두 문항을 두 줄로 나눠 동시에 돌렸다. 아래 시간은 실제 경과 시간이 아니라 <strong>문항별 소요 시간의 합</strong>이다.</p>
+<div class="table-wrap"><table><thead><tr><th>추론 강도</th><th>항목</th><th>llama.cpp</th><th>vLLM</th></tr></thead><tbody><tr><td>high</td><td>정답 / 부분 정답</td><td>11 / 1</td><td>11 / 1</td></tr><tr><td>high</td><td>12문항 소요 시간 합(분)</td><td>107.6</td><td>98.7</td></tr><tr><td>low</td><td>정답 / 부분 정답</td><td>11 / 1</td><td>10 / 2</td></tr><tr><td>low</td><td>12문항 소요 시간 합(분)</td><td>77.2</td><td>44.0</td></tr></tbody></table></div>
+<p>24건을 모두 끝내는 데 걸린 <strong>실제 경과 시간은 llama.cpp 약 116분, vLLM 약 105분</strong>으로 9% 줄었다(각 1회). 두 줄에 문항을 나눠 준 방식의 영향이 들어간 값이다. 한 줄이 먼저 끝나면 남은 줄은 혼자 돌았고, 그 비율도 엔진마다 달랐다. 그래서 위 표의 소요 시간에는 혼자 돈 구간과 둘이 돈 구간이 섞여 있다.</p>
+<ul><li><strong>high</strong>: 합계는 8% 줄었다. 12문항 중 9개는 짧아지고 3개는 길어졌다. 문항별 시간 비율(vLLM÷llama.cpp)의 중앙값은 0.70이다. 한 문항이 952초에서 1,770초로 늘어 합계의 단축분을 크게 깎았다.</li><li><strong>low</strong>: 합계는 43% 줄었다. 12문항 중 8개가 짧아졌고 비율의 중앙값은 0.49다.</li></ul>
+<p>llama.cpp 쪽 소요 시간 합계는 문항별 로그를 다시 더해 확인했다. 두 엔진의 정답·부분 정답 수와 vLLM 쪽 소요 시간 합계, 짧아지고 길어진 문항 수, 비율의 중앙값, 1,770초는 당시 작업 기록에 적은 값이며 문항별 로그와는 다시 대조하지 못했다.</p>
+<p><strong>문항당 1회라 이 결과로 작업 시간이 몇 % 줄어든다고 말할 수는 없다.</strong> temperature 1.0에서는 같은 질문에도 답의 길이가 달라지므로, 속도 차이와 답 길이 차이를 가르려면 문항마다 여러 번 돌려야 한다. 정답 수의 차이도 같은 이유로 판단하지 않는다.</p>
+<h2>5. 갈아탈 때 깨진 것</h2>
+<p>두 엔진 모두 OpenAI 호환 API라 주소만 바꾸면 될 것 같지만 그렇지 않았다.</p>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>기존 llama.cpp 구성</th><th>vLLM(이 구성)에서</th></tr></thead><tbody><tr><td>추론 강도</td><td>기존 프로그램은 <code>chat_template_kwargs</code>로 보냄(이 llama.cpp 구성은 <code>reasoning_effort</code>도 받음)</td><td><code>chat_template_kwargs</code>는 거부. <code>reasoning_effort</code>로 보내야 함</td></tr><tr><td>강도 값</td><td>직접 고친 템플릿이 <code>medium</code>을 high로 바꿔 받음</td><td>low·high·max만 받음</td></tr><tr><td>생각 내용</td><td><code>reasoning_content</code></td><td><code>reasoning</code></td></tr><tr><td>대화 중간의 system 메시지</td><td>받음</td><td>거부</td></tr></tbody></table></div>
+<p>이 표의 둘째 줄 때문에 시험 하나를 버렸다. 원인은 llama.cpp가 아니라 직접 넣은 변환이었다. 이 모델의 채팅 템플릿은 low·high·max만 받는데 기존 프로그램은 medium을 보낸다. 그래서 템플릿에 아래 첫 줄을 넣고 <code>--chat-template-file</code>로 끼워 두었다(템플릿 발췌, 실행 로그 아님).</p>
+<pre><code>{%- if effort in [&#x27;medium&#x27;, &#x27;xhigh&#x27;] -%}{%- set effort = &#x27;high&#x27; -%}{%- elif effort in [&#x27;none&#x27;, &#x27;minimal&#x27;] -%}{%- set effort = &#x27;low&#x27; -%}{%- endif -%}
+{%- if effort not in [&#x27;low&#x27;, &#x27;high&#x27;, &#x27;max&#x27;] -%}
+    {{- raise_exception(&#x27;reasoning_effort must be low, high or max&#x27;) -}}
+{%- endif -%}</code></pre>
+<p>첫 줄이 medium을 high로 바꾸므로 아래의 오류까지 가지 않는다. 강도 medium과 high를 비교했다고 생각한 시험은 실제로는 high끼리의 비교였다. <strong>오류를 없애려고 넣은 변환은 시험 전에 다시 확인해야 한다.</strong></p>
+<p>기존 프로그램을 고치지 않으려고 앞단에 변환기를 하나 두었다. 옛 주소와 이름, 키를 그대로 받아 형식을 바꿔 넘긴다. 대화 중간의 system 메시지는 user 역할로 바꾼다(답에 주는 영향은 재지 않았다). 되돌릴 때는 설정 한 줄을 지우고 서비스를 재시작하면 된다.</p>
+<p>변환기는 다음 날 보호 장치 역할까지 하게 됐다. 직접 시험하며 보낸, <code>logit_bias</code>를 약 5만 4천 개 담은 요청 하나에 vLLM 전체가 죽었기 때문이다. 한도 1,024개를 접수 단계가 아니라 엔진 안에서 검사하고 있었다. 요청 하나의 <code>ValueError</code>가 엔진 전체의 종료로 번진 기록이다(중간 호출 스택과 줄 앞 접두어 생략, 로그 시각은 UTC).</p>
+<pre><code>(EngineCore pid=142) ERROR 12-26 15:27:21 [core.py:1813] EngineCore encountered a fatal error.
+...
+  File &quot;/work/src/vllm/v1/worker/gpu/sample/logit_bias.py&quot;, line 82, in add_request
+    raise ValueError(
+ValueError: Too many logit bias tokens: 53994. The max size is 1024.
+...
+vllm.v1.engine.exceptions.EngineDeadError: EngineCore encountered an issue. See stack trace (above) for the root cause.
+&quot;POST /v1/chat/completions HTTP/1.1&quot; 500 Internal Server Error</code></pre>
+<p>이 구성은 포크에 커뮤니티 패치를 얹은 것이라 공식 vLLM 배포판에서도 같은지는 확인하지 않았다. <code>n=200</code>짜리 요청 하나는 엔진을 1분 넘게 독점했다. 지금은 허용한 항목만 통과시키고 <code>n</code>은 4로 자른다.</p>
+<pre><code>for x in [x for x in b if x not in ALLOW]: b.pop(x)
+if isinstance(b.get(&quot;n&quot;), int) and b[&quot;n&quot;] &gt; 4: b[&quot;n&quot;] = 4</code></pre>
+<h2>6. 정리</h2>
+<ul><li>1명 생성 속도에서는 llama.cpp 설정을 조정하는 것보다 엔진·양자화·예측 길이 묶음을 바꾼 쪽이 효과가 컸다. 셋 중 무엇이 얼마나 기여했는지는 가르지 못했다.</li><li>투기적 디코딩은 길게 잡는다고 빨라지지 않았다. llama.cpp에서 예측 1~3개는 44~47tok/s로 비슷했고 5개는 35tok/s로 느렸다(설정당 1회).</li><li>엔진을 바꿀 때는 속도 전에 요청 형식, 기본 주소, 비정상 요청에 대한 반응을 먼저 본다.</li><li>혼자 쓰고 설치를 단순하게 유지하려면 llama.cpp가 여전히 편하다. 이 vLLM 구성은 컨테이너 이미지만 77.6GB다.</li></ul>
+<p><strong>아직 모르는 것</strong>: 3명 이상 동시 사용, 글 종류별 예측 길이의 차이, 같은 양자화에서의 순수한 엔진 차이는 재지 않았다. 앞의 두 가지는 밤 시간에 모델을 바꿔 가며 재도록 예약해 두었다. 결과가 나오면 이 연재에 싣는다.</p>
+<p>투기적 디코딩을 켜고 쓰는 독자의 장비에서는 예측 길이 몇 개가 가장 빨랐는가? 엔진과 모델 이름을 함께 댓글로 남기면 이 글의 결과와 견줘 볼 수 있다.</p>
+<p>makefield.ai는 이런 현장 AI 구축 기록을 모으는 곳이다.</p>
+<h2>출처</h2>
+<ul><li>측정값: 2026년 12월 26~27일 직접 측정</li><li>메모리 대역폭 273GB/s: DGX Spark 사양값(직접 측정하지 않음)</li><li>레시피와 제작자 측정값: GitHub tonyd2wild/Mistral5-NemoChonk-Nano-DGX-Spark (커밋 340d87d, 2026-12-17)</li></ul>
+<p>태그: #vLLM #llamacpp #DGXSpark #로컬LLM #Mistral5Nano #투기적디코딩 #MTP #GB10 #추론엔진 #LLM서빙 #양자화 #INT4 #통합메모리 #로컬AI실험실 #MakeFieldAI</p>
+</article>
+<div class="endcard">
+<span class="stamp">MakeField AI</span>
+<div class="k">S-01 · Field Session</div>
+<div class="t">이 글처럼, 당신의 업무에도 AI가 일할 자리를.</div>
+<div class="s">업무 하나를 가져오면 그 자리에서 같이 만들고 그대로 넘겨드립니다. 소규모 기업 방문 강의도 하니, 부담 없이 언제든 문의 주세요.</div>
+<div class="btns"><a class="btn btn-ink" data-track="blog_session_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카톡으로 방문 강의 문의</a><a class="btn btn-line" href="/#session">Field Session 보기</a><a class="btn btn-line" data-track="blog_session_inquiry" href="mailto:contact@makefield.ai?subject=%5BMakeField%20AI%5D%20%EB%B0%A9%EB%AC%B8%20%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98">메일 문의</a><a class="btn btn-line" href="/blog/">다른 노트 보기</a><a class="btn btn-line" href="https://blog.naver.com/makefield_ai/224533109824" target="_blank" rel="noopener">네이버 블로그에서 보기</a></div>
+</div>
+<div class="pager"><a class="prev" href="/blog/20261227-us-ior-foreign-importer-of-record-rule/"><div class="d">← 이전 노트</div><div class="t">미국 IOR 규정, 현지법인이 있어도 1월 5일부터 &#x27;외국 수입자&#x27;가 될 수 있다</div></a><span></span></div>
+</main>
+<footer><div class="in"><div>&copy; 2026 MakeField AI &middot; AI가 일할 현장을 만든다</div><div><a href="/">홈</a> &nbsp;&middot;&nbsp; <a href="/blog/">Field Notes</a> &nbsp;&middot;&nbsp; <a href="https://blog.naver.com/makefield_ai" rel="noopener">네이버 블로그</a> &nbsp;&middot;&nbsp; <a href="/book_1st/">독자 부록</a> &nbsp;&middot;&nbsp; <a data-track="footer_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카카오톡 문의</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@makefield.ai">메일</a></div></div></footer>
+<script>(function(){var b=document.getElementById("progress");if(!b)return;function u(){var h=document.documentElement;var m=h.scrollHeight-innerHeight;b.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>
