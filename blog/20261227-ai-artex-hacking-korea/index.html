@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>아르텍스 AI 해킹, 한 사람이 한 달 반에 60곳을 뚫었다 | Field Notes · MakeField AI</title>
+<meta name="description" content="2026년 10월 15일, 서울경찰청이 서른두 살 남성을 체포했다. 예체능을 전공했고 해킹은 유튜브와 블로그로 익혔다. 보안업체에서 모의해킹을 한 경력도 있다. 경찰에 따르면 그가 이끈 일당은 국내 업체 90여 곳에서 개인정보와 내부 자료 약 820만 건을 빼냈다. 그중 60곳">
+<link rel="canonical" href="https://makefield.ai/blog/20261227-ai-artex-hacking-korea/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="아르텍스 AI 해킹, 한 사람이 한 달 반에 60곳을 뚫었다 | Field Notes · MakeField AI">
+<meta property="og:description" content="2026년 10월 15일, 서울경찰청이 서른두 살 남성을 체포했다. 예체능을 전공했고 해킹은 유튜브와 블로그로 익혔다. 보안업체에서 모의해킹을 한 경력도 있다. 경찰에 따르면 그가 이끈 일당은 국내 업체 90여 곳에서 개인정보와 내부 자료 약 820만 건을 빼냈다. 그중 60곳">
+<meta property="og:url" content="https://makefield.ai/blog/20261227-ai-artex-hacking-korea/">
+<meta property="og:image" content="https://makefield.ai/blog/20261227-ai-artex-hacking-korea/img/01_title.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="/assets/mf-analytics.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "아르텍스 AI 해킹, 한 사람이 한 달 반에 60곳을 뚫었다", "datePublished": "2026-12-28", "inLanguage": "ko", "author": {"@type": "Organization", "name": "MakeField AI"}, "mainEntityOfPage": "https://makefield.ai/blog/20261227-ai-artex-hacking-korea/"}</script>
+<style>
+:root{--paper:#f2ede3;--paper-2:#e8e1d3;--card:#f9f6f0;--ink:#171512;--ink-2:#4b463f;--muted:#857e73;--red:#d4252b;--line:rgba(23,21,18,.14);--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.pen{font-family:'Nanum Pen Script',cursive;color:var(--red);font-weight:400}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+nav{position:sticky;top:0;z-index:60;background:rgba(242,237,227,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;letter-spacing:-.025em;text-decoration:none;font-size:1.12rem;display:inline-flex;align-items:baseline;gap:.2em;color:var(--ink);line-height:1;padding-bottom:.3em}.logo u{text-decoration:none;position:relative}.logo u::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-.36em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2,6.5 Q48,13 98,2.5 Q48,8.6 2,6.5Z' fill='%23d4252b' stroke='%23d4252b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}.logo b{color:var(--red);font-weight:900;font-size:.6em;letter-spacing:0}
+.nav-links{display:flex;gap:24px;font-size:.88rem;font-weight:700}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+.nav-cta{font-size:.85rem;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.nav-cta:hover{background:var(--ink);color:var(--paper)}
+.zone-id{display:inline-block;font-family:var(--mono);font-weight:700;font-size:.74rem;color:#fff;background:var(--red);border-radius:5px;padding:2px 8px;letter-spacing:.04em}
+.post-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.post-head .in{max-width:760px;margin:0 auto;padding:64px 24px 48px}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:22px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--red)}
+.post-meta{display:flex;gap:12px;align-items:center;font-size:.86rem;color:var(--muted);font-weight:600;margin-bottom:14px}
+.badge{color:var(--red);font-weight:800}
+.post-head h1{font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:900;line-height:1.3;letter-spacing:-.035em}
+.post-head .tested{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-family:var(--mono);font-weight:700;font-size:.72rem;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:3px 10px;letter-spacing:.04em;transform:rotate(-2deg)}
+main{max-width:760px;margin:0 auto;padding:52px 24px 40px}
+article{font-size:1.06rem}
+article h2{font-size:1.45rem;font-weight:900;letter-spacing:-.025em;line-height:1.4;margin:56px 0 18px;padding-top:18px;border-top:2px solid var(--ink);position:relative}
+article h2::before{content:"§";position:absolute;right:0;top:14px;font-family:var(--mono);color:var(--red);font-size:1rem}
+article h3{font-size:1.14rem;font-weight:800;margin:36px 0 12px;padding-left:12px;border-left:3px solid var(--red)}
+article p{margin:0 0 22px;color:var(--ink)}
+article .table-wrap{overflow-x:auto;margin:0 0 26px;-webkit-overflow-scrolling:touch;border:1px solid #c9c1b2;border-radius:10px;background:#fff}
+article table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.6}
+article th{background:var(--ink);color:#fff;font-weight:700;text-align:left;padding:10px 14px}
+article td{padding:10px 14px;border-top:1px solid #e3ddd1;vertical-align:top;color:var(--ink)}
+article tbody tr:nth-child(even) td{background:#faf8f3}
+article table.rowhead td:first-child{background:var(--paper);font-weight:700}
+article ul,article ol{margin:0 0 22px;padding-left:1.4em}
+article li{margin:0 0 8px}
+article li::marker{color:var(--red)}
+article blockquote{margin:0 0 22px;padding:14px 18px;border-left:4px solid var(--red);background:#faf8f3;color:var(--ink-2)}
+article hr{border:0;border-top:1px dashed #c9c1b2;margin:34px 0}
+@media (max-width:640px){article table{font-size:.84rem}article th,article td{padding:8px 10px}}
+article strong{font-weight:800}
+article strong.u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+article img{display:block;margin:10px 0 30px;border-radius:6px;background:#fff;padding:8px;box-shadow:0 18px 30px -18px rgba(70,48,16,.45),0 0 0 1px var(--line)}
+article pre{background:var(--ink);color:#efe9dd;border-radius:10px;padding:20px 22px;overflow-x:auto;margin:0 0 26px;font-size:.86rem;line-height:1.65}
+article code{font-family:var(--mono)}
+article p code,article li code{background:var(--paper-2);padding:2px 7px;border-radius:5px;font-size:.88em;color:var(--ink)}
+article a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.endcard{margin-top:56px;border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:28px 28px 26px;position:relative}
+.endcard .k{font-size:.8rem;font-weight:800;color:var(--red)}
+.endcard .t{font-size:1.3rem;font-weight:900;letter-spacing:-.02em;margin-top:6px;line-height:1.4}
+.endcard .s{color:var(--ink-2);font-size:.95rem;margin-top:6px}
+.endcard .stamp{position:absolute;right:18px;top:-15px;background:var(--paper);font-family:var(--mono);font-weight:700;font-size:.7rem;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:4px 10px;transform:rotate(6deg)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--paper-2)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pager .d{font-size:.78rem;font-weight:800;color:var(--muted)}
+.pager .t{font-size:.95rem;font-weight:800;line-height:1.45;margin-top:4px}
+.pager .next{text-align:right}
+.list-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.list-head .in{max-width:1160px;margin:0 auto;padding:72px 24px 52px}
+.list-head h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:16px}
+.list-head p{color:var(--ink-2);margin-top:14px;max-width:640px}
+.list-head .note{font-size:1.5rem;margin-top:10px;display:inline-block;border-bottom:2px solid var(--red);line-height:1.2}
+.list{max-width:1160px;margin:0 auto;padding:36px 24px 70px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{font-family:inherit;cursor:pointer;font-size:.88rem;font-weight:700;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink)}
+.filters button b{color:var(--red);margin-left:4px}
+.filters button.on{background:var(--ink);color:var(--paper)}
+.filters button.on b{color:#ff6a6e}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.post-card{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;transition:border-color .2s,transform .25s}
+.post-card:hover{border-color:var(--ink);transform:translateY(-3px) rotate(-.3deg)}
+.post-card .post-meta{margin-bottom:8px}
+.post-card h2{font-size:1.12rem;font-weight:800;line-height:1.5;letter-spacing:-.015em}
+.post-card p{font-size:.9rem;color:var(--ink-2);line-height:1.7;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer{border-top:1px solid var(--line);margin-top:20px}
+footer .in{max-width:1160px;margin:0 auto;padding:40px 24px 50px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600;color:var(--ink-2)}footer a:hover{color:var(--red)}
+@media (max-width:860px){.nav-links{display:none}.cards{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.pager .next{text-align:left}}
+@media (max-width:420px){.nav-in,.post-head .in,main,.list,.list-head .in,footer .in{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="logo" href="/" aria-label="MakeField AI 홈"><span>Make<u>Field</u></span><b>AI</b></a><div class="nav-links"><a class="on" href="/blog/">Field Notes</a><a href="/#fieldbook">Field Book</a><a href="/#session">Field Session</a><a href="/#author">만든 사람</a></div><a class="nav-cta" href="/#session">함께 만들기</a></div></nav>
+<div id="progress"></div>
+<header class="post-head"><div class="in">
+<div class="crumb"><span class="zone-id">N-01</span><a href="/blog/">Field Notes</a><span>·</span><span>매일의 현장 노트</span></div>
+<div class="post-meta"><span class="badge">AI 불안 팩트체크</span><span>2026-12-28</span></div>
+<h1>아르텍스 AI 해킹, 한 사람이 한 달 반에 60곳을 뚫었다</h1>
+<span class="tested">✓ FIELD-TESTED</span>
+</div></header>
+<main>
+<article>
+<img src="img/01_title.png" alt="타이틀카드 — &quot;아르텍스 AI 해킹 / 한 사람이 한 달 반에 60곳을 뚫었다&quot;" loading="lazy">
+<p>2026년 10월 15일, 서울경찰청이 서른두 살 남성을 체포했다. 예체능을 전공했고 해킹은 유튜브와 블로그로 익혔다. 보안업체에서 모의해킹을 한 경력도 있다. 경찰에 따르면 그가 이끈 일당은 국내 업체 90여 곳에서 개인정보와 내부 자료 약 820만 건을 빼냈다. 그중 60곳은 AI를 본격적으로 쓴 마지막 한 달 반 사이에 뚫렸다.[1][2]</p>
+<p>경찰에 피해를 신고한 업체는 <strong>15곳뿐</strong>이었다.[1] 내 정보가 나갔는지 업체가 알려 줬을까. 이번 자료로는 확인되지 않는다.</p>
+<p>범행에 쓰인 도구 가운데 하나가 <strong>아르텍스(ARTEX)</strong>다. 한 달 뒤 FBI가 경보를 낸 바로 그 AI 해킹 도구다.[3][4]</p>
+<h2>1. 하루에 한 곳 넘게 뚫렸다</h2>
+<p>피해 업체는 대기업 계열사, 상조회사, 대학, 학원, 병원, 골프장이었다. 상조회사 한 곳에서만 122만 건이 나갔다. 전체 유출 정보에는 이름과 전화번호, 주소, 주민등록번호가 들어 있었고 진료 상담 내역 같은 민감한 정보도 있었다.[1]</p>
+<p>일당은 38곳에 모두 3억 6천만 원을 요구했다. 실제로 건넨 것으로 확인된 돈은 한 업체의 30만 원이다. 경찰은 돈을 주고도 신고하지 않은 곳이 더 있다고 본다.[1]</p>
+<img src="img/02_numbers.png" alt="경찰이 밝힌 숫자 — 90여 곳, 60곳, 820만 건, 신고 15곳" loading="lazy">
+<p>경찰 신고와 고객에게 알리는 일은 별개다. 신고하지 않은 업체도 고객에게는 알렸을 수 있다. 기다리기보다 직접 살피는 편이 빨라서 이 글의 끝에 <strong>내가 직접 점검하는 방법</strong>을 적었다.</p>
+<h2>2. 목표만 적으면 나머지는 AI가 한다</h2>
+<p>아르텍스는 원래 방어용이다. 중국 보안기업 연구원이 회사의 보안 빈틈을 미리 찾으려고 만들어 2026년 7월 인터넷에 무료로 공개했다.[5]</p>
+<p>FBI 문서가 설명하는 작동 방식은 간단하다. 사람이 목표를 문장으로 적으면 여러 AI가 역할을 나눠 침투부터 자료 유출까지 이어서 처리한다. 일부 사건에서는 공격을 시작해 높은 권한을 얻기까지 <strong>3시간이 걸리지 않았다.</strong>[3]</p>
+<p>아르텍스에는 자체 AI가 없다. Claude, GPT, 딥시크 같은 외부 AI를 연결해 쓴다. 분석된 공격자 서버에서 가장 많이 쓰인 것은 딥시크 계열이었다. FBI는 성능에 비해 값이 싸고 막는 장치가 약한 점을 이유로 들었다.[3] 이 글의 자료 조사에 쓴 Claude도 목록에 있다.</p>
+<img src="img/03_fbi.png" alt="FBI 경보 원문 — 한국 금융기관과 약 6만 7천 명이 적힌 부분" loading="lazy">
+<h2>3. FBI 문서에 한국이 나온다</h2>
+<p>11월 13일 나온 FBI 경보는 주요 사건으로 한국 금융기관을 먼저 꼽았다. 돈을 노린 공격으로 <strong>약 6만 7천 명의 개인정보</strong>가 유출됐다는 내용이다.[3]</p>
+<p>미국 보안기업 크라우드스트라이크는 9월 말부터 10월 초까지 이어진 이 공격을 분석했다. 표적에는 대출 관련 서비스와 직원용 업무 시스템이 들어 있었다. 공격자는 중국어 사용자일 가능성이 있다고 봤지만 신원은 확인하지 못했다.[5]</p>
+<p>금융권 공격과 서울경찰청이 잡은 일당은 같은 도구를 썼다. 같은 사람들이라고 밝혀진 것은 아니다.</p>
+<h2>4. 개발자가 내렸지만 이미 늦었다</h2>
+<ul><li><strong>7월</strong>: 무료 공개[3]</li><li><strong>늦어도 8월</strong>: 악용 시작[3]</li><li><strong>10월 8일</strong>: 개발자가 원본을 내림[3]</li><li><strong>11월 초</strong>: 인터넷에 노출된 아르텍스 서버 1,600개 이상[3]</li><li><strong>12월 20일</strong>: 미국 병원 그룹 올랜도 헬스가 전산 일부를 스스로 차단[6]</li></ul>
+<p>원본은 사라졌지만 복사본과 변형판, 유료판까지 돌고 있다.[3]</p>
+<p>올랜도 헬스는 병원 28곳을 운영한다. 전산을 끈 뒤 직원들은 종이 기록으로 돌아갔고 일부 수술은 늦어졌다.[6] 병원은 아르텍스를 막고 있다고 밝혔고, 26일에는 사태가 억제된 것으로 본다고 발표했다. 아르텍스라는 기술적 증거와 자료 유출 여부는 공개하지 않았다.[6][7]</p>
+<h2>5. &quot;아무나 해킹한다&quot;는 말은 반만 맞다</h2>
+<p>총책은 IT 비전공자로 보도됐지만 2019년부터 2022년까지 <strong>보안업체에서 모의해킹 일을 했다.</strong>[1][2] 아무것도 모르는 초보자는 아니었다. 그렇다고 AI의 몫이 작았던 것도 아니다. 수사를 맡은 경찰 간부는 그의 지식만으로 이 정도 해킹을 단시간에 하는 것은 불가능하다고 설명했다.[4]</p>
+<div class="table-wrap"><table><thead><tr><th>주장</th><th>판정</th><th>근거</th></tr></thead><tbody><tr><td>한국 금융기관이 아르텍스에 당했다</td><td>확인됨</td><td>FBI 문서에 명시</td></tr><tr><td>초보자도 혼자 대규모 해킹을 한다</td><td>논쟁 중</td><td>FBI와 경찰은 문턱이 낮아졌다고 봄. 다만 국내 총책은 경력자</td></tr><tr><td>CIA와 FBI 시스템도 뚫렸다</td><td>논쟁 중</td><td>미 당국자들을 인용한 뉴욕타임스 보도. 중국은 부인, 피해 정도는 불분명[11]</td></tr><tr><td>AI 해킹 피해가 91배가 됐다</td><td>근거 부족</td><td>91배는 한 보안업체가 집계한 AI 활용 침입 건수[8]</td></tr></tbody></table></div>
+<p>91배는 크라우드스트라이크가 7월에 5건, 11월에 457건을 집계한 결과다. 피해 규모까지 91배가 됐다고 단정하기는 어렵다.[8]</p>
+<h2>6. 지금 할 수 있는 점검 세 가지</h2>
+<p>아래 세 곳에서 이번 사건의 유출 여부가 바로 나오지는 않는다. 계정 유출과 명의도용을 점검해 <strong>2차 피해를 줄이는 방법</strong>이다.</p>
+<ul><li><strong>털린 내 정보 찾기(kidc.eprivacy.go.kr)</strong>: 내 아이디와 비밀번호가 다크웹 등에서 불법 유통되는지 조회함. 나오면 같은 비밀번호를 쓰는 사이트를 모두 바꿀 것[9]</li><li><strong>엠세이퍼(msafer.or.kr)</strong>: 내 이름으로 개통된 휴대전화를 조회하고 새 개통을 미리 막음[10]</li><li><strong>금융감독원 파인의 개인정보 노출 등록</strong>: 주민등록번호가 나갔다면 등록할 것. 금융회사 창구에 본인확인 주의 문구가 뜸[10]</li></ul>
+<p>피해 확인을 도와준다며 먼저 걸려 온 전화나 문자 링크는 누르지 않는다. 주소를 직접 입력해 들어가는 편이 안전하다.</p>
+<h2>자주 묻는 질문</h2>
+<p><strong>Q. 어느 은행이 뚫렸나?</strong><br>
+FBI 문서에는 기관 이름이 없다. 이 글도 확인하지 못한 이름은 적지 않는다.</p>
+<p><strong>Q. 유출된 820만 건은 이미 퍼졌나?</strong><br>
+경찰은 10월 발표 때 외부 유포 같은 2차 피해는 아직 없는 것으로 본다고 밝혔다.[1] 그 뒤의 상황은 확인하지 못했다.</p>
+<h2>다음 글</h2>
+<p>해킹으로 카드 결제와 통신이 멈추면 집에 있는 것으로 버텨야 한다. 다음 편은 비상식량과 물을 며칠분 준비해야 하는지 정부 권고로 따진다.</p>
+<p>털린 내 정보 찾기에서 유출 기록이 나왔는지 댓글로 남기면 다음 글에 반영한다. 개인정보는 적지 않는 것이 좋다.</p>
+<p>자료 조사와 영상 제작에 AI를 사용했고, 영상 내레이션은 합성 음성이다. AI를 현장 업무에 쓰는 기록은 makefield.ai에 모은다.</p>
+<h2>출처</h2>
+<ul><li>[1] 시대신문, AI가 키운 &#x27;해킹 괴물&#x27;(2026-10-26) <a href="https://www.sidae.com/article/2026102614463111829" target="_blank" rel="noopener">https://www.sidae.com/article/2026102614463111829</a></li><li>[2] 경향신문, &#x27;인터넷 독학&#x27; 해커, AI로 기업 털었다(2026-10-26) <a href="https://www.khan.co.kr/article/202610262159005/" target="_blank" rel="noopener">https://www.khan.co.kr/article/202610262159005/</a></li><li>[3] FBI FLASH-20261113-001(2026-11-13) <a href="https://www.ic3.gov/CSA/2026/261113.pdf" target="_blank" rel="noopener">https://www.ic3.gov/CSA/2026/261113.pdf</a></li><li>[4] 신아일보, 생성형 AI로 대규모 해킹(2026-10-26) <a href="https://www.shinailbo.co.kr/news/articleView.html?idxno=5075978" target="_blank" rel="noopener">https://www.shinailbo.co.kr/news/articleView.html?idxno=5075978</a></li><li>[5] 이데일리, &quot;해커 잡으려다 해커 손에&quot;(2026-12-22) <a href="https://edaily.co.kr/News/Read?mediaCodeNo=257" target="_blank" rel="noopener">https://edaily.co.kr/News/Read?mediaCodeNo=257</a>&amp;newsId=01846646645681144</li><li>[6] The Next Web, Orlando Health(2026-12-26) <a href="https://thenextweb.com/news/orlando-health-cyberattack-artex-ai-hospitals" target="_blank" rel="noopener">https://thenextweb.com/news/orlando-health-cyberattack-artex-ai-hospitals</a></li><li>[7] ClickOrlando, 병원 발표문(2026-12-24, 26일 수정) <a href="https://clickorlando.com/news/local/2026/12/25/orlando-health-confirms-cyberattack-from-ai-powered-hacking-tool" target="_blank" rel="noopener">https://clickorlando.com/news/local/2026/12/25/orlando-health-confirms-cyberattack-from-ai-powered-hacking-tool</a></li><li>[8] 이데일리, AI 해킹 4개월 새 91배(2026-12-25) <a href="https://edaily.co.kr/News/Read?mediaCodeNo=257" target="_blank" rel="noopener">https://edaily.co.kr/News/Read?mediaCodeNo=257</a>&amp;newsId=01449766645682128</li><li>[9] 한국인터넷진흥원, 털린 내 정보 찾기 <a href="https://kidc.eprivacy.go.kr/" target="_blank" rel="noopener">https://kidc.eprivacy.go.kr/</a></li><li>[10] 찾기쉬운 생활법령정보, 개인정보 노출자 사고 예방시스템과 엠세이퍼 <a href="https://www.easylaw.go.kr/CSA/template/hwp/csm/1592/4-1-3-14/parsed/content.view.html" target="_blank" rel="noopener">https://www.easylaw.go.kr/CSA/template/hwp/csm/1592/4-1-3-14/parsed/content.view.html</a></li><li>[11] The Next Web, 뉴욕타임스 보도 인용(2026-12-06) <a href="https://thenextweb.com/news/artex-hackers-china-cia-fbi-breaches-nyt" target="_blank" rel="noopener">https://thenextweb.com/news/artex-hackers-china-cia-fbi-breaches-nyt</a></li></ul>
+</article>
+<div class="endcard">
+<span class="stamp">MakeField AI</span>
+<div class="k">S-01 · Field Session</div>
+<div class="t">이 글처럼, 당신의 업무에도 AI가 일할 자리를.</div>
+<div class="s">업무 하나를 가져오면 그 자리에서 같이 만들고 그대로 넘겨드립니다. 소규모 기업 방문 강의도 하니, 부담 없이 언제든 문의 주세요.</div>
+<div class="btns"><a class="btn btn-ink" data-track="blog_session_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카톡으로 방문 강의 문의</a><a class="btn btn-line" href="/#session">Field Session 보기</a><a class="btn btn-line" data-track="blog_session_inquiry" href="mailto:contact@makefield.ai?subject=%5BMakeField%20AI%5D%20%EB%B0%A9%EB%AC%B8%20%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98">메일 문의</a><a class="btn btn-line" href="/blog/">다른 노트 보기</a><a class="btn btn-line" href="https://blog.naver.com/makefield_ai/224533212632" target="_blank" rel="noopener">네이버 블로그에서 보기</a></div>
+</div>
+<div class="pager"><a class="prev" href="/blog/20261227-us-ior-foreign-importer-of-record-rule/"><div class="d">← 이전 노트</div><div class="t">미국 IOR 규정, 현지법인이 있어도 1월 5일부터 &#x27;외국 수입자&#x27;가 될 수 있다</div></a><a class="next" href="/blog/20261228-chip-security-act-location-verification/"><div class="d">다음 노트 →</div><div class="t">칩 보안법, AI 칩에 위치 증명은 요구하지만 킬스위치는 요구하지 않는다</div></a></div>
+</main>
+<footer><div class="in"><div>&copy; 2026 MakeField AI &middot; AI가 일할 현장을 만든다</div><div><a href="/">홈</a> &nbsp;&middot;&nbsp; <a href="/blog/">Field Notes</a> &nbsp;&middot;&nbsp; <a href="https://blog.naver.com/makefield_ai" rel="noopener">네이버 블로그</a> &nbsp;&middot;&nbsp; <a href="/book_1st/">독자 부록</a> &nbsp;&middot;&nbsp; <a data-track="footer_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카카오톡 문의</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@makefield.ai">메일</a></div></div></footer>
+<script>(function(){var b=document.getElementById("progress");if(!b)return;function u(){var h=document.documentElement;var m=h.scrollHeight-innerHeight;b.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>
