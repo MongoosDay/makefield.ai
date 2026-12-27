@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 녹음 정리, 유튜브 영상은 녹음보다 자막을 먼저 확인한다 | Field Notes · MakeField AI</title>
+<meta name="description" content="유튜브 영상의 AI 녹음 정리는 대부분 녹음 없이 끝난다. 자막이 있으면 스크립트를 복사해 AI에 넣고, 자막이 없는 내 영상이나 허락받은 녹음만 음성 파일로 올린다. 2026년 12월 28일 공식 도움말 기준이다.">
+<link rel="canonical" href="https://makefield.ai/blog/20261228-youtube-ai-recording-summary/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 녹음 정리, 유튜브 영상은 녹음보다 자막을 먼저 확인한다 | Field Notes · MakeField AI">
+<meta property="og:description" content="유튜브 영상의 AI 녹음 정리는 대부분 녹음 없이 끝난다. 자막이 있으면 스크립트를 복사해 AI에 넣고, 자막이 없는 내 영상이나 허락받은 녹음만 음성 파일로 올린다. 2026년 12월 28일 공식 도움말 기준이다.">
+<meta property="og:url" content="https://makefield.ai/blog/20261228-youtube-ai-recording-summary/">
+<meta property="og:image" content="https://makefield.ai/blog/20261228-youtube-ai-recording-summary/img/01_title.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="/assets/mf-analytics.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "AI 녹음 정리, 유튜브 영상은 녹음보다 자막을 먼저 확인한다", "datePublished": "2026-12-28", "inLanguage": "ko", "author": {"@type": "Organization", "name": "MakeField AI"}, "mainEntityOfPage": "https://makefield.ai/blog/20261228-youtube-ai-recording-summary/"}</script>
+<style>
+:root{--paper:#f2ede3;--paper-2:#e8e1d3;--card:#f9f6f0;--ink:#171512;--ink-2:#4b463f;--muted:#857e73;--red:#d4252b;--line:rgba(23,21,18,.14);--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.pen{font-family:'Nanum Pen Script',cursive;color:var(--red);font-weight:400}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+nav{position:sticky;top:0;z-index:60;background:rgba(242,237,227,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;letter-spacing:-.025em;text-decoration:none;font-size:1.12rem;display:inline-flex;align-items:baseline;gap:.2em;color:var(--ink);line-height:1;padding-bottom:.3em}.logo u{text-decoration:none;position:relative}.logo u::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-.36em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2,6.5 Q48,13 98,2.5 Q48,8.6 2,6.5Z' fill='%23d4252b' stroke='%23d4252b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}.logo b{color:var(--red);font-weight:900;font-size:.6em;letter-spacing:0}
+.nav-links{display:flex;gap:24px;font-size:.88rem;font-weight:700}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+.nav-cta{font-size:.85rem;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.nav-cta:hover{background:var(--ink);color:var(--paper)}
+.zone-id{display:inline-block;font-family:var(--mono);font-weight:700;font-size:.74rem;color:#fff;background:var(--red);border-radius:5px;padding:2px 8px;letter-spacing:.04em}
+.post-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.post-head .in{max-width:760px;margin:0 auto;padding:64px 24px 48px}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:22px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--red)}
+.post-meta{display:flex;gap:12px;align-items:center;font-size:.86rem;color:var(--muted);font-weight:600;margin-bottom:14px}
+.badge{color:var(--red);font-weight:800}
+.post-head h1{font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:900;line-height:1.3;letter-spacing:-.035em}
+.post-head .tested{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-family:var(--mono);font-weight:700;font-size:.72rem;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:3px 10px;letter-spacing:.04em;transform:rotate(-2deg)}
+main{max-width:760px;margin:0 auto;padding:52px 24px 40px}
+article{font-size:1.06rem}
+article h2{font-size:1.45rem;font-weight:900;letter-spacing:-.025em;line-height:1.4;margin:56px 0 18px;padding-top:18px;border-top:2px solid var(--ink);position:relative}
+article h2::before{content:"§";position:absolute;right:0;top:14px;font-family:var(--mono);color:var(--red);font-size:1rem}
+article h3{font-size:1.14rem;font-weight:800;margin:36px 0 12px;padding-left:12px;border-left:3px solid var(--red)}
+article p{margin:0 0 22px;color:var(--ink)}
+article .table-wrap{overflow-x:auto;margin:0 0 26px;-webkit-overflow-scrolling:touch;border:1px solid #c9c1b2;border-radius:10px;background:#fff}
+article table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.6}
+article th{background:var(--ink);color:#fff;font-weight:700;text-align:left;padding:10px 14px}
+article td{padding:10px 14px;border-top:1px solid #e3ddd1;vertical-align:top;color:var(--ink)}
+article tbody tr:nth-child(even) td{background:#faf8f3}
+article table.rowhead td:first-child{background:var(--paper);font-weight:700}
+article ul,article ol{margin:0 0 22px;padding-left:1.4em}
+article li{margin:0 0 8px}
+article li::marker{color:var(--red)}
+article blockquote{margin:0 0 22px;padding:14px 18px;border-left:4px solid var(--red);background:#faf8f3;color:var(--ink-2)}
+article hr{border:0;border-top:1px dashed #c9c1b2;margin:34px 0}
+@media (max-width:640px){article table{font-size:.84rem}article th,article td{padding:8px 10px}}
+article strong{font-weight:800}
+article strong.u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+article img{display:block;margin:10px 0 30px;border-radius:6px;background:#fff;padding:8px;box-shadow:0 18px 30px -18px rgba(70,48,16,.45),0 0 0 1px var(--line)}
+article pre{background:var(--ink);color:#efe9dd;border-radius:10px;padding:20px 22px;overflow-x:auto;margin:0 0 26px;font-size:.86rem;line-height:1.65}
+article code{font-family:var(--mono)}
+article p code,article li code{background:var(--paper-2);padding:2px 7px;border-radius:5px;font-size:.88em;color:var(--ink)}
+article a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.endcard{margin-top:56px;border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:28px 28px 26px;position:relative}
+.endcard .k{font-size:.8rem;font-weight:800;color:var(--red)}
+.endcard .t{font-size:1.3rem;font-weight:900;letter-spacing:-.02em;margin-top:6px;line-height:1.4}
+.endcard .s{color:var(--ink-2);font-size:.95rem;margin-top:6px}
+.endcard .stamp{position:absolute;right:18px;top:-15px;background:var(--paper);font-family:var(--mono);font-weight:700;font-size:.7rem;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:4px 10px;transform:rotate(6deg)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--paper-2)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pager .d{font-size:.78rem;font-weight:800;color:var(--muted)}
+.pager .t{font-size:.95rem;font-weight:800;line-height:1.45;margin-top:4px}
+.pager .next{text-align:right}
+.list-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.list-head .in{max-width:1160px;margin:0 auto;padding:72px 24px 52px}
+.list-head h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:16px}
+.list-head p{color:var(--ink-2);margin-top:14px;max-width:640px}
+.list-head .note{font-size:1.5rem;margin-top:10px;display:inline-block;border-bottom:2px solid var(--red);line-height:1.2}
+.list{max-width:1160px;margin:0 auto;padding:36px 24px 70px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{font-family:inherit;cursor:pointer;font-size:.88rem;font-weight:700;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink)}
+.filters button b{color:var(--red);margin-left:4px}
+.filters button.on{background:var(--ink);color:var(--paper)}
+.filters button.on b{color:#ff6a6e}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.post-card{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;transition:border-color .2s,transform .25s}
+.post-card:hover{border-color:var(--ink);transform:translateY(-3px) rotate(-.3deg)}
+.post-card .post-meta{margin-bottom:8px}
+.post-card h2{font-size:1.12rem;font-weight:800;line-height:1.5;letter-spacing:-.015em}
+.post-card p{font-size:.9rem;color:var(--ink-2);line-height:1.7;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer{border-top:1px solid var(--line);margin-top:20px}
+footer .in{max-width:1160px;margin:0 auto;padding:40px 24px 50px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600;color:var(--ink-2)}footer a:hover{color:var(--red)}
+@media (max-width:860px){.nav-links{display:none}.cards{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.pager .next{text-align:left}}
+@media (max-width:420px){.nav-in,.post-head .in,main,.list,.list-head .in,footer .in{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="logo" href="/" aria-label="MakeField AI 홈"><span>Make<u>Field</u></span><b>AI</b></a><div class="nav-links"><a class="on" href="/blog/">Field Notes</a><a href="/#fieldbook">Field Book</a><a href="/#session">Field Session</a><a href="/#author">만든 사람</a></div><a class="nav-cta" href="/#session">함께 만들기</a></div></nav>
+<div id="progress"></div>
+<header class="post-head"><div class="in">
+<div class="crumb"><span class="zone-id">N-01</span><a href="/blog/">Field Notes</a><span>·</span><span>매일의 현장 노트</span></div>
+<div class="post-meta"><span class="badge">AI 오답 노트</span><span>2026-12-28</span></div>
+<h1>AI 녹음 정리, 유튜브 영상은 녹음보다 자막을 먼저 확인한다</h1>
+<span class="tested">✓ FIELD-TESTED</span>
+</div></header>
+<main>
+<article>
+<img src="img/01_title.png" alt="01_title.png 타이틀카드 — &quot;AI 녹음 정리 / 유튜브 영상은 녹음보다 자막을 먼저 확인한다&quot;" loading="lazy">
+<p><strong>유튜브 영상의 AI 녹음 정리는 대부분 녹음 없이 끝난다. 자막이 있으면 스크립트를 복사해 AI에 넣고, 자막이 없는 내 영상이나 허락받은 녹음만 음성 파일로 올린다.</strong> 2026년 12월 28일 공식 도움말 기준이다.</p>
+<p>유튜브 강의를 정리하려는데 녹음부터 해야 하는지 고민하는 사람을 위한 판단 순서다.</p>
+<p>제조 현장에서 자동화와 제어를 15년째 다루고 있다. 강의 영상을 AI 지식으로 옮길 때 쓴 재료도 녹음 파일이 아니라 자막 텍스트였다. 그렇게 옮긴 이유와 저장 방법은 <a href="https://blog.naver.com/makefield_ai/224365395274" target="_blank" rel="noopener">유튜브 강의 AI로 정리하는 법</a>에 있다.</p>
+<h2>1. 녹음을 떠올리게 되는 세 가지 화면</h2>
+<ul><li>설명란을 펼쳐도 <strong>&#x27;스크립트 표시&#x27;</strong>가 없다.</li><li>노트북LM에 링크를 넣었지만 소스로 들어가지 않는다. 도움말이 적은 실패 이유 중 하나는 &quot;콘텐츠에 자막 파일이 없습니다.&quot;이다.</li><li>녹음 파일을 AI에 올렸는데 길이 제한에 걸리거나 받아쓰기가 나오지 않는다.</li></ul>
+<p>앞의 둘은 자막 문제이고, 셋째는 도구의 한도 문제다. 노트북LM은 현재 도움말에서 Gemini Notebook이라는 이름으로 안내된다.</p>
+<h2>2. 원인은 자막이 없거나 아직 만들어지지 않은 것</h2>
+<p>스크립트는 자막이 있는 동영상에서만 보인다(→ <a href="https://support.google.com/youtube/answer/15930243?hl=ko)." target="_blank" rel="noopener">https://support.google.com/youtube/answer/15930243?hl=ko).</a> 유튜브가 자동 자막을 만들지 못하는 이유로 든 항목은 다음과 같다(→ <a href="https://support.google.com/youtube/answer/6373554?hl=ko)." target="_blank" rel="noopener">https://support.google.com/youtube/answer/6373554?hl=ko).</a></p>
+<ul><li>음성을 아직 처리하는 중이다.</li><li>지원하지 않는 언어이거나 영상이 너무 길다.</li><li>음질이 나쁘거나 여러 사람의 말이 겹친다.</li><li>시작 부분에 무음이 길게 이어진다.</li></ul>
+<p>여기서 녹음의 한계가 드러난다. <strong>음질이 나쁘거나 말이 겹쳐 자막이 없는 영상은, 녹음해서 다른 AI에 넣어도 같은 문제를 안고 간다.</strong></p>
+<img src="img/02_.png" alt="02_.png 녹음 전 판단 순서 — &#x27;스크립트 표시가 있다&#x27; → 복사해서 AI에 넣기 / 없으면 &#x27;내 영상이거나 허락받았다&#x27; → 원본 음성 파일 올리기 / 아니면 → 자막을 기다리거나 직접 메모" loading="lazy">
+<h2>3. AI 녹음 정리 순서, 자막이 있을 때와 없을 때</h2>
+<p><strong>자막이 있을 때</strong></p>
+<ol><li>영상 설명에서 <strong>스크립트 표시</strong>를 누른다.</li><li>전체를 복사해 AI 대화창에 붙인다.</li><li>아래 4절의 지시문으로 정리한다.</li></ol>
+<p><strong>자막이 없고, 직접 만든 영상이거나 허락받은 녹음일 때</strong></p>
+<ol><li>화면에서 나는 소리를 다시 녹음하지 말고 원본 음성 파일을 찾는다. 스피커 소리를 마이크로 받으면 주변 소음이 섞인다.</li><li>파일 길이를 확인하고 아래 표에서 도구를 고른다.</li><li>받아쓰기를 먼저 시키고, 내용을 확인한 뒤 정리를 시킨다.</li></ol>
+<div class="table-wrap"><table><thead><tr><th>도구</th><th>음성 파일 한도</th><th>참고</th></tr></thead><tbody><tr><td>Gemini Notebook(노트북LM)</td><td>파일당 200MB</td><td>올리면 스크립트가 소스로 저장됨, 한국어 지원</td></tr><tr><td>Gemini 앱</td><td>합계 10분, 100MB</td><td>Google AI Pro·Ultra는 합계 3시간</td></tr><tr><td>ChatGPT 대화</td><td>6분, 512MB</td><td>GPT-6 Instant 기준, 무료 요금제는 음성 업로드 불가</td></tr></tbody></table></div>
+<p>출처는 각 도구의 도움말이다(→ <a href="https://support.google.com/gemininotebook/answer/16215270?hl=ko" target="_blank" rel="noopener">https://support.google.com/gemininotebook/answer/16215270?hl=ko</a> , <a href="https://support.google.com/gemini/answer/14903178?hl=ko" target="_blank" rel="noopener">https://support.google.com/gemini/answer/14903178?hl=ko</a> , <a href="https://help.openai.com/en/articles/8555545-file-uploads-faq)." target="_blank" rel="noopener">https://help.openai.com/en/articles/8555545-file-uploads-faq).</a></p>
+<p>한 시간짜리 강의 녹음이라면 표에서 먼저 볼 도구는 Gemini Notebook이다. 도움말에 분 단위 제한이 없고 용량만 적혀 있기 때문이다. 다만 도움말의 한도만 보고 내린 판단이다. 세 도구에 같은 녹음을 넣고 비교하지는 않았다.</p>
+<img src="img/03_.png" alt="03_.png 음성 파일 한도 비교 — ChatGPT 대화 6분 / Gemini 앱 10분(유료 3시간) / Gemini Notebook 파일당 200MB. 빨간 펜 &#x27;긴 강의는 여기부터&#x27;" loading="lazy">
+<p><strong>남의 영상을 녹음하는 것은 따로 따져야 한다.</strong> 유튜브 약관은 서비스의 명시적 승인이나 유튜브와 권리자의 사전 서면 승인이 없는 콘텐츠 복제와 다운로드를 금지한다(→ <a href="https://www.youtube.com/t/terms?hl=ko)." target="_blank" rel="noopener">https://www.youtube.com/t/terms?hl=ko).</a> 녹음도 복제로 볼 여지가 있어 이 글은 남의 영상을 녹음하는 방법을 다루지 않는다.</p>
+<h2>4. &quot;정리해 줘&quot;만으로는 쓸 글이 나오지 않는다</h2>
+<p>처음에는 링크를 넣으면 3줄이나 10줄로 줄여 주는 요약 도구를 썼다. 빠르기는 했지만 결론만 남았다. 필요했던 것은 강사가 일을 처리하는 순서와 판단 기준이었다.</p>
+<p>AI에 자막 전체를 넘긴 뒤에도 같은 실수를 했다. 지시를 대충 주자 다시 매끈한 요약이 나왔다. <strong class="u">순서와 판단 기준</strong>을 살리라고 적은 뒤에야 체크리스트와 순서도가 있는 지시서가 나왔다. 그 경험을 녹음 정리에 맞춰 옮기면 다음과 같다.</p>
+<pre><code>아래는 강의를 받아쓴 글이다.
+1) 작업 순서를 번호로 정리한다.
+2) 단계마다 강사가 말한 판단 기준을 붙인다.
+3) 자주 하는 실수를 따로 모은다.
+4) 잘못 받아쓴 것으로 보이는 단어는 고치지 말고 목록으로 뺀다.
+글에 없는 내용은 추가하지 않는다.</code></pre>
+<p>4번은 이 글을 쓰며 추가한 줄이다. 자막이나 받아쓰기가 틀리면 AI의 정리도 함께 틀어지기 때문이다.</p>
+<h2>5. 정리가 제대로 됐는지 확인하는 방법</h2>
+<ul><li><strong>끝부분</strong>: 강의 마지막 주제가 정리본에 있는지 본다. 없으면 녹음이 중간에 잘렸을 수 있다.</li><li><strong>숫자와 이름</strong>: 정리본에서 세 개를 골라 원본의 해당 장면과 맞춰 본다.</li><li><strong>판단 기준</strong>: 결론만 있고 &quot;이럴 때는 이렇게&quot;가 없으면 다시 지시한다.</li></ul>
+<p>OpenAI 도움말도 받아쓰기에 오류가 있을 수 있으니 중요한 내용은 원본 녹음과 대조하라고 안내한다. 화면 시연이 중심인 영상은 자막도 녹음도 절반만 담는다. 말하지 않고 보여 준 조작은 소리에 남지 않는다.</p>
+<img src="img/04_.png" alt="04_.png 정리본 확인 3가지 — 끝부분 있음 → 숫자·이름 3개 대조 → 판단 기준 있음 → 저장. 빨간 펜 &#x27;원본과 맞춘다&#x27;" loading="lazy">
+<h2>6. 같은 증상, 다른 경우</h2>
+<ul><li>노트북LM에 유튜브 링크가 들어가지 않는 조건: <a href="https://blog.naver.com/makefield_ai/224438232417" target="_blank" rel="noopener">유튜브 AI 정리하는 법</a></li><li>녹음 파일을 외부 서비스에 올리지 않고 PC에서 받아쓰다가 오류가 난 경우: <a href="https://blog.naver.com/makefield_ai/224482712482" target="_blank" rel="noopener">faster-whisper metadata_errors 오류</a></li></ul>
+<p><strong>Q. ChatGPT에 녹음 파일이 올라갔는데 받아쓰기가 안 되는 이유는</strong></p>
+<p>파일 첨부와 받아쓰기는 별개다. OpenAI 도움말은 받아쓰기를 쓸 수 없는 상태에서도 첨부는 성공할 수 있다고 설명한다. 요금제, 모델, 녹음 길이 순서로 확인한다.</p>
+<p><strong>Q. 정리한 글을 블로그에 올려도 되나</strong></p>
+<p>개인 학습용 보관과 공개는 다른 문제다. 남의 강의를 정리한 글은 개인 참고용으로만 두고, 공개하려면 권리자의 허락을 받는 편이 안전하다.</p>
+<hr>
+<p>녹음 버튼보다 &#x27;스크립트 표시&#x27;가 먼저다. 이 버튼이 없던 영상이 어떤 종류였는지 댓글로 남기면 자막이 빠지는 원인을 나눠 보는 데 도움이 된다.</p>
+<p>영상과 문서를 AI가 쓸 수 있는 지식으로 바꾸는 작업은 makefield.ai에 정리한다.</p>
+<h2>출처</h2>
+<ul><li>경험: 유튜브 강의를 AI 지식으로 옮긴 기록(2026년 8월 발행 글). 음성 파일 업로드는 직접 시험하지 않았고 도움말로 확인했다.</li><li>유튜브 고객센터, 동영상 스크립트 보기 → <a href="https://support.google.com/youtube/answer/15930243?hl=ko" target="_blank" rel="noopener">https://support.google.com/youtube/answer/15930243?hl=ko</a></li><li>유튜브 고객센터, 자동 자막 사용 → <a href="https://support.google.com/youtube/answer/6373554?hl=ko" target="_blank" rel="noopener">https://support.google.com/youtube/answer/6373554?hl=ko</a></li><li>유튜브 서비스 약관, 권한 및 제한사항 → <a href="https://www.youtube.com/t/terms?hl=ko" target="_blank" rel="noopener">https://www.youtube.com/t/terms?hl=ko</a></li><li>Gemini Notebook 고객센터, 새 소스 추가 → <a href="https://support.google.com/gemininotebook/answer/16215270?hl=ko" target="_blank" rel="noopener">https://support.google.com/gemininotebook/answer/16215270?hl=ko</a></li><li>Gemini 앱 고객센터, 파일 첨부 및 분석 → <a href="https://support.google.com/gemini/answer/14903178?hl=ko" target="_blank" rel="noopener">https://support.google.com/gemini/answer/14903178?hl=ko</a></li><li>OpenAI 도움말, 파일·음성·동영상 업로드 → <a href="https://help.openai.com/en/articles/8555545-file-uploads-faq" target="_blank" rel="noopener">https://help.openai.com/en/articles/8555545-file-uploads-faq</a></li><li>2026년 12월 28일 원문 확인</li></ul>
+<p>태그: #AI녹음정리 #유튜브녹음정리 #유튜브AI정리 #녹음파일텍스트변환 #유튜브음성텍스트변환 #유튜브자막추출 #유튜브스크립트 #노트북LM #GeminiNotebook #제미나이녹음파일 #챗지피티녹음파일 #녹취록AI #AI공부법 #AI오답노트 #MakeFieldAI</p>
+</article>
+<div class="endcard">
+<span class="stamp">MakeField AI</span>
+<div class="k">S-01 · Field Session</div>
+<div class="t">이 글처럼, 당신의 업무에도 AI가 일할 자리를.</div>
+<div class="s">업무 하나를 가져오면 그 자리에서 같이 만들고 그대로 넘겨드립니다. 소규모 기업 방문 강의도 하니, 부담 없이 언제든 문의 주세요.</div>
+<div class="btns"><a class="btn btn-ink" data-track="blog_session_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카톡으로 방문 강의 문의</a><a class="btn btn-line" href="/#session">Field Session 보기</a><a class="btn btn-line" data-track="blog_session_inquiry" href="mailto:contact@makefield.ai?subject=%5BMakeField%20AI%5D%20%EB%B0%A9%EB%AC%B8%20%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98">메일 문의</a><a class="btn btn-line" href="/blog/">다른 노트 보기</a><a class="btn btn-line" href="https://blog.naver.com/makefield_ai/224533165691" target="_blank" rel="noopener">네이버 블로그에서 보기</a></div>
+</div>
+<div class="pager"><a class="prev" href="/blog/20261228-vllm-llama-cpp-dgx-spark-engine-swap/"><div class="d">← 이전 노트</div><div class="t">vLLM, llama.cpp에서 갈아타니 초당 42토큰이 58~61토큰이 됐다 (DGX Spark 구축기 #2)</div></a><span></span></div>
+</main>
+<footer><div class="in"><div>&copy; 2026 MakeField AI &middot; AI가 일할 현장을 만든다</div><div><a href="/">홈</a> &nbsp;&middot;&nbsp; <a href="/blog/">Field Notes</a> &nbsp;&middot;&nbsp; <a href="https://blog.naver.com/makefield_ai" rel="noopener">네이버 블로그</a> &nbsp;&middot;&nbsp; <a href="/book_1st/">독자 부록</a> &nbsp;&middot;&nbsp; <a data-track="footer_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카카오톡 문의</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@makefield.ai">메일</a></div></div></footer>
+<script>(function(){var b=document.getElementById("progress");if(!b)return;function u(){var h=document.documentElement;var m=h.scrollHeight-innerHeight;b.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>
