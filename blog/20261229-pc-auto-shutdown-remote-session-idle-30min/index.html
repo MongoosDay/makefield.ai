@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>컴퓨터 자동종료 예약, 원격 창 하나 때문에 PC가 꺼지지 않았다 | Field Notes · MakeField AI</title>
+<meta name="description" content="컴퓨터 자동종료 예약은 끌 시각을 알면 명령 한 줄로 끝난다. 작업이 언제 끝날지 모르면 시각 대신 &#x27;30분 동안 조작도 작업도 없음&#x27;을 종료 조건으로 삼아야 한다.">
+<link rel="canonical" href="https://makefield.ai/blog/20261229-pc-auto-shutdown-remote-session-idle-30min/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="컴퓨터 자동종료 예약, 원격 창 하나 때문에 PC가 꺼지지 않았다 | Field Notes · MakeField AI">
+<meta property="og:description" content="컴퓨터 자동종료 예약은 끌 시각을 알면 명령 한 줄로 끝난다. 작업이 언제 끝날지 모르면 시각 대신 &#x27;30분 동안 조작도 작업도 없음&#x27;을 종료 조건으로 삼아야 한다.">
+<meta property="og:url" content="https://makefield.ai/blog/20261229-pc-auto-shutdown-remote-session-idle-30min/">
+<meta property="og:image" content="https://makefield.ai/blog/20261229-pc-auto-shutdown-remote-session-idle-30min/img/01_title.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="/assets/mf-analytics.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "컴퓨터 자동종료 예약, 원격 창 하나 때문에 PC가 꺼지지 않았다", "datePublished": "2026-12-29", "inLanguage": "ko", "author": {"@type": "Organization", "name": "MakeField AI"}, "mainEntityOfPage": "https://makefield.ai/blog/20261229-pc-auto-shutdown-remote-session-idle-30min/"}</script>
+<style>
+:root{--paper:#f2ede3;--paper-2:#e8e1d3;--card:#f9f6f0;--ink:#171512;--ink-2:#4b463f;--muted:#857e73;--red:#d4252b;--line:rgba(23,21,18,.14);--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.pen{font-family:'Nanum Pen Script',cursive;color:var(--red);font-weight:400}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+nav{position:sticky;top:0;z-index:60;background:rgba(242,237,227,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;letter-spacing:-.025em;text-decoration:none;font-size:1.12rem;display:inline-flex;align-items:baseline;gap:.2em;color:var(--ink);line-height:1;padding-bottom:.3em}.logo u{text-decoration:none;position:relative}.logo u::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-.36em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2,6.5 Q48,13 98,2.5 Q48,8.6 2,6.5Z' fill='%23d4252b' stroke='%23d4252b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}.logo b{color:var(--red);font-weight:900;font-size:.6em;letter-spacing:0}
+.nav-links{display:flex;gap:24px;font-size:.88rem;font-weight:700}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+.nav-cta{font-size:.85rem;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.nav-cta:hover{background:var(--ink);color:var(--paper)}
+.zone-id{display:inline-block;font-family:var(--mono);font-weight:700;font-size:.74rem;color:#fff;background:var(--red);border-radius:5px;padding:2px 8px;letter-spacing:.04em}
+.post-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.post-head .in{max-width:760px;margin:0 auto;padding:64px 24px 48px}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:22px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--red)}
+.post-meta{display:flex;gap:12px;align-items:center;font-size:.86rem;color:var(--muted);font-weight:600;margin-bottom:14px}
+.badge{color:var(--red);font-weight:800}
+.post-head h1{font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:900;line-height:1.3;letter-spacing:-.035em}
+.post-head .tested{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-family:var(--mono);font-weight:700;font-size:.72rem;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:3px 10px;letter-spacing:.04em;transform:rotate(-2deg)}
+main{max-width:760px;margin:0 auto;padding:52px 24px 40px}
+article{font-size:1.06rem}
+article h2{font-size:1.45rem;font-weight:900;letter-spacing:-.025em;line-height:1.4;margin:56px 0 18px;padding-top:18px;border-top:2px solid var(--ink);position:relative}
+article h2::before{content:"§";position:absolute;right:0;top:14px;font-family:var(--mono);color:var(--red);font-size:1rem}
+article h3{font-size:1.14rem;font-weight:800;margin:36px 0 12px;padding-left:12px;border-left:3px solid var(--red)}
+article p{margin:0 0 22px;color:var(--ink)}
+article .table-wrap{overflow-x:auto;margin:0 0 26px;-webkit-overflow-scrolling:touch;border:1px solid #c9c1b2;border-radius:10px;background:#fff}
+article table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.6}
+article th{background:var(--ink);color:#fff;font-weight:700;text-align:left;padding:10px 14px}
+article td{padding:10px 14px;border-top:1px solid #e3ddd1;vertical-align:top;color:var(--ink)}
+article tbody tr:nth-child(even) td{background:#faf8f3}
+article table.rowhead td:first-child{background:var(--paper);font-weight:700}
+article ul,article ol{margin:0 0 22px;padding-left:1.4em}
+article li{margin:0 0 8px}
+article li::marker{color:var(--red)}
+article blockquote{margin:0 0 22px;padding:14px 18px;border-left:4px solid var(--red);background:#faf8f3;color:var(--ink-2)}
+article hr{border:0;border-top:1px dashed #c9c1b2;margin:34px 0}
+@media (max-width:640px){article table{font-size:.84rem}article th,article td{padding:8px 10px}}
+article strong{font-weight:800}
+article strong.u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+article img{display:block;margin:10px 0 30px;border-radius:6px;background:#fff;padding:8px;box-shadow:0 18px 30px -18px rgba(70,48,16,.45),0 0 0 1px var(--line)}
+article pre{background:var(--ink);color:#efe9dd;border-radius:10px;padding:20px 22px;overflow-x:auto;margin:0 0 26px;font-size:.86rem;line-height:1.65}
+article code{font-family:var(--mono)}
+article p code,article li code{background:var(--paper-2);padding:2px 7px;border-radius:5px;font-size:.88em;color:var(--ink)}
+article a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.endcard{margin-top:56px;border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:28px 28px 26px;position:relative}
+.endcard .k{font-size:.8rem;font-weight:800;color:var(--red)}
+.endcard .t{font-size:1.3rem;font-weight:900;letter-spacing:-.02em;margin-top:6px;line-height:1.4}
+.endcard .s{color:var(--ink-2);font-size:.95rem;margin-top:6px}
+.endcard .stamp{position:absolute;right:18px;top:-15px;background:var(--paper);font-family:var(--mono);font-weight:700;font-size:.7rem;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:4px 10px;transform:rotate(6deg)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--paper-2)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pager .d{font-size:.78rem;font-weight:800;color:var(--muted)}
+.pager .t{font-size:.95rem;font-weight:800;line-height:1.45;margin-top:4px}
+.pager .next{text-align:right}
+.list-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.list-head .in{max-width:1160px;margin:0 auto;padding:72px 24px 52px}
+.list-head h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:16px}
+.list-head p{color:var(--ink-2);margin-top:14px;max-width:640px}
+.list-head .note{font-size:1.5rem;margin-top:10px;display:inline-block;border-bottom:2px solid var(--red);line-height:1.2}
+.list{max-width:1160px;margin:0 auto;padding:36px 24px 70px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{font-family:inherit;cursor:pointer;font-size:.88rem;font-weight:700;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink)}
+.filters button b{color:var(--red);margin-left:4px}
+.filters button.on{background:var(--ink);color:var(--paper)}
+.filters button.on b{color:#ff6a6e}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.post-card{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;transition:border-color .2s,transform .25s}
+.post-card:hover{border-color:var(--ink);transform:translateY(-3px) rotate(-.3deg)}
+.post-card .post-meta{margin-bottom:8px}
+.post-card h2{font-size:1.12rem;font-weight:800;line-height:1.5;letter-spacing:-.015em}
+.post-card p{font-size:.9rem;color:var(--ink-2);line-height:1.7;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer{border-top:1px solid var(--line);margin-top:20px}
+footer .in{max-width:1160px;margin:0 auto;padding:40px 24px 50px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600;color:var(--ink-2)}footer a:hover{color:var(--red)}
+@media (max-width:860px){.nav-links{display:none}.cards{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.pager .next{text-align:left}}
+@media (max-width:420px){.nav-in,.post-head .in,main,.list,.list-head .in,footer .in{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="logo" href="/" aria-label="MakeField AI 홈"><span>Make<u>Field</u></span><b>AI</b></a><div class="nav-links"><a class="on" href="/blog/">Field Notes</a><a href="/#fieldbook">Field Book</a><a href="/#session">Field Session</a><a href="/#author">만든 사람</a></div><a class="nav-cta" href="/#session">함께 만들기</a></div></nav>
+<div id="progress"></div>
+<header class="post-head"><div class="in">
+<div class="crumb"><span class="zone-id">N-01</span><a href="/blog/">Field Notes</a><span>·</span><span>매일의 현장 노트</span></div>
+<div class="post-meta"><span class="badge">자동화 만들기</span><span>2026-12-29</span></div>
+<h1>컴퓨터 자동종료 예약, 원격 창 하나 때문에 PC가 꺼지지 않았다</h1>
+<span class="tested">✓ FIELD-TESTED</span>
+</div></header>
+<main>
+<article>
+<img src="img/01_title.png" alt="01_title.png 타이틀카드 — &quot;컴퓨터 자동종료 예약 / 원격 창 하나 때문에 PC가 꺼지지 않았다&quot;" loading="lazy">
+<p><strong>컴퓨터 자동종료 예약은 끌 시각을 알면 명령 한 줄로 끝난다. 작업이 언제 끝날지 모르면 시각 대신 &#x27;30분 동안 조작도 작업도 없음&#x27;을 종료 조건으로 삼아야 한다.</strong></p>
+<p>집 데스크탑이 끝나는 시각을 모르는 경우였다. 무거운 작업이 있을 때만 다른 PC에서 원격으로 켜고, 끝나면 AI가 만든 프로그램이 끄는 구조다. 낮에는 잘 꺼졌다. 그런데 2026년 12월 27일 저녁, 맡긴 작업의 사용 시간이 끝났는데도 켜져 있었다. 오후 8시 16분에 판정을 다시 돌리자 이유가 한 줄로 나왔다.</p>
+<pre><code>busy | 원격 화면 접속 중</code></pre>
+<p>원격 화면은 오후 5시 4분부터 연결돼 있었다. 프로그램은 창이 열려 있다는 이유만으로 PC를 &#x27;사용 중&#x27;으로 분류했다. 다운로드나 영상 변환을 걸어 두고 자리를 비우는 사람에게도 필요한 판정 기준을 정리한다.</p>
+<h2>1. 컴퓨터 자동종료 예약과 취소 명령어</h2>
+<p>끌 시각이 정해져 있으면 별도 프로그램이 필요 없다. <code>Win + R</code>을 누르고 아래 명령을 넣는다. 숫자는 초 단위다.</p>
+<pre><code>shutdown /s /t 7200</code></pre>
+<div class="table-wrap"><table><thead><tr><th>원하는 시간</th><th>입력할 숫자</th></tr></thead><tbody><tr><td>1시간 뒤</td><td>3600</td></tr><tr><td>2시간 뒤</td><td>7200</td></tr><tr><td>3시간 뒤</td><td>10800</td></tr><tr><td>4시간 뒤</td><td>14400</td></tr><tr><td>5시간 뒤</td><td>18000</td></tr></tbody></table></div>
+<p>취소는 종료되기 전에 다음 명령으로 한다.</p>
+<pre><code>shutdown /a</code></pre>
+<p>주의할 점이 있다. Microsoft 문서에 따르면 <code>/t</code>에 0보다 큰 값을 넣으면 강제 종료 옵션 <code>/f</code>가 함께 적용된다. 실행 중인 프로그램을 경고 없이 닫으므로 <strong>저장하지 않은 문서는 사라질 수 있다.</strong> 예약하기 전에 저장부터 한다.</p>
+<h2>2. 시간 예약 대신 &#x27;안 쓰는 중&#x27;을 판정한 이유</h2>
+<p>작업이 끝나는 시각을 미리 알 수 없었기 때문이다. 검토한 방식은 세 가지다.</p>
+<div class="table-wrap"><table><thead><tr><th>방식</th><th>장점</th><th>한계</th></tr></thead><tbody><tr><td>정해진 시간 뒤 종료</td><td>명령 한 줄</td><td>작업이 길어지면 도중에 꺼짐</td></tr><tr><td>작업이 끝나면 바로 종료</td><td>대기 시간이 짧음</td><td>그사이 사람이 쓰기 시작했는지 따로 확인해야 함</td></tr><tr><td><strong>30분 무사용이면 종료</strong></td><td>사람과 작업을 함께 봄</td><td>판정 신호를 잘 골라야 함</td></tr></tbody></table></div>
+<p>처음에는 &#x27;작업이 끝나면 바로 종료&#x27;를 중심으로 만들었다. 맡긴 일이 끝난 뒤 약 1분 30초 만에 꺼지는 것도 확인했다. 문제는 끄는 명령이 아니라, 꺼도 되는지 판단하는 쪽에서 나왔다.</p>
+<h2>3. 자동종료가 안 된 원인 두 가지</h2>
+<p>두 번 모두 신호의 뜻을 잘못 읽었다.</p>
+<p><strong>첫째, &#x27;값 없음&#x27;을 0분으로 읽었다.</strong> 윈도우의 <code>query user</code> 명령은 마지막 조작 뒤 지난 시간을 보여 준다. 이 PC에서는 자동 로그인 뒤 아무도 만지지 않으면 그 자리에 숫자 대신 <code>none</code>이 나왔다. 프로그램은 이를 0으로 바꿨고, 아무도 쓰지 않은 PC가 &#x27;방금까지 쓴 PC&#x27;로 바뀌었다. 이때는 화면이 잠긴 시각부터 세도록 고쳤다.</p>
+<p><strong>둘째, 연결을 사용으로 읽었다.</strong> 원격 창이 연결돼 있으면 무조건 끄지 않는 규칙이 있었다. 사람이 쓰는 PC를 끄지 않으려는 안전장치였지만, 창을 닫지 않는 한 PC도 꺼지지 않는다.</p>
+<img src="img/02_misread_signals.png" alt="02_ 신호를 잘못 읽은 두 가지 — 위 줄 &#x27;무입력 시간 none → 0분으로 읽음 → 방금 쓴 PC로 판정&#x27;. 아래 줄 &#x27;원격 창 열림 → 사용 중으로 읽음 → 작업이 끝나도 켜져 있음&#x27;. 마지막 칸은 빨강, 빨간 펜 &#x27;신호의 뜻이 달랐다&#x27;" loading="lazy">
+<p>현장 신호로 바꿔 말하면 통신이 살아 있다고 설비가 돌고 있는 것은 아니다. 센서 값이 들어오지 않는 것과 0이 들어오는 것도 다르다. 15년째 제어 일을 하면서 늘 구분하던 것인데, 집 PC에서는 두 가지를 다 놓쳤다.</p>
+<h2>4. 30분 무사용은 무엇으로 판정하고, 실제로 꺼졌나</h2>
+<p>접속 여부를 빼고 실제 움직임만 남겼다. 전력이 아까우니 사람도 작업도 30분 동안 없으면 저장하고 끄라고 AI에게 지시한 것이 기준이 됐다. 10분마다 다음 항목을 확인하고, 하나라도 움직이면 30분을 처음부터 다시 센다.</p>
+<ul><li><strong>조작</strong>: 키보드와 마우스 입력</li><li><strong>연산</strong>: CPU와 그래픽카드 사용량, 작업 프로그램이 쓴 CPU 시간</li><li><strong>전송</strong>: 내려받기와 올리기</li><li><strong>재생</strong>: 영상처럼 화면을 켜 두라고 요청하는 프로그램</li><li><strong>AI 작업</strong>: 대화 기록이 마지막으로 바뀐 시각</li></ul>
+<p>30분 내내 모두 조용하면 원격 창이 열려 있어도 끈다.</p>
+<img src="img/03_idle_rule.png" alt="03_ 30분 무사용 판정 — 왼쪽에 &#x27;조작·연산·전송·재생·AI 작업&#x27; 다섯 칸, 가운데 &#x27;30분 동안 모두 조용한가&#x27;. &#x27;예&#x27;는 초록 &#x27;저장하고 종료&#x27;, &#x27;아니오&#x27;는 잉크 &#x27;30분 다시 세기&#x27;. 빨간 펜 &#x27;원격 창 연결은 뺐다&#x27;" loading="lazy">
+<p>종료 전에는 열려 있는 워드·엑셀·파워포인트 문서를 저장한다. 시험용 문서로만 확인한 기능이다. 메모장 같은 다른 프로그램은 자동으로 저장하지 못한다. 이런 프로그램이 종료를 막으면 강제로 끄지 않고 다음에 다시 시도하게 했다.</p>
+<p>바꾼 기준은 같은 날 밤 한 번 확인했다. 기록에서 필요한 줄만 골라 말을 풀어 옮긴다.</p>
+<pre><code>21:21:30  맡긴 작업 끝
+21:55:27  off | 30분 동안 사용·작업 없음
+21:55:49  꺼짐</code></pre>
+<p>작업 중에는 꺼지지 않았고, 끝난 뒤 약 34분 만에 스스로 꺼졌다.</p>
+<img src="img/04_timeline.png" alt="04_ 12월 27일 저녁 시간표 — 가로 시간선에 &#x27;17:04 원격 창 연결&#x27;, &#x27;20:16 규칙 변경 시작&#x27;, &#x27;21:21 작업 끝&#x27;, &#x27;21:55 스스로 꺼짐&#x27;. 앞 구간은 빨강 &#x27;연결 = 사용 중&#x27;, 뒤 구간은 초록 &#x27;30분 무사용 = 종료&#x27;" loading="lazy">
+<p>확인하지 못한 것도 있다.</p>
+<ul><li>30분 기준으로 스스로 꺼진 사례는 이 한 번이다.</li><li>꺼지던 순간에도 원격 창이 열려 있었는지는 기록에 없다.</li><li>규칙을 바꾸기 직전에는 원격 화면에서 1분 전 조작이 잡혔다. 저녁 내내 비어 있던 PC라고 단정할 수는 없다.</li><li>줄어든 전력은 재지 않았다.</li></ul>
+<h2>5. 마지막 조작 시간을 재는 예제 코드</h2>
+<p>아래는 판정의 첫 항목인 &#x27;조작&#x27;만 떼어 낸 PowerShell 예제다. 결과만 출력하고 <strong>PC를 끄지는 않는다.</strong></p>
+<pre><code>Add-Type @&#x27;
+using System; using System.Runtime.InteropServices;
+public static class Idle {
+  [StructLayout(LayoutKind.Sequential)] struct LII { public uint cb; public uint t; }
+  [DllImport(&quot;user32.dll&quot;)] static extern bool GetLastInputInfo(ref LII p);
+  public static double Minutes() {
+    var p = new LII(); p.cb = (uint)Marshal.SizeOf(p);
+    if (!GetLastInputInfo(ref p)) return -1;
+    return unchecked((uint)Environment.TickCount - p.t) / 60000.0;
+  }
+}
+&#x27;@
+$min = [Idle]::Minutes()
+if ($min -lt 0)      { &#x27;판정 보류: 무입력 시간을 읽지 못함&#x27; }
+elseif ($min -lt 30) { &quot;사용 중: 마지막 조작 $([int]$min)분 전&quot; }
+else                 { &quot;종료 대상: $([int]$min)분 무입력&quot; }</code></pre>
+<p>읽지 못한 경우를 0분이 아니라 <strong class="u">판정 보류</strong>로 뺀 것이 핵심이다. 12월 29일에 평소 쓰는 윈도우 10 PC에서 실행한 결과는 이렇다.</p>
+<pre><code>종료 대상: 396분 무입력</code></pre>
+<p><code>query user</code>가 비슷한 때 보여 준 값도 6시간 35분으로 거의 같았다. 측정은 맞았다. 그러나 그 PC에서는 AI가 작업을 하고 있었다. <strong>조작 시간만 보고 종료를 연결했다면 일하는 PC를 껐을 것이다.</strong> 이 예제에 종료 명령을 바로 붙이면 안 되는 이유다.</p>
+<p>Microsoft 문서에 따르면 이 함수는 호출한 로그인 세션의 입력만 알려 준다. 작업 스케줄러에 넣는다면 &#x27;사용자가 로그온할 때만 실행&#x27;으로 두어야 그 사용자의 조작을 읽는다.</p>
+<h2>6. 자주 나오는 질문</h2>
+<p><strong>Q. 컴퓨터가 언제 꺼졌는지 확인하는 방법은</strong></p>
+<p>PowerShell에서 다음 한 줄을 실행한다. 프로그램이나 사용자가 요청한 종료와 재시작 시각이 최근 순서로 나온다.</p>
+<pre><code>Get-WinEvent -FilterHashtable @{LogName=&#x27;System&#x27;;Id=1074} -MaxEvents 5</code></pre>
+<p><strong>Q. 30분은 꼭 지켜야 하는 숫자인가</strong></p>
+<p>아니다. 이 PC는 켜는 데 35초 안팎이 걸려 짧게 잡아도 부담이 적었다. 다시 켜기 번거로운 PC라면 더 길게 잡는 편이 낫다.</p>
+<p><strong>Q. 회사 PC에도 적용할 수 있나</strong></p>
+<p>보안 점검이나 업데이트가 밤에 도는 경우가 있다. 담당자에게 먼저 확인해야 한다.</p>
+<hr>
+<p>종료 조건을 만들 때는 &#x27;무엇이 연결돼 있나&#x27;가 아니라 <strong class="u">무엇이 움직였나</strong>를 묻는다. 값이 없으면 0으로 채우지 않고 판단을 미룬다. 반대로 꺼지면 안 되는 PC가 자꾸 잠드는 문제는 <a href="https://blog.naver.com/makefield_ai/224412858791" target="_blank" rel="noopener">절전 모드 껐는데 계속 절전되는 원인 글</a>에서 다뤘다.</p>
+<p>원격으로 켜고 끄는 작업용 PC의 운영 기록은 makefield.ai에 이어서 정리한다.</p>
+<p><strong>출처</strong></p>
+<ul><li>실측: 2026년 12월 27일 개인 PC의 전원 판단 기록, 12월 29일 예제 코드 실행 결과. PC 이름과 주소는 뺐다.</li><li>Microsoft Learn의 <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/shutdown" target="_blank" rel="noopener">shutdown</a>, quser, GetLastInputInfo 문서 (12월 29일 확인)</li></ul>
+<p>태그: #컴퓨터자동종료예약 #컴퓨터자동종료 #컴퓨터자동종료취소 #컴퓨터자동종료설정 #윈도우자동종료 #윈도우자동종료시간설정 #컴퓨터자동종료프로그램 #shutdown명령어 #PC자동종료 #원격데스크톱 #유휴시간 #PowerShell #업무자동화 #현장엔지니어 #MakeFieldAI</p>
+</article>
+<div class="endcard">
+<span class="stamp">MakeField AI</span>
+<div class="k">S-01 · Field Session</div>
+<div class="t">이 글처럼, 당신의 업무에도 AI가 일할 자리를.</div>
+<div class="s">업무 하나를 가져오면 그 자리에서 같이 만들고 그대로 넘겨드립니다. 소규모 기업 방문 강의도 하니, 부담 없이 언제든 문의 주세요.</div>
+<div class="btns"><a class="btn btn-ink" data-track="blog_session_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카톡으로 방문 강의 문의</a><a class="btn btn-line" href="/#session">Field Session 보기</a><a class="btn btn-line" data-track="blog_session_inquiry" href="mailto:contact@makefield.ai?subject=%5BMakeField%20AI%5D%20%EB%B0%A9%EB%AC%B8%20%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98">메일 문의</a><a class="btn btn-line" href="/blog/">다른 노트 보기</a><a class="btn btn-line" href="https://blog.naver.com/makefield_ai/224534597472" target="_blank" rel="noopener">네이버 블로그에서 보기</a></div>
+</div>
+<div class="pager"><a class="prev" href="/blog/20261228-youtube-ai-recording-summary/"><div class="d">← 이전 노트</div><div class="t">AI 녹음 정리, 유튜브 영상은 녹음보다 자막을 먼저 확인한다</div></a><span></span></div>
+</main>
+<footer><div class="in"><div>&copy; 2026 MakeField AI &middot; AI가 일할 현장을 만든다</div><div><a href="/">홈</a> &nbsp;&middot;&nbsp; <a href="/blog/">Field Notes</a> &nbsp;&middot;&nbsp; <a href="https://blog.naver.com/makefield_ai" rel="noopener">네이버 블로그</a> &nbsp;&middot;&nbsp; <a href="/book_1st/">독자 부록</a> &nbsp;&middot;&nbsp; <a data-track="footer_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카카오톡 문의</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@makefield.ai">메일</a></div></div></footer>
+<script>(function(){var b=document.getElementById("progress");if(!b)return;function u(){var h=document.documentElement;var m=h.scrollHeight-innerHeight;b.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>
