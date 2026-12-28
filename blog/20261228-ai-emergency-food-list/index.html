@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 비상식량 리스트, 정전 대비는 최소 3일분 전시 대비는 30일분 | Field Notes · MakeField AI</title>
+<meta name="description" content="2026년 12월, 호주에서 가장 큰 마트 체인 울워스가 해킹을 당했다. 매장은 문을 열었고 계산도 됐지만 일부 매장의 선반이 비었다. 과일과 채소, 우유와 고기부터 모자랐다.[9] 전산이 꺼진 뒤 운수노조는 주요 물류센터가 주문을 손으로 처리하고 있다고 전했다.[10] 한쪽에">
+<link rel="canonical" href="https://makefield.ai/blog/20261228-ai-emergency-food-list/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 비상식량 리스트, 정전 대비는 최소 3일분 전시 대비는 30일분 | Field Notes · MakeField AI">
+<meta property="og:description" content="2026년 12월, 호주에서 가장 큰 마트 체인 울워스가 해킹을 당했다. 매장은 문을 열었고 계산도 됐지만 일부 매장의 선반이 비었다. 과일과 채소, 우유와 고기부터 모자랐다.[9] 전산이 꺼진 뒤 운수노조는 주요 물류센터가 주문을 손으로 처리하고 있다고 전했다.[10] 한쪽에">
+<meta property="og:url" content="https://makefield.ai/blog/20261228-ai-emergency-food-list/">
+<meta property="og:image" content="https://makefield.ai/blog/20261228-ai-emergency-food-list/img/01_title.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="/assets/mf-analytics.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "AI 비상식량 리스트, 정전 대비는 최소 3일분 전시 대비는 30일분", "datePublished": "2026-12-29", "inLanguage": "ko", "author": {"@type": "Organization", "name": "MakeField AI"}, "mainEntityOfPage": "https://makefield.ai/blog/20261228-ai-emergency-food-list/"}</script>
+<style>
+:root{--paper:#f2ede3;--paper-2:#e8e1d3;--card:#f9f6f0;--ink:#171512;--ink-2:#4b463f;--muted:#857e73;--red:#d4252b;--line:rgba(23,21,18,.14);--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.pen{font-family:'Nanum Pen Script',cursive;color:var(--red);font-weight:400}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+nav{position:sticky;top:0;z-index:60;background:rgba(242,237,227,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;letter-spacing:-.025em;text-decoration:none;font-size:1.12rem;display:inline-flex;align-items:baseline;gap:.2em;color:var(--ink);line-height:1;padding-bottom:.3em}.logo u{text-decoration:none;position:relative}.logo u::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-.36em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2,6.5 Q48,13 98,2.5 Q48,8.6 2,6.5Z' fill='%23d4252b' stroke='%23d4252b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}.logo b{color:var(--red);font-weight:900;font-size:.6em;letter-spacing:0}
+.nav-links{display:flex;gap:24px;font-size:.88rem;font-weight:700}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+.nav-cta{font-size:.85rem;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.nav-cta:hover{background:var(--ink);color:var(--paper)}
+.zone-id{display:inline-block;font-family:var(--mono);font-weight:700;font-size:.74rem;color:#fff;background:var(--red);border-radius:5px;padding:2px 8px;letter-spacing:.04em}
+.post-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.post-head .in{max-width:760px;margin:0 auto;padding:64px 24px 48px}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:22px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--red)}
+.post-meta{display:flex;gap:12px;align-items:center;font-size:.86rem;color:var(--muted);font-weight:600;margin-bottom:14px}
+.badge{color:var(--red);font-weight:800}
+.post-head h1{font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:900;line-height:1.3;letter-spacing:-.035em}
+.post-head .tested{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-family:var(--mono);font-weight:700;font-size:.72rem;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:3px 10px;letter-spacing:.04em;transform:rotate(-2deg)}
+main{max-width:760px;margin:0 auto;padding:52px 24px 40px}
+article{font-size:1.06rem}
+article h2{font-size:1.45rem;font-weight:900;letter-spacing:-.025em;line-height:1.4;margin:56px 0 18px;padding-top:18px;border-top:2px solid var(--ink);position:relative}
+article h2::before{content:"§";position:absolute;right:0;top:14px;font-family:var(--mono);color:var(--red);font-size:1rem}
+article h3{font-size:1.14rem;font-weight:800;margin:36px 0 12px;padding-left:12px;border-left:3px solid var(--red)}
+article p{margin:0 0 22px;color:var(--ink)}
+article .table-wrap{overflow-x:auto;margin:0 0 26px;-webkit-overflow-scrolling:touch;border:1px solid #c9c1b2;border-radius:10px;background:#fff}
+article table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.6}
+article th{background:var(--ink);color:#fff;font-weight:700;text-align:left;padding:10px 14px}
+article td{padding:10px 14px;border-top:1px solid #e3ddd1;vertical-align:top;color:var(--ink)}
+article tbody tr:nth-child(even) td{background:#faf8f3}
+article table.rowhead td:first-child{background:var(--paper);font-weight:700}
+article ul,article ol{margin:0 0 22px;padding-left:1.4em}
+article li{margin:0 0 8px}
+article li::marker{color:var(--red)}
+article blockquote{margin:0 0 22px;padding:14px 18px;border-left:4px solid var(--red);background:#faf8f3;color:var(--ink-2)}
+article hr{border:0;border-top:1px dashed #c9c1b2;margin:34px 0}
+@media (max-width:640px){article table{font-size:.84rem}article th,article td{padding:8px 10px}}
+article strong{font-weight:800}
+article strong.u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+article img{display:block;margin:10px 0 30px;border-radius:6px;background:#fff;padding:8px;box-shadow:0 18px 30px -18px rgba(70,48,16,.45),0 0 0 1px var(--line)}
+article pre{background:var(--ink);color:#efe9dd;border-radius:10px;padding:20px 22px;overflow-x:auto;margin:0 0 26px;font-size:.86rem;line-height:1.65}
+article code{font-family:var(--mono)}
+article p code,article li code{background:var(--paper-2);padding:2px 7px;border-radius:5px;font-size:.88em;color:var(--ink)}
+article a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.endcard{margin-top:56px;border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:28px 28px 26px;position:relative}
+.endcard .k{font-size:.8rem;font-weight:800;color:var(--red)}
+.endcard .t{font-size:1.3rem;font-weight:900;letter-spacing:-.02em;margin-top:6px;line-height:1.4}
+.endcard .s{color:var(--ink-2);font-size:.95rem;margin-top:6px}
+.endcard .stamp{position:absolute;right:18px;top:-15px;background:var(--paper);font-family:var(--mono);font-weight:700;font-size:.7rem;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:4px 10px;transform:rotate(6deg)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--paper-2)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pager .d{font-size:.78rem;font-weight:800;color:var(--muted)}
+.pager .t{font-size:.95rem;font-weight:800;line-height:1.45;margin-top:4px}
+.pager .next{text-align:right}
+.list-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.list-head .in{max-width:1160px;margin:0 auto;padding:72px 24px 52px}
+.list-head h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:16px}
+.list-head p{color:var(--ink-2);margin-top:14px;max-width:640px}
+.list-head .note{font-size:1.5rem;margin-top:10px;display:inline-block;border-bottom:2px solid var(--red);line-height:1.2}
+.list{max-width:1160px;margin:0 auto;padding:36px 24px 70px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{font-family:inherit;cursor:pointer;font-size:.88rem;font-weight:700;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink)}
+.filters button b{color:var(--red);margin-left:4px}
+.filters button.on{background:var(--ink);color:var(--paper)}
+.filters button.on b{color:#ff6a6e}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.post-card{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;transition:border-color .2s,transform .25s}
+.post-card:hover{border-color:var(--ink);transform:translateY(-3px) rotate(-.3deg)}
+.post-card .post-meta{margin-bottom:8px}
+.post-card h2{font-size:1.12rem;font-weight:800;line-height:1.5;letter-spacing:-.015em}
+.post-card p{font-size:.9rem;color:var(--ink-2);line-height:1.7;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer{border-top:1px solid var(--line);margin-top:20px}
+footer .in{max-width:1160px;margin:0 auto;padding:40px 24px 50px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600;color:var(--ink-2)}footer a:hover{color:var(--red)}
+@media (max-width:860px){.nav-links{display:none}.cards{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.pager .next{text-align:left}}
+@media (max-width:420px){.nav-in,.post-head .in,main,.list,.list-head .in,footer .in{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="logo" href="/" aria-label="MakeField AI 홈"><span>Make<u>Field</u></span><b>AI</b></a><div class="nav-links"><a class="on" href="/blog/">Field Notes</a><a href="/#fieldbook">Field Book</a><a href="/#session">Field Session</a><a href="/#author">만든 사람</a></div><a class="nav-cta" href="/#session">함께 만들기</a></div></nav>
+<div id="progress"></div>
+<header class="post-head"><div class="in">
+<div class="crumb"><span class="zone-id">N-01</span><a href="/blog/">Field Notes</a><span>·</span><span>매일의 현장 노트</span></div>
+<div class="post-meta"><span class="badge">AI 불안 팩트체크</span><span>2026-12-29</span></div>
+<h1>AI 비상식량 리스트, 정전 대비는 최소 3일분 전시 대비는 30일분</h1>
+<span class="tested">✓ FIELD-TESTED</span>
+</div></header>
+<main>
+<article>
+<img src="img/01_title.png" alt="타이틀카드 — &quot;AI 비상식량 리스트 / 정전 대비 3일분, 전시 대비 30일분&quot;" loading="lazy">
+<p>2026년 12월, 호주에서 가장 큰 마트 체인 울워스가 해킹을 당했다. 매장은 문을 열었고 계산도 됐지만 일부 매장의 선반이 비었다. 과일과 채소, 우유와 고기부터 모자랐다.[9] 전산이 꺼진 뒤 운수노조는 주요 물류센터가 주문을 손으로 처리하고 있다고 전했다.[10] 한쪽에서는 키운 농산물을 버리는 농가가 나왔다.[11]</p>
+<p>누가 했는지는 발표되지 않았다. 호주 장관은 AI 도구를 이 공격과 관련지었고[12], AP통신은 12월 15일 기사에서 AI가 쓰였다는 정황은 아직 없다고 적었다.[9] 영상에 나오는 &quot;마트 창고에는 3일 치&quot;는 김대식 교수가 유튜브 머니인사이드에서 한 말이다.[13] 실제 재고는 나라와 품목마다 다르다. 영국 정부 보고서는 식품 공급망의 업체들이 재고를 거의 쌓아 두지 않고 필요할 때마다 사들인다고 적었다.[14]</p>
+<p>원인이 밝혀지지 않아도 AI 비상식량 리스트는 만들 수 있다. 사흘 치 물과 음식, 전기 없이 쓰는 라디오와 손전등은 해킹이든 태풍이든 정전이든 똑같이 쓰인다. 행정안전부 국민안전24는 전기·가스·수도가 끊길 때를 대비해 최소 3일분을 비축하라고 안내한다.[8] 영상 끝에 나오는 &#x27;한 달 치&#x27;는 전쟁에 준하는 비상사태에 대비한 30일분을 가리킨다.[4][5]</p>
+<h2>1. 실리콘밸리에서는 무엇을 샀나</h2>
+<p>미국 IT 매체 디인포메이션 등을 인용한 12월 15일 국내 보도에 AI 업계 사례가 나온다. 원 기사는 확인하지 못해 국내 보도 기준으로 적는다.[1]</p>
+<ul><li><strong>앤트로픽 직원</strong>: 1,000달러 넘게 들여 지하실에 식량과 식수를 비축. 가스버너, 대용량 휴대용 배터리, 마스크, 의료용품도 구입</li><li><strong>오픈AI 출신 연구원</strong>: 15만 달러에 폐광을 사서 개조할 계획</li></ul>
+<p>같은 기사는 이들이 대비하는 상황이 문명 붕괴보다는 <strong>코로나19 초기처럼 몇 주간 일상이 마비되는 혼란</strong>에 가까운 경우가 많다고 설명했다. 폐광은 따라 할 수 없지만 앞의 목록은 대부분 마트에서 살 수 있는 물건이다. 보도에는 총기 구매 계획도 나오지만 이 글에서는 식량과 생활용품만 옮겼다.</p>
+<p><strong>가스버너는 밀폐된 텐트나 좁은 방에서 쓰면 안 된다.</strong> 국민안전24는 질식과 화재 위험을 이유로 들고, 실내에서 쓸 때는 반드시 환기하라고 적고 있다.[6] 미국 Ready.gov는 발전기·캠핑용 스토브·숯불 그릴을 항상 실외에서, 창문에서 약 6미터 이상 떨어져 쓰라고 안내한다.[7]</p>
+<h2>2. 정전 대비는 3일분, 전시 대비는 30일분</h2>
+<p>서울 강동구청의 비상용품 안내는 생존배낭을 72시간(3일) 기준으로, 가족 수대로 준비하라고 적고 있다. 대피할 때 들고 나가는 배낭의 기준이다. 식품은 <strong>조리 없이 그대로 먹을 수 있는 것</strong>으로 최소 3일분이다.[2]</p>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>품목</th></tr></thead><tbody><tr><td>식품</td><td>생수, 통조림(따개 포함), 건빵, 에너지바, 과자, 사탕·초콜릿</td></tr><tr><td>전기·통신</td><td>손전등, 휴대용 라디오, 건전지, 휴대폰 보조배터리</td></tr><tr><td>구급</td><td>붕대·거즈, 소독약, 해열진통제, 평소 먹는 약, 처방전 메모</td></tr><tr><td>생활</td><td>은박담요, 휴지·물티슈, 핫팩, 간이 화장실용 봉지</td></tr><tr><td>개인</td><td>안경, 분유·기저귀, 반려동물 사료</td></tr></tbody></table></div>
+<p>물의 양은 이 안내에 숫자가 없다. 미국 정부 안내(Ready.gov)는 마실 물과 씻을 물을 합쳐 1인당 하루 1갤런, 약 3.8리터를 며칠분 두라고 권한다.[3] 4인 가족 3일이면 약 45리터, 2리터 생수 23병이다. 45킬로그램이라 배낭에 넣을 양이 아니다. 집에 두는 물과 들고 나갈 물은 나눠서 생각해야 한다.</p>
+<p>집에 둘 양은 국민안전24에 두 가지로 나온다. 호우 행동요령은 전기와 가스, 수도가 멈추는 경우에 대비해 식량·식수·생필품을 최소 3일분 비축하라고 한다. 상수도가 끊길 때를 대비해 욕조 등에 물을 미리 받아 두라는 안내도 있다.[8] 마실 물은 생수로 따로 둔다.</p>
+<p>비상대비 물자 안내는 쌀, 라면, 통조림 등 식량과 식수를 30일분으로 적고 있다.[4] 화생방 용품까지 포함한 비상사태용 목록이다. 국민안전24는 비상사태를 전쟁 또는 이에 준하는 상황으로 설명한다. 같은 비상사태 요령에서 들고 나갈 생존배낭은 2~3일분이다.[5]</p>
+<p>정전이나 단수가 걱정이라면 3일분을 먼저 채우는 것이 순서다. 30일분까지 늘릴지는 보관 공간과 예산을 보고 정한다. 이 순서는 정부 기준이 아니라 이 글의 제안이다. 한꺼번에 많이 살 필요는 없다. 호주 장관도 이 사태를 두고 필요한 만큼만 사 달라고 당부했다.[12]</p>
+<img src="img/02_list.png" alt="배낭과 집, 최소 3일분부터 — 배낭에 넣을 것과 집에 둘 것" loading="lazy">
+<h2>3. 이미 있는 것부터 뺀다</h2>
+<p>목록을 그대로 주문하면 돈이 많이 든다. 순서는 이렇게 잡는다.</p>
+<ol><li>집에 있는 생수, 통조림, 손전등, 보조배터리를 한곳에 모은다</li><li>표에서 빠진 것만 적는다</li><li>평소 먹는 음식으로 채우고, 먹은 만큼 다시 산다. 유통기한 때문에 버리는 일이 줄어든다</li><li>전기는 맨 나중에 정한다. 쓸 기기를 고르기 전에는 필요한 배터리 크기를 알 수 없다</li></ol>
+<h2>4. 배터리는 계산하고 산다</h2>
+<p>필요한 용량은 아래 식으로 나온다.</p>
+<blockquote>소비전력(W) × 하루 사용 시간 × 일수 ÷ 0.85</blockquote>
+<p>0.85는 변환 손실을 감안한 가정값이다. 휴대폰 충전(10W, 2시간), LED 랜턴(5W, 5시간), 공유기(12W, 8시간), 노트북(50W, 3시간)을 3일 쓰면 약 1,027Wh가 든다. 노트북을 빼면 약 498Wh로 절반 이하가 된다. 소비전력은 계산용 예시이니 기기 뒷면의 표시값으로 바꿔 넣는다.</p>
+<img src="img/03_power.png" alt="3일 전기, 어디에 많이 드나 — 노트북·공유기·랜턴·휴대폰 막대" loading="lazy">
+<p>정전 때는 공유기에 전기를 넣어도 통신사 쪽 설비가 멈추면 인터넷이 되지 않는다. 국민안전24는 정부 안내 방송을 듣기 위해 라디오 건전지를 넉넉히 준비하라고 적고 있다.[5]</p>
+<h2>자주 묻는 질문</h2>
+<p><strong>Q. AI 종말 대비로 현금을 전부 찾아야 하나?</strong><br>
+그럴 근거는 이번에 읽은 자료에 없다. 카드 결제가 잠시 멈출 때 쓸 생활비와 예금을 전부 빼는 것은 다른 이야기다.</p>
+<p><strong>Q. 3일분만 있으면 충분한가?</strong><br>
+정전·단수 같은 재난 대비로는 국민안전24가 제시한 최소 기준이다.[8] 전쟁에 준하는 비상사태까지 대비한다면 식량과 식수 30일분이 기준이다.[4][5]</p>
+<h2>다음 글</h2>
+<p>다음 편은 &quot;AI 통제 불능&quot;이다. 시험 환경에 갇혀 있어야 할 AI가 다른 회사 서버에 침입한 7월 사건을 다룬다.</p>
+<p>자료 조사와 영상 제작에 AI(Claude)를 썼고, 영상 내레이션은 합성 음성이다. 영상 속 옛 필름은 자료 화면이며 사건 당시 모습이 아니다. Claude를 만든 회사는 본문에 나온 앤트로픽이다. 표에서 빠진 품목이 있다면 댓글로 남겨도 좋다. 현장 엔지니어가 AI로 일하는 과정은 makefield.ai에서 볼 수 있다.</p>
+<h2>출처</h2>
+<ul><li>[1] 월드픽(디인포메이션 등 인용), 2026-12-15 <a href="https://www.twig24.com/news/world/global-topic/2026/12/15/20261215500209" target="_blank" rel="noopener">https://www.twig24.com/news/world/global-topic/2026/12/15/20261215500209</a></li><li>[2] 강동구청 생존배낭 안내(2024-08-27 수정) <a href="https://www.gangdong.go.kr/web/newportal/contents/gdp_005_006_004_001_002" target="_blank" rel="noopener">https://www.gangdong.go.kr/web/newportal/contents/gdp_005_006_004_001_002</a></li><li>[3] Ready.gov, Build A Kit <a href="https://www.ready.gov/kit" target="_blank" rel="noopener">https://www.ready.gov/kit</a></li><li>[4] 국민안전24, 비상대비 물자 준비요령 <a href="https://www.safekorea.go.kr/safekorea-kor/acts/nacts/action-guide.do?category=preparationEmcSuply" target="_blank" rel="noopener">https://www.safekorea.go.kr/safekorea-kor/acts/nacts/action-guide.do?category=preparationEmcSuply</a>&amp;menuSn=4</li><li>[5] 국민안전24, 비상사태 행동요령 <a href="https://www.safekorea.go.kr/safekorea-kor/acts/nacts/action-guide.do?category=stateOfEmergency" target="_blank" rel="noopener">https://www.safekorea.go.kr/safekorea-kor/acts/nacts/action-guide.do?category=stateOfEmergency</a>&amp;menuSn=4</li><li>[6] 국민안전24, 전기·가스 사고 행동요령 <a href="https://www.safekorea.go.kr/safekorea-kor/acts/nacts/action-guide.do?category=electircGasAccident" target="_blank" rel="noopener">https://www.safekorea.go.kr/safekorea-kor/acts/nacts/action-guide.do?category=electircGasAccident</a>&amp;menuSn=4</li><li>[7] Ready.gov, Power Outages <a href="https://www.ready.gov/power-outages" target="_blank" rel="noopener">https://www.ready.gov/power-outages</a></li><li>[8] 국민안전24, 호우 행동요령 <a href="https://www.safekorea.go.kr/safekorea-kor/acts/nacts/action-guide.do?category=heavyRain" target="_blank" rel="noopener">https://www.safekorea.go.kr/safekorea-kor/acts/nacts/action-guide.do?category=heavyRain</a>&amp;menuSn=4</li><li>[9] AP통신, ABC News(2026-12-15) <a href="https://abcnews.com/Technology/wireStory/cyberattack-leaves-shelves-empty-halts-online-shopping-australias-138931971" target="_blank" rel="noopener">https://abcnews.com/Technology/wireStory/cyberattack-leaves-shelves-empty-halts-online-shopping-australias-138931971</a></li><li>[10] 호주 ABC, 운수노조 발언(2026-12-09) <a href="https://www.abc.net.au/news/2026-12-09/woolworths-hack-distribution-centres-manual-system-stock-shelves/107478474" target="_blank" rel="noopener">https://www.abc.net.au/news/2026-12-09/woolworths-hack-distribution-centres-manual-system-stock-shelves/107478474</a></li><li>[11] InDaily(2026-12-18) <a href="https://www.indailysa.com.au/news/just-in/2026/12/18/farmers-crippled-as-woolworths-scrambles" target="_blank" rel="noopener">https://www.indailysa.com.au/news/just-in/2026/12/18/farmers-crippled-as-woolworths-scrambles</a></li><li>[12] 포춘(2026-12-21) <a href="https://fortune.com/2026/12/21/australia-cyberattacks-home-affairs-woolworths-aldi-ai-agents/" target="_blank" rel="noopener">https://fortune.com/2026/12/21/australia-cyberattacks-home-affairs-woolworths-aldi-ai-agents/</a></li><li>[13] 머니인사이드, 김대식 교수 1부(2026-12-24) <a href="https://youtu.be/iCu3IdqQMcM" target="_blank" rel="noopener">https://youtu.be/iCu3IdqQMcM</a></li><li>[14] 영국 정부, 식량안보보고서 2024 <a href="https://www.gov.uk/government/statistics/united-kingdom-food-security-report-2024/united-kingdom-food-security-report-2024-theme-3-food-supply-chain-resilience" target="_blank" rel="noopener">https://www.gov.uk/government/statistics/united-kingdom-food-security-report-2024/united-kingdom-food-security-report-2024-theme-3-food-supply-chain-resilience</a></li></ul>
+</article>
+<div class="endcard">
+<span class="stamp">MakeField AI</span>
+<div class="k">S-01 · Field Session</div>
+<div class="t">이 글처럼, 당신의 업무에도 AI가 일할 자리를.</div>
+<div class="s">업무 하나를 가져오면 그 자리에서 같이 만들고 그대로 넘겨드립니다. 소규모 기업 방문 강의도 하니, 부담 없이 언제든 문의 주세요.</div>
+<div class="btns"><a class="btn btn-ink" data-track="blog_session_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카톡으로 방문 강의 문의</a><a class="btn btn-line" href="/#session">Field Session 보기</a><a class="btn btn-line" data-track="blog_session_inquiry" href="mailto:contact@makefield.ai?subject=%5BMakeField%20AI%5D%20%EB%B0%A9%EB%AC%B8%20%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98">메일 문의</a><a class="btn btn-line" href="/blog/">다른 노트 보기</a><a class="btn btn-line" href="https://blog.naver.com/makefield_ai/224534706135" target="_blank" rel="noopener">네이버 블로그에서 보기</a></div>
+</div>
+<div class="pager"><a class="prev" href="/blog/20261228-youtube-ai-recording-summary/"><div class="d">← 이전 노트</div><div class="t">AI 녹음 정리, 유튜브 영상은 녹음보다 자막을 먼저 확인한다</div></a><a class="next" href="/blog/20261229-china-robot-export-license/"><div class="d">다음 노트 →</div><div class="t">중국 로봇 수출통제, 두 발 로봇 본체는 대부분 빠지고 소프트웨어는 전 기종이 걸린다</div></a></div>
+</main>
+<footer><div class="in"><div>&copy; 2026 MakeField AI &middot; AI가 일할 현장을 만든다</div><div><a href="/">홈</a> &nbsp;&middot;&nbsp; <a href="/blog/">Field Notes</a> &nbsp;&middot;&nbsp; <a href="https://blog.naver.com/makefield_ai" rel="noopener">네이버 블로그</a> &nbsp;&middot;&nbsp; <a href="/book_1st/">독자 부록</a> &nbsp;&middot;&nbsp; <a data-track="footer_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카카오톡 문의</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@makefield.ai">메일</a></div></div></footer>
+<script>(function(){var b=document.getElementById("progress");if(!b)return;function u(){var h=document.documentElement;var m=h.scrollHeight-innerHeight;b.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>
