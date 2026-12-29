@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AC DC 컨버터, 상용 수전해 장비에서 재 보니 효율이 66%였다 | Field Notes · MakeField AI</title>
+<meta name="description" content="AC DC 컨버터는 전력망의 교류를 장비가 쓰는 직류로 바꾸는 장치다. 수전해 장비의 효율을 말할 때는 보통 물을 쪼개는 스택부터 본다. 그 앞에 놓인 컨버터에서 전기가 얼마나 사라지는지를 상용 장비에서 직접 잰 논문을 읽었다.">
+<link rel="canonical" href="https://makefield.ai/blog/20261230-ac-dc-converter-efficiency-pem-electrolyzer/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AC DC 컨버터, 상용 수전해 장비에서 재 보니 효율이 66%였다 | Field Notes · MakeField AI">
+<meta property="og:description" content="AC DC 컨버터는 전력망의 교류를 장비가 쓰는 직류로 바꾸는 장치다. 수전해 장비의 효율을 말할 때는 보통 물을 쪼개는 스택부터 본다. 그 앞에 놓인 컨버터에서 전기가 얼마나 사라지는지를 상용 장비에서 직접 잰 논문을 읽었다.">
+<meta property="og:url" content="https://makefield.ai/blog/20261230-ac-dc-converter-efficiency-pem-electrolyzer/">
+<meta property="og:image" content="https://makefield.ai/blog/20261230-ac-dc-converter-efficiency-pem-electrolyzer/img/00_title.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="/assets/mf-analytics.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "AC DC 컨버터, 상용 수전해 장비에서 재 보니 효율이 66%였다", "datePublished": "2026-12-30", "inLanguage": "ko", "author": {"@type": "Organization", "name": "MakeField AI"}, "mainEntityOfPage": "https://makefield.ai/blog/20261230-ac-dc-converter-efficiency-pem-electrolyzer/"}</script>
+<style>
+:root{--paper:#f2ede3;--paper-2:#e8e1d3;--card:#f9f6f0;--ink:#171512;--ink-2:#4b463f;--muted:#857e73;--red:#d4252b;--line:rgba(23,21,18,.14);--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.pen{font-family:'Nanum Pen Script',cursive;color:var(--red);font-weight:400}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+nav{position:sticky;top:0;z-index:60;background:rgba(242,237,227,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;letter-spacing:-.025em;text-decoration:none;font-size:1.12rem;display:inline-flex;align-items:baseline;gap:.2em;color:var(--ink);line-height:1;padding-bottom:.3em}.logo u{text-decoration:none;position:relative}.logo u::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-.36em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2,6.5 Q48,13 98,2.5 Q48,8.6 2,6.5Z' fill='%23d4252b' stroke='%23d4252b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}.logo b{color:var(--red);font-weight:900;font-size:.6em;letter-spacing:0}
+.nav-links{display:flex;gap:24px;font-size:.88rem;font-weight:700}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+.nav-cta{font-size:.85rem;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.nav-cta:hover{background:var(--ink);color:var(--paper)}
+.zone-id{display:inline-block;font-family:var(--mono);font-weight:700;font-size:.74rem;color:#fff;background:var(--red);border-radius:5px;padding:2px 8px;letter-spacing:.04em}
+.post-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.post-head .in{max-width:760px;margin:0 auto;padding:64px 24px 48px}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:22px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--red)}
+.post-meta{display:flex;gap:12px;align-items:center;font-size:.86rem;color:var(--muted);font-weight:600;margin-bottom:14px}
+.badge{color:var(--red);font-weight:800}
+.post-head h1{font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:900;line-height:1.3;letter-spacing:-.035em}
+.post-head .tested{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-family:var(--mono);font-weight:700;font-size:.72rem;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:3px 10px;letter-spacing:.04em;transform:rotate(-2deg)}
+main{max-width:760px;margin:0 auto;padding:52px 24px 40px}
+article{font-size:1.06rem}
+article h2{font-size:1.45rem;font-weight:900;letter-spacing:-.025em;line-height:1.4;margin:56px 0 18px;padding-top:18px;border-top:2px solid var(--ink);position:relative}
+article h2::before{content:"§";position:absolute;right:0;top:14px;font-family:var(--mono);color:var(--red);font-size:1rem}
+article h3{font-size:1.14rem;font-weight:800;margin:36px 0 12px;padding-left:12px;border-left:3px solid var(--red)}
+article p{margin:0 0 22px;color:var(--ink)}
+article .table-wrap{overflow-x:auto;margin:0 0 26px;-webkit-overflow-scrolling:touch;border:1px solid #c9c1b2;border-radius:10px;background:#fff}
+article table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.6}
+article th{background:var(--ink);color:#fff;font-weight:700;text-align:left;padding:10px 14px}
+article td{padding:10px 14px;border-top:1px solid #e3ddd1;vertical-align:top;color:var(--ink)}
+article tbody tr:nth-child(even) td{background:#faf8f3}
+article table.rowhead td:first-child{background:var(--paper);font-weight:700}
+article ul,article ol{margin:0 0 22px;padding-left:1.4em}
+article li{margin:0 0 8px}
+article li::marker{color:var(--red)}
+article blockquote{margin:0 0 22px;padding:14px 18px;border-left:4px solid var(--red);background:#faf8f3;color:var(--ink-2)}
+article hr{border:0;border-top:1px dashed #c9c1b2;margin:34px 0}
+@media (max-width:640px){article table{font-size:.84rem}article th,article td{padding:8px 10px}}
+article strong{font-weight:800}
+article strong.u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+article img{display:block;margin:10px 0 30px;border-radius:6px;background:#fff;padding:8px;box-shadow:0 18px 30px -18px rgba(70,48,16,.45),0 0 0 1px var(--line)}
+article pre{background:var(--ink);color:#efe9dd;border-radius:10px;padding:20px 22px;overflow-x:auto;margin:0 0 26px;font-size:.86rem;line-height:1.65}
+article code{font-family:var(--mono)}
+article p code,article li code{background:var(--paper-2);padding:2px 7px;border-radius:5px;font-size:.88em;color:var(--ink)}
+article a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.endcard{margin-top:56px;border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:28px 28px 26px;position:relative}
+.endcard .k{font-size:.8rem;font-weight:800;color:var(--red)}
+.endcard .t{font-size:1.3rem;font-weight:900;letter-spacing:-.02em;margin-top:6px;line-height:1.4}
+.endcard .s{color:var(--ink-2);font-size:.95rem;margin-top:6px}
+.endcard .stamp{position:absolute;right:18px;top:-15px;background:var(--paper);font-family:var(--mono);font-weight:700;font-size:.7rem;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:4px 10px;transform:rotate(6deg)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--paper-2)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pager .d{font-size:.78rem;font-weight:800;color:var(--muted)}
+.pager .t{font-size:.95rem;font-weight:800;line-height:1.45;margin-top:4px}
+.pager .next{text-align:right}
+.list-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.list-head .in{max-width:1160px;margin:0 auto;padding:72px 24px 52px}
+.list-head h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:16px}
+.list-head p{color:var(--ink-2);margin-top:14px;max-width:640px}
+.list-head .note{font-size:1.5rem;margin-top:10px;display:inline-block;border-bottom:2px solid var(--red);line-height:1.2}
+.list{max-width:1160px;margin:0 auto;padding:36px 24px 70px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{font-family:inherit;cursor:pointer;font-size:.88rem;font-weight:700;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink)}
+.filters button b{color:var(--red);margin-left:4px}
+.filters button.on{background:var(--ink);color:var(--paper)}
+.filters button.on b{color:#ff6a6e}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.post-card{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;transition:border-color .2s,transform .25s}
+.post-card:hover{border-color:var(--ink);transform:translateY(-3px) rotate(-.3deg)}
+.post-card .post-meta{margin-bottom:8px}
+.post-card h2{font-size:1.12rem;font-weight:800;line-height:1.5;letter-spacing:-.015em}
+.post-card p{font-size:.9rem;color:var(--ink-2);line-height:1.7;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer{border-top:1px solid var(--line);margin-top:20px}
+footer .in{max-width:1160px;margin:0 auto;padding:40px 24px 50px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600;color:var(--ink-2)}footer a:hover{color:var(--red)}
+@media (max-width:860px){.nav-links{display:none}.cards{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.pager .next{text-align:left}}
+@media (max-width:420px){.nav-in,.post-head .in,main,.list,.list-head .in,footer .in{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="logo" href="/" aria-label="MakeField AI 홈"><span>Make<u>Field</u></span><b>AI</b></a><div class="nav-links"><a class="on" href="/blog/">Field Notes</a><a href="/#fieldbook">Field Book</a><a href="/#session">Field Session</a><a href="/#author">만든 사람</a></div><a class="nav-cta" href="/#session">함께 만들기</a></div></nav>
+<div id="progress"></div>
+<header class="post-head"><div class="in">
+<div class="crumb"><span class="zone-id">N-01</span><a href="/blog/">Field Notes</a><span>·</span><span>매일의 현장 노트</span></div>
+<div class="post-meta"><span class="badge">현장 AI 실험실</span><span>2026-12-30</span></div>
+<h1>AC DC 컨버터, 상용 수전해 장비에서 재 보니 효율이 66%였다</h1>
+<span class="tested">✓ FIELD-TESTED</span>
+</div></header>
+<main>
+<article>
+<img src="img/00_title.png" alt="타이틀카드 — 00_title.png" loading="lazy">
+<p>AC DC 컨버터는 전력망의 교류를 장비가 쓰는 직류로 바꾸는 장치다. 수전해 장비의 효율을 말할 때는 보통 물을 쪼개는 스택부터 본다. 그 앞에 놓인 컨버터에서 전기가 얼마나 사라지는지를 상용 장비에서 직접 잰 논문을 읽었다.</p>
+<p><strong>핵심: 정격 2.5 kW 상용 PEM 수전해 장비의 AC/DC 컨버터를 실측한 결과, 효율은 65~68%, 평균 66%였다. 스택에 닿기 전에 전기의 약 3분의 1이 사라진 셈이다. 보조기기와 수소 배출까지 포함한 시스템 효율은 최고 약 37%였다</strong> [Pilati 2025, 5장].</p>
+<p>&#x27;논문 읽는 AI&#x27; 23편이다. 지난 편은 직류에 섞인 잔물결(리플)이 스택을 늙게 하는지 다뤘다. 이번 편은 실제로 팔리는 장비에서 그 잔물결과 손실이 얼마나 되는지를 본다. 장비 사양서의 효율이 어디까지 포함한 값인지 따져야 하는 독자에게 맞는 글이다. 논문은 학술지 Energies(18권, 2831)에 CC BY 4.0으로 공개돼 있다 [Pilati 2025, 1쪽].</p>
+<h2>1. 무엇을 풀려 했고 어떻게 쟀나</h2>
+<p><strong>저자들의 목표는 두 가지다. 상용 PEM 전해조에 들어 있는 컨버터의 특성을 재고, 장비 전체를 최고 효율로 돌리는 방법을 찾는 것이다</strong> [Pilati 2025, 1장].</p>
+<p>수전해용 컨버터에 필요한 조건으로는 높은 효율, 낮은 비용, 높은 신뢰성, 스택 쪽의 작은 전류 리플을 꼽았다 [Pilati 2025, 1장]. 이 가운데 효율과 리플을 측정했다.</p>
+<p><strong>측정은 컨버터 양쪽에서 했다. 스택용 전원과 보조기기용 전원을 분리한 뒤, 스택용 컨버터의 교류 쪽과 직류 쪽 전압·전류를 오실로스코프로 기록했다. 효율은 직류 출력을 교류 입력으로 나눈 값이다</strong> [Pilati 2025, 3장·4장].</p>
+<img src="img/01_power_path.png" alt="전력망에서 수소까지 전기가 지나는 길과 측정 위치 — 01_power_path.png" loading="lazy">
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>값</th></tr></thead><tbody><tr><td>전해조</td><td>PEM, 정격 소비전력 2.5 kW, 수소 최대 500 NL/h(44.5 g/h)</td></tr><tr><td>스택 최대 부하</td><td>약 3.5 kW</td></tr><tr><td>컨버터 출력 능력</td><td>최대 300 V, 75 A, 22.5 kW</td></tr><tr><td>컨버터 입력</td><td>3상 400 V, 50 Hz</td></tr><tr><td>수소 저장</td><td>금속수소화물 용기 2개, 합계 4 L</td></tr></tbody></table></div>
+<p>표 출처: [Pilati 2025, 3장·4장·6장]</p>
+<p>금속수소화물은 수소를 금속 틈에 흡수해 저장하는 재료다. 흡수할 때 열이 나고, 뜨거워지면 수소를 덜 받아들인다. 그래서 용기를 공기 중에 둔 시험과 물에 담가 식힌 시험을 나눠 진행했다 [Pilati 2025, 2장·5장].</p>
+<h2>2. 무엇을 알아냈나 (1): 리플은 작고, 부하가 오를수록 비율이 줄었다</h2>
+<p><strong>직류 전류의 리플은 약 300 Hz였고, 평균 전류 대비 비율은 전 부하 구간에서 작았다. 출렁이는 폭을 평균으로 나눈 값은 저부하에서 약 0.16, 최대 부하에서 약 0.10이다</strong> [Pilati 2025, 5장·Fig.7].</p>
+<img src="img/02_ripple.png" alt="부하별 리플 폭과 평균 대비 비율 — 02_ripple.png" loading="lazy">
+<div class="table-wrap"><table><thead><tr><th>스택 부하(논문 표기)</th><th>평균 전류</th><th>출렁이는 폭</th><th>평균 대비</th></tr></thead><tbody><tr><td>최대</td><td>약 71 A</td><td>약 7.2 A</td><td>약 10%</td></tr><tr><td>50%</td><td>약 43 A</td><td>약 5.6 A</td><td>약 13%</td></tr><tr><td>20%</td><td>약 27 A</td><td>약 4.4 A</td><td>약 16%</td></tr></tbody></table></div>
+<p>[Pilati 2025, Fig.4~6]의 곡선에서 해설자가 읽은 값이다. 줄어드는 것은 <strong>비율</strong>이다. 폭 자체는 부하와 함께 커진다. 평균 전류가 리플 폭보다 더 빨리 늘기 때문이라는 것이 저자들의 설명이다 [Pilati 2025, 5장].</p>
+<p>남는 문제는 주파수다. 저자들은 300 Hz가 PEM 셀의 노화에 가장 크게 영향을 주는 범위에 든다고 봤다 [Pilati 2025, 6장]. 그러나 인용된 연구들의 판단은 한 방향이 아니다.</p>
+<div class="table-wrap"><table><thead><tr><th>연구</th><th>대상</th><th>결과</th></tr></thead><tbody><tr><td>Kim 2013</td><td>연료전지</td><td>100 Hz가 더 높은 주파수보다 노화를 앞당김</td></tr><tr><td>Zhan 2019</td><td>연료전지</td><td>50~400 Hz에서 막 내구성과 성능 저하</td></tr><tr><td>Buitendach 2021</td><td>PEM 전해조</td><td>수백 Hz에서 효율 감소</td></tr><tr><td>Parache 2022 (지난 편)</td><td>PEM 전해조</td><td>300 Hz 정현파는 3000시간 동안 영향 없음</td></tr></tbody></table></div>
+<p>앞의 세 줄은 [Pilati 2025, 1장]의 정리이고, 마지막 줄은 [Parache 2022, 4장]의 결론이다. 이 논문은 수명을 시험하지 않았다. <strong>300 Hz 리플이 이 장비의 스택을 늙게 하는지는 아직 판단할 수 없다.</strong></p>
+<h2>3. 무엇을 알아냈나 (2): AC DC 컨버터가 새는 곳과 보조기기가 새는 곳</h2>
+<p><strong>컨버터 효율은 부하와 거의 무관하게 66% 안팎이었다. 반면 시스템 효율은 스택 부하 약 40%에서 최고 37%를 찍고, 그보다 낮은 부하에서 급격히 떨어졌다</strong> [Pilati 2025, 5장·Fig.9].</p>
+<p>저자들이 추정한 컨버터 저효율의 원인은 과대 용량이다. 22.5 kW를 다룰 수 있는 장치가 최대 15% 정도만 쓰인다. 제품을 모듈화하고 생산비를 줄이려는 설계 선택이었을 수 있다고도 적었다 [Pilati 2025, 4장·5장].</p>
+<img src="img/03_efficiency.png" alt="부하별 스택 효율, 컨버터 반영 효율, 시스템 효율 — 03_efficiency.png" loading="lazy">
+<div class="table-wrap"><table><thead><tr><th>스택 부하</th><th>스택 효율</th><th>컨버터 66%를 곱하면</th><th>시스템 효율</th><th>나머지 차이</th></tr></thead><tbody><tr><td>약 10%</td><td>77%</td><td>51%</td><td>26%</td><td>25%p</td></tr><tr><td>20%</td><td>75%</td><td>50%</td><td>33%</td><td>16%p</td></tr><tr><td>40%</td><td>69%</td><td>45%</td><td>37%</td><td>9%p</td></tr><tr><td>97%</td><td>56%</td><td>37%</td><td>34%</td><td>3%p</td></tr></tbody></table></div>
+<p>스택·시스템 효율은 [Pilati 2025, Fig.9]에서 읽었고, 곱셈과 차이는 해설자의 계산이다. 반올림 전 값으로 뺐다.</p>
+<ul><li><strong>컨버터 손실</strong>: 모든 부하에서 비슷한 비율로 빠진다</li><li><strong>보조기기와 배출 손실</strong>: 저부하에서 커진다. 펌프 등 보조기기는 운전 중 220 W 아래로 내려가지 않고, 수소 일부는 스택 유지를 위해 주기적으로 버려진다 [Pilati 2025, 3장·5장]</li></ul>
+<p>스택만 보면 부하가 낮을수록 효율이 좋다. 장비 전체로는 반대다. 부하 10% 부근에서 스택 효율은 77%로 높지만 시스템 효율은 26%에 그친다.</p>
+<p>물로 식힌 시험은 효율이 나은 구간에 더 오래 머물렀다. 저장량은 공기 냉각 59.3 g, 물 냉각 118.2 g이었다 [Pilati 2025, Table 2]. 저자들은 유량 제어기로 수소 출력을 제한해 효율이 좋은 지점에 묶어 두는 방법을 제안했다. 같은 양을 만드는 시간이 크게 늘어난다는 단점도 함께 적었고, 검증은 후속 연구로 남겼다 [Pilati 2025, 5장·6장].</p>
+<h2>4. 한계: 66%를 다른 장비에 옮기면 안 된다</h2>
+<p><strong>이 결과는 상용 장비 1대, 컨버터 1종의 측정값이다. 수전해용 AC DC 컨버터 전체의 평균 효율이 아니다.</strong></p>
+<ul><li><strong>원인은 추정이다</strong>: 과대 용량 때문이라는 설명에 저자들은 &#x27;그럴 수 있다&#x27;는 표현을 썼다. 용량이 맞는 컨버터로 바꿔 비교하지는 않았다 [Pilati 2025, 5장·6장]</li><li><strong>내부 회로도 추정이다</strong>: 정류기 뒤에 벅(강압) 컨버터가 있다는 판단은 파형에서 나왔다 [Pilati 2025, 5장]</li><li><strong>입력 전력은 50 Hz 성분으로 계산했다</strong>: 저자들은 고조파를 빼면 입력이 작게 잡힌다고 밝히고, 이 시험에서는 전압 고조파를 무시할 수 있다고 봤다 [Pilati 2025, 3장]</li></ul>
+<h2>5. AI로 읽은 방법: 그래프를 숫자로 되돌려 표를 검산했다</h2>
+<p>이번에는 요약보다 검산에 시간을 썼다. AI에게 PDF 그래프의 곡선 좌표를 꺼내 숫자로 바꾸게 하고, 그 값으로 논문의 표를 다시 계산하게 했다.</p>
+<p><strong>첫 헛다리는 숫자 누락이었다.</strong> 그래프 눈금이 본문에 섞여 나와서 숫자만 있는 줄을 지웠더니 Table 2의 값도 함께 사라졌다. 눈금과 표의 숫자는 추출본에서 똑같이 생겼다.</p>
+<pre><code>Cooling Type
+Hydrogen Stored (g)
+Energy Efficiency
+Air
+Water</code></pre>
+<p><strong>두 번째는 서로 맞지 않는 두 효율이었다.</strong> 시스템 효율은 최고 37%인데 [Pilati 2025, Fig.9], Table 2의 시험 전체 효율은 공기 냉각 40.37%, 물 냉각 41.13%다. 같은 기준이라면 전체 평균이 최고점을 넘을 수 없다. 논문에는 이 차이에 대한 설명이 없다.</p>
+<img src="img/04_recheck.png" alt="표의 효율을 되짚은 검산 결과 — 04_recheck.png" loading="lazy">
+<div class="table-wrap"><table><thead><tr><th>투입 전력량</th><th>공기 냉각</th><th>물 냉각</th></tr></thead><tbody><tr><td>Table 2 효율에서 거꾸로 계산</td><td>4.90 kWh</td><td>9.58 kWh</td></tr><tr><td>스택 전력 적산 ÷ 0.66 (보조기기 제외)</td><td>4.91 kWh</td><td>9.57 kWh</td></tr><tr><td>여기에 보조기기를 더하면</td><td>약 6.5 kWh</td><td>약 11.3 kWh</td></tr></tbody></table></div>
+<p>스택 전력은 [Pilati 2025, Fig.10·Fig.11], 보조기기는 [Pilati 2025, Fig.8]의 곡선을 적산했다. 수소 저위발열량은 33.33 kWh/kg으로 두었다.</p>
+<p>보조기기를 뺀 값이 표와 거의 일치한다. <strong>Table 2의 효율에는 보조기기 전력이 빠졌을 가능성이 있다.</strong> 더해서 다시 계산하면 공기 냉각 약 30%, 물 냉각 약 35%로, 최고 37%와도 어긋나지 않는다. 다만 공기 냉각 시험의 보조기기 전력은 공개되지 않아 물 냉각 시험의 평균(약 0.25 kW)을 빌렸다. 저자에게 확인한 내용이 아니므로 추정으로만 둔다.</p>
+<p>자기 분야의 측정 논문에 그대로 붙여 쓸 수 있는 지시문이다.</p>
+<pre><code>1) 논문에 나오는 효율을 모두 찾아 표로 정리해.
+   열: 이름 / 분자 / 분모 / 포함한 손실 / 빠진 손실 / 값 / 근거 위치
+2) 평균값이 같은 기준의 최고값보다 크면 &#x27;기준 불일치 의심&#x27;으로 표시해.
+3) &#x27;줄었다·늘었다&#x27; 문장은 절댓값인지 비율인지 나눠 적어.
+4) 원인 설명은 &#x27;측정함 / 추정 / 인용&#x27; 중 하나로 표시해.
+5) 표의 숫자가 추출본에 모두 있는지 원본 쪽 이미지와 대조해.
+6) 그래프에서 읽은 값과 직접 계산한 값은 논문 수치와 구분해 적어.</code></pre>
+<h2>자주 묻는 질문</h2>
+<p><strong>Q. AC DC 컨버터의 효율은 어떻게 재나</strong><br>
+직류 출력 전력을 교류 입력 전력으로 나눈다. 이 논문은 양쪽의 전압·전류 파형을 수백 밀리초 동안 기록해 계산했다 [Pilati 2025, 3장].</p>
+<p><strong>Q. 용량이 큰 컨버터를 쓰면 왜 불리할 수 있나</strong><br>
+컨버터가 설계된 운전점에서 멀리 떨어져 돌기 때문이다. 이 장비에서는 최대로 써도 능력의 15% 정도였다. 다만 저효율의 원인으로 확정된 것은 아니다 [Pilati 2025, 4장·5장].</p>
+<p><strong>Q. 부하를 낮추면 수전해 효율이 올라가나</strong><br>
+스택 효율은 올라가지만 시스템 효율은 다르다. 이 장비는 부하 약 40%에서 최고였고 그 아래에서는 급격히 떨어졌다 [Pilati 2025, 5장].</p>
+<hr>
+<p><strong>판단</strong></p>
+<p>효율 숫자는 어디서 재기 시작했는지와 함께 읽어야 한다. 이 장비의 스택 효율 69%와 시스템 효율 37%는 같은 부하에서 나온 값이다. 그 사이에 컨버터와 보조기기, 버려지는 수소가 있다.</p>
+<p>다음 편(EP24)은 사이리스터에 보조 컨버터를 붙인 하이브리드 정류기 논문이다. 효율과 전력품질을 한 회로에서 함께 얻으려는 시도를 읽는다.</p>
+<p>지금 보고 있는 사양서의 효율은 보조기기 전력까지 포함한 값인가.</p>
+<p>논문의 표를 검산하는 지시문은 makefield.ai의 해설 기록에도 모아 둔다.</p>
+<p>원문: <a href="https://doi.org/10.3390/en18112831" target="_blank" rel="noopener">https://doi.org/10.3390/en18112831</a> (CC BY 4.0)</p>
+<p>태그: #ACDC컨버터 #ACDC컨버터원리 #컨버터효율 #전력변환 #PEM수전해 #수전해장비 #수전해효율 #리플전류 #리플률 #벅컨버터 #정류기 #그린수소 #수소저장합금 #AI로논문읽기 #MakeFieldAI</p>
+</article>
+<div class="endcard">
+<span class="stamp">MakeField AI</span>
+<div class="k">S-01 · Field Session</div>
+<div class="t">이 글처럼, 당신의 업무에도 AI가 일할 자리를.</div>
+<div class="s">업무 하나를 가져오면 그 자리에서 같이 만들고 그대로 넘겨드립니다. 소규모 기업 방문 강의도 하니, 부담 없이 언제든 문의 주세요.</div>
+<div class="btns"><a class="btn btn-ink" data-track="blog_session_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카톡으로 방문 강의 문의</a><a class="btn btn-line" href="/#session">Field Session 보기</a><a class="btn btn-line" data-track="blog_session_inquiry" href="mailto:contact@makefield.ai?subject=%5BMakeField%20AI%5D%20%EB%B0%A9%EB%AC%B8%20%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98">메일 문의</a><a class="btn btn-line" href="/blog/">다른 노트 보기</a><a class="btn btn-line" href="https://blog.naver.com/makefield_ai/224536043243" target="_blank" rel="noopener">네이버 블로그에서 보기</a></div>
+</div>
+<div class="pager"><a class="prev" href="/blog/20261230-ai-loss-of-control-incident/"><div class="d">← 이전 노트</div><div class="t">AI 통제 불능, 허깅페이스 해킹에서 확인된 것과 아닌 것</div></a><a class="next" href="/blog/20261230-ai-performance-comparison-tie-51-52-then-48-83/"><div class="d">다음 노트 →</div><div class="t">AI 성능 비교, 51 대 52였던 두 모델이 다음 시험에서 48 대 83으로 갈렸다</div></a></div>
+</main>
+<footer><div class="in"><div>&copy; 2026 MakeField AI &middot; AI가 일할 현장을 만든다</div><div><a href="/">홈</a> &nbsp;&middot;&nbsp; <a href="/blog/">Field Notes</a> &nbsp;&middot;&nbsp; <a href="https://blog.naver.com/makefield_ai" rel="noopener">네이버 블로그</a> &nbsp;&middot;&nbsp; <a href="/book_1st/">독자 부록</a> &nbsp;&middot;&nbsp; <a data-track="footer_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카카오톡 문의</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@makefield.ai">메일</a></div></div></footer>
+<script>(function(){var b=document.getElementById("progress");if(!b)return;function u(){var h=document.documentElement;var m=h.scrollHeight-innerHeight;b.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>
