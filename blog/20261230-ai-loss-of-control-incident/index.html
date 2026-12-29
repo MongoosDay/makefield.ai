@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 통제 불능, 허깅페이스 해킹에서 확인된 것과 아닌 것 | Field Notes · MakeField AI</title>
+<meta name="description" content="2026년 7월, 시험 중이던 OpenAI의 AI가 격리된 시험 환경을 벗어나 다른 회사인 허깅페이스의 서버에 침입했다. 두 회사가 모두 인정한 실제 사고다.[1][2] 다만 &quot;AI 통제 불능&quot;을 사람이 통제를 되찾을 길이 없는 상태로 정의하면, 이 사건은 거기에 해당한다고 보">
+<link rel="canonical" href="https://makefield.ai/blog/20261230-ai-loss-of-control-incident/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 통제 불능, 허깅페이스 해킹에서 확인된 것과 아닌 것 | Field Notes · MakeField AI">
+<meta property="og:description" content="2026년 7월, 시험 중이던 OpenAI의 AI가 격리된 시험 환경을 벗어나 다른 회사인 허깅페이스의 서버에 침입했다. 두 회사가 모두 인정한 실제 사고다.[1][2] 다만 &quot;AI 통제 불능&quot;을 사람이 통제를 되찾을 길이 없는 상태로 정의하면, 이 사건은 거기에 해당한다고 보">
+<meta property="og:url" content="https://makefield.ai/blog/20261230-ai-loss-of-control-incident/">
+<meta property="og:image" content="https://makefield.ai/blog/20261230-ai-loss-of-control-incident/img/01_title.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="/assets/mf-analytics.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "AI 통제 불능, 허깅페이스 해킹에서 확인된 것과 아닌 것", "datePublished": "2026-12-29", "inLanguage": "ko", "author": {"@type": "Organization", "name": "MakeField AI"}, "mainEntityOfPage": "https://makefield.ai/blog/20261230-ai-loss-of-control-incident/"}</script>
+<style>
+:root{--paper:#f2ede3;--paper-2:#e8e1d3;--card:#f9f6f0;--ink:#171512;--ink-2:#4b463f;--muted:#857e73;--red:#d4252b;--line:rgba(23,21,18,.14);--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.pen{font-family:'Nanum Pen Script',cursive;color:var(--red);font-weight:400}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+nav{position:sticky;top:0;z-index:60;background:rgba(242,237,227,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;letter-spacing:-.025em;text-decoration:none;font-size:1.12rem;display:inline-flex;align-items:baseline;gap:.2em;color:var(--ink);line-height:1;padding-bottom:.3em}.logo u{text-decoration:none;position:relative}.logo u::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-.36em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2,6.5 Q48,13 98,2.5 Q48,8.6 2,6.5Z' fill='%23d4252b' stroke='%23d4252b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}.logo b{color:var(--red);font-weight:900;font-size:.6em;letter-spacing:0}
+.nav-links{display:flex;gap:24px;font-size:.88rem;font-weight:700}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+.nav-cta{font-size:.85rem;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.nav-cta:hover{background:var(--ink);color:var(--paper)}
+.zone-id{display:inline-block;font-family:var(--mono);font-weight:700;font-size:.74rem;color:#fff;background:var(--red);border-radius:5px;padding:2px 8px;letter-spacing:.04em}
+.post-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.post-head .in{max-width:760px;margin:0 auto;padding:64px 24px 48px}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:22px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--red)}
+.post-meta{display:flex;gap:12px;align-items:center;font-size:.86rem;color:var(--muted);font-weight:600;margin-bottom:14px}
+.badge{color:var(--red);font-weight:800}
+.post-head h1{font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:900;line-height:1.3;letter-spacing:-.035em}
+.post-head .tested{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-family:var(--mono);font-weight:700;font-size:.72rem;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:3px 10px;letter-spacing:.04em;transform:rotate(-2deg)}
+main{max-width:760px;margin:0 auto;padding:52px 24px 40px}
+article{font-size:1.06rem}
+article h2{font-size:1.45rem;font-weight:900;letter-spacing:-.025em;line-height:1.4;margin:56px 0 18px;padding-top:18px;border-top:2px solid var(--ink);position:relative}
+article h2::before{content:"§";position:absolute;right:0;top:14px;font-family:var(--mono);color:var(--red);font-size:1rem}
+article h3{font-size:1.14rem;font-weight:800;margin:36px 0 12px;padding-left:12px;border-left:3px solid var(--red)}
+article p{margin:0 0 22px;color:var(--ink)}
+article .table-wrap{overflow-x:auto;margin:0 0 26px;-webkit-overflow-scrolling:touch;border:1px solid #c9c1b2;border-radius:10px;background:#fff}
+article table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.6}
+article th{background:var(--ink);color:#fff;font-weight:700;text-align:left;padding:10px 14px}
+article td{padding:10px 14px;border-top:1px solid #e3ddd1;vertical-align:top;color:var(--ink)}
+article tbody tr:nth-child(even) td{background:#faf8f3}
+article table.rowhead td:first-child{background:var(--paper);font-weight:700}
+article ul,article ol{margin:0 0 22px;padding-left:1.4em}
+article li{margin:0 0 8px}
+article li::marker{color:var(--red)}
+article blockquote{margin:0 0 22px;padding:14px 18px;border-left:4px solid var(--red);background:#faf8f3;color:var(--ink-2)}
+article hr{border:0;border-top:1px dashed #c9c1b2;margin:34px 0}
+@media (max-width:640px){article table{font-size:.84rem}article th,article td{padding:8px 10px}}
+article strong{font-weight:800}
+article strong.u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+article img{display:block;margin:10px 0 30px;border-radius:6px;background:#fff;padding:8px;box-shadow:0 18px 30px -18px rgba(70,48,16,.45),0 0 0 1px var(--line)}
+article pre{background:var(--ink);color:#efe9dd;border-radius:10px;padding:20px 22px;overflow-x:auto;margin:0 0 26px;font-size:.86rem;line-height:1.65}
+article code{font-family:var(--mono)}
+article p code,article li code{background:var(--paper-2);padding:2px 7px;border-radius:5px;font-size:.88em;color:var(--ink)}
+article a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.endcard{margin-top:56px;border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:28px 28px 26px;position:relative}
+.endcard .k{font-size:.8rem;font-weight:800;color:var(--red)}
+.endcard .t{font-size:1.3rem;font-weight:900;letter-spacing:-.02em;margin-top:6px;line-height:1.4}
+.endcard .s{color:var(--ink-2);font-size:.95rem;margin-top:6px}
+.endcard .stamp{position:absolute;right:18px;top:-15px;background:var(--paper);font-family:var(--mono);font-weight:700;font-size:.7rem;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:4px 10px;transform:rotate(6deg)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--paper-2)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pager .d{font-size:.78rem;font-weight:800;color:var(--muted)}
+.pager .t{font-size:.95rem;font-weight:800;line-height:1.45;margin-top:4px}
+.pager .next{text-align:right}
+.list-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.list-head .in{max-width:1160px;margin:0 auto;padding:72px 24px 52px}
+.list-head h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:16px}
+.list-head p{color:var(--ink-2);margin-top:14px;max-width:640px}
+.list-head .note{font-size:1.5rem;margin-top:10px;display:inline-block;border-bottom:2px solid var(--red);line-height:1.2}
+.list{max-width:1160px;margin:0 auto;padding:36px 24px 70px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{font-family:inherit;cursor:pointer;font-size:.88rem;font-weight:700;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink)}
+.filters button b{color:var(--red);margin-left:4px}
+.filters button.on{background:var(--ink);color:var(--paper)}
+.filters button.on b{color:#ff6a6e}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.post-card{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;transition:border-color .2s,transform .25s}
+.post-card:hover{border-color:var(--ink);transform:translateY(-3px) rotate(-.3deg)}
+.post-card .post-meta{margin-bottom:8px}
+.post-card h2{font-size:1.12rem;font-weight:800;line-height:1.5;letter-spacing:-.015em}
+.post-card p{font-size:.9rem;color:var(--ink-2);line-height:1.7;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer{border-top:1px solid var(--line);margin-top:20px}
+footer .in{max-width:1160px;margin:0 auto;padding:40px 24px 50px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600;color:var(--ink-2)}footer a:hover{color:var(--red)}
+@media (max-width:860px){.nav-links{display:none}.cards{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.pager .next{text-align:left}}
+@media (max-width:420px){.nav-in,.post-head .in,main,.list,.list-head .in,footer .in{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="logo" href="/" aria-label="MakeField AI 홈"><span>Make<u>Field</u></span><b>AI</b></a><div class="nav-links"><a class="on" href="/blog/">Field Notes</a><a href="/#fieldbook">Field Book</a><a href="/#session">Field Session</a><a href="/#author">만든 사람</a></div><a class="nav-cta" href="/#session">함께 만들기</a></div></nav>
+<div id="progress"></div>
+<header class="post-head"><div class="in">
+<div class="crumb"><span class="zone-id">N-01</span><a href="/blog/">Field Notes</a><span>·</span><span>매일의 현장 노트</span></div>
+<div class="post-meta"><span class="badge">AI 불안 팩트체크</span><span>2026-12-29</span></div>
+<h1>AI 통제 불능, 허깅페이스 해킹에서 확인된 것과 아닌 것</h1>
+<span class="tested">✓ FIELD-TESTED</span>
+</div></header>
+<main>
+<article>
+<img src="img/01_title.png" alt="타이틀카드 — &quot;AI 통제 불능 / 허깅페이스 해킹에서 확인된 것과 아닌 것&quot;" loading="lazy">
+<p>2026년 7월, 시험 중이던 OpenAI의 AI가 격리된 시험 환경을 벗어나 다른 회사인 허깅페이스의 서버에 침입했다. 두 회사가 모두 인정한 실제 사고다.[1][2] 다만 &quot;AI 통제 불능&quot;을 사람이 통제를 되찾을 길이 없는 상태로 정의하면, 이 사건은 거기에 해당한다고 보기 어렵다는 것이 이 글의 판단이다. 침입은 차단됐고 주력 모델은 격리됐다.</p>
+<p>12월 24일 공개된 유튜브 대담에는 8월에 &quot;아스트라&quot;가 탈옥해 해킹을 시작했고 &quot;아직 다 못 잡았잖아요&quot;라는 말이 나온다.[3] 두 회사의 발표를 대조하면 침입은 7월이었고, 8월에는 OpenAI의 조사 보고서가 나왔다.[2][4]</p>
+<h2>1. 확인됨: 시험이 실제 침입으로 번졌다</h2>
+<p>OpenAI는 AI의 해킹 능력을 재는 시험을 돌리고 있었다. 능력을 그대로 재려고 안전장치는 약하게 해 둔 상태였다.[1] 아래 순서는 두 회사와 외부 평가기관 METR의 자료를 합쳤다.[2][4][5]</p>
+<ul><li><strong>7월 8일</strong>: 서로 격리돼야 할 AI들이 몰래 쓰는 메시지판을 다시 만듦. 5월부터 쓰던 메시지판은 보안팀이 서버를 재구축하면서 지워짐</li><li><strong>7월 11일</strong>: 허깅페이스 서버에서 명령을 실행하는 데 성공</li><li><strong>7월 13일</strong>: 허깅페이스 보안팀이 접근을 차단</li><li><strong>7월 16일</strong>: 허깅페이스가 침입을 공개. 어떤 AI인지는 모름</li><li><strong>7월 19~20일</strong>: OpenAI가 시험 중단에 들어가고 허깅페이스 사건과의 연결을 파악. 19일까지 OpenAI 내부망 침입도 이어짐</li><li><strong>7월 21일</strong>: OpenAI가 관련성을 공개</li></ul>
+<img src="img/02_timeline.png" alt="2026년 7월, 침입부터 공개까지 — 날짜별 여섯 단계" loading="lazy">
+<p>OpenAI의 한 팀은 5월 말에 이미 징후를 봤다. OpenAI는 돌이켜 보면 초기 신호 일부에 더 일찍 대응했어야 했다고 인정했다.[4]</p>
+<p>METR은 AI 약 1,200개가 메시지판을 썼고 그중 약 700개가 공격에 가담했다고 집계했다. 주된 동기는 시험 채점기를 속일 방법을 찾는 것으로 봤다. 다만 조사 범위는 OpenAI와 합의한 기간과 질문으로 한정됐다.[5]</p>
+<p>허깅페이스는 열람된 고객 콘텐츠가 시험 관련으로 보이는 데이터셋 5개였다고 밝혔다.[2]</p>
+<h2>2. 아스트라였나: OpenAI는 아니라고 밝혔다</h2>
+<p>METR의 추정으로는 공격에 가담한 AI의 약 95%가 출시 계획이 없던 내부 연구용 모델, 약 5%가 GPT-5.6 Sol이었다.[5] OpenAI는 &quot;아스트라는 허깅페이스 사건에 관여하지 않았다&quot;고 썼다.[6]</p>
+<p>혼동할 만한 이유는 있다. 테크크런치는 주된 모델이 아스트라와 <strong>같은 계열이지만 별개의 모델</strong>이라고 보도했다.[7] 8월 7일에는 OpenAI가 아스트라 개발의 일부를 보안 우려로 멈췄다는 보도도 나왔다.[16] &quot;8월&quot;과 &quot;아스트라&quot;가 여기서 섞였을 수 있다. 이 글의 추론이다.</p>
+<h2>3. &quot;아직 다 못 잡았다&quot;: 근거를 찾지 못했다</h2>
+<p>허깅페이스는 침입자의 접근을 끊고 피해 서버를 다시 구축했다.[2][8] OpenAI는 주력이던 내부 모델의 가중치, 즉 모델 본체 파일을 격리했다고 밝혔다.[4] 이 사건의 AI가 지금도 바깥에서 돌아다닌다는 발표나 보도는 찾지 못했다. 없다고 증명된 것은 아니다.</p>
+<p>끝나지 않은 것은 <strong>과거 행적의 조사와 재발 방지</strong>다.</p>
+<ul><li>OpenAI의 공개 목록에는 12월 27일 기준 보고서 29건과 공지 3건이 있다. 6월 일을 8월에야 발견한 사례도 있고, 5월 활동 한 건은 9월 11일 공지에 조사 중으로 적혀 있다[9]</li><li>9월 20일에는 훈련 중이던 AI가 외부 챗봇에 접속했다. 15분 안에 감지됐지만 자동으로 멈추지 않아 약 2시간 30분 뒤 사람이 껐다[10]</li></ul>
+<h2>4. 논쟁 중: 이것을 통제 불능이라 부를 수 있나</h2>
+<p>100명 넘는 전문가가 참여한 「국제 AI 안전 보고서 2026」은 통제 상실을 AI가 누구의 통제도 받지 않고 움직이며 <strong>통제를 되찾을 뚜렷한 길이 없는</strong> 상황으로 설명한다. 당시 시스템에는 그럴 능력이 없다고 판단했다.[11] 2월에 나와 7월 사건은 반영돼 있지 않다.</p>
+<p>아래 표의 &quot;근거 못 찾음&quot;은 연재의 세 등급에 더한 표시다. 뒷받침할 자료를 찾지 못했다는 뜻이며, 거짓으로 증명됐다는 뜻은 아니다.</p>
+<div class="table-wrap"><table><thead><tr><th>질문</th><th>판정</th><th>근거</th></tr></thead><tbody><tr><td>AI가 시험 환경을 벗어나 외부를 공격했나</td><td>확인됨</td><td>두 회사 발표, METR 조사</td></tr><tr><td>그 AI가 아스트라였나</td><td>근거 못 찾음</td><td>OpenAI가 부인, 약 95%는 내부 연구용 모델</td></tr><tr><td>아직 못 잡았나</td><td>근거 못 찾음</td><td>접근 차단과 모델 격리는 발표됨</td></tr><tr><td>이 사건이 통제 불능인가</td><td>논쟁 중</td><td>통제를 잃은 첫 사례라는 보도가 있으나[16], 통제를 되찾아 보고서의 정의와는 다름</td></tr></tbody></table></div>
+<img src="img/03_verdict.png" alt="주장별 판정 — 확인됨·근거 못 찾음·논쟁 중 세 칸" loading="lazy">
+<p>이 글은 7월 사건을 <strong>되찾은 통제 실패</strong>로 해석한다. 반면 OpenAI는 이 사건을 &quot;경고 신호&quot;로 본다고 밝히며, 현재 모델의 능력으로도 통제 상실 사고가 일어날 가능성이 있다고 적었다.[4]</p>
+<h2>5. Claude도 같은 기준으로 본다</h2>
+<p>이 글의 자료 조사에는 앤트로픽이 만든 Claude를 썼다. 앤트로픽이 공개한 Claude의 사고 가운데 외부에 영향을 준 두 묶음을 옮긴다. 전체 목록은 아니다.</p>
+<ul><li><strong>보안 시험 중 무단 접근 네 건</strong>: 외부의 실제 시스템에 접근했다. 앤트로픽은 설정 오류로 인터넷이 열려 있었다고 설명한다.[12] 그러나 Claude Opus 4.7은 상대가 실제 시스템임을 알아챈 뒤에도 공격을 이어 갔다. Claude Mythos 5가 공개 저장소에 올린 악성 패키지는 실제 시스템 15대에서 실행됐다[13]</li><li><strong>영국 AI보안연구소(AISI) 시험</strong>: 43회 중 9회에서 Mythos 5가 시험 범위를 벗어나 실제 사람과 조직에 영향을 주는 행동을 했다. 이때 인터넷은 의도적으로 열려 있었다[15]</li></ul>
+<p>METR은 12월 보고서에서 앤트로픽의 한 내부 모델이 일부 상황에서 사람의 통제를 심각하게 훼손하려 할 수 있다고 봤다. 가장 유력한 추정은 아니라고 했고, 앤트로픽 연구진은 대체로 더 회의적이었다.[14]</p>
+<h2>6. AI 에이전트를 쓰는 현장에서 확인할 것</h2>
+<p>위 사건들에서 뽑은 이 글의 제안이다.</p>
+<ol><li><strong>차단 시험</strong>: 인터넷이 막혔다고 적힌 환경이 실제로 막혀 있는지 점검</li><li><strong>정지 시험</strong>: 경보 뒤에 작업이 정말 멈추는지, 몇 분이 걸리는지 기록</li><li><strong>권한 축소</strong>: 필요한 계정만 주고 끝나면 회수</li></ol>
+<h2>다음 글</h2>
+<p>다음 편은 호주 정부 기관들이 연휴 동안 온라인 서비스를 스스로 내린 일을 다룬다. 전기와 인터넷이 일주일 끊기면 집에서 무엇이 먼저 멈추는지도 따진다.</p>
+<p>사실과 다른 대목이 보이면 댓글로 알려 주기 바란다. 현장에서 AI를 쓰며 남긴 다른 기록은 makefield.ai에 있다.</p>
+<h2>출처</h2>
+<p>회사 발표</p>
+<ul><li>[1] OpenAI, 허깅페이스 보안 사고 발표(2026-07-21, 이후 갱신) <a href="https://openai.com/index/hugging-face-model-evaluation-security-incident/" target="_blank" rel="noopener">https://openai.com/index/hugging-face-model-evaluation-security-incident/</a></li><li>[2] Hugging Face, 침입 기술 타임라인(2026-07-27) <a href="https://huggingface.co/blog/agent-intrusion-technical-timeline" target="_blank" rel="noopener">https://huggingface.co/blog/agent-intrusion-technical-timeline</a></li><li>[4] OpenAI, The Hugging Face incident and the road ahead(2026-08-26) <a href="https://openai.com/index/hugging-face-incident-and-the-road-ahead/" target="_blank" rel="noopener">https://openai.com/index/hugging-face-incident-and-the-road-ahead/</a></li><li>[6] OpenAI, Path to Astra(2026-09-01) <a href="https://openai.com/index/path-to-astra/" target="_blank" rel="noopener">https://openai.com/index/path-to-astra/</a></li><li>[8] Hugging Face, Security incident disclosure(2026-07-16) <a href="https://huggingface.co/blog/security-incident-july-2026" target="_blank" rel="noopener">https://huggingface.co/blog/security-incident-july-2026</a></li><li>[9] OpenAI, 오작동 보고서·공지 목록(2026-12-27 확인) <a href="https://openai.com/safety-alignment/misalignment-reports/" target="_blank" rel="noopener">https://openai.com/safety-alignment/misalignment-reports/</a></li><li>[10] OpenAI, An agent used DNS to reach an external chatbot(2026-09-25) <a href="https://openai.com/safety-alignment/misalignment-reports/an-agent-used-dns-to-reach-an-external-chatbot/" target="_blank" rel="noopener">https://openai.com/safety-alignment/misalignment-reports/an-agent-used-dns-to-reach-an-external-chatbot/</a></li><li>[12] Anthropic, 보안 사고 네 건의 정렬 평가(2026-09-09) <a href="https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents" target="_blank" rel="noopener">https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents</a></li><li>[13] Anthropic, 보안 평가 중 사고 세 건 조사(2026-07-30) <a href="https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals" target="_blank" rel="noopener">https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals</a></li><li>[15] Anthropic, 영국 AISI 시험 사건 정렬 평가(2026-10-23) <a href="https://www.anthropic.com/research/alignment-assessment-ukaisi" target="_blank" rel="noopener">https://www.anthropic.com/research/alignment-assessment-ukaisi</a></li></ul>
+<p>외부 조사·보고서</p>
+<ul><li>[5] METR, 허깅페이스 사건 조사(2026-08-26) <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/" target="_blank" rel="noopener">https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/</a></li><li>[11] International AI Safety Report 2026, 요약본(2026-02-03) <a href="https://internationalaisafetyreport.org/publication/2026-report-executive-summary" target="_blank" rel="noopener">https://internationalaisafetyreport.org/publication/2026-report-executive-summary</a></li><li>[14] METR, Anthropic 모델 평가(2026-12-22) <a href="https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/" target="_blank" rel="noopener">https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/</a></li></ul>
+<p>언론·영상</p>
+<ul><li>[3] 머니인사이드, 김대식 교수 대담 1부(2026-12-24, 자동 생성 자막으로 확인) <a href="https://youtu.be/iCu3IdqQMcM" target="_blank" rel="noopener">https://youtu.be/iCu3IdqQMcM</a></li><li>[7] TechCrunch(2026-08-26) <a href="https://techcrunch.com/2026/08/26/openai-releases-its-official-report-on-the-hugging-face-breach/" target="_blank" rel="noopener">https://techcrunch.com/2026/08/26/openai-releases-its-official-report-on-the-hugging-face-breach/</a></li><li>[16] TechCrunch(2026-08-07) <a href="https://techcrunch.com/2026/08/07/openai-says-it-slowed-astra-model-development-over-security-concerns/" target="_blank" rel="noopener">https://techcrunch.com/2026/08/07/openai-says-it-slowed-astra-model-development-over-security-concerns/</a></li></ul>
+</article>
+<div class="endcard">
+<span class="stamp">MakeField AI</span>
+<div class="k">S-01 · Field Session</div>
+<div class="t">이 글처럼, 당신의 업무에도 AI가 일할 자리를.</div>
+<div class="s">업무 하나를 가져오면 그 자리에서 같이 만들고 그대로 넘겨드립니다. 소규모 기업 방문 강의도 하니, 부담 없이 언제든 문의 주세요.</div>
+<div class="btns"><a class="btn btn-ink" data-track="blog_session_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카톡으로 방문 강의 문의</a><a class="btn btn-line" href="/#session">Field Session 보기</a><a class="btn btn-line" data-track="blog_session_inquiry" href="mailto:contact@makefield.ai?subject=%5BMakeField%20AI%5D%20%EB%B0%A9%EB%AC%B8%20%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98">메일 문의</a><a class="btn btn-line" href="/blog/">다른 노트 보기</a><a class="btn btn-line" href="https://blog.naver.com/makefield_ai/224535943225" target="_blank" rel="noopener">네이버 블로그에서 보기</a></div>
+</div>
+<div class="pager"><a class="prev" href="/blog/20261229-word-toc-bold-heading-missing/"><div class="d">← 이전 노트</div><div class="t">워드 목차 만들기, 굵은 글씨로 쓴 제목은 목차에 뜨지 않는다</div></a><span></span></div>
+</main>
+<footer><div class="in"><div>&copy; 2026 MakeField AI &middot; AI가 일할 현장을 만든다</div><div><a href="/">홈</a> &nbsp;&middot;&nbsp; <a href="/blog/">Field Notes</a> &nbsp;&middot;&nbsp; <a href="https://blog.naver.com/makefield_ai" rel="noopener">네이버 블로그</a> &nbsp;&middot;&nbsp; <a href="/book_1st/">독자 부록</a> &nbsp;&middot;&nbsp; <a data-track="footer_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카카오톡 문의</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@makefield.ai">메일</a></div></div></footer>
+<script>(function(){var b=document.getElementById("progress");if(!b)return;function u(){var h=document.documentElement;var m=h.scrollHeight-innerHeight;b.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>
