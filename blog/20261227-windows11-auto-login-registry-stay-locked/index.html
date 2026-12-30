@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>윈도우11 자동로그인 레지스트리, 비밀번호를 적지 않고 화면은 잠가 둔다 | Field Notes · MakeField AI</title>
+<meta name="description" content="시험 결과는 &#x27;본체 잠김&#x27;이었다. 원하던 상태 그대로다. 그런데 부팅 시각은 11시 37분, 시험을 시작하기 한 시간 전이었다. PC는 꺼진 적이 없었다.">
+<link rel="canonical" href="https://makefield.ai/blog/20261227-windows11-auto-login-registry-stay-locked/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="윈도우11 자동로그인 레지스트리, 비밀번호를 적지 않고 화면은 잠가 둔다 | Field Notes · MakeField AI">
+<meta property="og:description" content="시험 결과는 &#x27;본체 잠김&#x27;이었다. 원하던 상태 그대로다. 그런데 부팅 시각은 11시 37분, 시험을 시작하기 한 시간 전이었다. PC는 꺼진 적이 없었다.">
+<meta property="og:url" content="https://makefield.ai/blog/20261227-windows11-auto-login-registry-stay-locked/">
+<meta property="og:image" content="https://makefield.ai/blog/20261227-windows11-auto-login-registry-stay-locked/img/01_title.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="/assets/mf-analytics.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "윈도우11 자동로그인 레지스트리, 비밀번호를 적지 않고 화면은 잠가 둔다", "datePublished": "2026-12-31", "inLanguage": "ko", "author": {"@type": "Organization", "name": "MakeField AI"}, "mainEntityOfPage": "https://makefield.ai/blog/20261227-windows11-auto-login-registry-stay-locked/"}</script>
+<style>
+:root{--paper:#f2ede3;--paper-2:#e8e1d3;--card:#f9f6f0;--ink:#171512;--ink-2:#4b463f;--muted:#857e73;--red:#d4252b;--line:rgba(23,21,18,.14);--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.pen{font-family:'Nanum Pen Script',cursive;color:var(--red);font-weight:400}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+nav{position:sticky;top:0;z-index:60;background:rgba(242,237,227,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;letter-spacing:-.025em;text-decoration:none;font-size:1.12rem;display:inline-flex;align-items:baseline;gap:.2em;color:var(--ink);line-height:1;padding-bottom:.3em}.logo u{text-decoration:none;position:relative}.logo u::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-.36em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2,6.5 Q48,13 98,2.5 Q48,8.6 2,6.5Z' fill='%23d4252b' stroke='%23d4252b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}.logo b{color:var(--red);font-weight:900;font-size:.6em;letter-spacing:0}
+.nav-links{display:flex;gap:24px;font-size:.88rem;font-weight:700}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+.nav-cta{font-size:.85rem;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.nav-cta:hover{background:var(--ink);color:var(--paper)}
+.zone-id{display:inline-block;font-family:var(--mono);font-weight:700;font-size:.74rem;color:#fff;background:var(--red);border-radius:5px;padding:2px 8px;letter-spacing:.04em}
+.post-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.post-head .in{max-width:760px;margin:0 auto;padding:64px 24px 48px}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:22px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--red)}
+.post-meta{display:flex;gap:12px;align-items:center;font-size:.86rem;color:var(--muted);font-weight:600;margin-bottom:14px}
+.badge{color:var(--red);font-weight:800}
+.post-head h1{font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:900;line-height:1.3;letter-spacing:-.035em}
+.post-head .tested{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-family:var(--mono);font-weight:700;font-size:.72rem;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:3px 10px;letter-spacing:.04em;transform:rotate(-2deg)}
+main{max-width:760px;margin:0 auto;padding:52px 24px 40px}
+article{font-size:1.06rem}
+article h2{font-size:1.45rem;font-weight:900;letter-spacing:-.025em;line-height:1.4;margin:56px 0 18px;padding-top:18px;border-top:2px solid var(--ink);position:relative}
+article h2::before{content:"§";position:absolute;right:0;top:14px;font-family:var(--mono);color:var(--red);font-size:1rem}
+article h3{font-size:1.14rem;font-weight:800;margin:36px 0 12px;padding-left:12px;border-left:3px solid var(--red)}
+article p{margin:0 0 22px;color:var(--ink)}
+article .table-wrap{overflow-x:auto;margin:0 0 26px;-webkit-overflow-scrolling:touch;border:1px solid #c9c1b2;border-radius:10px;background:#fff}
+article table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.6}
+article th{background:var(--ink);color:#fff;font-weight:700;text-align:left;padding:10px 14px}
+article td{padding:10px 14px;border-top:1px solid #e3ddd1;vertical-align:top;color:var(--ink)}
+article tbody tr:nth-child(even) td{background:#faf8f3}
+article table.rowhead td:first-child{background:var(--paper);font-weight:700}
+article ul,article ol{margin:0 0 22px;padding-left:1.4em}
+article li{margin:0 0 8px}
+article li::marker{color:var(--red)}
+article blockquote{margin:0 0 22px;padding:14px 18px;border-left:4px solid var(--red);background:#faf8f3;color:var(--ink-2)}
+article hr{border:0;border-top:1px dashed #c9c1b2;margin:34px 0}
+@media (max-width:640px){article table{font-size:.84rem}article th,article td{padding:8px 10px}}
+article strong{font-weight:800}
+article strong.u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+article img{display:block;margin:10px 0 30px;border-radius:6px;background:#fff;padding:8px;box-shadow:0 18px 30px -18px rgba(70,48,16,.45),0 0 0 1px var(--line)}
+article pre{background:var(--ink);color:#efe9dd;border-radius:10px;padding:20px 22px;overflow-x:auto;margin:0 0 26px;font-size:.86rem;line-height:1.65}
+article code{font-family:var(--mono)}
+article p code,article li code{background:var(--paper-2);padding:2px 7px;border-radius:5px;font-size:.88em;color:var(--ink)}
+article a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.endcard{margin-top:56px;border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:28px 28px 26px;position:relative}
+.endcard .k{font-size:.8rem;font-weight:800;color:var(--red)}
+.endcard .t{font-size:1.3rem;font-weight:900;letter-spacing:-.02em;margin-top:6px;line-height:1.4}
+.endcard .s{color:var(--ink-2);font-size:.95rem;margin-top:6px}
+.endcard .stamp{position:absolute;right:18px;top:-15px;background:var(--paper);font-family:var(--mono);font-weight:700;font-size:.7rem;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:4px 10px;transform:rotate(6deg)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--paper-2)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pager .d{font-size:.78rem;font-weight:800;color:var(--muted)}
+.pager .t{font-size:.95rem;font-weight:800;line-height:1.45;margin-top:4px}
+.pager .next{text-align:right}
+.list-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.list-head .in{max-width:1160px;margin:0 auto;padding:72px 24px 52px}
+.list-head h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:16px}
+.list-head p{color:var(--ink-2);margin-top:14px;max-width:640px}
+.list-head .note{font-size:1.5rem;margin-top:10px;display:inline-block;border-bottom:2px solid var(--red);line-height:1.2}
+.list{max-width:1160px;margin:0 auto;padding:36px 24px 70px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{font-family:inherit;cursor:pointer;font-size:.88rem;font-weight:700;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink)}
+.filters button b{color:var(--red);margin-left:4px}
+.filters button.on{background:var(--ink);color:var(--paper)}
+.filters button.on b{color:#ff6a6e}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.post-card{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;transition:border-color .2s,transform .25s}
+.post-card:hover{border-color:var(--ink);transform:translateY(-3px) rotate(-.3deg)}
+.post-card .post-meta{margin-bottom:8px}
+.post-card h2{font-size:1.12rem;font-weight:800;line-height:1.5;letter-spacing:-.015em}
+.post-card p{font-size:.9rem;color:var(--ink-2);line-height:1.7;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer{border-top:1px solid var(--line);margin-top:20px}
+footer .in{max-width:1160px;margin:0 auto;padding:40px 24px 50px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600;color:var(--ink-2)}footer a:hover{color:var(--red)}
+@media (max-width:860px){.nav-links{display:none}.cards{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.pager .next{text-align:left}}
+@media (max-width:420px){.nav-in,.post-head .in,main,.list,.list-head .in,footer .in{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="logo" href="/" aria-label="MakeField AI 홈"><span>Make<u>Field</u></span><b>AI</b></a><div class="nav-links"><a class="on" href="/blog/">Field Notes</a><a href="/#fieldbook">Field Book</a><a href="/#session">Field Session</a><a href="/#author">만든 사람</a></div><a class="nav-cta" href="/#session">함께 만들기</a></div></nav>
+<div id="progress"></div>
+<header class="post-head"><div class="in">
+<div class="crumb"><span class="zone-id">N-01</span><a href="/blog/">Field Notes</a><span>·</span><span>매일의 현장 노트</span></div>
+<div class="post-meta"><span class="badge">막힐 때 해결</span><span>2026-12-31</span></div>
+<h1>윈도우11 자동로그인 레지스트리, 비밀번호를 적지 않고 화면은 잠가 둔다</h1>
+<span class="tested">✓ FIELD-TESTED</span>
+</div></header>
+<main>
+<article>
+<img src="img/01_title.png" alt="01_title.png 타이틀카드 — &quot;윈도우11 자동로그인 레지스트리 / 비밀번호를 적지 않고 화면은 잠가 둔다&quot;" loading="lazy">
+<p>시험 결과는 &#x27;본체 잠김&#x27;이었다. 원하던 상태 그대로다. 그런데 부팅 시각은 11시 37분, 시험을 시작하기 한 시간 전이었다. PC는 꺼진 적이 없었다.</p>
+<p><strong>윈도우11 자동로그인 레지스트리 값 두 개를 넣고 <code>shutdown /sg</code>로 끄면, 다음에 켤 때 윈도우가 로그인한 뒤 화면을 잠근다. 비밀번호를 레지스트리에 적을 필요가 없다.</strong> (2026년 12월 27일, 윈도우 11 Pro 개인 PC 1대 기준)</p>
+<p>제조 현장 자동화가 15년째 본업이고, 집에서는 데스크탑을 다른 PC에서 원격으로 켜서 쓴다. 켜면 34초 만에 접속은 됐지만, 로그인 전에는 파일 동기화도 화면을 쓰는 프로그램도 돌지 않았다. AI에게 준 조건은 두 가지였다. 로그인은 자동으로 하되 PC를 완전히 열어 두지는 않는 것이다. 원격 PC나 집 서버를 두고 같은 고민을 하는 사람을 위한 기록이다.</p>
+<h2>1. 널리 알려진 자동 로그인을 쓰지 않은 이유</h2>
+<p>화면이 열린 채로 남기 때문이다. 전원 버튼만 누르면 누구나 바탕화면을 쓴다. 방식별 차이는 이렇다.</p>
+<div class="table-wrap"><table><thead><tr><th>방식</th><th>비밀번호</th><th>켠 직후 화면</th><th>판단</th></tr></thead><tbody><tr><td>AutoAdminLogon 직접 입력</td><td>레지스트리에 평문</td><td>열림</td><td>제외</td></tr><tr><td>Autologon 도구</td><td>암호화 저장, 관리자는 복호화 가능</td><td>열림</td><td>AI의 첫 제안, 제외</td></tr><tr><td><strong>다시 시작 로그온(ARSO)</strong></td><td>따로 입력하지 않음</td><td><strong>잠김</strong></td><td>채택</td></tr></tbody></table></div>
+<p>저장 방식은 Microsoft 문서로 확인했다. AI도 처음에는 Autologon에 화면 잠금을 덧붙이자고 했다. 조건을 다시 준 뒤에 세 번째 방식으로 바꿨다.</p>
+<p>ARSO(Automatic Restart Sign-On)는 윈도우 업데이트로 재부팅한 뒤 마지막 사용자를 로그인시키고 화면을 잠그는 내장 기능이다.</p>
+<h2>2. 윈도우11 자동로그인 레지스트리 설정 방법</h2>
+<p>관리자 권한 PowerShell에서 값 두 개를 만든다. 둘 다 DWORD다.</p>
+<pre><code>$p = &#x27;HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System&#x27;
+New-ItemProperty $p DisableAutomaticRestartSignOn -Value 0 -PropertyType DWord -Force
+New-ItemProperty $p AutomaticRestartSignOnConfig -Value 1 -PropertyType DWord -Force</code></pre>
+<ul><li><strong>DisableAutomaticRestartSignOn = 0</strong>: 기능을 켠다.</li><li><strong>AutomaticRestartSignOnConfig = 1</strong>: BitLocker가 꺼져 있어도 동작한다. 0이면 BitLocker가 켜져 있을 때만 동작한다.</li></ul>
+<p>이 PC는 BitLocker가 꺼져 있어서 1을 넣었다. BitLocker를 쓴다면 0이 더 안전한 선택이다. 이 조합은 직접 시험하지 않았다.</p>
+<p>끄는 명령도 바꾼다. 끝의 <code>g</code>가 핵심이다.</p>
+<pre><code>shutdown /sg /t 0</code></pre>
+<p><code>/t</code>를 0보다 크게 주면 강제 종료(<code>/f</code>)가 함께 적용된다. 저장하지 않은 작업이 있을 수 있어 0으로 뒀다.</p>
+<h2>3. &#x27;본체 잠김&#x27;이 떴는데 왜 실패였나</h2>
+<p>성공한 상태와 아무 일도 없던 상태가 똑같이 보였다. 시험 전에도 화면은 잠겨 있었기 때문이다. 당시 출력을 줄여 옮긴다.</p>
+<pre><code>12:42:17  끄기
+          이미 켜져 있음
+12:43:49  본체 잠김
+          부팅 11:37:45 / 지금 12:43:58</code></pre>
+<p>AI는 여기서 통과로 보고하지 않고 부팅 시각을 함께 조회했다. 단서는 그 위에도 있었다. 껐다는 PC를 켜려는데 &#x27;이미 켜져 있음&#x27;이 나왔다.</p>
+<img src="img/02_same_locked_screen.png" alt="02_ 같은 &#x27;본체 잠김&#x27;, 다른 과정 — 위 줄 &#x27;시험 전 잠김 → 종료 안 됨 → 본체 잠김, 부팅 11:37 그대로&#x27;는 빨강 X. 아래 줄 &#x27;시험 전 잠김 → 꺼짐·켜짐 → 본체 잠김, 부팅 12:47로 바뀜&#x27;은 초록 체크. 빨간 펜 &#x27;마지막 화면은 같다&#x27;" loading="lazy">
+<p>재부팅 시험의 판정 기준은 <strong class="u">부팅 시각</strong>이다. 다음 한 줄로 확인한다.</p>
+<pre><code>(Get-CimInstance Win32_OperatingSystem).LastBootUpTime</code></pre>
+<h2>4. 원격 종료 오류 1191은 무엇인가</h2>
+<p>다른 사용자가 로그인해 있어 종료를 시작할 수 없다는 뜻이다. Microsoft 문서의 이름은 <code>ERROR_SHUTDOWN_USERS_LOGGED_ON</code>이다. 종료 코드를 출력하게 고치고 다시 시험하자 이 번호가 나왔다.</p>
+<pre><code>12:44:42  끄기
+          종료 요청 실패 1191</code></pre>
+<p>같은 계정이라도 SSH로 들어온 쪽과 본체에 로그인된 쪽은 따로 취급된 것으로 보인다. 강제 옵션을 붙이는 방법도 있지만, 저장하지 않은 작업을 잃을 수 있어 쓰지 않았다.</p>
+<p>대신 <strong class="u">예약 작업</strong>을 거쳤다. 로그인된 사용자의 세션 안에서 종료 명령이 실행되게 하는 방법이다. 작업 이름만 바꿔 정리하면 다음과 같다.</p>
+<pre><code>$u = &quot;$env:COMPUTERNAME\$env:USERNAME&quot;
+$who = New-ScheduledTaskPrincipal -UserId $u -LogonType Interactive -RunLevel Highest
+$run = New-ScheduledTaskAction -Execute shutdown.exe -Argument &#x27;/sg /t 0&#x27;
+Register-ScheduledTask -TaskName RemoteOff -Principal $who -Action $run -Force
+Start-ScheduledTask -TaskName RemoteOff</code></pre>
+<p>세 번째 시험에서 실제로 꺼졌다. 원격으로 켜는 데 31초가 걸렸고, 부팅 시각은 12시 47분으로 바뀌었다. 로그인과 잠금도 확인했다. 오후 1시 8분에 한 번 더 껐다 켰을 때도 결과가 같았다.</p>
+<img src="img/03_shutdown_path.png" alt="03_ 종료 명령이 지나는 길 — 위 줄 &#x27;SSH에서 바로 shutdown /sg → 오류 1191 → 안 꺼짐&#x27;은 빨강. 아래 줄 &#x27;SSH에서 예약 작업 실행 → 로그인된 세션에서 shutdown /sg → 꺼짐&#x27;은 초록 체크. 빨간 펜 &#x27;명령은 같고 실행 위치가 다르다&#x27;" loading="lazy">
+<p>남은 의문도 적는다. 첫 시험은 종료 코드를 남기지 않아 그때도 1191이었는지 알 수 없다. 성공한 시험에서는 끄기 직전에 화면 잠금도 잠시 풀었다. 잠긴 채 예약 작업만으로 꺼지는지는 따로 확인하지 않았다.</p>
+<h2>5. 적용 전에 확인할 위험</h2>
+<p><strong>비밀번호를 직접 적지 않는다는 말이 디스크에 아무것도 남지 않는다는 뜻은 아니다.</strong> Microsoft 문서에 따르면 ARSO는 로그인용 파생 자격 증명을 디스크에 저장했다가, 로그인에 성공하면 지운다. 꺼 둔 동안에는 남아 있다고 봐야 한다.</p>
+<ul><li>도난이 걱정되는 장소의 PC에는 쓰지 않는다. Microsoft도 이런 환경에는 권하지 않는다.</li><li>회사 PC는 보안 담당자의 확인 없이 바꾸지 않는다.</li><li>되돌리려면 추가한 값 두 개를 삭제한다. 이 PC에는 원래 없던 값이다. 이미 값이 있던 PC라면 먼저 적어 둔다.</li></ul>
+<img src="img/04_reboot_test_order.png" alt="04_ 재부팅 시험 순서 — 카드 5장 &#x27;부팅 시각 기록 → 종료 코드 확인 → 응답 끊김 확인 → 켜고 부팅 시각 비교 → 로그인·잠금 확인&#x27;. 네 번째 카드 초록 테두리, 빨간 펜 &#x27;첫 시험은 여기서 걸렸다&#x27;" loading="lazy">
+<p>시험은 다음 순서로 한다.</p>
+<ol><li>끄기 전 부팅 시각을 적는다.</li><li>종료 명령이 오류 번호를 돌려주는지 본다.</li><li>PC의 응답이 실제로 끊겼는지 확인한다.</li><li>켠 뒤 부팅 시각이 바뀌었는지 비교한다.</li><li>그다음에 로그인과 화면 잠금을 확인한다.</li></ol>
+<h2>6. 자주 나오는 질문</h2>
+<p><strong>Q. 시작 메뉴에서 끄거나 정전이 나도 자동 로그인되나</strong></p>
+<p>두 경우 모두 시험하지 않았다. 문서상 회사 계정에 묶이지 않은 PC는 사용자가 직접 끈 경우도 대상이다. 다만 확인 전까지는 직접 로그인해야 한다고 보고 운용한다.</p>
+<p><strong>Q. 로그아웃한 뒤 꺼도 되나</strong></p>
+<p>안 된다. 마지막 사용자가 로그아웃하지 않은 상태에서 껐을 때만 동작한다.</p>
+<p><strong>Q. PIN을 쓰는 PC에서 비밀번호를 물어보나</strong></p>
+<p>이번 설정 과정에서는 PIN도 비밀번호도 입력하지 않았다. Microsoft 계정으로 로그인해 둔 PC였다.</p>
+<hr>
+<p>이번에 고친 것은 설정값보다 합격 기준이었다. 끄기 도구에는 실제로 꺼졌는지 확인하는 단계를 넣었고, 꺼지지 않으면 실패로 알린다. 재부팅 때문에 예약 작업이 빠지는 문제는 <a href="https://blog.naver.com/makefield_ai/224514943543" target="_blank" rel="noopener">윈도우 업데이트 활성 시간 글</a>에서 다뤘다.</p>
+<p>집 PC 여러 대에 AI 작업을 나눠 맡기는 과정은 makefield.ai에 기록한다.</p>
+<p><strong>출처</strong></p>
+<ul><li>실측: 2026년 12월 27일 개인 PC의 종료·부팅 기록. PC 이름과 주소는 뺐다.</li><li>Microsoft Learn <a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/component-updates/winlogon-automatic-restart-sign-on--arso-" target="_blank" rel="noopener">Winlogon 자동 다시 시작 로그온(ARSO)</a> (12월 27일 확인)</li><li>Microsoft Learn의 shutdown, 시스템 오류 코드 1000~1299, 자동 로그온 설정, Sysinternals Autologon 문서 (같은 날 확인)</li></ul>
+<p>태그: #윈도우11자동로그인레지스트리 #윈도우11자동로그인 #윈도우자동로그인 #윈도우자동로그인설정 #자동로그인화면잠금 #윈도우11레지스트리 #shutdown명령어 #오류1191 #원격종료 #원격부팅 #WOL #작업스케줄러 #PowerShell #현장엔지니어 #MakeFieldAI</p>
+</article>
+<div class="endcard">
+<span class="stamp">MakeField AI</span>
+<div class="k">S-01 · Field Session</div>
+<div class="t">이 글처럼, 당신의 업무에도 AI가 일할 자리를.</div>
+<div class="s">업무 하나를 가져오면 그 자리에서 같이 만들고 그대로 넘겨드립니다. 소규모 기업 방문 강의도 하니, 부담 없이 언제든 문의 주세요.</div>
+<div class="btns"><a class="btn btn-ink" data-track="blog_session_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카톡으로 방문 강의 문의</a><a class="btn btn-line" href="/#session">Field Session 보기</a><a class="btn btn-line" data-track="blog_session_inquiry" href="mailto:contact@makefield.ai?subject=%5BMakeField%20AI%5D%20%EB%B0%A9%EB%AC%B8%20%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98">메일 문의</a><a class="btn btn-line" href="/blog/">다른 노트 보기</a><a class="btn btn-line" href="https://blog.naver.com/makefield_ai/224537475747" target="_blank" rel="noopener">네이버 블로그에서 보기</a></div>
+</div>
+<div class="pager"><a class="prev" href="/blog/20261231-power-internet-outage-checklist/"><div class="d">← 이전 노트</div><div class="t">정전 대비 체크리스트, 인터넷까지 끊기면 무엇이 멈추나</div></a><a class="next" href="/blog/20261231-ai-datacenter-commissioning-duration/"><div class="d">다음 노트 →</div><div class="t">AI 데이터센터 커미셔닝 기간, 수랭이면 통합시험이 4~6주에서 10~14주로 는다</div></a></div>
+</main>
+<footer><div class="in"><div>&copy; 2026 MakeField AI &middot; AI가 일할 현장을 만든다</div><div><a href="/">홈</a> &nbsp;&middot;&nbsp; <a href="/blog/">Field Notes</a> &nbsp;&middot;&nbsp; <a href="https://blog.naver.com/makefield_ai" rel="noopener">네이버 블로그</a> &nbsp;&middot;&nbsp; <a href="/book_1st/">독자 부록</a> &nbsp;&middot;&nbsp; <a data-track="footer_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카카오톡 문의</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@makefield.ai">메일</a></div></div></footer>
+<script>(function(){var b=document.getElementById("progress");if(!b)return;function u(){var h=document.documentElement;var m=h.scrollHeight-innerHeight;b.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>
