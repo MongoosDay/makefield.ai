@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>엑셀 그래프 만들기, 새 거래처 200만 원이 그래프에서 빠졌다 | Field Notes · MakeField AI</title>
+<meta name="description" content="엑셀 그래프 만들기를 AI에 맡기자 표와 그래프가 든 파일이 약 2분 만에 나왔다. 숫자도 모두 맞았다. 문제는 그 파일에 새 자료를 넣었을 때 생겼다.">
+<link rel="canonical" href="https://makefield.ai/blog/20270101-excel-graph-new-vendor-missing/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="엑셀 그래프 만들기, 새 거래처 200만 원이 그래프에서 빠졌다 | Field Notes · MakeField AI">
+<meta property="og:description" content="엑셀 그래프 만들기를 AI에 맡기자 표와 그래프가 든 파일이 약 2분 만에 나왔다. 숫자도 모두 맞았다. 문제는 그 파일에 새 자료를 넣었을 때 생겼다.">
+<meta property="og:url" content="https://makefield.ai/blog/20270101-excel-graph-new-vendor-missing/">
+<meta property="og:image" content="https://makefield.ai/blog/20270101-excel-graph-new-vendor-missing/img/01_.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="/assets/mf-analytics.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "엑셀 그래프 만들기, 새 거래처 200만 원이 그래프에서 빠졌다", "datePublished": "2027-01-01", "inLanguage": "ko", "author": {"@type": "Organization", "name": "MakeField AI"}, "mainEntityOfPage": "https://makefield.ai/blog/20270101-excel-graph-new-vendor-missing/"}</script>
+<style>
+:root{--paper:#f2ede3;--paper-2:#e8e1d3;--card:#f9f6f0;--ink:#171512;--ink-2:#4b463f;--muted:#857e73;--red:#d4252b;--line:rgba(23,21,18,.14);--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.pen{font-family:'Nanum Pen Script',cursive;color:var(--red);font-weight:400}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+nav{position:sticky;top:0;z-index:60;background:rgba(242,237,227,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;letter-spacing:-.025em;text-decoration:none;font-size:1.12rem;display:inline-flex;align-items:baseline;gap:.2em;color:var(--ink);line-height:1;padding-bottom:.3em}.logo u{text-decoration:none;position:relative}.logo u::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-.36em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2,6.5 Q48,13 98,2.5 Q48,8.6 2,6.5Z' fill='%23d4252b' stroke='%23d4252b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}.logo b{color:var(--red);font-weight:900;font-size:.6em;letter-spacing:0}
+.nav-links{display:flex;gap:24px;font-size:.88rem;font-weight:700}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+.nav-cta{font-size:.85rem;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.nav-cta:hover{background:var(--ink);color:var(--paper)}
+.zone-id{display:inline-block;font-family:var(--mono);font-weight:700;font-size:.74rem;color:#fff;background:var(--red);border-radius:5px;padding:2px 8px;letter-spacing:.04em}
+.post-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.post-head .in{max-width:760px;margin:0 auto;padding:64px 24px 48px}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:22px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--red)}
+.post-meta{display:flex;gap:12px;align-items:center;font-size:.86rem;color:var(--muted);font-weight:600;margin-bottom:14px}
+.badge{color:var(--red);font-weight:800}
+.post-head h1{font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:900;line-height:1.3;letter-spacing:-.035em}
+.post-head .tested{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-family:var(--mono);font-weight:700;font-size:.72rem;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:3px 10px;letter-spacing:.04em;transform:rotate(-2deg)}
+main{max-width:760px;margin:0 auto;padding:52px 24px 40px}
+article{font-size:1.06rem}
+article h2{font-size:1.45rem;font-weight:900;letter-spacing:-.025em;line-height:1.4;margin:56px 0 18px;padding-top:18px;border-top:2px solid var(--ink);position:relative}
+article h2::before{content:"§";position:absolute;right:0;top:14px;font-family:var(--mono);color:var(--red);font-size:1rem}
+article h3{font-size:1.14rem;font-weight:800;margin:36px 0 12px;padding-left:12px;border-left:3px solid var(--red)}
+article p{margin:0 0 22px;color:var(--ink)}
+article .table-wrap{overflow-x:auto;margin:0 0 26px;-webkit-overflow-scrolling:touch;border:1px solid #c9c1b2;border-radius:10px;background:#fff}
+article table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.6}
+article th{background:var(--ink);color:#fff;font-weight:700;text-align:left;padding:10px 14px}
+article td{padding:10px 14px;border-top:1px solid #e3ddd1;vertical-align:top;color:var(--ink)}
+article tbody tr:nth-child(even) td{background:#faf8f3}
+article table.rowhead td:first-child{background:var(--paper);font-weight:700}
+article ul,article ol{margin:0 0 22px;padding-left:1.4em}
+article li{margin:0 0 8px}
+article li::marker{color:var(--red)}
+article blockquote{margin:0 0 22px;padding:14px 18px;border-left:4px solid var(--red);background:#faf8f3;color:var(--ink-2)}
+article hr{border:0;border-top:1px dashed #c9c1b2;margin:34px 0}
+@media (max-width:640px){article table{font-size:.84rem}article th,article td{padding:8px 10px}}
+article strong{font-weight:800}
+article strong.u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+article img{display:block;margin:10px 0 30px;border-radius:6px;background:#fff;padding:8px;box-shadow:0 18px 30px -18px rgba(70,48,16,.45),0 0 0 1px var(--line)}
+article pre{background:var(--ink);color:#efe9dd;border-radius:10px;padding:20px 22px;overflow-x:auto;margin:0 0 26px;font-size:.86rem;line-height:1.65}
+article code{font-family:var(--mono)}
+article p code,article li code{background:var(--paper-2);padding:2px 7px;border-radius:5px;font-size:.88em;color:var(--ink)}
+article a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.endcard{margin-top:56px;border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:28px 28px 26px;position:relative}
+.endcard .k{font-size:.8rem;font-weight:800;color:var(--red)}
+.endcard .t{font-size:1.3rem;font-weight:900;letter-spacing:-.02em;margin-top:6px;line-height:1.4}
+.endcard .s{color:var(--ink-2);font-size:.95rem;margin-top:6px}
+.endcard .stamp{position:absolute;right:18px;top:-15px;background:var(--paper);font-family:var(--mono);font-weight:700;font-size:.7rem;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:4px 10px;transform:rotate(6deg)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--paper-2)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pager .d{font-size:.78rem;font-weight:800;color:var(--muted)}
+.pager .t{font-size:.95rem;font-weight:800;line-height:1.45;margin-top:4px}
+.pager .next{text-align:right}
+.list-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.list-head .in{max-width:1160px;margin:0 auto;padding:72px 24px 52px}
+.list-head h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:16px}
+.list-head p{color:var(--ink-2);margin-top:14px;max-width:640px}
+.list-head .note{font-size:1.5rem;margin-top:10px;display:inline-block;border-bottom:2px solid var(--red);line-height:1.2}
+.list{max-width:1160px;margin:0 auto;padding:36px 24px 70px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{font-family:inherit;cursor:pointer;font-size:.88rem;font-weight:700;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink)}
+.filters button b{color:var(--red);margin-left:4px}
+.filters button.on{background:var(--ink);color:var(--paper)}
+.filters button.on b{color:#ff6a6e}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.post-card{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;transition:border-color .2s,transform .25s}
+.post-card:hover{border-color:var(--ink);transform:translateY(-3px) rotate(-.3deg)}
+.post-card .post-meta{margin-bottom:8px}
+.post-card h2{font-size:1.12rem;font-weight:800;line-height:1.5;letter-spacing:-.015em}
+.post-card p{font-size:.9rem;color:var(--ink-2);line-height:1.7;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer{border-top:1px solid var(--line);margin-top:20px}
+footer .in{max-width:1160px;margin:0 auto;padding:40px 24px 50px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600;color:var(--ink-2)}footer a:hover{color:var(--red)}
+@media (max-width:860px){.nav-links{display:none}.cards{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.pager .next{text-align:left}}
+@media (max-width:420px){.nav-in,.post-head .in,main,.list,.list-head .in,footer .in{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="logo" href="/" aria-label="MakeField AI 홈"><span>Make<u>Field</u></span><b>AI</b></a><div class="nav-links"><a class="on" href="/blog/">Field Notes</a><a href="/#fieldbook">Field Book</a><a href="/#session">Field Session</a><a href="/#author">만든 사람</a></div><a class="nav-cta" href="/#session">함께 만들기</a></div></nav>
+<div id="progress"></div>
+<header class="post-head"><div class="in">
+<div class="crumb"><span class="zone-id">N-01</span><a href="/blog/">Field Notes</a><span>·</span><span>매일의 현장 노트</span></div>
+<div class="post-meta"><span class="badge">AI 오답 노트</span><span>2027-01-01</span></div>
+<h1>엑셀 그래프 만들기, 새 거래처 200만 원이 그래프에서 빠졌다</h1>
+<span class="tested">✓ FIELD-TESTED</span>
+</div></header>
+<main>
+<article>
+<img src="img/01_.png" alt="01_.png 타이틀카드 — &quot;엑셀 그래프 만들기, 새 거래처가 빠졌다 / 200만 원을 넣었는데 그래프는 그대로였다&quot;" loading="lazy">
+<p>엑셀 그래프 만들기를 AI에 맡기자 표와 그래프가 든 파일이 약 2분 만에 나왔다. 숫자도 모두 맞았다. 문제는 그 파일에 새 자료를 넣었을 때 생겼다.</p>
+<p><strong>거래처 이름을 줄마다 적어 둔 집계표는 새 거래처를 더하지 않는다. 원자료에 200만 원을 추가해도 표와 그래프는 그대로였고, 오류 표시도 없었다.</strong> 2027년 1월 1일 가상의 매입 자료로 시험한 결과다.</p>
+<p>이 글은 매달 같은 그래프를 다시 그리는 사람, 그래프가 든 엑셀 양식을 남에게 보내야 하는 사람을 위해 썼다. <a href="https://blog.naver.com/makefield_ai/224534664105" target="_blank" rel="noopener">지난 편</a>에서는 워드 보고서의 목차를 맞췄고, 이번에는 보고서에 넣을 숫자를 다룬다.</p>
+<h2>1. 만들 것: 수식으로 이어진 시트 세 장</h2>
+<p>완성할 파일은 <code>매입분석_3분기.xlsx</code> 하나다.</p>
+<div class="table-wrap"><table><thead><tr><th>시트</th><th>내용</th><th>원칙</th></tr></thead><tbody><tr><td>원자료</td><td>거래일, 거래처, 품목, 수량, 단가, 금액</td><td>받은 그대로 둔다</td></tr><tr><td>집계</td><td>거래처별, 월별 합계</td><td>숫자 대신 수식을 넣는다</td></tr><tr><td>그래프</td><td>분기 합계 막대, 월별 추이 꺾은선</td><td>집계 표를 그린다</td></tr></tbody></table></div>
+<p>집계를 수식으로 넣으면 원자료 한 칸만 고쳐도 표와 그래프가 함께 바뀐다. 파이썬으로 그림만 뽑아 넘겼을 때는 값이 바뀔 때마다 다시 돌려 달라는 부탁이 돌아왔다.</p>
+<img src="img/02_.png" alt="02_.png — 원자료, 집계, 그래프 시트가 수식으로 이어짐. 원자료 전체 합에서 집계 총합계를 뺀 검산 칸이 0이 아니면 빠진 줄이 있음" loading="lazy">
+<h2>2. 엑셀 그래프 만들기: 지시, 검산, 눈 확인</h2>
+<p><strong>1단계. 무엇을 비교할지부터 적는다</strong></p>
+<p>자료가 든 폴더에서 Claude Code를 열고 입력한다.</p>
+<pre><code>매입내역_3분기.xlsx를 읽고 새 엑셀 파일 매입분석_3분기.xlsx를 만들어줘.
+- 보고 싶은 것: 어느 거래처의 매입이 가장 많이 늘었나
+- 원본 파일은 고치지 말 것. [원자료] 시트에 그대로 복사
+- [집계] 시트: 행은 거래처, 열은 월, 값은 금액 합계. 합계 행과 합계 열 포함
+- 집계 칸은 숫자를 직접 넣지 말고 [원자료]를 참조하는 엑셀 수식으로
+- [그래프] 시트: 분기 합계는 막대그래프, 월별 추이는 꺾은선그래프
+- 금액은 천 단위 쉼표, 단위(원)는 제목에 한 번만</code></pre>
+<p>첫 항목이 그래프 종류를 정한다. 누가 가장 큰지 보려면 막대그래프, 얼마나 늘었는지 보려면 꺾은선그래프가 맞다.</p>
+<p>거래처 4곳, 60건짜리 자료로 세 번 돌렸다. 세 번 모두 시트 세 장과 그래프 두 개가 나왔고, 걸린 시간은 108~126초였다. 시험은 Claude Code로만 했다. GPT 계열의 Codex CLI와 Gemini CLI도 폴더의 파일을 읽고 쓰므로 같은 방식으로 된다.</p>
+<p><strong>2단계. 합계를 다른 길로 다시 더한다</strong></p>
+<p>그래프가 깔끔하다고 숫자가 맞는 것은 아니다. 수식을 거치지 않고 원자료를 직접 더하게 한다.</p>
+<pre><code>매입분석_3분기.xlsx의 [집계] 합계를 검산해줘.
+- [집계]의 수식을 다시 쓰지 말고, [원자료]의 금액을 한 줄씩 직접 더해서 대조할 것
+- 거래처별로 일치 / 불일치(차이 금액)를 표로 보여줄 것
+- [원자료] 금액 전체 합과 [집계] 총합계가 같은지도 확인할 것
+- 파일은 고치지 말 것</code></pre>
+<p><strong>3단계. 그래프를 열어 세 가지를 본다</strong></p>
+<ul><li>가장 긴 막대가 집계에서 가장 큰 거래처와 같은가</li><li>세로축이 0에서 시작하는가</li><li>꺾은선의 달이 7월, 8월, 9월 순서인가</li></ul>
+<h2>3. 그래프에서 새 거래처가 빠지는 이유</h2>
+<p>완성된 파일의 원자료 맨 아래에 한 줄을 추가했다. 9월 28일, 새 거래처 &#x27;마루테크&#x27;, 200만 원이다.</p>
+<img src="img/03_.png" alt="03_.png — 새 거래처를 넣은 뒤의 실제 막대그래프(흑백 처리). 막대는 여전히 4개. 원자료 합 41,278,105원, 집계 총합계 39,278,105원, 차이 2,000,000원" loading="lazy">
+<p>막대는 여전히 네 개였고, 총합계도 39,278,105원 그대로였다. 원자료의 합은 41,278,105원이다. 원인은 AI가 넣은 두 수식에 있다.</p>
+<pre><code>월별 합계: =SUMIFS(원자료!$F:$F, 원자료!$B:$B, $A4, ...)
+총합계:   =SUM(E4:E7)</code></pre>
+<p>SUMIFS는 조건에 맞는 값만 더하는 함수다. 여기서 조건은 A열에 적힌 거래처 이름이다. 이름이 없는 거래처는 더해지지 않고, 총합계는 표에 있는 네 줄만 더한다. 그래서 <strong class="u">표 안의 합계</strong>끼리는 언제나 맞아 보인다.</p>
+<p>기존 거래처의 줄을 추가했을 때는 바로 반영됐다. 이름 끝에 공백이 하나 들어간 &#x27;가온상사 &#x27;는 새 거래처처럼 빠졌다.</p>
+<p>2단계의 검산 지시를 이 파일에 세 번 돌렸다. 세 번 모두 마루테크 200만 원이 빠졌다고 찾아냈다. 매번 AI를 부르지 않으려면 집계 시트의 빈칸에 검산 수식을 하나 둔다. E8은 총합계가 있는 칸이다.</p>
+<pre><code>=SUM(원자료!F:F)-E8</code></pre>
+<p>정상이면 0, 새 거래처가 빠졌을 때는 2,000,000이 나왔다. 다만 거래처 이름을 다른 기존 거래처로 잘못 적은 경우는 총액이 같아 잡지 못한다.</p>
+<h2>4. 여기서 이렇게 틀린다: 빈 양식만 보낸다</h2>
+<p>이 파일을 남에게 넘길 때 흔히 원자료를 비우고 &quot;채우면 그래프가 나온다&quot;라고 적어 보낸다. 그러면 질문이 돌아온다. 실제로 원자료를 비워 봤다.</p>
+<img src="img/04_.png" alt="04_.png — 같은 파일의 실제 화면(흑백 처리). 왼쪽 빈 양식은 막대가 없고 &#x27;가장 많이 늘어난 거래처: 가온상사 (+0)&#x27;이 표시됨. 오른쪽 채운 샘플은 막대 4개와 &#x27;나루유통 (+3,146,600)&#x27;이 표시됨" loading="lazy">
+<p>막대는 사라지고, 그래프 위에는 &quot;가장 많이 늘어난 거래처: 가온상사 (+0)&quot;이라는 문구가 떴다. 자료가 없는데 답이 표시되니, 받는 사람은 고장인지 정상인지 구분하기 어렵다.</p>
+<p>새 거래처가 빠진다는 사실도 양식만 봐서는 알 수 없다. AI는 완료 보고에 &quot;새 거래처는 집계표에 행을 직접 추가해야 한다&quot;고 적었지만, 그 말은 대화창에만 남고 파일을 받는 사람에게는 가지 않는다.</p>
+<p>넘기는 방법 세 가지를 비교하면 다음과 같다.</p>
+<div class="table-wrap"><table><thead><tr><th>넘기는 것</th><th>장점</th><th>단점</th></tr></thead><tbody><tr><td>빈 양식</td><td>준비가 빠르다</td><td>완성된 모습을 알 수 없다</td></tr><tr><td>빈 양식과 긴 설명서</td><td>빠짐없이 적을 수 있다</td><td>읽지 않으면 소용없다</td></tr><tr><td>빈 양식과 채운 샘플</td><td>완성된 모습을 바로 비교한다</td><td>파일이 두 개가 된다</td></tr></tbody></table></div>
+<p>세 번째를 권한다. 예전에 다른 엑셀 양식을 넘길 때도 전부 채운 샘플을 함께 넣었고, 23쪽이던 설명서는 12쪽으로 줄였다. 보내기 전에 확인할 것은 네 가지다.</p>
+<ul><li>[ ] 빈 양식과 채운 샘플을 파일 이름으로 구분했는가</li><li>[ ] 샘플에 실제 거래처 이름과 금액이 남아 있지 않은가</li><li>[ ] 검산 칸이 있고, 샘플에서 0인가</li><li>[ ] 새 거래처를 추가하는 방법을 집계 시트 안에 한 줄로 적었는가</li></ul>
+<h2>5. 자주 나오는 질문</h2>
+<p><strong>Q. AI가 만든 파일에서 합계 칸이 비어 보이면 어떻게 하나</strong></p>
+<p>엑셀로 한 번 열어 저장한다. 파이썬 도구 openpyxl로만 저장한 파일은 엑셀이 계산하기 전까지 결과값이 없다. 이번에 만든 파일은 모두 값이 들어 있었지만, 간단한 예제에서는 빈 값으로 읽혔다.</p>
+<p><strong>Q. 수식으로 넣으라고 하지 않으면 숫자만 들어가나</strong></p>
+<p>이번에는 그렇지 않았다. &quot;표랑 그래프가 들어간 엑셀 파일을 만들어줘&quot;라고만 했을 때도 완성된 두 번 모두 수식이었다. 나머지 한 번은 파이썬 실행 승인이 나지 않아 파일을 만들지 못했다. 다만 꺾은선그래프는 두 번 다 없었다. 그래프 종류는 적어 주는 편이 안전하다.</p>
+<hr>
+<p>15년째 해 온 제어 일에서도 계기를 단 뒤에는 정상값만 보지 않고 이상한 값을 일부러 넣어 본다. 엑셀 그래프도 완성된 화면보다 새 줄 하나를 넣은 뒤의 화면이 더 많은 것을 알려 준다. 다음 편에서는 이 그래프를 발표자료에 올린다.</p>
+<p>AI가 만든 결과물을 시험한 기록은 makefield.ai에서 볼 수 있다.</p>
+<p><strong>출처</strong></p>
+<ul><li>실측: 2027년 1월 1일, Claude Code 2.1.358로 파일 만들기 6회, 검산 3회. 거래처와 금액은 모두 가상이다</li><li>Microsoft 지원 <a href="https://support.microsoft.com/ko-kr/office/c9e748f5-7ea7-455d-9406-611cebce642b" target="_blank" rel="noopener">SUMIFS 함수</a>, openpyxl 문서 Tutorial(1월 1일 확인)</li></ul>
+<p>태그: #엑셀그래프만들기 #엑셀그래프 #엑셀막대그래프 #엑셀꺾은선그래프 #엑셀차트만들기 #엑셀월별합계 #엑셀SUMIFS #엑셀집계 #엑셀양식 #AI엑셀 #클로드엑셀 #ClaudeCode #CodexCLI #AI오답노트 #MakeFieldAI</p>
+<p>이 글은 『직장인의 AI 오답 노트』 4-3장을 블로그용으로 다시 쓴 것입니다. 같은 증상의 원인과 점검표 전체는 책에 있어요. 종이책 예스24 <a href="https://www.yes24.com/product/goods/198006547" target="_blank" rel="noopener">https://www.yes24.com/product/goods/198006547</a> · 종이책 알라딘 <a href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=404397482" target="_blank" rel="noopener">https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=404397482</a> · 전자책 예스24 <a href="https://www.yes24.com/product/goods/197975471" target="_blank" rel="noopener">https://www.yes24.com/product/goods/197975471</a></p>
+</article>
+<div class="endcard">
+<span class="stamp">MakeField AI</span>
+<div class="k">S-01 · Field Session</div>
+<div class="t">이 글처럼, 당신의 업무에도 AI가 일할 자리를.</div>
+<div class="s">업무 하나를 가져오면 그 자리에서 같이 만들고 그대로 넘겨드립니다. 소규모 기업 방문 강의도 하니, 부담 없이 언제든 문의 주세요.</div>
+<div class="btns"><a class="btn btn-ink" data-track="blog_session_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카톡으로 방문 강의 문의</a><a class="btn btn-line" href="/#session">Field Session 보기</a><a class="btn btn-line" data-track="blog_session_inquiry" href="mailto:contact@makefield.ai?subject=%5BMakeField%20AI%5D%20%EB%B0%A9%EB%AC%B8%20%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98">메일 문의</a><a class="btn btn-line" href="/blog/">다른 노트 보기</a><a class="btn btn-line" href="https://blog.naver.com/makefield_ai/224538835387" target="_blank" rel="noopener">네이버 블로그에서 보기</a></div>
+</div>
+<div class="pager"><a class="prev" href="/blog/20270101-async-processing-finished-not-delivered/"><div class="d">← 이전 노트</div><div class="t">비동기 처리, 계산은 3건 다 끝났는데 답은 한 건도 전달되지 않았다</div></a><span></span></div>
+</main>
+<footer><div class="in"><div>&copy; 2026 MakeField AI &middot; AI가 일할 현장을 만든다</div><div><a href="/">홈</a> &nbsp;&middot;&nbsp; <a href="/blog/">Field Notes</a> &nbsp;&middot;&nbsp; <a href="https://blog.naver.com/makefield_ai" rel="noopener">네이버 블로그</a> &nbsp;&middot;&nbsp; <a href="/book_1st/">독자 부록</a> &nbsp;&middot;&nbsp; <a data-track="footer_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카카오톡 문의</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@makefield.ai">메일</a></div></div></footer>
+<script>(function(){var b=document.getElementById("progress");if(!b)return;function u(){var h=document.documentElement;var m=h.scrollHeight-innerHeight;b.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>
