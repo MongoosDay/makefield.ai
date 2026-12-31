@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>화이트리스트 뜻, 서버를 옮기면 허용 목록도 새로 만들어야 한다 | Field Notes · MakeField AI</title>
+<meta name="description" content="화이트리스트 뜻은 &#x27;미리 허용한 것만 통과시키는 목록&#x27;이다. 목록에 없으면 모두 막는다. 이 목록은 장소마다 달라서, 작업을 다른 서버로 옮기면 새 장소의 기준으로 다시 만들어야 한다.">
+<link rel="canonical" href="https://makefield.ai/blog/20261231-whitelist-meaning-allowlist-lost-when-job-moved/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="화이트리스트 뜻, 서버를 옮기면 허용 목록도 새로 만들어야 한다 | Field Notes · MakeField AI">
+<meta property="og:description" content="화이트리스트 뜻은 &#x27;미리 허용한 것만 통과시키는 목록&#x27;이다. 목록에 없으면 모두 막는다. 이 목록은 장소마다 달라서, 작업을 다른 서버로 옮기면 새 장소의 기준으로 다시 만들어야 한다.">
+<meta property="og:url" content="https://makefield.ai/blog/20261231-whitelist-meaning-allowlist-lost-when-job-moved/">
+<meta property="og:image" content="https://makefield.ai/blog/20261231-whitelist-meaning-allowlist-lost-when-job-moved/img/01_title.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="/assets/mf-analytics.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "화이트리스트 뜻, 서버를 옮기면 허용 목록도 새로 만들어야 한다", "datePublished": "2027-01-01", "inLanguage": "ko", "author": {"@type": "Organization", "name": "MakeField AI"}, "mainEntityOfPage": "https://makefield.ai/blog/20261231-whitelist-meaning-allowlist-lost-when-job-moved/"}</script>
+<style>
+:root{--paper:#f2ede3;--paper-2:#e8e1d3;--card:#f9f6f0;--ink:#171512;--ink-2:#4b463f;--muted:#857e73;--red:#d4252b;--line:rgba(23,21,18,.14);--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.pen{font-family:'Nanum Pen Script',cursive;color:var(--red);font-weight:400}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+nav{position:sticky;top:0;z-index:60;background:rgba(242,237,227,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;letter-spacing:-.025em;text-decoration:none;font-size:1.12rem;display:inline-flex;align-items:baseline;gap:.2em;color:var(--ink);line-height:1;padding-bottom:.3em}.logo u{text-decoration:none;position:relative}.logo u::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-.36em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2,6.5 Q48,13 98,2.5 Q48,8.6 2,6.5Z' fill='%23d4252b' stroke='%23d4252b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}.logo b{color:var(--red);font-weight:900;font-size:.6em;letter-spacing:0}
+.nav-links{display:flex;gap:24px;font-size:.88rem;font-weight:700}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+.nav-cta{font-size:.85rem;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.nav-cta:hover{background:var(--ink);color:var(--paper)}
+.zone-id{display:inline-block;font-family:var(--mono);font-weight:700;font-size:.74rem;color:#fff;background:var(--red);border-radius:5px;padding:2px 8px;letter-spacing:.04em}
+.post-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.post-head .in{max-width:760px;margin:0 auto;padding:64px 24px 48px}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:22px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--red)}
+.post-meta{display:flex;gap:12px;align-items:center;font-size:.86rem;color:var(--muted);font-weight:600;margin-bottom:14px}
+.badge{color:var(--red);font-weight:800}
+.post-head h1{font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:900;line-height:1.3;letter-spacing:-.035em}
+.post-head .tested{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-family:var(--mono);font-weight:700;font-size:.72rem;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:3px 10px;letter-spacing:.04em;transform:rotate(-2deg)}
+main{max-width:760px;margin:0 auto;padding:52px 24px 40px}
+article{font-size:1.06rem}
+article h2{font-size:1.45rem;font-weight:900;letter-spacing:-.025em;line-height:1.4;margin:56px 0 18px;padding-top:18px;border-top:2px solid var(--ink);position:relative}
+article h2::before{content:"§";position:absolute;right:0;top:14px;font-family:var(--mono);color:var(--red);font-size:1rem}
+article h3{font-size:1.14rem;font-weight:800;margin:36px 0 12px;padding-left:12px;border-left:3px solid var(--red)}
+article p{margin:0 0 22px;color:var(--ink)}
+article .table-wrap{overflow-x:auto;margin:0 0 26px;-webkit-overflow-scrolling:touch;border:1px solid #c9c1b2;border-radius:10px;background:#fff}
+article table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.6}
+article th{background:var(--ink);color:#fff;font-weight:700;text-align:left;padding:10px 14px}
+article td{padding:10px 14px;border-top:1px solid #e3ddd1;vertical-align:top;color:var(--ink)}
+article tbody tr:nth-child(even) td{background:#faf8f3}
+article table.rowhead td:first-child{background:var(--paper);font-weight:700}
+article ul,article ol{margin:0 0 22px;padding-left:1.4em}
+article li{margin:0 0 8px}
+article li::marker{color:var(--red)}
+article blockquote{margin:0 0 22px;padding:14px 18px;border-left:4px solid var(--red);background:#faf8f3;color:var(--ink-2)}
+article hr{border:0;border-top:1px dashed #c9c1b2;margin:34px 0}
+@media (max-width:640px){article table{font-size:.84rem}article th,article td{padding:8px 10px}}
+article strong{font-weight:800}
+article strong.u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+article img{display:block;margin:10px 0 30px;border-radius:6px;background:#fff;padding:8px;box-shadow:0 18px 30px -18px rgba(70,48,16,.45),0 0 0 1px var(--line)}
+article pre{background:var(--ink);color:#efe9dd;border-radius:10px;padding:20px 22px;overflow-x:auto;margin:0 0 26px;font-size:.86rem;line-height:1.65}
+article code{font-family:var(--mono)}
+article p code,article li code{background:var(--paper-2);padding:2px 7px;border-radius:5px;font-size:.88em;color:var(--ink)}
+article a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.endcard{margin-top:56px;border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:28px 28px 26px;position:relative}
+.endcard .k{font-size:.8rem;font-weight:800;color:var(--red)}
+.endcard .t{font-size:1.3rem;font-weight:900;letter-spacing:-.02em;margin-top:6px;line-height:1.4}
+.endcard .s{color:var(--ink-2);font-size:.95rem;margin-top:6px}
+.endcard .stamp{position:absolute;right:18px;top:-15px;background:var(--paper);font-family:var(--mono);font-weight:700;font-size:.7rem;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:4px 10px;transform:rotate(6deg)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--paper-2)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pager .d{font-size:.78rem;font-weight:800;color:var(--muted)}
+.pager .t{font-size:.95rem;font-weight:800;line-height:1.45;margin-top:4px}
+.pager .next{text-align:right}
+.list-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.list-head .in{max-width:1160px;margin:0 auto;padding:72px 24px 52px}
+.list-head h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:16px}
+.list-head p{color:var(--ink-2);margin-top:14px;max-width:640px}
+.list-head .note{font-size:1.5rem;margin-top:10px;display:inline-block;border-bottom:2px solid var(--red);line-height:1.2}
+.list{max-width:1160px;margin:0 auto;padding:36px 24px 70px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{font-family:inherit;cursor:pointer;font-size:.88rem;font-weight:700;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink)}
+.filters button b{color:var(--red);margin-left:4px}
+.filters button.on{background:var(--ink);color:var(--paper)}
+.filters button.on b{color:#ff6a6e}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.post-card{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;transition:border-color .2s,transform .25s}
+.post-card:hover{border-color:var(--ink);transform:translateY(-3px) rotate(-.3deg)}
+.post-card .post-meta{margin-bottom:8px}
+.post-card h2{font-size:1.12rem;font-weight:800;line-height:1.5;letter-spacing:-.015em}
+.post-card p{font-size:.9rem;color:var(--ink-2);line-height:1.7;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer{border-top:1px solid var(--line);margin-top:20px}
+footer .in{max-width:1160px;margin:0 auto;padding:40px 24px 50px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600;color:var(--ink-2)}footer a:hover{color:var(--red)}
+@media (max-width:860px){.nav-links{display:none}.cards{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.pager .next{text-align:left}}
+@media (max-width:420px){.nav-in,.post-head .in,main,.list,.list-head .in,footer .in{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="logo" href="/" aria-label="MakeField AI 홈"><span>Make<u>Field</u></span><b>AI</b></a><div class="nav-links"><a class="on" href="/blog/">Field Notes</a><a href="/#fieldbook">Field Book</a><a href="/#session">Field Session</a><a href="/#author">만든 사람</a></div><a class="nav-cta" href="/#session">함께 만들기</a></div></nav>
+<div id="progress"></div>
+<header class="post-head"><div class="in">
+<div class="crumb"><span class="zone-id">N-01</span><a href="/blog/">Field Notes</a><span>·</span><span>매일의 현장 노트</span></div>
+<div class="post-meta"><span class="badge">AI 오답 노트</span><span>2027-01-01</span></div>
+<h1>화이트리스트 뜻, 서버를 옮기면 허용 목록도 새로 만들어야 한다</h1>
+<span class="tested">✓ FIELD-TESTED</span>
+</div></header>
+<main>
+<article>
+<img src="img/01_title.png" alt="01_title.png 타이틀카드 — &quot;화이트리스트 뜻, 서버를 옮기면 다시 만든다 / 검사를 통과한 금지 모델이 16분 돌았다&quot;" loading="lazy">
+<p><strong>화이트리스트 뜻은 &#x27;미리 허용한 것만 통과시키는 목록&#x27;이다. 목록에 없으면 모두 막는다. 이 목록은 장소마다 달라서, 작업을 다른 서버로 옮기면 새 장소의 기준으로 다시 만들어야 한다.</strong></p>
+<p>12월 29일 새벽, 여러 사람이 쓰는 업무용 서버에서 AI 모델 하나가 16분 동안 돌았다. 그 서버에서는 쓰지 않기로 한 계열의 모델이었다. 금지 사실은 작업 기록에 여러 번 적혀 있었고, 실행 계획은 검사를 통과한 상태였다.</p>
+<p>자동화 작업을 다른 PC나 서버로 옮기려는 사람을 위해, 검사가 무엇을 놓쳤는지와 옮기기 전에 돌릴 점검 코드를 적는다.</p>
+<h2>1. 화이트리스트와 블랙리스트는 무엇이 다른가</h2>
+<p>목록에 없는 것을 만났을 때의 처리가 다르다. 화이트리스트는 막고, 블랙리스트는 통과시킨다.</p>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>목록에 적는 것</th><th>목록에 없으면</th></tr></thead><tbody><tr><td>화이트리스트(허용 목록)</td><td>써도 되는 것</td><td>막는다</td></tr><tr><td>블랙리스트(차단 목록)</td><td>쓰면 안 되는 것</td><td>통과시킨다</td></tr></tbody></table></div>
+<p>미국 국립표준기술연구소(NIST) 용어집은 허용 목록을 &quot;정책 결정에 따라 허용된 특정 요소를 문서로 정리한 목록&quot;으로 풀이한다. 요즘은 allowlist와 blocklist라는 표현도 함께 쓴다.</p>
+<p>정의에서 눈여겨볼 말은 &#x27;정책 결정에 따라&#x27;이다. 정책이 다른 장소로 가면 같은 목록도 효력을 잃는다.</p>
+<h2>2. 검사를 통과한 모델이 왜 문제가 됐나</h2>
+<p>AI를 돌리는 컴퓨터가 두 대 있다. 한 대는 시험용이고 한 대는 공용이다. 시험용에서는 밤마다 모델을 바꿔 가며 속도를 재는 작업을 돌릴 예정이었다.</p>
+<p>12월 27일 낮, 시험용 컴퓨터를 다른 일에 비워 주려고 이 작업을 공용 서버로 옮겼다. 이전은 AI가 맡았다. 실행 계획 파일 3개는 모두 &#x27;검사 통과&#x27;로 나왔다.</p>
+<p>이 검사 프로그램에도 화이트리스트는 있었다. 실행 옵션, 시험 종류, 반복 횟수는 정해진 것만 통과했다. 모델은 <strong>실행 명령을 모아 둔 표에 이름이 있는지</strong>만 봤다.</p>
+<p>그 표를 시험용 컴퓨터에서 그대로 복사해 왔다. 시험용 컴퓨터에서 쓰려고 등록한 모델이 표에 그대로 남았고, 검사는 당연히 통과였다.</p>
+<img src="img/02_two_checks.png" alt="02_ 이름 검사와 장소 검사 — 왼쪽 &#x27;계획에 적힌 모델&#x27; → 가운데 &#x27;이름 검사: 표에 있는가 → 통과&#x27;(잉크) → 오른쪽 &#x27;장소 검사: 이 서버에서 써도 되는가 → 없었음&#x27;(빨강)" loading="lazy">
+<p><strong>검사는 &#x27;실행할 수 있는가&#x27;에 답했다. &#x27;여기서 실행해도 되는가&#x27;는 묻지 않았다.</strong> 15년째 제조 현장 자동화를 다루는 입장에서 보면, 시험 설비의 설정값을 운영 설비로 그대로 복사하는 실수와 구조가 같다.</p>
+<h2>3. 16분 만에 찾아 멈춘 과정</h2>
+<p>발견은 우연에 가까웠다. AI가 다른 시험을 점검하다가 밤 작업 기록에서 그 모델의 이름을 봤다. 모델 이름을 가린 기록은 이렇다.</p>
+<pre><code>12-29 00:12:05 model-c 준비 21.0초 여유 60GB
+12-29 00:15:46 model-c speed rc=0 221초
+12-29 00:28:16 ERROR SystemExit(1)</code></pre>
+<p>가운데 줄의 <code>rc=0</code>은 정상 종료라는 뜻이다. 기록만 보면 문제가 없다. 마지막 줄은 사람이 낸 오류가 아니라 AI가 작업을 강제로 멈춘 흔적이다.</p>
+<p>AI는 이름을 보고 바로 끄지 않았다. 먼저 확인한 것은 두 가지다.</p>
+<ol><li>금지가 실제로 있었는지, 옛 기록에서 근거를 찾는다.</li><li>도중에 멈추면 원래 돌던 서비스가 되살아나는지, 실행 코드를 읽는다.</li></ol>
+<p>작업은 00시 28분에 멈췄고, 원래 서비스는 00시 30분 57초에 돌아온 것을 확인했다. 대기하던 같은 계열의 모델 하나는 시작 전이었다. 돌린 것은 시험 문제뿐이고, 확인된 피해는 없다.</p>
+<p>정리할 양은 예상보다 많았다. 계획 3개의 21단계 가운데 7단계가 그 계열이었다. 모델 표에서도 7개 중 3개를 뺐다. <strong>개인 PC에 있던 원본 표와 계획도 함께 고쳤다.</strong> 서버 쪽만 고치면 다음에 원본을 올릴 때 금지 모델이 다시 들어온다.</p>
+<h2>4. 장소별 허용 목록으로 검사하는 코드</h2>
+<p>장소마다 허용 목록을 따로 두고, 등록되지 않은 장소는 전부 막으면 된다. 아래는 이번 일을 줄여 만든 예제다. 이름은 모두 가짜다.</p>
+<pre><code>TABLE = {&quot;model-a&quot;, &quot;model-b&quot;, &quot;model-c&quot;}      # 실행 명령이 등록된 이름
+ALLOW = {                                      # 장소별 허용 목록
+    &quot;test-pc&quot;: {&quot;model-a&quot;, &quot;model-b&quot;, &quot;model-c&quot;},
+    &quot;shared-server&quot;: {&quot;model-a&quot;, &quot;model-b&quot;},
+}
+DENY = {&quot;shared-server&quot;: {&quot;model-c&quot;}}          # 비교용 차단 목록
+
+def by_table(plan, host): return [m for m in plan if m not in TABLE]
+def by_deny(plan, host):  return [m for m in plan if m in DENY.get(host, set())]
+def by_allow(plan, host): return [m for m in plan if m not in ALLOW.get(host, set())]
+
+plan = [&quot;model-a&quot;, &quot;model-c&quot;]
+print(by_table(plan, &quot;shared-server&quot;))   # [] → 통과
+print(by_allow(plan, &quot;shared-server&quot;))   # [&#x27;model-c&#x27;] → 중단</code></pre>
+<p>각 함수는 걸린 이름을 돌려주고, 빈 목록이면 통과다. 네 가지 상황을 넣은 결과는 다음과 같다.</p>
+<div class="table-wrap"><table><thead><tr><th>상황</th><th>이름 검사</th><th>차단 목록</th><th>허용 목록</th></tr></thead><tbody><tr><td>시험용 PC에서 a, c 실행</td><td>통과</td><td>통과</td><td>통과</td></tr><tr><td>공용 서버에서 a, c 실행</td><td><strong>통과</strong></td><td>c 중단</td><td>c 중단</td></tr><tr><td>표에만 새로 넣은 d를 공용 서버에서 실행</td><td>통과</td><td><strong>통과</strong></td><td>d 중단</td></tr><tr><td>등록 안 된 새 서버에서 a 실행</td><td>통과</td><td><strong>통과</strong></td><td>a 중단</td></tr></tbody></table></div>
+<p>둘째 줄이 이번 사고다. 셋째와 넷째 줄에서는 차단 목록도 뚫린다. 새 모델이나 새 서버가 생길 때마다 누군가 금지 항목을 적어 넣어야 하기 때문이다. 허용 목록은 <strong class="u">적지 않으면 막힌다</strong>.</p>
+<img src="img/03_deny_vs_allow.png" alt="03_ 목록에 없는 새 모델을 만났을 때 — 위 길 &#x27;차단 목록: 적힌 적 없음 → 통과&#x27;(빨강), 아래 길 &#x27;허용 목록: 적힌 적 없음 → 중단&#x27;(초록)" loading="lazy">
+<p>대신 허용 목록은 손이 더 간다. 새 모델을 쓸 때마다 등록해야 하고, 빠뜨리면 멀쩡한 작업이 멈춘다. 혼자 쓰는 시험용 PC라면 이름 검사로 충분하다. 여러 사람이 쓰는 서버라면 멈추는 쪽이 낫다.</p>
+<h2>5. 작업을 옮기기 전에 확인할 것</h2>
+<p>파일을 복사하기 전에 새 장소의 규칙부터 적는다. 순서는 네 단계다.</p>
+<ol><li>새 서버에서 금지된 것과 허용된 것을 기록에서 찾는다.</li><li>실행 목록의 이름을 전부 뽑아 그 규칙과 맞춰 본다.</li><li>어긋난 항목을 원본과 사본 양쪽에서 뺀다.</li><li>첫 실행 기록에서 실제로 돈 이름을 읽는다. 성공 표시만 보고 넘기지 않는다.</li></ol>
+<img src="img/04_move_order.png" alt="04_ 작업을 옮기는 순서 — 카드 4장 &#x27;새 장소의 규칙 찾기 → 실행 목록과 대조 → 원본과 사본 모두 수정 → 첫 실행에서 이름 확인&#x27;(마지막 초록)" loading="lazy">
+<p>이번 이전에서는 2번이 빠졌다. 계획 검사와 실행 엔진의 버전은 확인했지만 <strong class="u">써도 되는 모델</strong>인지는 거르지 않았다.</p>
+<p>아직 남은 일도 있다. 실제 작업에서는 표와 계획에서 항목을 빼고, 표에 금지 문구를 적는 데까지 했다. 뺀 이름이 계획에 다시 나타나면 &#x27;모르는 이름&#x27;으로 걸린다. 그러나 누군가 표에 금지 모델을 새로 등록하면 막지 못한다. 4절의 장소별 검사는 예제로만 돌려 봤고, 실제 작업에 넣었다는 기록은 없다.</p>
+<h2>자주 나오는 질문</h2>
+<p><strong>Q. AI에게 준 지침에 금지 사항을 적어 두면 충분한가</strong></p>
+<p>충분하지 않았다. 이번에도 금지는 기록에 있었지만 실행 프로그램은 그 문서를 읽지 않는다. 문서는 판단할 때 쓰고, 차단은 실행 직전의 검사가 맡아야 한다. 지침끼리 충돌해 무시되는 경우는 <a href="https://blog.naver.com/makefield_ai/224501999364" target="_blank" rel="noopener">클로드 지침 글</a>에서 다뤘다.</p>
+<p><strong>Q. 블랙리스트는 쓸모가 없나</strong></p>
+<p>그렇지 않다. 금지할 것이 몇 개로 정해져 있고 나머지는 자유롭게 써야 한다면 차단 목록이 간편하다. 새 항목이 계속 늘어나는 곳에서는 허용 목록이 안전하다.</p>
+<hr>
+<p>폴더나 서버를 옮긴 뒤 자동화가 멈추면 곧 눈에 띈다. 이번처럼 <strong>잘 돌아가는 채로 규칙만 어기는 경우</strong>는 이름을 직접 읽어야 보인다. 이전 작업의 완료 기준을 &#x27;실행됨&#x27;에서 &#x27;허용된 것만 실행됨&#x27;으로 바꾼다.</p>
+<p>여러 컴퓨터에 AI 작업을 나눠 돌리며 고친 규칙은 makefield.ai에서 이어서 정리한다.</p>
+<p><strong>출처</strong></p>
+<ul><li>실측: 2026년 12월 27~29일 작업 이전 기록과 실행 기록. 모델, 서버, 서비스 이름은 가렸다.</li><li>실측: 2026년 12월 31일 예제 코드 실행 결과 (Python 3.12.10)</li><li>NIST CSRC 용어집 <a href="https://csrc.nist.gov/glossary/term/allowlist" target="_blank" rel="noopener">allowlist</a>, blocklist (원출처 NIST SP 800-63-4, 12월 31일 확인, 번역은 필자)</li></ul>
+<p>태그: #화이트리스트뜻 #화이트리스트 #허용목록 #블랙리스트 #차단목록 #allowlist #서버이전 #작업자동화 #로컬LLM #AI운영 #파이썬검사코드 #설정관리 #현장엔지니어 #AI오답노트 #MakeFieldAI</p>
+</article>
+<div class="endcard">
+<span class="stamp">MakeField AI</span>
+<div class="k">S-01 · Field Session</div>
+<div class="t">이 글처럼, 당신의 업무에도 AI가 일할 자리를.</div>
+<div class="s">업무 하나를 가져오면 그 자리에서 같이 만들고 그대로 넘겨드립니다. 소규모 기업 방문 강의도 하니, 부담 없이 언제든 문의 주세요.</div>
+<div class="btns"><a class="btn btn-ink" data-track="blog_session_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카톡으로 방문 강의 문의</a><a class="btn btn-line" href="/#session">Field Session 보기</a><a class="btn btn-line" data-track="blog_session_inquiry" href="mailto:contact@makefield.ai?subject=%5BMakeField%20AI%5D%20%EB%B0%A9%EB%AC%B8%20%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98">메일 문의</a><a class="btn btn-line" href="/blog/">다른 노트 보기</a><a class="btn btn-line" href="https://blog.naver.com/makefield_ai/224538876892" target="_blank" rel="noopener">네이버 블로그에서 보기</a></div>
+</div>
+<div class="pager"><a class="prev" href="/blog/20261231-python-gui-slow-same-stylesheet-pyspy/"><div class="d">← 이전 노트</div><div class="t">파이썬 GUI, 값은 그대로인데 글자색을 0.5초마다 다시 칠해서 느렸다</div></a><a class="next" href="/blog/20270101-async-processing-finished-not-delivered/"><div class="d">다음 노트 →</div><div class="t">비동기 처리, 계산은 3건 다 끝났는데 답은 한 건도 전달되지 않았다</div></a></div>
+</main>
+<footer><div class="in"><div>&copy; 2026 MakeField AI &middot; AI가 일할 현장을 만든다</div><div><a href="/">홈</a> &nbsp;&middot;&nbsp; <a href="/blog/">Field Notes</a> &nbsp;&middot;&nbsp; <a href="https://blog.naver.com/makefield_ai" rel="noopener">네이버 블로그</a> &nbsp;&middot;&nbsp; <a href="/book_1st/">독자 부록</a> &nbsp;&middot;&nbsp; <a data-track="footer_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카카오톡 문의</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@makefield.ai">메일</a></div></div></footer>
+<script>(function(){var b=document.getElementById("progress");if(!b)return;function u(){var h=document.documentElement;var m=h.scrollHeight-innerHeight;b.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>
