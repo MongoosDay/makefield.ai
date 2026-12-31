@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>비동기 처리, 계산은 3건 다 끝났는데 답은 한 건도 전달되지 않았다 | Field Notes · MakeField AI</title>
+<meta name="description" content="&quot;답이 완전히 끊겼다. 다시 물었더니 처음부터 엉뚱한 답을 한다.&quot; 12월 28일, 업무용 AI 챗봇을 쓰던 한 사용자의 신고다.">
+<link rel="canonical" href="https://makefield.ai/blog/20270101-async-processing-finished-not-delivered/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="비동기 처리, 계산은 3건 다 끝났는데 답은 한 건도 전달되지 않았다 | Field Notes · MakeField AI">
+<meta property="og:description" content="&quot;답이 완전히 끊겼다. 다시 물었더니 처음부터 엉뚱한 답을 한다.&quot; 12월 28일, 업무용 AI 챗봇을 쓰던 한 사용자의 신고다.">
+<meta property="og:url" content="https://makefield.ai/blog/20270101-async-processing-finished-not-delivered/">
+<meta property="og:image" content="https://makefield.ai/blog/20270101-async-processing-finished-not-delivered/img/01_title.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="/assets/mf-analytics.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "비동기 처리, 계산은 3건 다 끝났는데 답은 한 건도 전달되지 않았다", "datePublished": "2027-01-01", "inLanguage": "ko", "author": {"@type": "Organization", "name": "MakeField AI"}, "mainEntityOfPage": "https://makefield.ai/blog/20270101-async-processing-finished-not-delivered/"}</script>
+<style>
+:root{--paper:#f2ede3;--paper-2:#e8e1d3;--card:#f9f6f0;--ink:#171512;--ink-2:#4b463f;--muted:#857e73;--red:#d4252b;--line:rgba(23,21,18,.14);--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.pen{font-family:'Nanum Pen Script',cursive;color:var(--red);font-weight:400}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+nav{position:sticky;top:0;z-index:60;background:rgba(242,237,227,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;letter-spacing:-.025em;text-decoration:none;font-size:1.12rem;display:inline-flex;align-items:baseline;gap:.2em;color:var(--ink);line-height:1;padding-bottom:.3em}.logo u{text-decoration:none;position:relative}.logo u::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-.36em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2,6.5 Q48,13 98,2.5 Q48,8.6 2,6.5Z' fill='%23d4252b' stroke='%23d4252b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}.logo b{color:var(--red);font-weight:900;font-size:.6em;letter-spacing:0}
+.nav-links{display:flex;gap:24px;font-size:.88rem;font-weight:700}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+.nav-cta{font-size:.85rem;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.nav-cta:hover{background:var(--ink);color:var(--paper)}
+.zone-id{display:inline-block;font-family:var(--mono);font-weight:700;font-size:.74rem;color:#fff;background:var(--red);border-radius:5px;padding:2px 8px;letter-spacing:.04em}
+.post-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.post-head .in{max-width:760px;margin:0 auto;padding:64px 24px 48px}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:22px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--red)}
+.post-meta{display:flex;gap:12px;align-items:center;font-size:.86rem;color:var(--muted);font-weight:600;margin-bottom:14px}
+.badge{color:var(--red);font-weight:800}
+.post-head h1{font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:900;line-height:1.3;letter-spacing:-.035em}
+.post-head .tested{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-family:var(--mono);font-weight:700;font-size:.72rem;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:3px 10px;letter-spacing:.04em;transform:rotate(-2deg)}
+main{max-width:760px;margin:0 auto;padding:52px 24px 40px}
+article{font-size:1.06rem}
+article h2{font-size:1.45rem;font-weight:900;letter-spacing:-.025em;line-height:1.4;margin:56px 0 18px;padding-top:18px;border-top:2px solid var(--ink);position:relative}
+article h2::before{content:"§";position:absolute;right:0;top:14px;font-family:var(--mono);color:var(--red);font-size:1rem}
+article h3{font-size:1.14rem;font-weight:800;margin:36px 0 12px;padding-left:12px;border-left:3px solid var(--red)}
+article p{margin:0 0 22px;color:var(--ink)}
+article .table-wrap{overflow-x:auto;margin:0 0 26px;-webkit-overflow-scrolling:touch;border:1px solid #c9c1b2;border-radius:10px;background:#fff}
+article table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.6}
+article th{background:var(--ink);color:#fff;font-weight:700;text-align:left;padding:10px 14px}
+article td{padding:10px 14px;border-top:1px solid #e3ddd1;vertical-align:top;color:var(--ink)}
+article tbody tr:nth-child(even) td{background:#faf8f3}
+article table.rowhead td:first-child{background:var(--paper);font-weight:700}
+article ul,article ol{margin:0 0 22px;padding-left:1.4em}
+article li{margin:0 0 8px}
+article li::marker{color:var(--red)}
+article blockquote{margin:0 0 22px;padding:14px 18px;border-left:4px solid var(--red);background:#faf8f3;color:var(--ink-2)}
+article hr{border:0;border-top:1px dashed #c9c1b2;margin:34px 0}
+@media (max-width:640px){article table{font-size:.84rem}article th,article td{padding:8px 10px}}
+article strong{font-weight:800}
+article strong.u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+article img{display:block;margin:10px 0 30px;border-radius:6px;background:#fff;padding:8px;box-shadow:0 18px 30px -18px rgba(70,48,16,.45),0 0 0 1px var(--line)}
+article pre{background:var(--ink);color:#efe9dd;border-radius:10px;padding:20px 22px;overflow-x:auto;margin:0 0 26px;font-size:.86rem;line-height:1.65}
+article code{font-family:var(--mono)}
+article p code,article li code{background:var(--paper-2);padding:2px 7px;border-radius:5px;font-size:.88em;color:var(--ink)}
+article a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.endcard{margin-top:56px;border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:28px 28px 26px;position:relative}
+.endcard .k{font-size:.8rem;font-weight:800;color:var(--red)}
+.endcard .t{font-size:1.3rem;font-weight:900;letter-spacing:-.02em;margin-top:6px;line-height:1.4}
+.endcard .s{color:var(--ink-2);font-size:.95rem;margin-top:6px}
+.endcard .stamp{position:absolute;right:18px;top:-15px;background:var(--paper);font-family:var(--mono);font-weight:700;font-size:.7rem;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:4px 10px;transform:rotate(6deg)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--paper-2)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pager .d{font-size:.78rem;font-weight:800;color:var(--muted)}
+.pager .t{font-size:.95rem;font-weight:800;line-height:1.45;margin-top:4px}
+.pager .next{text-align:right}
+.list-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.list-head .in{max-width:1160px;margin:0 auto;padding:72px 24px 52px}
+.list-head h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:16px}
+.list-head p{color:var(--ink-2);margin-top:14px;max-width:640px}
+.list-head .note{font-size:1.5rem;margin-top:10px;display:inline-block;border-bottom:2px solid var(--red);line-height:1.2}
+.list{max-width:1160px;margin:0 auto;padding:36px 24px 70px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{font-family:inherit;cursor:pointer;font-size:.88rem;font-weight:700;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink)}
+.filters button b{color:var(--red);margin-left:4px}
+.filters button.on{background:var(--ink);color:var(--paper)}
+.filters button.on b{color:#ff6a6e}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.post-card{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;transition:border-color .2s,transform .25s}
+.post-card:hover{border-color:var(--ink);transform:translateY(-3px) rotate(-.3deg)}
+.post-card .post-meta{margin-bottom:8px}
+.post-card h2{font-size:1.12rem;font-weight:800;line-height:1.5;letter-spacing:-.015em}
+.post-card p{font-size:.9rem;color:var(--ink-2);line-height:1.7;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer{border-top:1px solid var(--line);margin-top:20px}
+footer .in{max-width:1160px;margin:0 auto;padding:40px 24px 50px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600;color:var(--ink-2)}footer a:hover{color:var(--red)}
+@media (max-width:860px){.nav-links{display:none}.cards{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.pager .next{text-align:left}}
+@media (max-width:420px){.nav-in,.post-head .in,main,.list,.list-head .in,footer .in{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="logo" href="/" aria-label="MakeField AI 홈"><span>Make<u>Field</u></span><b>AI</b></a><div class="nav-links"><a class="on" href="/blog/">Field Notes</a><a href="/#fieldbook">Field Book</a><a href="/#session">Field Session</a><a href="/#author">만든 사람</a></div><a class="nav-cta" href="/#session">함께 만들기</a></div></nav>
+<div id="progress"></div>
+<header class="post-head"><div class="in">
+<div class="crumb"><span class="zone-id">N-01</span><a href="/blog/">Field Notes</a><span>·</span><span>매일의 현장 노트</span></div>
+<div class="post-meta"><span class="badge">막힐 때 해결</span><span>2027-01-01</span></div>
+<h1>비동기 처리, 계산은 3건 다 끝났는데 답은 한 건도 전달되지 않았다</h1>
+<span class="tested">✓ FIELD-TESTED</span>
+</div></header>
+<main>
+<article>
+<img src="img/01_title.png" alt="01_title.png 타이틀카드 — &quot;비동기 처리, 답이 사라졌다 / 계산은 3건 모두 끝났고 전달은 0건이었다&quot;" loading="lazy">
+<p>&quot;답이 완전히 끊겼다. 다시 물었더니 처음부터 엉뚱한 답을 한다.&quot; 12월 28일, 업무용 AI 챗봇을 쓰던 한 사용자의 신고다.</p>
+<p>서버 기록은 달랐다. 오래 걸린 질문 3건의 계산은 모두 끝나 있었다. <strong>비동기 처리에서 답이 사라지면 계산보다 &#x27;접수 목록&#x27;과 &#x27;결과를 찾아가는 길&#x27;을 먼저 확인해야 한다.</strong> 이 챗봇은 두 곳이 모두 막혀 있었다.</p>
+<p>오래 걸리는 작업을 뒤로 넘기는 챗봇이나 웹 도구를 만드는 사람을 위해 원인 세 가지와 재현 코드를 적는다.</p>
+<h2>1. 비동기 처리란, 접수와 전달을 나누는 일이다</h2>
+<p>비동기 처리란 요청한 쪽을 계산이 끝날 때까지 붙잡아 두지 않고, 결과를 나중에 따로 받게 하는 방식이다.</p>
+<p>이 챗봇의 앞단 화면은 답이 180초를 넘기면 연결을 끊게 되어 있다. 그래서 160초가 지나면 접수번호를 주고 계산은 뒤에서 이어 가게 했다. 사용자가 &quot;결과&quot;라고 입력하면 완성된 답을 준다.</p>
+<p>그날 아침의 기록은 다음과 같다.</p>
+<div class="table-wrap"><table><thead><tr><th>질문</th><th>계산 완료</th><th>전달</th></tr></thead><tbody><tr><td>08:23</td><td>08:31</td><td>안 됨</td></tr><tr><td>08:37</td><td>08:47</td><td>안 됨</td></tr><tr><td>08:41</td><td>08:52</td><td>안 됨</td></tr></tbody></table></div>
+<p>180초에 걸려 강제로 끊긴 요청은 0건이었다. 신고만 듣고 시간 제한만 손봤다면 전달 쪽 결함은 그대로 남았을 것이다.</p>
+<img src="img/02_timeline.png" alt="02_ 아침 시간표 — 08:23 질문 → 08:31 계산 완료 → 08:33 새 판 적용, 목록 삭제(빨강). 08:37 → 08:47 완료, 08:41 → 08:52 완료. 오른쪽에 &#x27;계산 3건 완료(초록), 전달 0건(빨강)&#x27;" loading="lazy">
+<h2>2. 답이 전달되지 않은 원인 세 가지</h2>
+<p>코드 작성은 AI 도우미에게 맡겼고, 원인 분석도 같은 AI가 했다. 세 가지 모두 AI와 만든 부분의 결함이었다.</p>
+<ul><li><strong>정해진 말만 알아들었다.</strong> 25자 이내의 &quot;결과&quot;, &quot;아직&quot; 같은 말에만 답을 꺼냈다. 길게 재촉하거나 같은 질문을 다시 보내면 새 질문으로 보고 처음부터 계산했다.</li><li><strong>새 판을 올리며 목록을 지웠다.</strong> 접수 목록이 프로그램 객체 안에 있었다. 08:33에 새 판을 적용하자 목록이 통째로 사라졌다. 08:31에 완성된 답은 2분 만에 찾을 길을 잃었다.</li><li><strong>대화 기록에 답이 빠졌다.</strong> 다음 질문을 보낼 때 앞 답 자리에는 &quot;아직 드리지 못했다&quot;는 문구만 들어갔다. AI는 자기가 낸 답을 모른 채 말을 이었다.</li></ul>
+<p>두 번째가 가장 심각하다. <strong class="u">배포 한 번</strong>이 다른 사람의 답을 지웠다.</p>
+<img src="img/03_three_holes.png" alt="03_ 계산과 사용자 사이의 구멍 세 개 — &#x27;계산 완료&#x27;(초록) → ①정해진 말만 인식 → ②새 판이 목록 삭제 → ③대화 기록에서 답 누락 → &#x27;사용자: 답 없음&#x27;(빨강)" loading="lazy">
+<h2>3. 직접 돌려 보는 재현 코드</h2>
+<p>업무용 코드 대신 0.5초짜리 가짜 계산으로 같은 상황을 만들었다. 질문 3건을 접수한 뒤 창구 객체를 새로 만든다. 새 판을 올린 것과 같은 상황이다.</p>
+<pre><code>import asyncio, secrets
+
+outside = {}                     # 창구 밖에 둔 목록
+finished = []
+
+async def work(q):
+    await asyncio.sleep(0.5)     # 오래 걸리는 계산
+    finished.append(q)
+    return q + &quot;의 답&quot;
+
+class Desk:                      # 접수 창구
+    def __init__(self, jobs):
+        self.jobs = jobs
+
+    async def ask(self, q):
+        task = asyncio.create_task(work(q))
+        no = secrets.token_hex(4)
+        self.jobs[no] = task
+        await asyncio.wait({task}, timeout=0.1)
+        return no                # 0.1초 뒤 접수번호만 준다
+
+    def pick(self, no):
+        task = self.jobs.get(no)
+        return task.result() if task and task.done() else None
+
+async def test(name, new_list):
+    finished.clear()
+    desk = Desk(new_list())
+    nos = [await desk.ask(f&quot;질문{i}&quot;) for i in range(3)]
+    await asyncio.sleep(1)
+    desk = Desk(new_list())      # 새 판을 올린다
+    got = [desk.pick(no) for no in nos]
+    print(name, &quot;완료&quot;, len(finished), &quot;전달&quot;, 3 - got.count(None))
+
+async def main():
+    await test(&quot;목록이 창구 안&quot;, lambda: {})
+    await test(&quot;목록이 창구 밖&quot;, lambda: outside)
+
+asyncio.run(main())</code></pre>
+<pre><code>목록이 창구 안 완료 3 전달 0
+목록이 창구 밖 완료 3 전달 3</code></pre>
+<p>계산 완료는 양쪽 모두 3건이다. <strong>완료 건수만 세는 감시로는 이 고장이 보이지 않는다.</strong></p>
+<p>파이썬에는 함정이 하나 더 있다. 위 코드의 <code>asyncio.wait</code>를 <code>asyncio.wait_for</code>로 바꾸고 시간 초과 예외만 넘기면 완료부터 0건이 된다. 공식 문서에 따르면 <code>wait()</code>는 시간이 초과되어도 작업을 취소하지 않는다. <code>wait_for()</code>는 취소한다. 뒤에서 계속 계산하게 하려면 앞의 것을 써야 한다.</p>
+<img src="img/04_list_place.png" alt="04_ 접수 목록의 위치 — 위 줄 &#x27;목록이 창구 안 → 새 판 적용 → 목록도 새것 → 전달 0/3&#x27;(빨강), 아래 줄 &#x27;목록이 창구 밖 → 새 판 적용 → 목록 유지 → 전달 3/3&#x27;(초록)" loading="lazy">
+<h2>4. 시간 제한을 늘리는 대신 고친 것</h2>
+<p>검토할 수 있는 방법은 세 가지였다.</p>
+<div class="table-wrap"><table><thead><tr><th>방법</th><th>장점</th><th>한계</th></tr></thead><tbody><tr><td>시간 제한을 늘린다</td><td>접수 단계가 필요 없다</td><td>앞단 화면 담당자가 고쳐야 한다</td></tr><tr><td>화면이 상태를 계속 묻는다</td><td>사용자가 할 일이 없다</td><td>역시 화면을 고쳐야 한다</td></tr><tr><td>대화 안에서 이어받는다</td><td>챗봇만 고치면 된다</td><td>사용자가 한 번 더 말해야 한다</td></tr></tbody></table></div>
+<p>두 번째가 널리 쓰이는 정석이다. Microsoft의 설계 문서는 접수하면 HTTP 202로 답하고, 상태를 확인할 주소를 함께 주라고 안내한다. 다만 화면은 다른 담당자의 프로그램이라 당장 손댈 수 있는 세 번째부터 고쳤다. 시간 제한은 담당자에게 따로 요청했다.</p>
+<p>신고 상황을 8가지로 재현해 옛 판과 새 판을 비교했다. 계산은 가짜로 두고 말뜻 구분에는 실제 모델을 썼다.</p>
+<div class="table-wrap"><table><thead><tr><th>사용자가 한 일</th><th>옛 판</th><th>새 판</th></tr></thead><tbody><tr><td>&quot;결과&quot; 입력</td><td>통과</td><td>통과</td></tr><tr><td>짧은 불평</td><td>통과</td><td>통과</td></tr><tr><td>계산 중에 새 질문</td><td>통과</td><td>통과</td></tr><tr><td>같은 질문을 다시 보냄</td><td>실패</td><td>통과</td></tr><tr><td>긴 문장으로 재촉</td><td>실패</td><td>통과</td></tr><tr><td>계산이 끝난 뒤 새 질문</td><td>실패</td><td>통과</td></tr><tr><td>새 판 적용 뒤 &quot;결과&quot;</td><td>실패</td><td>통과</td></tr><tr><td>목록이 사라진 뒤 &quot;결과&quot;</td><td>실패</td><td>통과</td></tr></tbody></table></div>
+<p>새 판은 재촉인지 새 질문인지 애매하면 AI에게 묻는다. 새 질문이면 끝난 앞 답을 뒤에 함께 붙인다. 목록이 없으면 처음 질문을 찾아 다시 계산한다.</p>
+<p>말뜻 구분 시험에서는 예상하지 못한 실패가 하나 나왔다. 화면에 &quot;답 준비됨&quot;이라고 띄워 놓고, 사용자가 &quot;준비됨&quot;이라고 치면 새 질문으로 처리했다. <strong>화면에 보여 주는 말은 사용자가 그대로 입력할 수 있는 말이다.</strong> 이런 짧은 말은 AI에게 묻지 않고 바로 이어받도록 바꿨다.</p>
+<p>적용 뒤에는 실제 화면에서 12분 넘게 걸린 질문을 던지고, &quot;결과&quot;가 아닌 말로 답을 받아 냈다. 실제 사용자가 이어받은 사례는 1건까지 확인했다. 많은 사람이 써 본 결과는 아직 없다.</p>
+<h2>5. 비동기 작업을 만들 때 확인할 것</h2>
+<p>설비 제어에서는 명령을 보낸 신호와 실제로 움직였다는 신호를 따로 둔다. 비동기 처리도 같다. 계산이 끝난 시각과 사용자가 받은 시각을 나눠 적어야 한다.</p>
+<ul><li>[ ] 완료 시각 옆에 <strong class="u">전달 시각</strong>도 기록하는가</li><li>[ ] 새 판을 올린 뒤에도 옛 접수번호로 답이 나오는가</li><li>[ ] 안내한 말과 다르게 물어도 답을 찾는가</li><li>[ ] 목록이 사라졌을 때 다시 계산하는 길이 있는가</li><li>[ ] 보관 시간이 지나면 지워진다고 알리는가</li></ul>
+<h2>자주 나오는 질문</h2>
+<p><strong>Q. 접수 목록을 창구 밖에 두면 서버를 껐다 켜도 남나</strong></p>
+<p>남지 않는다. 예제도 실제 챗봇도 목록을 메모리에 둔다. 챗봇은 2시간만 보관하고, 목록이 없어지면 다시 계산한다. 재시작 뒤에도 답을 남기려면 결과를 파일이나 데이터베이스에 저장해야 한다.</p>
+<p><strong>Q. 만든 작업이 끝나기 전에 저절로 사라질 수도 있나</strong></p>
+<p>그럴 수 있다. 파이썬 문서는 이벤트 루프가 작업을 약한 참조로만 붙잡으므로, <code>create_task</code>의 결과를 변수나 목록에 보관하라고 안내한다. 접수 목록이 이 역할도 겸한다.</p>
+<hr>
+<p>접수번호 방식은 원래 앞단이 연결을 끊는 문제를 피하려고 넣었다. 그 문제는 <a href="https://blog.naver.com/makefield_ai/224496353155" target="_blank" rel="noopener">서버에 연결할 수 없다는 오류를 다룬 글</a>에 있다. 끊김을 피한 자리에 전달이라는 새 구멍이 생긴 셈이다.</p>
+<p>업무용 AI를 고치며 남긴 시험 기록은 makefield.ai에서 이어 간다.</p>
+<p><strong>출처</strong></p>
+<ul><li>실측: 2026년 12월 28일 업무용 챗봇의 시각 기록과 재현 시험 8가지. 질문 내용은 열어 보지 않았다.</li><li>실측: 2027년 1월 1일 예제 코드 실행 결과 (Python 3.12.10)</li><li>파이썬 공식 문서 <a href="https://docs.python.org/ko/3/library/asyncio-task.html" target="_blank" rel="noopener">코루틴과 태스크</a>, Microsoft Learn 비동기 요청-회신 패턴 (1월 1일 확인)</li></ul>
+<p>태그: #비동기처리 #비동기 #비동기뜻 #동기비동기차이 #asyncio #파이썬비동기 #waitfor #백그라운드작업 #타임아웃 #접수번호 #AI챗봇만들기 #챗봇개발 #로컬LLM #현장엔지니어 #MakeFieldAI</p>
+</article>
+<div class="endcard">
+<span class="stamp">MakeField AI</span>
+<div class="k">S-01 · Field Session</div>
+<div class="t">이 글처럼, 당신의 업무에도 AI가 일할 자리를.</div>
+<div class="s">업무 하나를 가져오면 그 자리에서 같이 만들고 그대로 넘겨드립니다. 소규모 기업 방문 강의도 하니, 부담 없이 언제든 문의 주세요.</div>
+<div class="btns"><a class="btn btn-ink" data-track="blog_session_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카톡으로 방문 강의 문의</a><a class="btn btn-line" href="/#session">Field Session 보기</a><a class="btn btn-line" data-track="blog_session_inquiry" href="mailto:contact@makefield.ai?subject=%5BMakeField%20AI%5D%20%EB%B0%A9%EB%AC%B8%20%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98">메일 문의</a><a class="btn btn-line" href="/blog/">다른 노트 보기</a><a class="btn btn-line" href="https://blog.naver.com/makefield_ai/224538771224" target="_blank" rel="noopener">네이버 블로그에서 보기</a></div>
+</div>
+<div class="pager"><a class="prev" href="/blog/20261231-python-gui-slow-same-stylesheet-pyspy/"><div class="d">← 이전 노트</div><div class="t">파이썬 GUI, 값은 그대로인데 글자색을 0.5초마다 다시 칠해서 느렸다</div></a><span></span></div>
+</main>
+<footer><div class="in"><div>&copy; 2026 MakeField AI &middot; AI가 일할 현장을 만든다</div><div><a href="/">홈</a> &nbsp;&middot;&nbsp; <a href="/blog/">Field Notes</a> &nbsp;&middot;&nbsp; <a href="https://blog.naver.com/makefield_ai" rel="noopener">네이버 블로그</a> &nbsp;&middot;&nbsp; <a href="/book_1st/">독자 부록</a> &nbsp;&middot;&nbsp; <a data-track="footer_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카카오톡 문의</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@makefield.ai">메일</a></div></div></footer>
+<script>(function(){var b=document.getElementById("progress");if(!b)return;function u(){var h=document.documentElement;var m=h.scrollHeight-innerHeight;b.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>
