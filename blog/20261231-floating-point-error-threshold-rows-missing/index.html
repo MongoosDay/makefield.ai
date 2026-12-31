@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>부동소수점 오차, &#x27;0.8 이상&#x27;을 셌는데 딱 0.80이 빠져 14% 모자랐다 | Field Notes · MakeField AI</title>
+<meta name="description" content="화면에는 0.80으로 보인다. 그런데 &#x27;0.8 이상&#x27;으로 거르면 그 행이 나오지 않는다. 파일에 실제로 든 값이 0.7998046875였기 때문이다.">
+<link rel="canonical" href="https://makefield.ai/blog/20261231-floating-point-error-threshold-rows-missing/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="부동소수점 오차, &#x27;0.8 이상&#x27;을 셌는데 딱 0.80이 빠져 14% 모자랐다 | Field Notes · MakeField AI">
+<meta property="og:description" content="화면에는 0.80으로 보인다. 그런데 &#x27;0.8 이상&#x27;으로 거르면 그 행이 나오지 않는다. 파일에 실제로 든 값이 0.7998046875였기 때문이다.">
+<meta property="og:url" content="https://makefield.ai/blog/20261231-floating-point-error-threshold-rows-missing/">
+<meta property="og:image" content="https://makefield.ai/blog/20261231-floating-point-error-threshold-rows-missing/img/01_title.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="/assets/mf-analytics.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "부동소수점 오차, '0.8 이상'을 셌는데 딱 0.80이 빠져 14% 모자랐다", "datePublished": "2026-12-31", "inLanguage": "ko", "author": {"@type": "Organization", "name": "MakeField AI"}, "mainEntityOfPage": "https://makefield.ai/blog/20261231-floating-point-error-threshold-rows-missing/"}</script>
+<style>
+:root{--paper:#f2ede3;--paper-2:#e8e1d3;--card:#f9f6f0;--ink:#171512;--ink-2:#4b463f;--muted:#857e73;--red:#d4252b;--line:rgba(23,21,18,.14);--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.pen{font-family:'Nanum Pen Script',cursive;color:var(--red);font-weight:400}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+nav{position:sticky;top:0;z-index:60;background:rgba(242,237,227,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;letter-spacing:-.025em;text-decoration:none;font-size:1.12rem;display:inline-flex;align-items:baseline;gap:.2em;color:var(--ink);line-height:1;padding-bottom:.3em}.logo u{text-decoration:none;position:relative}.logo u::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-.36em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2,6.5 Q48,13 98,2.5 Q48,8.6 2,6.5Z' fill='%23d4252b' stroke='%23d4252b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}.logo b{color:var(--red);font-weight:900;font-size:.6em;letter-spacing:0}
+.nav-links{display:flex;gap:24px;font-size:.88rem;font-weight:700}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+.nav-cta{font-size:.85rem;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.nav-cta:hover{background:var(--ink);color:var(--paper)}
+.zone-id{display:inline-block;font-family:var(--mono);font-weight:700;font-size:.74rem;color:#fff;background:var(--red);border-radius:5px;padding:2px 8px;letter-spacing:.04em}
+.post-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.post-head .in{max-width:760px;margin:0 auto;padding:64px 24px 48px}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:22px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--red)}
+.post-meta{display:flex;gap:12px;align-items:center;font-size:.86rem;color:var(--muted);font-weight:600;margin-bottom:14px}
+.badge{color:var(--red);font-weight:800}
+.post-head h1{font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:900;line-height:1.3;letter-spacing:-.035em}
+.post-head .tested{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-family:var(--mono);font-weight:700;font-size:.72rem;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:3px 10px;letter-spacing:.04em;transform:rotate(-2deg)}
+main{max-width:760px;margin:0 auto;padding:52px 24px 40px}
+article{font-size:1.06rem}
+article h2{font-size:1.45rem;font-weight:900;letter-spacing:-.025em;line-height:1.4;margin:56px 0 18px;padding-top:18px;border-top:2px solid var(--ink);position:relative}
+article h2::before{content:"§";position:absolute;right:0;top:14px;font-family:var(--mono);color:var(--red);font-size:1rem}
+article h3{font-size:1.14rem;font-weight:800;margin:36px 0 12px;padding-left:12px;border-left:3px solid var(--red)}
+article p{margin:0 0 22px;color:var(--ink)}
+article .table-wrap{overflow-x:auto;margin:0 0 26px;-webkit-overflow-scrolling:touch;border:1px solid #c9c1b2;border-radius:10px;background:#fff}
+article table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.6}
+article th{background:var(--ink);color:#fff;font-weight:700;text-align:left;padding:10px 14px}
+article td{padding:10px 14px;border-top:1px solid #e3ddd1;vertical-align:top;color:var(--ink)}
+article tbody tr:nth-child(even) td{background:#faf8f3}
+article table.rowhead td:first-child{background:var(--paper);font-weight:700}
+article ul,article ol{margin:0 0 22px;padding-left:1.4em}
+article li{margin:0 0 8px}
+article li::marker{color:var(--red)}
+article blockquote{margin:0 0 22px;padding:14px 18px;border-left:4px solid var(--red);background:#faf8f3;color:var(--ink-2)}
+article hr{border:0;border-top:1px dashed #c9c1b2;margin:34px 0}
+@media (max-width:640px){article table{font-size:.84rem}article th,article td{padding:8px 10px}}
+article strong{font-weight:800}
+article strong.u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+article img{display:block;margin:10px 0 30px;border-radius:6px;background:#fff;padding:8px;box-shadow:0 18px 30px -18px rgba(70,48,16,.45),0 0 0 1px var(--line)}
+article pre{background:var(--ink);color:#efe9dd;border-radius:10px;padding:20px 22px;overflow-x:auto;margin:0 0 26px;font-size:.86rem;line-height:1.65}
+article code{font-family:var(--mono)}
+article p code,article li code{background:var(--paper-2);padding:2px 7px;border-radius:5px;font-size:.88em;color:var(--ink)}
+article a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.endcard{margin-top:56px;border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:28px 28px 26px;position:relative}
+.endcard .k{font-size:.8rem;font-weight:800;color:var(--red)}
+.endcard .t{font-size:1.3rem;font-weight:900;letter-spacing:-.02em;margin-top:6px;line-height:1.4}
+.endcard .s{color:var(--ink-2);font-size:.95rem;margin-top:6px}
+.endcard .stamp{position:absolute;right:18px;top:-15px;background:var(--paper);font-family:var(--mono);font-weight:700;font-size:.7rem;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:4px 10px;transform:rotate(6deg)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--paper-2)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pager .d{font-size:.78rem;font-weight:800;color:var(--muted)}
+.pager .t{font-size:.95rem;font-weight:800;line-height:1.45;margin-top:4px}
+.pager .next{text-align:right}
+.list-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.list-head .in{max-width:1160px;margin:0 auto;padding:72px 24px 52px}
+.list-head h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:16px}
+.list-head p{color:var(--ink-2);margin-top:14px;max-width:640px}
+.list-head .note{font-size:1.5rem;margin-top:10px;display:inline-block;border-bottom:2px solid var(--red);line-height:1.2}
+.list{max-width:1160px;margin:0 auto;padding:36px 24px 70px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{font-family:inherit;cursor:pointer;font-size:.88rem;font-weight:700;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink)}
+.filters button b{color:var(--red);margin-left:4px}
+.filters button.on{background:var(--ink);color:var(--paper)}
+.filters button.on b{color:#ff6a6e}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.post-card{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;transition:border-color .2s,transform .25s}
+.post-card:hover{border-color:var(--ink);transform:translateY(-3px) rotate(-.3deg)}
+.post-card .post-meta{margin-bottom:8px}
+.post-card h2{font-size:1.12rem;font-weight:800;line-height:1.5;letter-spacing:-.015em}
+.post-card p{font-size:.9rem;color:var(--ink-2);line-height:1.7;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer{border-top:1px solid var(--line);margin-top:20px}
+footer .in{max-width:1160px;margin:0 auto;padding:40px 24px 50px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600;color:var(--ink-2)}footer a:hover{color:var(--red)}
+@media (max-width:860px){.nav-links{display:none}.cards{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.pager .next{text-align:left}}
+@media (max-width:420px){.nav-in,.post-head .in,main,.list,.list-head .in,footer .in{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="logo" href="/" aria-label="MakeField AI 홈"><span>Make<u>Field</u></span><b>AI</b></a><div class="nav-links"><a class="on" href="/blog/">Field Notes</a><a href="/#fieldbook">Field Book</a><a href="/#session">Field Session</a><a href="/#author">만든 사람</a></div><a class="nav-cta" href="/#session">함께 만들기</a></div></nav>
+<div id="progress"></div>
+<header class="post-head"><div class="in">
+<div class="crumb"><span class="zone-id">N-01</span><a href="/blog/">Field Notes</a><span>·</span><span>매일의 현장 노트</span></div>
+<div class="post-meta"><span class="badge">막힐 때 해결</span><span>2026-12-31</span></div>
+<h1>부동소수점 오차, &#x27;0.8 이상&#x27;을 셌는데 딱 0.80이 빠져 14% 모자랐다</h1>
+<span class="tested">✓ FIELD-TESTED</span>
+</div></header>
+<main>
+<article>
+<img src="img/01_title.png" alt="01_title.png 타이틀카드 — &quot;부동소수점 오차, 딱 0.80이 빠졌다 / &#x27;0.8 이상&#x27;을 셌는데 답이 14% 모자랐다&quot;" loading="lazy">
+<p>화면에는 0.80으로 보인다. 그런데 &#x27;0.8 이상&#x27;으로 거르면 그 행이 나오지 않는다. 파일에 실제로 든 값이 0.7998046875였기 때문이다.</p>
+<p><strong>부동소수점 오차로 기준값과 같은 행이 빠질 때는, 비교하기 전에 값을 원래 소수 자릿수로 되돌리면 된다. pandas라면 <code>s.astype(&quot;float64&quot;).round(2) &gt;= 0.8</code>이다.</strong> (2026년 12월 31일, numpy 2.4.3·pandas 3.0.2 예제 기준)</p>
+<p>12월 30일 아침, 센서 기록에 말로 질문하면 AI가 계산해 답하는 업무용 도구를 새 판으로 바꿨다. 적용 직후 AI가 답 하나를 원자료로 다시 세어 보니 두 값이 달랐다. 도구의 답이 약 14% 적었고, 옛 판에도 같은 오류가 있었다. &#x27;몇 이상&#x27;으로 기록을 거르거나 세는 사람을 위해 원인과 확인 방법을 적는다.</p>
+<h2>1. 부동소수점 오차란 무엇인가</h2>
+<p>부동소수점 오차란 십진수를 이진수로 저장하면서 생기는 작은 차이다. 파이썬 공식 문서는 0.1을 이진 소수로 정확하게 표현할 수 없다고 설명한다. 화면에는 반올림한 값이 나와 이 차이가 보이지 않는다.</p>
+<p>차이의 크기는 저장 형식에 따라 다르다. 0.8을 넣고 다시 꺼내면 다음과 같다.</p>
+<div class="table-wrap"><table><thead><tr><th>형식</th><th>실제로 든 값</th><th>0.8보다</th></tr></thead><tbody><tr><td>float16</td><td>0.7998046875</td><td>작다</td></tr><tr><td>float32</td><td>0.800000011920929</td><td>크다</td></tr><tr><td>float64</td><td>0.8로 표시</td><td>비교하는 0.8과 같다</td></tr></tbody></table></div>
+<p>float16은 숫자 하나를 16비트에 담는다. 용량이 작아 기록이 많은 파일에 쓰이지만 오차도 크다. 문제가 된 원본 파일이 이 형식이었다.</p>
+<h2>2. 같은 파일을 세었는데 왜 답이 달랐나</h2>
+<p>원본을 그대로 비교한 쪽은 맞았고, <strong>읽으면서 float32로 넓힌 쪽이 틀렸다.</strong> 형식을 넓히면 더 정확해질 것 같지만, 이미 0.7998이 된 값은 돌아오지 않는다.</p>
+<ul><li><strong>그대로 비교</strong>: numpy가 기준값 0.8도 float16으로 맞춘다. 양쪽이 모두 0.7998이 되어 &#x27;이상&#x27;에 들어간다.</li><li><strong>넓힌 뒤 비교</strong>: 자료는 0.7998인데 기준값은 0.8에 가깝게 남는다. 딱 0.80이던 행이 모두 빠진다.</li></ul>
+<img src="img/02_two_paths.png" alt="02_ 같은 파일, 같은 0.8 — 위 길 &#x27;그대로 비교, 0.8도 0.7998로 맞춤 → 0.80 기록 포함&#x27;(초록), 아래 길 &#x27;float32로 넓혀 비교, 0.8은 0.8로 남음 → 0.80 기록 누락&#x27;(빨강)" loading="lazy">
+<p>검산이 맞은 데에는 운도 있었다. 검산 코드까지 형식을 넓혔다면 두 답이 똑같이 틀려 그냥 지나갔을 것이다.</p>
+<h2>3. 직접 돌려 보는 재현 코드</h2>
+<p>업무 자료 대신 0.60부터 1.00까지의 가짜 값 1만 개로 만들었다. 그대로 붙여 넣으면 된다.</p>
+<pre><code>import numpy as np
+import pandas as pd
+
+rng = np.random.default_rng(1)
+cent = rng.integers(60, 101, 10000)          # 0.60~1.00을 100배한 정수
+raw = pd.Series((cent / 100).astype(&quot;float16&quot;))
+wide = raw.astype(&quot;float32&quot;)                 # 읽으면서 형식만 넓힘
+
+print(&quot;정답      &quot;, (cent &gt;= 80).sum())
+print(&quot;원본 그대로&quot;, (raw &gt;= 0.8).sum())
+print(&quot;넓힌 뒤   &quot;, (wide &gt;= 0.8).sum())
+print(&quot;되돌린 뒤 &quot;, (wide.astype(&quot;float64&quot;).round(2) &gt;= 0.8).sum())
+print(&quot;딱 0.80   &quot;, (cent == 80).sum())
+print(&quot;실제 값   &quot;, float(wide[cent == 80].iloc[0]))</code></pre>
+<pre><code>정답       5108
+원본 그대로 5108
+넓힌 뒤    4872
+되돌린 뒤  5108
+딱 0.80    236
+실제 값    0.7998046875</code></pre>
+<p>5,108에서 4,872를 빼면 236이다. 딱 0.80인 행의 수와 같다. 예제의 누락은 4.6%인데 실제 자료에서 14%였던 이유는 기준값과 같은 기록이 그만큼 많았기 때문이다.</p>
+<p>float16에서 나온 값을 SQLite의 REAL 열로 옮겨 <code>v &gt;= 0.8</code>로 세어도 4,872가 나왔다. <strong>파이썬만의 문제가 아니라 형식이 바뀌는 자리의 문제다.</strong></p>
+<h2>4. &#x27;이하&#x27;와 &#x27;초과&#x27;에서도 틀리나</h2>
+<p>그렇다. 기준값마다 저장될 때 커지기도 하고 작아지기도 해서 <strong class="u">틀리는 방향</strong>이 다르다. 같은 예제로 재면 이렇다.</p>
+<div class="table-wrap"><table><thead><tr><th>조건</th><th>정답</th><th>넓힌 뒤</th><th>결과</th></tr></thead><tbody><tr><td>0.8 이상</td><td>5,108</td><td>4,872</td><td>빠짐</td></tr><tr><td>0.7 이하</td><td>2,689</td><td>2,452</td><td>빠짐</td></tr><tr><td>0.7 초과</td><td>7,311</td><td>7,548</td><td>잘못 포함</td></tr><tr><td>0.75 이상</td><td>6,337</td><td>6,337</td><td>정상</td></tr></tbody></table></div>
+<p>0.75는 이진수로 딱 떨어져 오차가 없다. 0.75나 0.5로만 시험하면 이상이 없다고 착각하기 쉽다.</p>
+<img src="img/03_direction.png" alt="03_ 기준값마다 빠지는 방향 — 0.70은 0.7002로 크게 저장되어 &#x27;이하&#x27;에서 누락, 0.75는 정확히 저장되어 정상, 0.80은 0.7998로 작게 저장되어 &#x27;이상&#x27;에서 누락" loading="lazy">
+<p>float64도 계산을 거치면 안전하지 않다. 파이썬에서 <code>1.2 - 0.4</code>는 0.7999999999999999가 되어 <code>&gt;= 0.8</code>이 거짓이다.</p>
+<h2>5. 어떻게 고쳤나, 다른 방법은 없었나</h2>
+<p>질문마다 조건을 고치지 않고 <strong>자료를 불러오는 자리 한 곳에서</strong> 원래 십진수로 되돌렸다. 고를 수 있는 방법은 다음과 같다.</p>
+<div class="table-wrap"><table><thead><tr><th>방법</th><th>장점</th><th>주의점</th></tr></thead><tbody><tr><td>자릿수로 반올림</td><td>한 줄로 끝난다</td><td>원래 소수 자릿수를 알아야 한다</td></tr><tr><td>기준값을 조금 낮춘다</td><td>자료를 안 건드린다</td><td>여유 폭을 조건마다 정해야 한다</td></tr><tr><td>100배한 정수로 저장</td><td>비교가 정확하다</td><td>저장 구조를 바꿔야 한다</td></tr></tbody></table></div>
+<p>실제 도구에는 첫 번째 방법을 조금 바꿔 넣었다. float16 값을 다시 적을 수 있는 가장 짧은 십진수로 되돌리는 방식이다. 0.7998046875는 0.8이 된다.</p>
+<p>기준값을 묻는 새 문제 10개를 두 번씩 풀리자 정답이 20번 중 12번에서 20번으로 늘었다. 다만 이 중 한 문제는 질문에 없는 조건이 정답지에 들어 있어 채점 중에 정답지를 고쳤다. 고치기 전 정답지로는 12번 대 18번이다.</p>
+<p>남은 구멍도 있다. 두 값의 차이를 기준값과 견주는 질문에서는 고친 뒤에도 일부가 빠졌다. 되돌린 값끼리 빼면서 오차가 다시 생긴 것으로 보인다. 계산한 결과도 비교 직전에 한 번 더 반올림해야 한다.</p>
+<h2>6. 내 자료에서 확인하는 순서</h2>
+<p>앞선 시험이 이 오류를 놓친 이유는 <strong class="u">기준값과 같은 기록</strong>을 따지는 문제가 없어서였다. 이제 다음 순서로 본다.</p>
+<ol><li>결과의 최솟값을 본다. &#x27;0.8 이상&#x27;인데 0.81부터 시작하면 의심한다.</li><li>0.80으로 보이는 값 하나를 <code>float()</code>로 감싸 끝자리까지 출력한다.</li><li><code>df.dtypes</code>로 파일의 형식과 읽은 뒤의 형식을 비교한다.</li><li>100배해 반올림한 정수로 따로 세어 원래 답과 맞춰 본다.</li></ol>
+<img src="img/04_check_order.png" alt="04_ 기준값 조회 검산 순서 — 카드 4장 &#x27;기준값 바로 옆의 값 보기 → 실제 저장값 끝자리까지 출력 → 원래 자릿수로 되돌리기 → 정수로 따로 세어 대조&#x27;(마지막 초록)" loading="lazy">
+<h2>자주 나오는 질문</h2>
+<p><strong>Q. 엑셀에서도 같은 일이 생기나</strong></p>
+<p>엑셀은 이번에 시험하지 않았다. Microsoft 문서는 엑셀도 이진 부동소수점으로 계산하며, 오차를 줄이려면 ROUND 함수를 쓰라고 안내한다. &#x27;표시된 정밀도&#x27; 옵션은 한번 켜면 잃은 자릿수를 되살릴 수 없어, 켜기 전에 파일을 저장해 두라고 권한다.</p>
+<p><strong>Q. 처음부터 float64로 읽으면 해결되나</strong></p>
+<p>파일이 float16이면 해결되지 않는다. 예제에서도 float64로만 바꾸면 4,872가 나온다. 반올림까지 해야 5,108이 된다.</p>
+<p><strong>Q. 합계나 평균도 크게 틀리나</strong></p>
+<p>이번 자료에서는 총량 차이가 반올림 수준이었다. 피해는 기준선에서 넣고 빼는 계산에 몰렸다.</p>
+<hr>
+<p>AI가 짠 계산을 점검할 때는 기준값과 정확히 같은 행을 시험 자료에 꼭 넣는다. 시험 문제 쪽이 틀렸던 반대 사례는 <a href="https://blog.naver.com/makefield_ai/224530932773" target="_blank" rel="noopener">회귀 테스트 글</a>에 정리했다.</p>
+<p>데이터 도구를 만들며 찾은 오류와 검산법은 makefield.ai에 모은다.</p>
+<p><strong>출처</strong></p>
+<ul><li>실측: 2026년 12월 30일 업무용 도구의 대조 기록. 측정 항목과 시간 값은 뺐다.</li><li>실측: 2026년 12월 31일 예제 코드 실행 결과 (Python 3.12, numpy 2.4.3, pandas 3.0.2)</li><li>파이썬 공식 문서 <a href="https://docs.python.org/ko/3/tutorial/floatingpoint.html" target="_blank" rel="noopener">부동 소수점 산술</a>, NumPy 문서 NEP 50, Microsoft Learn 엑셀 부동소수점 문서 (12월 31일 확인)</li></ul>
+<p>태그: #부동소수점오차 #부동소수점오류 #부동소수점 #부동소수점연산 #float16 #float32 #파이썬round #파이썬소수점 #pandas #numpy #parquet #데이터분석 #데이터검증 #현장엔지니어 #MakeFieldAI</p>
+</article>
+<div class="endcard">
+<span class="stamp">MakeField AI</span>
+<div class="k">S-01 · Field Session</div>
+<div class="t">이 글처럼, 당신의 업무에도 AI가 일할 자리를.</div>
+<div class="s">업무 하나를 가져오면 그 자리에서 같이 만들고 그대로 넘겨드립니다. 소규모 기업 방문 강의도 하니, 부담 없이 언제든 문의 주세요.</div>
+<div class="btns"><a class="btn btn-ink" data-track="blog_session_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카톡으로 방문 강의 문의</a><a class="btn btn-line" href="/#session">Field Session 보기</a><a class="btn btn-line" data-track="blog_session_inquiry" href="mailto:contact@makefield.ai?subject=%5BMakeField%20AI%5D%20%EB%B0%A9%EB%AC%B8%20%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98">메일 문의</a><a class="btn btn-line" href="/blog/">다른 노트 보기</a><a class="btn btn-line" href="https://blog.naver.com/makefield_ai/224538712672" target="_blank" rel="noopener">네이버 블로그에서 보기</a></div>
+</div>
+<div class="pager"><a class="prev" href="/blog/20261231-ai-datacenter-commissioning-duration/"><div class="d">← 이전 노트</div><div class="t">AI 데이터센터 커미셔닝 기간, 수랭이면 통합시험이 4~6주에서 10~14주로 는다</div></a><a class="next" href="/blog/20261231-python-gui-slow-same-stylesheet-pyspy/"><div class="d">다음 노트 →</div><div class="t">파이썬 GUI, 값은 그대로인데 글자색을 0.5초마다 다시 칠해서 느렸다</div></a></div>
+</main>
+<footer><div class="in"><div>&copy; 2026 MakeField AI &middot; AI가 일할 현장을 만든다</div><div><a href="/">홈</a> &nbsp;&middot;&nbsp; <a href="/blog/">Field Notes</a> &nbsp;&middot;&nbsp; <a href="https://blog.naver.com/makefield_ai" rel="noopener">네이버 블로그</a> &nbsp;&middot;&nbsp; <a href="/book_1st/">독자 부록</a> &nbsp;&middot;&nbsp; <a data-track="footer_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카카오톡 문의</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@makefield.ai">메일</a></div></div></footer>
+<script>(function(){var b=document.getElementById("progress");if(!b)return;function u(){var h=document.documentElement;var m=h.scrollHeight-innerHeight;b.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>
