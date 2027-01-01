@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>파이썬 replace, 수정 33곳 중 10곳이 오류 없이 빠졌다 | Field Notes · MakeField AI</title>
+<meta name="description" content="파이썬 replace는 찾는 글자가 없어도 오류를 내지 않고 원래 문자열을 그대로 돌려준다. 여러 곳을 자동으로 고칠 때는 &#x27;고칠 곳 수&#x27;와 &#x27;실제로 고친 수&#x27;를 세어 비교해야 한다.">
+<link rel="canonical" href="https://makefield.ai/blog/20270101-python-replace-ten-edits-missing/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="파이썬 replace, 수정 33곳 중 10곳이 오류 없이 빠졌다 | Field Notes · MakeField AI">
+<meta property="og:description" content="파이썬 replace는 찾는 글자가 없어도 오류를 내지 않고 원래 문자열을 그대로 돌려준다. 여러 곳을 자동으로 고칠 때는 &#x27;고칠 곳 수&#x27;와 &#x27;실제로 고친 수&#x27;를 세어 비교해야 한다.">
+<meta property="og:url" content="https://makefield.ai/blog/20270101-python-replace-ten-edits-missing/">
+<meta property="og:image" content="https://makefield.ai/blog/20270101-python-replace-ten-edits-missing/img/01_title.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="/assets/mf-analytics.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "파이썬 replace, 수정 33곳 중 10곳이 오류 없이 빠졌다", "datePublished": "2027-01-01", "inLanguage": "ko", "author": {"@type": "Organization", "name": "MakeField AI"}, "mainEntityOfPage": "https://makefield.ai/blog/20270101-python-replace-ten-edits-missing/"}</script>
+<style>
+:root{--paper:#f2ede3;--paper-2:#e8e1d3;--card:#f9f6f0;--ink:#171512;--ink-2:#4b463f;--muted:#857e73;--red:#d4252b;--line:rgba(23,21,18,.14);--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.pen{font-family:'Nanum Pen Script',cursive;color:var(--red);font-weight:400}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+nav{position:sticky;top:0;z-index:60;background:rgba(242,237,227,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;letter-spacing:-.025em;text-decoration:none;font-size:1.12rem;display:inline-flex;align-items:baseline;gap:.2em;color:var(--ink);line-height:1;padding-bottom:.3em}.logo u{text-decoration:none;position:relative}.logo u::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-.36em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2,6.5 Q48,13 98,2.5 Q48,8.6 2,6.5Z' fill='%23d4252b' stroke='%23d4252b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}.logo b{color:var(--red);font-weight:900;font-size:.6em;letter-spacing:0}
+.nav-links{display:flex;gap:24px;font-size:.88rem;font-weight:700}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+.nav-cta{font-size:.85rem;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.nav-cta:hover{background:var(--ink);color:var(--paper)}
+.zone-id{display:inline-block;font-family:var(--mono);font-weight:700;font-size:.74rem;color:#fff;background:var(--red);border-radius:5px;padding:2px 8px;letter-spacing:.04em}
+.post-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.post-head .in{max-width:760px;margin:0 auto;padding:64px 24px 48px}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:22px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--red)}
+.post-meta{display:flex;gap:12px;align-items:center;font-size:.86rem;color:var(--muted);font-weight:600;margin-bottom:14px}
+.badge{color:var(--red);font-weight:800}
+.post-head h1{font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:900;line-height:1.3;letter-spacing:-.035em}
+.post-head .tested{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-family:var(--mono);font-weight:700;font-size:.72rem;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:3px 10px;letter-spacing:.04em;transform:rotate(-2deg)}
+main{max-width:760px;margin:0 auto;padding:52px 24px 40px}
+article{font-size:1.06rem}
+article h2{font-size:1.45rem;font-weight:900;letter-spacing:-.025em;line-height:1.4;margin:56px 0 18px;padding-top:18px;border-top:2px solid var(--ink);position:relative}
+article h2::before{content:"§";position:absolute;right:0;top:14px;font-family:var(--mono);color:var(--red);font-size:1rem}
+article h3{font-size:1.14rem;font-weight:800;margin:36px 0 12px;padding-left:12px;border-left:3px solid var(--red)}
+article p{margin:0 0 22px;color:var(--ink)}
+article .table-wrap{overflow-x:auto;margin:0 0 26px;-webkit-overflow-scrolling:touch;border:1px solid #c9c1b2;border-radius:10px;background:#fff}
+article table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.6}
+article th{background:var(--ink);color:#fff;font-weight:700;text-align:left;padding:10px 14px}
+article td{padding:10px 14px;border-top:1px solid #e3ddd1;vertical-align:top;color:var(--ink)}
+article tbody tr:nth-child(even) td{background:#faf8f3}
+article table.rowhead td:first-child{background:var(--paper);font-weight:700}
+article ul,article ol{margin:0 0 22px;padding-left:1.4em}
+article li{margin:0 0 8px}
+article li::marker{color:var(--red)}
+article blockquote{margin:0 0 22px;padding:14px 18px;border-left:4px solid var(--red);background:#faf8f3;color:var(--ink-2)}
+article hr{border:0;border-top:1px dashed #c9c1b2;margin:34px 0}
+@media (max-width:640px){article table{font-size:.84rem}article th,article td{padding:8px 10px}}
+article strong{font-weight:800}
+article strong.u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+article img{display:block;margin:10px 0 30px;border-radius:6px;background:#fff;padding:8px;box-shadow:0 18px 30px -18px rgba(70,48,16,.45),0 0 0 1px var(--line)}
+article pre{background:var(--ink);color:#efe9dd;border-radius:10px;padding:20px 22px;overflow-x:auto;margin:0 0 26px;font-size:.86rem;line-height:1.65}
+article code{font-family:var(--mono)}
+article p code,article li code{background:var(--paper-2);padding:2px 7px;border-radius:5px;font-size:.88em;color:var(--ink)}
+article a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.endcard{margin-top:56px;border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:28px 28px 26px;position:relative}
+.endcard .k{font-size:.8rem;font-weight:800;color:var(--red)}
+.endcard .t{font-size:1.3rem;font-weight:900;letter-spacing:-.02em;margin-top:6px;line-height:1.4}
+.endcard .s{color:var(--ink-2);font-size:.95rem;margin-top:6px}
+.endcard .stamp{position:absolute;right:18px;top:-15px;background:var(--paper);font-family:var(--mono);font-weight:700;font-size:.7rem;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:4px 10px;transform:rotate(6deg)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--paper-2)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pager .d{font-size:.78rem;font-weight:800;color:var(--muted)}
+.pager .t{font-size:.95rem;font-weight:800;line-height:1.45;margin-top:4px}
+.pager .next{text-align:right}
+.list-head{border-bottom:1px solid var(--line);background-color:#f6f2e9;background-image:linear-gradient(rgba(23,21,18,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,18,.06) 1px,transparent 1px);background-size:28px 28px}
+.list-head .in{max-width:1160px;margin:0 auto;padding:72px 24px 52px}
+.list-head h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:16px}
+.list-head p{color:var(--ink-2);margin-top:14px;max-width:640px}
+.list-head .note{font-size:1.5rem;margin-top:10px;display:inline-block;border-bottom:2px solid var(--red);line-height:1.2}
+.list{max-width:1160px;margin:0 auto;padding:36px 24px 70px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{font-family:inherit;cursor:pointer;font-size:.88rem;font-weight:700;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink)}
+.filters button b{color:var(--red);margin-left:4px}
+.filters button.on{background:var(--ink);color:var(--paper)}
+.filters button.on b{color:#ff6a6e}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.post-card{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;transition:border-color .2s,transform .25s}
+.post-card:hover{border-color:var(--ink);transform:translateY(-3px) rotate(-.3deg)}
+.post-card .post-meta{margin-bottom:8px}
+.post-card h2{font-size:1.12rem;font-weight:800;line-height:1.5;letter-spacing:-.015em}
+.post-card p{font-size:.9rem;color:var(--ink-2);line-height:1.7;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer{border-top:1px solid var(--line);margin-top:20px}
+footer .in{max-width:1160px;margin:0 auto;padding:40px 24px 50px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600;color:var(--ink-2)}footer a:hover{color:var(--red)}
+@media (max-width:860px){.nav-links{display:none}.cards{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.pager .next{text-align:left}}
+@media (max-width:420px){.nav-in,.post-head .in,main,.list,.list-head .in,footer .in{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="logo" href="/" aria-label="MakeField AI 홈"><span>Make<u>Field</u></span><b>AI</b></a><div class="nav-links"><a class="on" href="/blog/">Field Notes</a><a href="/#fieldbook">Field Book</a><a href="/#session">Field Session</a><a href="/#author">만든 사람</a></div><a class="nav-cta" href="/#session">함께 만들기</a></div></nav>
+<div id="progress"></div>
+<header class="post-head"><div class="in">
+<div class="crumb"><span class="zone-id">N-01</span><a href="/blog/">Field Notes</a><span>·</span><span>매일의 현장 노트</span></div>
+<div class="post-meta"><span class="badge">막힐 때 해결</span><span>2027-01-01</span></div>
+<h1>파이썬 replace, 수정 33곳 중 10곳이 오류 없이 빠졌다</h1>
+<span class="tested">✓ FIELD-TESTED</span>
+</div></header>
+<main>
+<article>
+<img src="img/01_title.png" alt="01_title.png 타이틀카드 — &quot;파이썬 replace, 10곳이 빠졌다 / 수정 33곳 중 23곳만 읽고도 오류는 없었다&quot;" loading="lazy">
+<p><strong>파이썬 replace는 찾는 글자가 없어도 오류를 내지 않고 원래 문자열을 그대로 돌려준다. 여러 곳을 자동으로 고칠 때는 &#x27;고칠 곳 수&#x27;와 &#x27;실제로 고친 수&#x27;를 세어 비교해야 한다.</strong></p>
+<p>12월 27일, AI가 쓴 코드 수정안을 파일에 자동으로 넣는 프로그램에서 결함을 찾았다. 수정안 12개에 적힌 수정은 모두 33곳이었다. 프로그램은 23곳만 읽었고, 나머지 10곳은 경고 없이 버렸다.</p>
+<p>파일 내용을 replace로 한꺼번에 바꾸는 사람, AI의 수정안을 코드로 적용하는 사람을 위해 빠지는 지점 두 곳과 막는 코드를 적는다.</p>
+<h2>1. 파이썬 replace는 못 찾아도 조용하다</h2>
+<p>먼저 replace 자체의 성질이다. 네 가지 경우를 직접 돌렸다.</p>
+<pre><code>text = &quot;단위 = &#x27;kg&#x27;&quot;
+text.replace(&quot;kg&quot;, &quot;t&quot;)
+print(text)                                   # 단위 = &#x27;kg&#x27;
+print(text.replace(&quot;KG&quot;, &quot;t&quot;))                # 단위 = &#x27;kg&#x27;
+print(text.replace(&quot;단위=&#x27;kg&#x27;&quot;, &quot;단위=&#x27;t&#x27;&quot;))   # 단위 = &#x27;kg&#x27;
+print(&quot;1, 10, 100&quot;.replace(&quot;1&quot;, &quot;2&quot;))         # 2, 20, 200</code></pre>
+<ul><li>첫 번째는 결과를 변수에 담지 않았다. replace는 원본을 고치지 않고 바뀐 사본을 돌려준다.</li><li>두 번째는 대소문자가, 세 번째는 등호 앞뒤의 공백이 다르다. 둘 다 바뀐 것이 없는데 오류도 없다.</li><li>네 번째는 반대로 너무 많이 바꿨다. 1만 바꾸려다 10과 100까지 건드렸다.</li></ul>
+<p>파이썬 문서는 replace를 &quot;모든 일치 부분을 바꾼 사본을 돌려준다&quot;고 설명한다. 못 찾았을 때 어떻게 되는지는 이 항목에 적혀 있지 않다.</p>
+<p>대책은 바꾸기 전에 <code>count</code>로 세는 것이다. 원문이 정확히 한 번 나올 때만 바꾸면 네 가지 중 뒤의 세 가지가 걸린다.</p>
+<h2>2. 검사를 넣었는데도 10곳이 빠진 이유</h2>
+<p>문제의 프로그램에는 이 검사가 이미 있었다. 원문이 한 번이 아니면 수정안을 탈락시켰다. 구멍은 replace보다 앞에 있었다.</p>
+<p>배경은 이렇다. AI가 자기가 쓰는 분석 도구의 수정안을 쓰면, 프로그램이 그것을 파일에 넣고 시험을 치르게 했다. 수정안은 파일 이름 아래에 &#x27;원래 글&#x27;과 &#x27;바꿀 글&#x27;을 짝으로 적는 형식이다.</p>
+<p>프로그램은 <strong>파일 이름과 짝 하나를 한 묶음으로</strong> 찾았다. 그런데 AI는 파일 이름을 한 번 적고 그 아래에 짝을 여러 개 이어 적기도 했다. 이때 첫 번째 짝만 읽히고 나머지는 없는 것이 됐다.</p>
+<img src="img/02_first_piece_only.png" alt="02_ 파일 이름 하나에 짝 세 개 — &#x27;파일 이름 + 짝 1&#x27;은 읽힘(잉크), 짝 2와 짝 3은 파일 이름이 없어 버려짐(빨강), 오른쪽에 &#x27;오류 0건&#x27;" loading="lazy">
+<p>수정안별로 다시 세어 보니 12개 중 5개가 해당됐다.</p>
+<div class="table-wrap"><table><thead><tr><th>수정안</th><th>적힌 수정</th><th>읽은 수정</th><th>빠진 수정</th></tr></thead><tbody><tr><td>1세대 c</td><td>3</td><td>2</td><td>1</td></tr><tr><td>2세대 d</td><td>5</td><td>2</td><td>3</td></tr><tr><td>3세대 b</td><td>4</td><td>2</td><td>2</td></tr><tr><td>3세대 c</td><td>5</td><td>2</td><td>3</td></tr><tr><td>3세대 d</td><td>3</td><td>2</td><td>1</td></tr><tr><td>나머지 7개</td><td>13</td><td>13</td><td>0</td></tr></tbody></table></div>
+<img src="img/03_33_pieces.png" alt="03_ 수정안 12개의 수정 조각 — 안마다 네모로 표시, 읽은 23개는 잉크색, 빠진 10개는 빨간 테두리" loading="lazy">
+<p>읽지 않은 것은 검사할 수도 없다. 빠진 조각 가운데에는 AI가 원문을 틀리게 옮겨 적어 원래 탈락해야 할 것도 있었다. 그 안들도 통과해 시험을 치렀다.</p>
+<h2>3. 같은 결함을 재현하는 코드</h2>
+<p>업무용 코드를 줄여 예제로 만들었다. 수정은 세 곳이고, 파일 이름은 한 번만 적혀 있다.</p>
+<pre><code>import re
+
+source = &quot;단위 = &#x27;kg&#x27;\n반올림 = 1\n제목 = &#x27;월간&#x27;\n&quot;
+plan = &quot;&quot;&quot;파일: 설정.py
+&lt;&lt;&lt;&lt;
+단위 = &#x27;kg&#x27;
+====
+단위 = &#x27;t&#x27;
+&gt;&gt;&gt;&gt;
+&lt;&lt;&lt;&lt;
+반올림 = 1
+====
+반올림 = 3
+&gt;&gt;&gt;&gt;
+&lt;&lt;&lt;&lt;
+제목 = &#x27;월간&#x27;
+====
+제목 = &#x27;주간&#x27;
+&gt;&gt;&gt;&gt;
+&quot;&quot;&quot;
+PIECE = r&quot;&lt;&lt;&lt;&lt;\n(.*?)\n====\n(.*?)\n&gt;&gt;&gt;&gt;&quot;
+OLD = r&quot;파일: \S+\n&quot; + PIECE      # 파일 이름까지 한 묶음
+
+def apply(text, pattern, check):
+    pieces = re.findall(pattern, plan, re.S)
+    total = len(re.findall(r&quot;^&lt;&lt;&lt;&lt;$&quot;, plan, re.M))
+    if check and len(pieces) != total:
+        raise ValueError(f&quot;수정 {total}곳 중 {len(pieces)}곳만 읽힘&quot;)
+    for before, after in pieces:
+        if text.count(before) != 1:
+            raise ValueError(f&quot;원문이 한 번이 아님: {before}&quot;)
+        text = text.replace(before, after)
+    return text
+
+print(apply(source, OLD, check=False))
+print(apply(source, PIECE, check=True))
+print(apply(source, OLD, check=True))</code></pre>
+<p>출력은 이렇게 나온다. 화살표는 설명이다.</p>
+<pre><code>단위 = &#x27;t&#x27;      ← 첫 곳만 바뀜
+반올림 = 1
+제목 = &#x27;월간&#x27;
+
+단위 = &#x27;t&#x27;      ← 세 곳 모두 바뀜
+반올림 = 3
+제목 = &#x27;주간&#x27;
+
+ValueError: 수정 3곳 중 1곳만 읽힘</code></pre>
+<p>첫 결과가 이번 사고다. 한 곳은 분명히 바뀌었으니 성공처럼 보인다. 막아 주는 것은 <code>total</code>을 세어 비교하는 세 줄이다.</p>
+<p>총수는 수정을 읽는 규칙과 <strong class="u">다른 규칙</strong>으로 세어야 한다. 예제에서는 시작 표시 <code>&lt;&lt;&lt;&lt;</code>만 따로 센다. 같은 규칙으로 두 번 세면 같은 것을 두 번 놓친다.</p>
+<img src="img/04_count_gate.png" alt="04_ 수를 비교하는 자리 — &#x27;수정안 3곳&#x27; → &#x27;읽기&#x27; → &#x27;비교: 적힌 수 = 읽은 수&#x27; → 같으면 &#x27;원문이 한 번인지 세고 replace&#x27;(초록), 다르면 &#x27;중단&#x27;(빨강)" loading="lazy">
+<h2>4. 결함은 코드를 읽기만 한 AI가 찾았다</h2>
+<p>적용 프로그램은 AI가 짰고, 결함이 있는 채로 3세대까지 돌았다. 1세대 c안의 탈락 기록에는 &#x27;오히려 느림&#x27;이라는 이유만 남아 있었다.</p>
+<p>찾은 것은 새 대화로 띄운 같은 종류의 AI다. 3세대 수정안 4개의 검토를 맡기면서 파일 읽기만 허용하고 실행과 수정은 막았다. 4분 안에 돌아온 답에서 두 개가 &#x27;쓰면 안 됨&#x27;이었다.</p>
+<ul><li>한 안은 안내문에서 새 함수를 쓰라고 하는데, 코드에 그 함수가 없었다.</li><li>다른 안은 새 옵션을 받기만 하고 쓰지 않아, 오류 없이 틀린 답을 유도했다.</li></ul>
+<p>검토자는 수정안이 나쁘다고 판단했다. 실제로는 AI가 쓴 원문에 함수도, 옵션을 처리하는 코드도 온전히 있었다. <strong>검토 결론은 틀렸지만, 지적한 사실이 결함의 위치를 알려 줬다.</strong> 원문과 적용된 파일을 나란히 놓고서야 원인이 드러났다.</p>
+<p>고친 뒤에도 하나가 남아 있었다. 자동 시험 프로그램은 저녁 7시에 켜져 옛 코드를 메모리에 올려 둔 상태였다. 파일은 8시 27분에 고쳤지만, 프로그램을 다시 켠 것은 10시가 넘어서다.</p>
+<h2>5. 탈락했던 수정안을 다시 시험한 결과</h2>
+<p>5개를 온전히 적용해 보니 3개는 검사를 통과했고, 2개는 원문을 잘못 옮긴 것이 드러나 탈락했다. 가장 많이 달라진 것은 수정 5곳 중 2곳만 들어갔던 2세대 d안이다.</p>
+<div class="table-wrap"><table><thead><tr><th>시험</th><th>기존 도구</th><th>2세대 d안</th></tr></thead><tbody><tr><td>일부만 적용, 예선</td><td>149.9초</td><td>165.1초 (탈락)</td></tr><tr><td>온전히 적용, 예선</td><td>183.7초</td><td>159.9초</td></tr><tr><td>온전히 적용, 본선 정답</td><td>85/88</td><td>87/88</td></tr><tr><td>온전히 적용, 본선 시간</td><td>기준</td><td>약 11% 단축</td></tr></tbody></table></div>
+<p>d안은 본선에서 미리 정한 기준을 넘었다. 최종 채택은 d안의 안내 일부를 합친 다른 안이 했다. 두 예선은 시험 조건이 달라 초 단위로 직접 비교할 수 없고, 빠진 조각이 탈락의 원인이라고 단정할 수도 없다. 분명한 것은 <strong>첫 탈락이 d안의 성적이 아니었다</strong>는 점이다.</p>
+<h2>6. 여러 곳을 고치는 방법 비교</h2>
+<div class="table-wrap"><table><thead><tr><th>방법</th><th>일부가 안 맞을 때</th><th>주의할 점</th></tr></thead><tbody><tr><td>replace만 사용</td><td>조용히 넘어간다</td><td>빠진 것을 알 수 없다</td></tr><tr><td>수 비교 + count + replace</td><td>중단한다</td><td>검사 코드를 직접 넣어야 한다</td></tr><tr><td>git apply</td><td>전체를 거부한다</td><td>수정안을 diff 형식으로 적어야 한다</td></tr></tbody></table></div>
+<p>git apply는 기본값이 전부 아니면 전무다. 두 곳 중 한 곳이 어긋난 수정안을 넣어 보니, 맞는 한 곳도 적용하지 않고 오류로 끝났다. 다만 수정안을 잘라 내는 앞 단계에서 빠뜨리면 git도 알 수 없다. 수를 세는 일은 어느 방법에서든 필요하다.</p>
+<p>적용 프로그램을 쓰고 있다면 아래 항목을 점검한다.</p>
+<ul><li>[ ] 적힌 수정 수와 읽은 수정 수를 비교하는가</li><li>[ ] 원문이 정확히 한 번 나올 때만 바꾸는가</li><li>[ ] 하나라도 어긋나면 파일을 저장하지 않고 멈추는가</li><li>[ ] 고친 뒤 실행 중인 프로그램을 다시 켰는가</li></ul>
+<h2>자주 나오는 질문</h2>
+<p><strong>Q. 파이썬 replace를 했는데 값이 그대로일 때 무엇부터 보나</strong></p>
+<p>결과를 변수에 다시 담았는지 본다. 담았다면 <code>text.count(찾는 글자)</code>를 출력한다. 0이면 공백, 대소문자, 따옴표 모양이 원문과 다른 것이다.</p>
+<p><strong>Q. 정규식을 쓰는 re.sub는 다른가</strong></p>
+<p>같다. 파이썬 문서에 패턴을 찾지 못하면 문자열을 그대로 돌려준다고 적혀 있다. 대신 <code>re.subn</code>을 쓰면 바꾼 횟수를 함께 받을 수 있다.</p>
+<hr>
+<p>설비 제어 프로그램을 15년 다뤘지만, 이번 구멍은 직접 본 것이 아니라 검토 결과를 원문과 맞춰 보다가 드러났다. 수를 세는 세 줄이 처음부터 있었다면 1세대에서 멈췄을 일이다. AI끼리 검토를 반복하게 했다가 결함이 줄지 않았던 경험은 <a href="https://blog.naver.com/makefield_ai/224504544935" target="_blank" rel="noopener">AI 코드 리뷰 글</a>에 따로 적었다.</p>
+<p>AI가 쓴 코드를 시험하고 적용하는 과정의 기록은 makefield.ai에 있다.</p>
+<p><strong>출처</strong></p>
+<ul><li>실측: 2026년 12월 27~28일 적용 프로그램의 대조 출력과 재시험 기록. 도구와 함수 이름은 뺐다.</li><li>실측: 2027년 1월 1일 예제 코드와 git apply 실행 결과 (Python 3.12.10, git 2.53.0)</li><li>파이썬 공식 문서 <a href="https://docs.python.org/ko/3/library/stdtypes.html" target="_blank" rel="noopener">문자열 메서드</a>, re 모듈 문서, git 공식 문서 git-apply (1월 1일 확인, replace 설명 번역은 필자)</li></ul>
+<p>태그: #파이썬replace #파이썬문자열 #파이썬문자열함수 #파이썬count #파이썬정규식 #refindall #파이썬자동화 #AI코드수정 #AI코딩 #코드리뷰 #gitapply #자동화오류 #현장엔지니어 #클로드코드 #MakeFieldAI</p>
+</article>
+<div class="endcard">
+<span class="stamp">MakeField AI</span>
+<div class="k">S-01 · Field Session</div>
+<div class="t">이 글처럼, 당신의 업무에도 AI가 일할 자리를.</div>
+<div class="s">업무 하나를 가져오면 그 자리에서 같이 만들고 그대로 넘겨드립니다. 소규모 기업 방문 강의도 하니, 부담 없이 언제든 문의 주세요.</div>
+<div class="btns"><a class="btn btn-ink" data-track="blog_session_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카톡으로 방문 강의 문의</a><a class="btn btn-line" href="/#session">Field Session 보기</a><a class="btn btn-line" data-track="blog_session_inquiry" href="mailto:contact@makefield.ai?subject=%5BMakeField%20AI%5D%20%EB%B0%A9%EB%AC%B8%20%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98">메일 문의</a><a class="btn btn-line" href="/blog/">다른 노트 보기</a><a class="btn btn-line" href="https://blog.naver.com/makefield_ai/224539859409" target="_blank" rel="noopener">네이버 블로그에서 보기</a></div>
+</div>
+<div class="pager"><a class="prev" href="/blog/20270101-norway-mackerel-price-quota/"><div class="d">← 이전 노트</div><div class="t">노르웨이 고등어 가격, 2027년 쿼터가 18% 늘어도 2026년 어획량보다 11% 적다</div></a><span></span></div>
+</main>
+<footer><div class="in"><div>&copy; 2026 MakeField AI &middot; AI가 일할 현장을 만든다</div><div><a href="/">홈</a> &nbsp;&middot;&nbsp; <a href="/blog/">Field Notes</a> &nbsp;&middot;&nbsp; <a href="https://blog.naver.com/makefield_ai" rel="noopener">네이버 블로그</a> &nbsp;&middot;&nbsp; <a href="/book_1st/">독자 부록</a> &nbsp;&middot;&nbsp; <a data-track="footer_kakao" href="https://pf.kakao.com/_NCpxiX/chat" target="_blank" rel="noopener">카카오톡 문의</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@makefield.ai">메일</a></div></div></footer>
+<script>(function(){var b=document.getElementById("progress");if(!b)return;function u(){var h=document.documentElement;var m=h.scrollHeight-innerHeight;b.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>
